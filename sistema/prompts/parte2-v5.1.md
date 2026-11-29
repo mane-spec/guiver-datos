@@ -115,6 +115,7 @@ D4 — Calidad: fuerte / normal / floja / peligrosa, combinando tail, BTC, indir
 D5 — Condiciones que usa la Parte 3 (calcúlalas con código y guárdalas en datos2.json):
 Para la ÚLTIMA subasta realizada de cada tenor de cupón de 5Y o más que se subasta en OBJ (nominal o TIPS), con las medias de las seis anteriores del mismo tenor y tipo:
 - floja_2de4 = se cumplen al menos dos de: tail ≥ +1 pb con WI fechado · BTC < media · indirects < media · dealers > media.
+- calidad (P-049) se deriva de los mismos criterios D5, no a ojo: floja_2de4 = true → "floja"; solida = true → "sólida"; si no, "normal"; sin datos → null. Una subasta con floja_2de4 = true nunca es "normal". Es solo descriptiva: el motor usa floja_2de4 (previas_flojas), no calidad.
 - solida = stop-through, o BTC e indirects > media con dealers < media.
 Si falta un criterio, evalúa con los disponibles y dilo; si faltan tres, null.
 

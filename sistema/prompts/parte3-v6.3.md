@@ -220,13 +220,13 @@ Devuelve cuatro cosas:
 Muestra (a) entera. De (b), muestra los rasgos con muestra suficiente y di cuáles aún tienen muestra pequeña. Muestra (c) con su evidencia.
 Copia sin cambios en datos3.json:
 - sensibilidad_settlement = {activa, nota} de (c);
-- la señal de (d) en la capa "Cash/settlements".
+- la señal de (d) en la capa "Cash/settlements", con fecha = el último día de capa_cash.dias (P-048).
 El validador comprueba que coinciden con el motor.
 Para cada subida de REV, añade una línea de lectura propia con la causa más probable, usando solo lo que el motor muestra ese día (por ejemplo: "settlement de 2Y/5Y/7Y con NNC +X bn, en inicio de mes"). Si no hay causa identificada, dilo: es información.
 No cambies la presión de funding por esta sección. Los puntos solo cambian por la vía del método: la sensibilidad de (c) habilita settle_neto_absorcion20 en OBJ, y lo aplica el motor. Si el acumulado muestra un patrón estable con muestra suficiente, anótalo en la auditoría como "posible propuesta de método", para que el orquestador lo pase a propuestas.
 
 5. CALENDARIO PROSPECTIVO DE OBJ
-Tabla C: Día y fecha · Bonos abierto/cerrado · Subastas de cupón · Subastas de bills · Settlements de cupones (gross / PHM / NNC / gross 10Y+) · Settlements de bills (NNC) · Buybacks · **Flujo neto del día (bn)** · Fin de mes/trimestre · Tax date · Eventos macro (fuente oficial) · Consenso / anterior · Anuncio del QRA · Earnings de los seis grandes bancos · Earnings de megacaps (antes de la apertura / tras el cierre) · Ofertas de acciones ≥ 10 bn (P-036) · Estado.
+Tabla C: Día y fecha · Bonos abierto/cerrado · Subastas de cupón · Subastas de bills · Settlements de cupones (gross / PHM / NNC / gross 10Y+) · Settlements de bills (NNC) · Buybacks · **Flujo neto del día (bn)** · Fin de mes/trimestre · Tax date · Eventos macro (fuente oficial) · Consenso / anterior · Anuncio del QRA · Earnings de los seis grandes bancos · Earnings de megacaps (antes de la apertura / tras el cierre) · Ofertas de acciones ≥ 10 bn (P-036) · Fuente Treasury (QRA / calendario tentativo / anuncio / TreasuryDirect / vencimientos fiscaldata) (P-031) · Estado.
 
 - **Treasury:** de datos2.calendario_obj y datos2.ledger, si su OBJ coincide.
 - **Eventos macro:** solo los del calendario oficial para ese día exacto. Un evento no verificado no existe para el informe, no puntúa y no puede ser dominante. No completes el calendario de memoria.
@@ -433,6 +433,7 @@ PASO 1 — Dispersión del día (lista "dispersion" de cada día; solo eventos v
 - El motor aplica "dos subastas de cupón el mismo día: la mayor entera, la otra a la mitad".
 
 PASO 2 — Dirección del día (lista "direccion"):
+Cada entrada de "direccion" lleva su "estado" (CONFIRMED / SECONDARY / ESTIMATED…), también subasta_cupon_condiciones_2de3 y tips_condiciones: el validador rechaza la que no lo lleve (P-046). En datos3, "metodo" es la versión del método del motor (hoy v6.9), no la de este prompt (P-047).
 - subasta_cupon_condiciones_2de3 (off +1): subasta de cupón de 5Y o más que cumple 2 de 3 (P-030: las comprueba el motor):
   - previas flojas (datos2: floja_2de4 de la última subasta del mismo tenor): escríbelo en el evento como "previas_flojas": true/false;
   - MOVE: ≥ 100 si cinco sesiones antes estaba por debajo de 100; ≥ 110 si ya estaba en 100 o más (lo calcula el motor con datos3.series.move);

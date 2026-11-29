@@ -397,7 +397,7 @@ def calcular(d3):
                          "confianza": conf, "prob": {k: pr[k] for k in ("on", "neu", "off")},
                          "calculo": pr, "traza_direccion": traza})
     # resúmenes
-    res = {"metodo": METODO, "base": list(base), "modo": "tensión" if tension else "normal",
+    res = {"metodo": METODO, "motor_version": METODO, "base": list(base), "modo": "tensión" if tension else "normal",
            "presion_funding": presion, "tension_por_funding": por_funding,
            "sensibilidad_settlement": sensible, "condiciones_subasta": ctx_sub, "fondo": fondo, "dias": out_dias, "avisos": avisos}
     if out_dias:
@@ -1513,6 +1513,14 @@ def validar(parte, carpeta, marc):
                     err.append(f'puente3: la fila de {x["fecha"]} no muestra {p["on"]}/{p["neu"]}/{p["off"]}')
             for x in res.get("avisos", []):
                 (err if "desconocid" in x else av).append(x)   # un id fuera del catálogo no puntúa: se corrige
+            # P-046: cada entrada de dirección lleva su estado (CONFIRMED / SECONDARY / ESTIMATED …)
+            for dia in d.get("dias", []):
+                for e in dia.get("direccion", []):
+                    if isinstance(e, dict) and not str(e.get("estado") or "").strip():
+                        err.append(f'datos3.dias {dia.get("fecha")}: la dirección {e.get("id")} no lleva estado (P-046)')
+            # P-047: datos3.metodo es la versión del método de probabilidades (= la del motor)
+            if d.get("metodo") and d.get("metodo") != METODO:
+                av.append(f'datos3.metodo = {d.get("metodo")} ≠ método del motor {METODO}: metodo es la versión del método de probabilidades (la del prompt va en "prompt") (P-047)')
             # P-004: sensibilidad y capa cash deben ser las que calculó el motor (funding_causas.json)
             if os.path.exists(c + "funding_causas.json"):
                 fc = _load(c + "funding_causas.json")
@@ -1523,6 +1531,10 @@ def validar(parte, carpeta, marc):
                 capa = next((k for k in d.get("capas", []) if k.get("capa", "").lower().startswith("cash")), None)
                 if cc and capa and capa.get("senal") != cc:
                     err.append(f'capa Cash/settlements = {capa.get("senal")} ≠ motor {cc}')
+                # P-048: la fecha de la capa es el último día que da el motor en capa_cash.dias
+                dias_cc = (fc.get("capa_cash") or {}).get("dias") or []
+                if capa and dias_cc and capa.get("fecha") and capa.get("fecha") != max(dias_cc):
+                    err.append(f'capa Cash/settlements: fecha {capa.get("fecha")} ≠ último día del motor {max(dias_cc)} (funding_causas.capa_cash.dias) (P-048)')
     return {"ok": not err, "errores": err, "avisos": av}
 
 def validar_final(carpeta, marc):

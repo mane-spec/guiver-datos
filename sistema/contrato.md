@@ -181,7 +181,7 @@ En `ledger`, la semana REV lleva un registro por (día de settlement, familia). 
 ### datos3.json (Parte 3) — entrada del motor y del simulador
 ```json
 {
-  "parte": 3, "prompt": "P3 v6.3", "metodo": "v6.3", "corte": "…", "base": [20, 50, 30],
+  "parte": 3, "prompt": "P3 v6.3", "metodo": "v6.9", "corte": "…", "base": [20, 50, 30],
   "rev": ["…","…"], "obj": ["…","…"],
   "confianza": "alta|media|baja", "capas_con_dato_actual": 0,
   "modo_tension": {"por_funding": false, "por_move": false},
@@ -209,6 +209,7 @@ En `ledger`, la semana REV lleva un registro por (día de settlement, familia). 
                      "rezagados":[{"fecha":"…","rut_pct":null}]}
 }
 ```
-`capas` incluye "Cash/settlements" con la señal que da el motor en funding_causas.json → capa_cash. Las pistas (ndx, rut, audjpy) solo se evalúan: no cambian la clasificación principal, la base ni la recalibración.
+`metodo` es la versión del método de probabilidades, la misma que el motor (METODO; el resultado la repite en `resultado.motor_version`); la versión del prompt va en `prompt` (P-047). Toda entrada de `dias[].direccion` lleva `estado`, también subasta_cupon_condiciones_2de3; el validador la rechaza si falta (P-046).
+`capas` incluye "Cash/settlements" con la señal que da el motor en funding_causas.json → capa_cash. Su `fecha` es el último día de capa_cash.dias (P-048). Las pistas (ndx, rut, audjpy) solo se evalúan: no cambian la clasificación principal, la base ni la recalibración.
 
 Las probabilidades **no las escribe el modelo**: las calcula `motor.py` a partir de `fondo`, `dias`, `modo_tension` y `confianza`, y las añade a `datos3.json` en el bloque `resultado`. El informe de la Parte 3 copia esas cifras.

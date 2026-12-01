@@ -6,9 +6,24 @@
       "titulo": "NFP en ciclo de subidas: ¿una NFP floja es risk-on?",
       "ruta": "aprendizajes/nfp/2026-11-29-nfp-ciclo-subidas/",
       "fecha": "2026-11-29",
-      "disparadores": {"ids": [], "texto": ["Employment Situation", "\\bNFP\\b", "nóminas no agrícolas", "Nonfarm"], "vispera": true},
-      "condicion": {"tipo": "ciclo_subidas", "texto": "solo aplica en ciclo de subidas (proxy: FedWatch con sesgo hawkish)"},
-      "activos": ["S&P 500", "Treasury 2Y"],
+      "disparadores": {
+        "ids": [],
+        "texto": [
+          "Employment Situation",
+          "\\bNFP\\b",
+          "nóminas no agrícolas",
+          "Nonfarm"
+        ],
+        "vispera": true
+      },
+      "condicion": {
+        "tipo": "ciclo_subidas",
+        "texto": "solo aplica en ciclo de subidas (proxy: FedWatch con sesgo hawkish)"
+      },
+      "activos": [
+        "S&P 500",
+        "Treasury 2Y"
+      ],
       "hallazgo": "En ciclo de subidas, una NFP más baja que la anterior NO suele ser risk-on: el S&P cae de media el día del dato. La víspera (normalmente jueves) es la sesión más floja de la semana.",
       "cifras": [
         "NFP < anterior (n=37): S&P −0,34 % de media; 35 % de días ≤ −0,5 %; 2Y −0,6 pb (baja solo el 46 % de las veces)",
@@ -24,9 +39,22 @@
       "titulo": "Día de actas del FOMC según el repricing del 2Y desde la reunión",
       "ruta": "aprendizajes/fomc/2026-11-15-actas-repricing-2y/",
       "fecha": "2026-11-15",
-      "disparadores": {"ids": ["actas_repricing_hawkish", "actas_repricing_dovish"], "texto": ["\\bactas\\b", "FOMC minutes", "\\bminutes\\b"]},
+      "disparadores": {
+        "ids": [
+          "actas_repricing_hawkish",
+          "actas_repricing_dovish"
+        ],
+        "texto": [
+          "\\bactas\\b",
+          "FOMC minutes",
+          "\\bminutes\\b"
+        ]
+      },
       "condicion": null,
-      "activos": ["S&P 500", "Nasdaq 100"],
+      "activos": [
+        "S&P 500",
+        "Nasdaq 100"
+      ],
       "hallazgo": "Sin más información el día de actas es algo alcista. Con el 2Y ≥ +10 pb desde la reunión, el S&P cierra risk-off más a menudo; con el 2Y ≤ −10 pb, risk-on.",
       "cifras": [
         "Día de actas sin filtro: S&P off 15 % frente a 21 % de un día cualquiera (85 actas 2016–2026)",
@@ -42,9 +70,23 @@
       "titulo": "Megaemisiones de acciones (≥ 10 bn): IPO de Anthropic y 12 precedentes",
       "ruta": "aprendizajes/ofertas-acciones/2026-11-15-ofertas-10bn/",
       "fecha": "2026-11-15",
-      "disparadores": {"ids": ["oferta_acciones"], "texto": ["\\bIPO\\b", "\\bOPV\\b", "oferta de acciones", "salida a bolsa", "ampliación de capital"]},
+      "disparadores": {
+        "ids": [
+          "oferta_acciones"
+        ],
+        "texto": [
+          "\\bIPO\\b",
+          "\\bOPV\\b",
+          "oferta de acciones",
+          "salida a bolsa",
+          "ampliación de capital"
+        ]
+      },
       "condicion": null,
-      "activos": ["Nasdaq 100", "IA / megacaps"],
+      "activos": [
+        "Nasdaq 100",
+        "IA / megacaps"
+      ],
       "hallazgo": "Una oferta grande no drena reservas (el dinero pasa de compradores a la empresa) y en la semana no hay efecto claro. Solo el día del debut el Nasdaq 100 tiende a caer algo y lo recupera en unas 3 sesiones.",
       "cifras": [
         "Semana t−2..t+3: Nasdaq 100 −0,62 % sobre la base (t −0,62; mediana +0,19 %); sin relación con el tamaño (SpaceX 75 bn: +2,0 %)",
@@ -60,9 +102,20 @@
       "titulo": "Riesgo de caída por activo (S&P, Nasdaq, Russell): semanas 16 y 23-nov",
       "ruta": "aprendizajes/riesgo-activos/2026-11-22-semanas-16-y-23-nov/",
       "fecha": "2026-11-22",
-      "disparadores": {"ids": [], "texto": ["Thanksgiving", "Acción de Gracias", "\\bPCE\\b"]},
+      "disparadores": {
+        "ids": [],
+        "texto": [
+          "Thanksgiving",
+          "Acción de Gracias",
+          "\\bPCE\\b"
+        ]
+      },
       "condicion": null,
-      "activos": ["S&P 500", "Nasdaq 100", "Russell 2000"],
+      "activos": [
+        "S&P 500",
+        "Nasdaq 100",
+        "Russell 2000"
+      ],
       "hallazgo": "Método para la probabilidad de caída por activo: ½ prob. off del día + ½ frecuencia de caída con la volatilidad de 20 sesiones; ajuste a medias por estacionalidad (Thanksgiving). Sin histórico propio para inclinar un índice frente a otro por IA o working capital.",
       "cifras": [
         "Semana 23-nov (S&P/Nasdaq/Russell): lun 33/33/30 · mar 38/38/35 · mié 35/35/33 (PCE + PIB + 7Y) · jue cerrado (Thanksgiving) · vie 36/36/32",
@@ -76,16 +129,38 @@
       "titulo": "Si cae la IA, ¿cae más el Nasdaq que el Russell? (front end)",
       "ruta": "aprendizajes/ia/2026-11-25-nasdaq-vs-russell-caida-ia/",
       "fecha": "2026-11-25",
-      "disparadores": {"ids": [], "texto": ["\\bIA\\b", "inteligencia artificial", "\\bAI\\b", "semiconductor", "NVIDIA", "Anthropic", "OpenAI"]},
-      "condicion": {"tipo": "credito_estable", "texto": "solo si el miedo no llega al crédito (HY y CCC sin ampliar con fuerza)"},
-      "activos": ["Nasdaq 100", "Russell 2000", "Treasury 2Y"],
-      "hallazgo": "Un susto de la IA golpea primero al Nasdaq; si baja la rentabilidad del 2Y (front end), el Russell, endeudado a tipo variable, aguanta mejor. Falla si el susto llega al crédito: entonces el Russell suele caer más.",
-      "cifras": [
-        "Contraste: semana 16-nov Nasdaq −10,8 % frente a Russell −7,7 %",
-        "Comprobación en vivo: QQQ/IWM baja + rentabilidad del 2Y baja + precio de HYG aguanta frente a IEI = rotación; ambos caen + HYG cae frente a IEI = estrés"
+      "disparadores": {
+        "ids": [],
+        "texto": [
+          "\\bIA\\b",
+          "inteligencia artificial",
+          "\\bAI\\b",
+          "semiconductor",
+          "NVIDIA",
+          "Anthropic",
+          "OpenAI"
+        ]
+      },
+      "condicion": {
+        "tipo": "credito_estable",
+        "texto": "más claro si el crédito aguanta (HY sin ampliar ≥ 10 pb), pero también ocurre con miedo al crédito"
+      },
+      "activos": [
+        "Nasdaq 100",
+        "Russell 2000 (sustituto: Nasdaq US Small Cap)",
+        "Semiconductores"
       ],
-      "fiabilidad": "baja: mecanismo explicado, sin estudio estadístico",
-      "en_motor": false
+      "hallazgo": "Con datos (FRED 2016–2026, 197 días con semiconductores −3 % o peor): el Nasdaq 100 cae más que las pequeñas el 74 % de las veces, 0,65 puntos más de media (t −6,9); desde 2023, 0,97 puntos y el 83 %. No hace falta que baje el 2Y: sale igual con el 2Y bajando o sin bajar. Con el crédito aguantando el hueco es mayor (1,08 puntos, 86 %); con el HY ampliando ≥ 10 pb el Nasdaq también cae más (0,91, 79 %), así que el «falla si llega al crédito» NO se confirma el mismo día. A 5 días se deshace en parte (el Nasdaq recupera 0,4 puntos; 1,0 tras miedo al crédito).",
+      "cifras": [
+        "Semis ≤ −3 % (n=197): Nasdaq 100 −2,68 % vs pequeñas −2,03 % (dif. −0,65; mediana −0,70; t −6,9; Nasdaq cae más el 74 %)",
+        "Con 2Y −3 pb o más (n=76): dif. −0,61 (68 %) · sin bajar (n=119): −0,67 (77 %)",
+        "Crédito aguanta, HY < +10 pb (n=59): dif. −1,08 (86 %) · HY ≥ +10 pb (n=19): −0,91 (79 %)",
+        "Desde 2023 (n=86): dif. −0,97 (83 %) · 5 días después: +0,39 a favor del Nasdaq (reversión parcial)",
+        "Contraste: semana 16-nov Nasdaq −10,8 % frente a Russell −7,7 %"
+      ],
+      "fiabilidad": "media: 197 episodios, efecto robusto (t −6,9); límites: las pequeñas se miden con el Nasdaq US Small Cap (el Russell 2000 no está en FRED), el HY OAS de FRED solo cubre ~3 años (n=19 con miedo al crédito) y el efecto es en parte mecánico (el Nasdaq lleva más semis)",
+      "en_motor": false,
+      "estudio": "estudio.py y resultados.md en la carpeta (datos de FRED en datos/)"
     }
   ]
 }

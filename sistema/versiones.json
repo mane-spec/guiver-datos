@@ -11,7 +11,7 @@
     "prompt_parte2": "P2 v5.1",
     "prompt_parte3": "P3 v6.3",
     "prompt_final": "v1.1",
-    "plantilla_web": "v5",
+    "plantilla_web": "v6 (sin réplica del motor)",
     "lote_correcciones": "P-046/P-047/P-048/P-031/P-049 (29-nov-2026)"
   },
   "copiar_a_T": {
@@ -34,9 +34,25 @@
     "final.md": "final-v1.md"
   },
   "historial": [
-    {"fecha": "2026-11-18", "cambio": "O7 (P-039), contrato C5, investigadores I3; método v6.9 congelado"},
-    {"fecha": "2026-11-24", "cambio": "P-040: el proyecto arranca desde la marca «vigente» del repo"},
-    {"fecha": "2026-11-29", "cambio": "lote de correcciones P-046, P-047, P-048, P-031 y P-049 (no cambia probabilidades)"},
-    {"fecha": "2026-12-01", "cambio": "fase 3: versiones en este archivo; prompts sin número en el nombre (parte1.md, parte2.md, parte3.md, final.md)"}
+    {
+      "fecha": "2026-11-18",
+      "cambio": "O7 (P-039), contrato C5, investigadores I3; método v6.9 congelado"
+    },
+    {
+      "fecha": "2026-11-24",
+      "cambio": "P-040: el proyecto arranca desde la marca «vigente» del repo"
+    },
+    {
+      "fecha": "2026-11-29",
+      "cambio": "lote de correcciones P-046, P-047, P-048, P-031 y P-049 (no cambia probabilidades)"
+    },
+    {
+      "fecha": "2026-12-01",
+      "cambio": "fase 3: versiones en este archivo; prompts sin número en el nombre (parte1.md, parte2.md, parte3.md, final.md)"
+    },
+    {
+      "fecha": "2026-12-01",
+      "cambio": "fase 4: un solo motor; fuera la réplica JS de plantilla.html (no se usaba: la web ya mostraba lo calculado por motor.py) y paridad.py"
+    }
   ]
 }

@@ -10,9 +10,10 @@
     "prompt_parte1": "P1 v2",
     "prompt_parte2": "P2 v5.1",
     "prompt_parte3": "P3 v6.3",
-    "prompt_final": "v1.1",
+    "prompt_final": "v1.2 (sección Precedentes)",
     "plantilla_web": "v6 (sin réplica del motor)",
-    "lote_correcciones": "P-046/P-047/P-048/P-031/P-049 (29-nov-2026)"
+    "lote_correcciones": "P-046/P-047/P-048/P-031/P-049 (29-nov-2026)",
+    "aprendizajes": "fase 7: catálogo aprendizajes/indice.json + precedentes.py (solo contexto)"
   },
   "copiar_a_T": {
     "sistema/manifiesto.json": "manifiesto.json",
@@ -25,7 +26,8 @@
     "sistema/prompts/parte3.md": "parte3.md",
     "sistema/prompts/final.md": "final.md",
     "sistema/simulador/plantilla.html": "plantilla.html",
-    "sistema/simulador/build.py": "build.py"
+    "sistema/simulador/build.py": "build.py",
+    "sistema/precedentes.py": "precedentes.py"
   },
   "nombres_antiguos": {
     "parte1.md": "parte1-v2.md",
@@ -53,6 +55,10 @@
     {
       "fecha": "2026-12-01",
       "cambio": "fase 4: un solo motor; fuera la réplica JS de plantilla.html (no se usaba: la web ya mostraba lo calculado por motor.py) y paridad.py"
+    },
+    {
+      "fecha": "2026-12-01",
+      "cambio": "fase 7: base de eventos especiales (aprendizajes/) y precedentes.py; el informe final añade la sección «Precedentes». No cambia probabilidades"
     }
   ]
 }

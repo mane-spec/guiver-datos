@@ -33,6 +33,18 @@ for ruta in v["copiar_a_T"]:
 for f in ("sistema/orquestador.md", "sistema/arranque.md"):
     txt = open(f, encoding="utf-8").read()
     for viejo in re.findall(r"T/(?:parte\d-v[\d.]+|final-v\d)\.md", txt): fallos.append(f"{f} usa un nombre con versión: {viejo}")
+# fase 7: el catálogo de aprendizajes es válido y el buscador encuentra los precedentes de la semana 16-nov (actas y oferta de acciones)
+try:
+    sys.path.insert(0, "sistema"); import precedentes
+    idx = json.load(open("aprendizajes/indice.json", encoding="utf-8"))
+    for e in idx["estudios"]:
+        if not os.path.exists(e["ruta"] + "README.md"): fallos.append("aprendizajes: falta la ficha de " + e["id"])
+    pr = precedentes.buscar(json.load(open("sistema/tests/casos/semana-2026-11-16.json", encoding="utf-8")), idx)
+    ids = {(f, x["id"]) for f, v in pr["dias"].items() for x in v}
+    if not {("2026-11-18", "actas-repricing-2y-2026-11-15"), ("2026-11-19", "ofertas-10bn-2026-11-15")} <= ids:
+        fallos.append(f"precedentes: no encuentra actas (18-nov) u oferta de acciones (19-nov): {sorted(ids)}")
+    else: print(f"[precedentes] {pr['total']} en la semana 16-nov: OK")
+except Exception as e: fallos.append(f"precedentes: {e}")
 for x in fallos: print("FALLO:", x)
 print("comprobación OK" if not fallos else "comprobación CON FALLOS")
 sys.exit(1 if fallos else 0)

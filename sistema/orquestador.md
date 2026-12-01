@@ -108,6 +108,7 @@ e) registro:
    - Sube historial.json, propuestas.md, evaluacion.json y estado.json. Nunca modifiques prompts, pesos, umbrales ni el motor.
 
 e2) final (documento final de la semana; nunca se omite):
+   - Precedentes (fase 7, solo contexto): python3 T/precedentes.py W/datos3.json T/guiver-datos/aprendizajes/indice.json W/precedentes.json. Si falla o no existe el índice, anótalo en incidencias y sigue (el informe dice entonces "sin catálogo de precedentes"). Sube W/precedentes.json a semanas/<OBJ>/precedentes.json.
    - python3 T/motor.py rellenar T/final.md T/marcadores.json W/prompt_final.md
    - Lanza un agente redactor nuevo (general-purpose, primer plano) con: INSTRUCCIONES OPERATIVAS + "Lee íntegros T/contrato.md y W/prompt_final.md (rutas absolutas) y cúmplelos. No investigues: todo sale de los archivos de W."
    - python3 T/motor.py validar_final W T/marcadores.json → si hay errores, un ciclo de corrección con el mismo agente (SendMessage) o uno nuevo con la lista de errores; valida otra vez. Lo que siga fallando va a incidencias.

@@ -1,0 +1,91 @@
+{
+  "nota": "Catálogo de estudios puntuales (fase 7). sistema/precedentes.py lo cruza con los eventos de la semana objetivo. Solo contexto: no cambia probabilidades (método congelado hasta ~20-dic-2026).",
+  "estudios": [
+    {
+      "id": "nfp-ciclo-subidas-2026-11-29",
+      "titulo": "NFP en ciclo de subidas: ¿una NFP floja es risk-on?",
+      "ruta": "aprendizajes/nfp/2026-11-29-nfp-ciclo-subidas/",
+      "fecha": "2026-11-29",
+      "disparadores": {"ids": [], "texto": ["Employment Situation", "\\bNFP\\b", "nóminas no agrícolas", "Nonfarm"], "vispera": true},
+      "condicion": {"tipo": "ciclo_subidas", "texto": "solo aplica en ciclo de subidas (proxy: FedWatch con sesgo hawkish)"},
+      "activos": ["S&P 500", "Treasury 2Y"],
+      "hallazgo": "En ciclo de subidas, una NFP más baja que la anterior NO suele ser risk-on: el S&P cae de media el día del dato. La víspera (normalmente jueves) es la sesión más floja de la semana.",
+      "cifras": [
+        "NFP < anterior (n=37): S&P −0,34 % de media; 35 % de días ≤ −0,5 %; 2Y −0,6 pb (baja solo el 46 % de las veces)",
+        "NFP ≥ anterior (n=25): S&P +0,37 %; 16 % de días ≤ −0,5 %; 2Y +5,2 pb",
+        "Víspera en ciclo de subidas (n=62): S&P −0,26 % de media, 31 % de días ≤ −0,5 %",
+        "Semana completa (previa + día NFP): −0,49 % con NFP floja, +0,28 % con fuerte; la semana previa no anticipa el dato (corr −0,05)"
+      ],
+      "fiabilidad": "media: 111 publicaciones 2016–2026 sin covid; datos revisados (no primera lectura); sin consenso histórico; muestra pequeña",
+      "en_motor": false
+    },
+    {
+      "id": "actas-repricing-2y-2026-11-15",
+      "titulo": "Día de actas del FOMC según el repricing del 2Y desde la reunión",
+      "ruta": "aprendizajes/fomc/2026-11-15-actas-repricing-2y/",
+      "fecha": "2026-11-15",
+      "disparadores": {"ids": ["actas_repricing_hawkish", "actas_repricing_dovish"], "texto": ["\\bactas\\b", "FOMC minutes", "\\bminutes\\b"]},
+      "condicion": null,
+      "activos": ["S&P 500", "Nasdaq 100"],
+      "hallazgo": "Sin más información el día de actas es algo alcista. Con el 2Y ≥ +10 pb desde la reunión, el S&P cierra risk-off más a menudo; con el 2Y ≤ −10 pb, risk-on.",
+      "cifras": [
+        "Día de actas sin filtro: S&P off 15 % frente a 21 % de un día cualquiera (85 actas 2016–2026)",
+        "2Y ≥ +10 pb desde la reunión: S&P risk-off 32 % (Nasdaq 18 %)",
+        "2Y ≤ −10 pb: risk-on 46 % (S&P) y 60 % (Nasdaq); correlación Δ2Y–retorno −0,29 / −0,32 (p < 0,03)"
+      ],
+      "fiabilidad": "media: 85 actas; estudio completo en registro/estudio-actas-2026-11-15.md del proyecto",
+      "en_motor": true,
+      "nota_motor": "ya puntúa en el motor desde P-035 (v6.7): actas_repricing_hawkish off +1, actas_repricing_dovish on +2"
+    },
+    {
+      "id": "ofertas-10bn-2026-11-15",
+      "titulo": "Megaemisiones de acciones (≥ 10 bn): IPO de Anthropic y 12 precedentes",
+      "ruta": "aprendizajes/ofertas-acciones/2026-11-15-ofertas-10bn/",
+      "fecha": "2026-11-15",
+      "disparadores": {"ids": ["oferta_acciones"], "texto": ["\\bIPO\\b", "\\bOPV\\b", "oferta de acciones", "salida a bolsa", "ampliación de capital"]},
+      "condicion": null,
+      "activos": ["Nasdaq 100", "IA / megacaps"],
+      "hallazgo": "Una oferta grande no drena reservas (el dinero pasa de compradores a la empresa) y en la semana no hay efecto claro. Solo el día del debut el Nasdaq 100 tiende a caer algo y lo recupera en unas 3 sesiones.",
+      "cifras": [
+        "Semana t−2..t+3: Nasdaq 100 −0,62 % sobre la base (t −0,62; mediana +0,19 %); sin relación con el tamaño (SpaceX 75 bn: +2,0 %)",
+        "Día del debut: Nasdaq 100 −0,67 % (t −2,3; 9 de 12), recuperado en 3 sesiones; frágil por comparaciones múltiples",
+        "No se concentra en tecnología y el oro no sube"
+      ],
+      "fiabilidad": "baja-media: 12 ofertas 2012–2026; reconstruido desde P-036 y el informe del 16-nov; la lista original de las 12 ofertas no está en el repo",
+      "en_motor": true,
+      "nota_motor": "en el motor solo como dispersión ±1 el día de debut (P-036, v6.8); 0 puntos de dirección"
+    },
+    {
+      "id": "riesgo-activos-2026-11-22",
+      "titulo": "Riesgo de caída por activo (S&P, Nasdaq, Russell): semanas 16 y 23-nov",
+      "ruta": "aprendizajes/riesgo-activos/2026-11-22-semanas-16-y-23-nov/",
+      "fecha": "2026-11-22",
+      "disparadores": {"ids": [], "texto": ["Thanksgiving", "Acción de Gracias", "\\bPCE\\b"]},
+      "condicion": null,
+      "activos": ["S&P 500", "Nasdaq 100", "Russell 2000"],
+      "hallazgo": "Método para la probabilidad de caída por activo: ½ prob. off del día + ½ frecuencia de caída con la volatilidad de 20 sesiones; ajuste a medias por estacionalidad (Thanksgiving). Sin histórico propio para inclinar un índice frente a otro por IA o working capital.",
+      "cifras": [
+        "Semana 23-nov (S&P/Nasdaq/Russell): lun 33/33/30 · mar 38/38/35 · mié 35/35/33 (PCE + PIB + 7Y) · jue cerrado (Thanksgiving) · vie 36/36/32",
+        "Semana 16-nov: mié S&P 36 %, Nasdaq 27 %; jue Russell 44 %, Semis 44 %, Nasdaq 40 %"
+      ],
+      "fiabilidad": "baja: método propio, sin evaluación todavía",
+      "en_motor": false
+    },
+    {
+      "id": "ia-nasdaq-vs-russell-2026-11-25",
+      "titulo": "Si cae la IA, ¿cae más el Nasdaq que el Russell? (front end)",
+      "ruta": "aprendizajes/ia/2026-11-25-nasdaq-vs-russell-caida-ia/",
+      "fecha": "2026-11-25",
+      "disparadores": {"ids": [], "texto": ["\\bIA\\b", "inteligencia artificial", "\\bAI\\b", "semiconductor", "NVIDIA", "Anthropic", "OpenAI"]},
+      "condicion": {"tipo": "credito_estable", "texto": "solo si el miedo no llega al crédito (HY y CCC sin ampliar con fuerza)"},
+      "activos": ["Nasdaq 100", "Russell 2000", "Treasury 2Y"],
+      "hallazgo": "Un susto de la IA golpea primero al Nasdaq; si baja la rentabilidad del 2Y (front end), el Russell, endeudado a tipo variable, aguanta mejor. Falla si el susto llega al crédito: entonces el Russell suele caer más.",
+      "cifras": [
+        "Contraste: semana 16-nov Nasdaq −10,8 % frente a Russell −7,7 %",
+        "Comprobación en vivo: QQQ/IWM baja + rentabilidad del 2Y baja + precio de HYG aguanta frente a IEI = rotación; ambos caen + HYG cae frente a IEI = estrés"
+      ],
+      "fiabilidad": "baja: mecanismo explicado, sin estudio estadístico",
+      "en_motor": false
+    }
+  ]
+}

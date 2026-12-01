@@ -10,6 +10,7 @@ INPUTS (léelos íntegros antes de escribir):
 - {CARPETA}puente1.txt, puente2.txt, puente3.txt
 - {CARPETA}datos1.json, datos2.json, datos3.json (el bloque "resultado" de datos3 es la única fuente de las probabilidades)
 - {CARPETA}funding_causas.json, {CARPETA}evaluacion.json (si existe), {CARPETA}auditoria.md (si existe)
+- {CARPETA}precedentes.json (si existe): estudios del catálogo de aprendizajes que se parecen a los eventos de OBJ (fase 7)
 
 REGLAS
 1. Cero cifras nuevas. Cada número sale de los archivos de arriba, con su fecha. Si algo no está, se escribe "no confirmado"; no se completa de memoria ni con la web.
@@ -65,6 +66,9 @@ Filas: Nasdaq 100 · Russell 2000 · AUD/JPY · NZD/JPY · USD/JPY · EUR/USD ·
 
 ## Qué cambiaría la tesis
 Tres viñetas, cada una con un umbral concreto y la capa que vigila: "Si ___ (umbral), entonces ___".
+
+## Precedentes
+Solo contexto: no cambian ninguna probabilidad. Para cada día de OBJ con algo en precedentes.json → dias: el día, el estudio (título), por qué coincide, el hallazgo en una frase y una o dos cifras de "cifras", con su fiabilidad. Si el estudio tiene condición, di si se cumple esta semana ("se_cumple"); si no se cumple, dilo y no lo uses. Si "en_motor" es true, añade "ya está en las probabilidades". Si precedentes.json no existe o está vacío, una línea: "Sin precedentes en el catálogo para los eventos de esta semana."
 
 ## Evaluación de la semana anterior
 - Brier emitido frente a base y frente a 30/40/30, con el recuento on/neu/off.

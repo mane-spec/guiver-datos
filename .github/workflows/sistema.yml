@@ -1,7 +1,7 @@
 name: Comprobación del sistema
 on:
   push:
-    paths: ["sistema/**", "aprendizajes/**", ".github/workflows/sistema.yml"]
+    paths: ["sistema/**", "aprendizajes/**", ".github/workflows/sistema.yml", ".github/scripts/**"]
   workflow_dispatch:
 permissions:
   contents: write
@@ -18,6 +18,5 @@ jobs:
       # P-040 paso 3: la marca «vigente» solo avanza en main y solo si todo lo anterior ha pasado
       - name: Mover la marca vigente
         if: github.ref == 'refs/heads/main'
-        run: |
-          git tag -f vigente "$GITHUB_SHA"
-          git push -f origin refs/tags/vigente
+        # P-055: si main solo añade datos (paquete) sobre este commit, la marca va a main
+        run: bash .github/scripts/mover_vigente.sh "$GITHUB_SHA"

@@ -59,16 +59,66 @@ def ultimo_viernes(hoy=None):
     return hoy - dt.timedelta(days=(hoy.weekday() - 4) % 7)
 
 
-def dias_habiles(desde, hasta):
-    """Días hábiles (lun–vie) entre dos fechas; 0 si desde >= hasta."""
+def dias_habiles(desde, hasta, cerrados=frozenset()):
+    """Días hábiles (lun–vie, sin los días de `cerrados`) entre dos fechas; 0 si desde >= hasta."""
     if desde >= hasta:
         return 0
     n, d = 0, desde
     while d < hasta:
         d += dt.timedelta(days=1)
-        if d.weekday() < 5:
+        if d.weekday() < 5 and d not in cerrados:
             n += 1
     return n
+
+
+# ------------------------------------------------------------------ calendario de bonos (P-055)
+# Cierres completos recomendados por SIFMA para el mercado de bonos de EE. UU.
+# Comprobados el 1-dic-2026 (sifma.org, recomendaciones 2026 y 2027). Los cierres
+# parciales (p. ej. Viernes Santo 3-abr-2026, 12:00) NO cuentan como cierre.
+# Ampliar cada año. Si se queda corta, el cálculo vuelve a lun–vie (como antes).
+SIFMA_CIERRES = frozenset(dt.date.fromisoformat(x) for x in (
+    "2026-01-01", "2026-01-19", "2026-02-16", "2026-05-25", "2026-06-19",
+    "2026-07-03", "2026-09-07", "2026-10-12", "2026-11-11", "2026-11-26",
+    "2026-12-25", "2027-01-01",
+))
+SIFMA_HASTA = dt.date(2027, 1, 1)
+# Series diarias de bonos/crédito: sus filas de días cerrados se quitan.
+SERIES_BONOS_DIARIAS = {"IORB", "DGS2", "DGS5", "BAMLC0A0CM", "BAMLH0A0HYM2", "BAMLH0A2HYB",
+                        "BAMLH0A3HYC", "BAMLH0A0HYM2EY", "BAMLH0A2HYBEY", "BAMLH0A3HYCEY"}
+# Series con otro calendario (bolsa, fixing del BCE): retraso en lun–vie, como antes.
+CALENDARIO_PROPIO = ("SP500", "NASDAQ100", "AUDJPY")
+
+
+def calendario_bonos(filas):
+    """Días de cierre del mercado de bonos. Lista SIFMA, salvo que el 2Y del Tesoro (H.15)
+    tenga dato ese día (entonces estuvo abierto), más los días con fila vacía del 2Y
+    anteriores a su último dato válido."""
+    dgs2 = [(dt.date.fromisoformat(f["fecha"]), f["valor"]) for f in filas if f["serie"] == "DGS2"]
+    con_dato = {d for d, v in dgs2 if v not in (None, "")}
+    ultimo = max(con_dato, default=None)
+    vacios = {d for d, v in dgs2 if v in (None, "") and ultimo and d < ultimo and d.weekday() < 5}
+    return frozenset((SIFMA_CIERRES - con_dato) | vacios)
+
+
+def aplicar_calendario_bonos(filas, corte, man, cerrados):
+    """Quita filas de series diarias de bonos en días cerrados y recalcula retraso_dias
+    en días hábiles de bonos. Actualiza 'filas' y 'ultima' del manifiesto de esas series."""
+    out, quitadas = [], {}
+    for f in filas:
+        d = dt.date.fromisoformat(f["fecha"])
+        if f["serie"] in SERIES_BONOS_DIARIAS and d in cerrados:
+            quitadas[f["serie"]] = quitadas.get(f["serie"], 0) + 1
+            continue
+        if not f["serie"].startswith(CALENDARIO_PROPIO):
+            f["retraso_dias"] = dias_habiles(d, corte, cerrados)
+        out.append(f)
+    for serie, n in quitadas.items():
+        m = man.get(serie)
+        if m and m.get("ok"):
+            m["filas"] = m.get("filas", 0) - n
+            m["ultima"] = max((f["fecha"] for f in out if f["serie"] == serie and f["valor"] not in (None, "")),
+                              default=None)
+    return out, quitadas
 
 
 def get(url, intentos=3, espera=4):
@@ -487,6 +537,16 @@ def construir(corte, base="paquete"):
     f_audjpy(corte, desde, filas, man)
     f_xeurbi(corte, man, carpeta)
 
+    try:  # P-055: si falla, el paquete sale como antes (lun–vie, sin quitar filas)
+        cerrados = calendario_bonos(filas)
+        filas, quitadas = aplicar_calendario_bonos(filas, corte, man, cerrados)
+        print("calendario de bonos: cerrados en la ventana",
+              sorted(d.isoformat() for d in cerrados if desde <= d <= corte), "· filas quitadas", quitadas)
+        if corte > SIFMA_HASTA:
+            print(f"AVISO: SIFMA_CIERRES solo llega a {SIFMA_HASTA}; amplíala en datos.py")
+    except Exception as e:  # noqa: BLE001
+        print(f"AVISO calendario de bonos no aplicado: {e}")
+
     filas.sort(key=lambda f: (f["serie"], f["fecha"]))
     ruta = os.path.join(carpeta, "series.csv")
     with open(ruta, "w", newline="") as fh:
@@ -539,6 +599,30 @@ def selftest():
     assert "FOMC" in t and "November 3-4" in t and "x()" not in t
     f = fila("X", "2026-11-12", 1.0, "%", "t", dt.date(2026, 11, 13))
     assert f["retraso_dias"] == 1 and f["estado"] == "CONFIRMED"
+    # P-055: calendario de bonos (Thanksgiving 26-nov y Veterans 11-nov de 2026)
+    c = dt.date(2026, 11, 27)
+    assert dias_habiles(dt.date(2026, 11, 25), c, SIFMA_CIERRES) == 1
+    fs = [fila(s, d, v, "%", "t", c) for s, d, v in [
+        ("DGS2", "2026-11-24", 4.63), ("DGS2", "2026-11-25", 4.61), ("DGS2", "2026-11-11", None),
+        ("BAMLH0A0HYM2", "2026-11-25", 3.77), ("BAMLH0A0HYM2", "2026-11-26", 3.77),
+        ("BAMLH0A0HYM2", "2026-11-11", 3.3), ("IORB", "2026-11-26", 3.9),
+        ("WRESBAL", "2026-11-11", 2960603.0), ("NASDAQ100", "2026-11-11", 28374.25),
+        ("AUDJPY_BCE", "2026-11-26", 105.68), ("SP500", "2026-11-25", 7000.0)]]
+    cerr = calendario_bonos(fs)
+    assert dt.date(2026, 11, 26) in cerr and dt.date(2026, 11, 11) in cerr
+    assert dt.date(2026, 4, 3) not in cerr  # Viernes Santo 2026: cierre parcial
+    m = {"BAMLH0A0HYM2": {"ok": True, "filas": 3, "ultima": "2026-11-26"}}
+    out, q = aplicar_calendario_bonos(fs, c, m, cerr)
+    claves = {(f["serie"], f["fecha"]) for f in out}
+    assert ("BAMLH0A0HYM2", "2026-11-26") not in claves and ("IORB", "2026-11-26") not in claves
+    assert ("BAMLH0A0HYM2", "2026-11-11") not in claves and ("DGS2", "2026-11-11") not in claves
+    assert ("WRESBAL", "2026-11-11") in claves and ("NASDAQ100", "2026-11-11") in claves
+    assert ("AUDJPY_BCE", "2026-11-26") in claves
+    assert m["BAMLH0A0HYM2"] == {"ok": True, "filas": 1, "ultima": "2026-11-25"}, m
+    r = {(f["serie"], f["fecha"]): f["retraso_dias"] for f in out}
+    assert r[("BAMLH0A0HYM2", "2026-11-25")] == 1 and r[("SP500", "2026-11-25")] == 2
+    # guarda: si el 2Y tiene dato en un día de la lista, ese día estuvo abierto
+    assert dt.date(2026, 11, 26) not in calendario_bonos(fs + [fila("DGS2", "2026-11-26", 4.6, "%", "t", c)])
     print("selftest OK")
 
 

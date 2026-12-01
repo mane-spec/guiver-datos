@@ -73,6 +73,11 @@ jobs:
             --max-turns 40
             --allowedTools "Bash(python3:*),Bash(git:*),Bash(curl:*),Bash(pdftotext:*),Read,Edit,Write,Grep,Glob"
 
+      # P-055: que «vigente» lleve el paquete reparado (solo si el sistema no ha cambiado)
+      - name: Mover «vigente» al paquete
+        if: always() && steps.rotas.outputs.hay == 'si'
+        run: bash .github/scripts/mover_vigente.sh
+
       - name: Aviso si sigue roto
         if: steps.rotas.outputs.hay == 'si'
         env:

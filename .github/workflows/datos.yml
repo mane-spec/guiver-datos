@@ -40,3 +40,6 @@ jobs:
           git add paquete/
           git commit -m "Paquete de datos $(date -u +%F)" || echo "sin cambios"
           git push
+      # P-055: que «vigente» lleve el paquete (solo si el sistema no ha cambiado)
+      - name: Mover «vigente» al paquete
+        run: bash .github/scripts/mover_vigente.sh

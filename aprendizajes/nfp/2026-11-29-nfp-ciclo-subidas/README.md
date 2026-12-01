@@ -20,6 +20,6 @@ En ciclo de subidas, una NFP más baja que la anterior NO suele ser risk-on: el 
 media: 111 publicaciones 2016–2026 sin covid; datos revisados (no primera lectura); sin consenso histórico; muestra pequeña
 
 ## Fuente
-Estudio del 29-nov (FRED: PAYEMS, DGS2, SP500, NASDAQ100, DFEDTARU). Cifras copiadas de claude/contexto-anexo-2026-11-29.md del proyecto. Los scripts y datos originales están en el parche aprendizajes-2026-11-29.patch (pendiente de subir).
+Estudio del 29-nov (FRED: PAYEMS, DGS2, SP500, NASDAQ100, DFEDTARU). Estudio completo en estudio_original.md. Scripts (1_dia.py, 2_regimen.py, 3_semana.py) y datos de FRED en esta carpeta, recuperados el 1-dic del parche aprendizajes-2026-11-29.patch; al reejecutarlos dan las mismas cifras.
 
 Uso: solo contexto en el informe (sección «Precedentes»). No cambia probabilidades.

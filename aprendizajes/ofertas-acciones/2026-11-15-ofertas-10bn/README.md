@@ -15,12 +15,12 @@ Una oferta grande no drena reservas (el dinero pasa de compradores a la empresa)
 - Activos: Nasdaq 100, IA / megacaps
 
 ## Fiabilidad y límites
-baja-media: 12 ofertas 2012–2026; reconstruido desde P-036 y el informe del 16-nov; la lista original de las 12 ofertas no está en el repo
+baja-media: 12 ofertas 2012–2026; estudio original del 15-nov recuperado en estudio_original.md (lista de las 12 ofertas, tablas y fuentes); sus scripts y datos de trabajo no se conservaron
 
 ## Relación con el motor
 en el motor solo como dispersión ±1 el día de debut (P-036, v6.8); 0 puntos de dirección
 
 ## Fuente
-P-036 en registro/propuestas.md e informe de la semana 16-nov. El estudio original (lista de las 12 ofertas) se envió al usuario el 15-nov y no está en el repo.
+P-036 en registro/propuestas.md e informe de la semana 16-nov. El estudio original del 15-nov está en estudio_original.md: recuperado el 1-dic desde la sesión programada del 14/15-nov (registro_estudio_ofertas.md), exportado vía Google Drive; solo se ha limpiado el formato.
 
 Uso: solo contexto en el informe (sección «Precedentes»). No cambia probabilidades.

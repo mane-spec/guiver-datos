@@ -51,7 +51,7 @@
         "Día del debut: Nasdaq 100 −0,67 % (t −2,3; 9 de 12), recuperado en 3 sesiones; frágil por comparaciones múltiples",
         "No se concentra en tecnología y el oro no sube"
       ],
-      "fiabilidad": "baja-media: 12 ofertas 2012–2026; reconstruido desde P-036 y el informe del 16-nov; la lista original de las 12 ofertas no está en el repo",
+      "fiabilidad": "baja-media: 12 ofertas 2012–2026; estudio original del 15-nov recuperado en estudio_original.md (lista de las 12 ofertas, tablas y fuentes); sus scripts y datos de trabajo no se conservaron",
       "en_motor": true,
       "nota_motor": "en el motor solo como dispersión ±1 el día de debut (P-036, v6.8); 0 puntos de dirección"
     },

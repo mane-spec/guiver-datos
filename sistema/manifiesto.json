@@ -1,16 +1,19 @@
 {
-  "nota": "Huellas SHA-256 de sistema/manifiesto.json del proyecto (O7/C5/I3, 18-nov-2026): motor, contrato, investigadores, cuatro prompts, plantilla y build coinciden con el proyecto. paridad.py y orquestador.md no están en el manifiesto del proyecto: paridad.py se copió del proyecto y pasa la paridad; orquestador.md es idéntico a copias-sistema/orquestador-O7-cabecera-18nov.md (O7). P-040 paso 1 completo el 22-nov. 29-nov-2026: lote de correcciones P-046/P-047/P-048/P-031/P-049 (validador, contrato y prompts; las probabilidades no cambian).",
+  "nota": "Huellas SHA-256 de sistema/manifiesto.json del proyecto (O7/C5/I3, 18-nov-2026): motor, contrato, investigadores, cuatro prompts, plantilla y build coinciden con el proyecto. paridad.py y orquestador.md no están en el manifiesto del proyecto: paridad.py se copió del proyecto y pasa la paridad; orquestador.md es idéntico a copias-sistema/orquestador-O7-cabecera-18nov.md (O7). P-040 paso 1 completo el 22-nov. 29-nov-2026: lote de correcciones P-046/P-047/P-048/P-031/P-049 (validador, contrato y prompts; las probabilidades no cambian). 1-dic-2026 (fase 3): prompts sin número en el nombre; versiones en sistema/versiones.json.",
   "sha256": {
-    "sistema/contrato.md": "97e404cd6c9b5f7afc645fd761a51b9c11536620045bac36ecddbc83c5e502a9",
+    "sistema/contrato.md": "389a4b6706270c91684e229d4edc76b672b8554a58fd9efdfa4148c48ea42573",
     "sistema/investigadores.md": "bf6379f91a01553ef2d10dd539a2f6f4dd7525f337b70ca5b60a741c2959fc0e",
     "sistema/motor/motor.py": "1a76cd1313161aa7329199408894d2f66c77fe68cb42badd37216cd7bbf44522",
-    "sistema/prompts/parte1-v2.md": "506c3e26e5f6a5945e873738502e8f41c7fa53b9edee289ab714b25f59d68a21",
-    "sistema/prompts/parte2-v5.1.md": "4f369bd9e9278c162707535d43473ddde8417fe3db8168365e0c8c7ae7d86d3f",
-    "sistema/prompts/parte3-v6.3.md": "126f05ead9555970ff583231074f9ae8d42a20ae3cf3eb565919e806bec2cedb",
-    "sistema/prompts/final-v1.md": "84b1139ed48cf619f6bee652e6731f5e2fb9dcdcdb4ee5dc28b717f036c198cc",
+    "sistema/prompts/parte1.md": "506c3e26e5f6a5945e873738502e8f41c7fa53b9edee289ab714b25f59d68a21",
+    "sistema/prompts/parte2.md": "4f369bd9e9278c162707535d43473ddde8417fe3db8168365e0c8c7ae7d86d3f",
+    "sistema/prompts/parte3.md": "126f05ead9555970ff583231074f9ae8d42a20ae3cf3eb565919e806bec2cedb",
+    "sistema/prompts/final.md": "84b1139ed48cf619f6bee652e6731f5e2fb9dcdcdb4ee5dc28b717f036c198cc",
     "sistema/simulador/plantilla.html": "3505024321e199aa8b820a8ea338a88134cc9afce3ed1b8e3c7e9004447c9826",
     "sistema/simulador/build.py": "ac6923594671d4e21eda2198a5d68cb976e728ff9b01d6576d072b8d19aa263d",
     "sistema/tests/paridad.py": "e62f46b54af95c1ffa695ff0cb21b3dd7adb0cc10a0d0a16df8977f88bed2b29",
-    "sistema/orquestador.md": "0158ceecce56016bd825d981fe7464be724ee6d822a0d64883ae5a222c44e456"
+    "sistema/orquestador.md": "58b96455d568e77cb0e03a83436cf7039b1267287597aced072527008759ba96",
+    "sistema/versiones.json": "37ffea349dae986cbc0ec7db89f89202fe2566f1e7dbe6487d0f89fa4db93710",
+    "sistema/arranque.md": "3db4e6e2c1a2e467be5628dbca6d4635ad44e88958dfaebd8ca74d69b31aa9b3",
+    "sistema/comprobar.py": "9d534054e4928d34a4e00325af21498c1ecd2788699688475bdc8bd5b69cee73"
   }
 }

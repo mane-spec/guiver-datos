@@ -1,0 +1,42 @@
+{
+  "nota": "Fase 3 (1-dic-2026): ÚNICO sitio donde se anotan las versiones del sistema. Los archivos ya no llevan número en el nombre; los demás documentos remiten aquí. Al cambiar una pieza: sube su versión aquí, añade una línea a «historial» y actualiza la huella en manifiesto.json.",
+  "vigente": {
+    "orquestador": "O7",
+    "arranque": "A2 (copia según copiar_a_T)",
+    "metodo": "v6.9",
+    "contrato": "C5",
+    "investigadores": "I3",
+    "aprendizaje": "A1",
+    "prompt_parte1": "P1 v2",
+    "prompt_parte2": "P2 v5.1",
+    "prompt_parte3": "P3 v6.3",
+    "prompt_final": "v1.1",
+    "plantilla_web": "v5",
+    "lote_correcciones": "P-046/P-047/P-048/P-031/P-049 (29-nov-2026)"
+  },
+  "copiar_a_T": {
+    "sistema/manifiesto.json": "manifiesto.json",
+    "sistema/versiones.json": "versiones.json",
+    "sistema/contrato.md": "contrato.md",
+    "sistema/investigadores.md": "investigadores.md",
+    "sistema/motor/motor.py": "motor.py",
+    "sistema/prompts/parte1.md": "parte1.md",
+    "sistema/prompts/parte2.md": "parte2.md",
+    "sistema/prompts/parte3.md": "parte3.md",
+    "sistema/prompts/final.md": "final.md",
+    "sistema/simulador/plantilla.html": "plantilla.html",
+    "sistema/simulador/build.py": "build.py"
+  },
+  "nombres_antiguos": {
+    "parte1.md": "parte1-v2.md",
+    "parte2.md": "parte2-v5.1.md",
+    "parte3.md": "parte3-v6.3.md",
+    "final.md": "final-v1.md"
+  },
+  "historial": [
+    {"fecha": "2026-11-18", "cambio": "O7 (P-039), contrato C5, investigadores I3; método v6.9 congelado"},
+    {"fecha": "2026-11-24", "cambio": "P-040: el proyecto arranca desde la marca «vigente» del repo"},
+    {"fecha": "2026-11-29", "cambio": "lote de correcciones P-046, P-047, P-048, P-031 y P-049 (no cambia probabilidades)"},
+    {"fecha": "2026-12-01", "cambio": "fase 3: versiones en este archivo; prompts sin número en el nombre (parte1.md, parte2.md, parte3.md, final.md)"}
+  ]
+}

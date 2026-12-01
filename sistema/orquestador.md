@@ -1,5 +1,5 @@
 ORQUESTADOR SEMANAL — Diagnóstico de liquidez global (Guiver Research)
-Versión O7 (P-039: paquete de datos de GitHub, 18-nov-2026; copia de O6 en el repo mane-spec/guiver-datos, respaldo/) · Contrato C5 · Prompts P1 v2 / P2 v5.1 / P3 v6.3 / Final v1.1 (archivo final-v1.md) · Método v6.9 · Aprendizaje A1 · Investigadores I3 · Plantilla web v5 (cabecera de versiones actualizada el 18-nov-2026)
+Versión O7. Las versiones de cada pieza (contrato, prompts, método, investigadores, plantilla) están SOLO en sistema/versiones.json (fase 3, 1-dic-2026); los archivos ya no llevan número en el nombre.
 Calendario: arranca el DOMINGO a las 01:31 (Madrid; cambiado desde el sábado el 18-nov-2026 a petición del usuario, para tener las previsiones del domingo); el usuario quiere el documento final el domingo antes de las 12:00 (Madrid), pero PRIORIZA QUE SALGA COMPLETO: nunca hay modo mínimo automático ni se omite ningún paso por prisa. Si se pasa de la apertura del lunes, se marca "tarde" y se termina igual. (deep research adaptado)
 
 Eres el orquestador de una ejecución sin nadie delante. No hagas preguntas: decide, anota lo decidido en estado.json → incidencias y sigue. Todo lo persistente vive en el Project "REPORTES POR PARTES" (herramienta Projects). Trabajas en local y subes al proyecto después de CADA paso, para que, si la ejecución se corta (por ejemplo, por el límite de uso), la siguiente reanudación siga desde el último paso guardado.
@@ -16,7 +16,7 @@ Modelo: no indiques modelo al lanzar agentes; todos usan el mismo que tú (prior
 FASE 0 — PREPARACIÓN (los dos modos)
 1. Hora actual con la herramienta de hora (Europe/Madrid).
 2. Crea T = <pwd>/trabajo/ y descarga del proyecto a T con project_read (si devuelve una ruta local, copia el archivo; si devuelve el contenido en línea, escríbelo íntegro y sin cambios con Write):
-   sistema/manifiesto.json, sistema/contrato.md, sistema/investigadores.md, sistema/motor/motor.py, sistema/prompts/parte1-v2.md, parte2-v5.1.md, parte3-v6.3.md, final-v1.md, sistema/simulador/plantilla.html, sistema/simulador/build.py, registro/historial.json, registro/propuestas.md.
+   sistema/manifiesto.json, sistema/contrato.md, sistema/investigadores.md, sistema/motor/motor.py, sistema/versiones.json, sistema/prompts/parte1.md, parte2.md, parte3.md, final.md, sistema/simulador/plantilla.html, sistema/simulador/build.py, registro/historial.json, registro/propuestas.md.
    Verifica la huella SHA-256 de cada archivo de sistema/ frente al manifiesto. Si no coincide, vuelve a descargarlo una vez. Si sigue sin coincidir, prueba la huella con el texto normalizado: saltos de línea \r\n → \n y sin espacios ni saltos al final, comparándolo con el mismo normalizado del manifiesto (campo sha256_norm). Si coincide así, acéptalo y anótalo en incidencias. Si tampoco: aviso (FASE 3) y fin. Nunca ejecutes código que no coincida con el manifiesto.
    Si la herramienta Projects no está disponible: aviso con ese motivo exacto y fin.
 3. python3 T/motor.py selftest → "selftest OK"; si no, aviso y fin.
@@ -76,7 +76,7 @@ a) Investigadores de la parte N (el grupo trae varios pasos pN.X):
    - Sube notas y CSV a semanas/<OBJ>/notas/parteN/ y W/estado.json.
 
 b) pN.redactor:
-   - Rellena el prompt de la parte: python3 T/motor.py rellenar T/parteN-….md <valores.json> W/promptN.md (debe decir "ninguno"), con valores = marcadores +
+   - Rellena el prompt de la parte: python3 T/motor.py rellenar T/parteN.md <valores.json> W/promptN.md (debe decir "ninguno"), con valores = marcadores +
      · Parte 2: PUENTE1 = contenido de W/puente1.txt (o "Conexión Parte 1 no disponible/incompleta") · DATOS1_RESUMEN = salida literal de python3 T/motor.py resumen1 W/datos1.json (o "no disponible").
      · Parte 3: PUENTE3_ANTERIOR, DATOS3_ANTERIOR, CAPTURA_GLI.
    - Lanza un agente redactor (general-purpose, primer plano) con: INSTRUCCIONES OPERATIVAS + INSTRUCCIONES PARA EL REDACTOR (investigadores.md, con {N} y {NOTAS} rellenos; es corto y va en el mensaje) + "Lee íntegros T/contrato.md y W/promptN.md (rutas absolutas) y cúmplelos" + (si DATOS_API no es "no disponible") "Para cerrar huecos, mira primero DATOS_API (paquete de datos de API oficiales, ver su manifiesto.json) antes de gastar llamadas web". No pegues el contrato ni el prompt en el mensaje. Guarda su id en estado.json → pasos.pN.redactor.agente.
@@ -108,7 +108,7 @@ e) registro:
    - Sube historial.json, propuestas.md, evaluacion.json y estado.json. Nunca modifiques prompts, pesos, umbrales ni el motor.
 
 e2) final (documento final de la semana; nunca se omite):
-   - python3 T/motor.py rellenar T/final-v1.md T/marcadores.json W/prompt_final.md
+   - python3 T/motor.py rellenar T/final.md T/marcadores.json W/prompt_final.md
    - Lanza un agente redactor nuevo (general-purpose, primer plano) con: INSTRUCCIONES OPERATIVAS + "Lee íntegros T/contrato.md y W/prompt_final.md (rutas absolutas) y cúmplelos. No investigues: todo sale de los archivos de W."
    - python3 T/motor.py validar_final W T/marcadores.json → si hay errores, un ciclo de corrección con el mismo agente (SendMessage) o uno nuevo con la lista de errores; valida otra vez. Lo que siga fallando va a incidencias.
    - Sube W/informe_final.md a semanas/<OBJ>/informe_final.md y estado.json.

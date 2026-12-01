@@ -84,7 +84,7 @@ Cada semana, en `semanas/<lunes OBJ>/`:
 | `datos3.json` | Parte 3 + motor | simulador, orquestador |
 | `funding_causas.json` | motor (Parte 3, 4.1): subidas, acumulado, sensibilidad a settlements y capa cash | Parte 3, validador, simulador |
 | `control.json` | orquestador | usuario, orquestador |
-| `informe_final.md` | redactor final (prompts/final-v1.md) | usuario, simulador (primera pestaña), PDF del aviso |
+| `informe_final.md` | redactor final (prompts/final.md) | usuario, simulador (primera pestaña), PDF del aviso |
 
 Fuera de las semanas:
 - `registro/historial.json`: resultados por día, probabilidades emitidas, Brier, recuento de base, retrasos de fuentes y la serie diaria de funding (`funding_dias`: SOFR−IORB, settlements, TGA y calendario) para atribuir subidas.

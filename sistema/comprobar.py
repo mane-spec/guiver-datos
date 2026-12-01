@@ -20,10 +20,17 @@ for f in glob.glob("sistema/**/*.json", recursive=True):
     except Exception as e: fallos.append(f"JSON no válido: {f} ({e})")
 orq = open("sistema/orquestador.md", encoding="utf-8").read()
 fase0 = orq[orq.index("FASE 0"):orq.index("FASE 1A")]
-for nombre in set(re.findall(r"(?:sistema/[\w/.-]+|parte\d-v[\d.]+\.md|final-v\d\.md)", fase0)):
+for nombre in set(re.findall(r"(?:sistema/[\w/.-]+|parte\d(?:-v[\d.]+)?\.md|final(?:-v\d)?\.md)", fase0)):
     ruta = nombre if nombre.startswith("sistema/") else "sistema/prompts/" + nombre
     ruta = ruta.rstrip(".,")
     if not os.path.exists(ruta): fallos.append("el orquestador pide un archivo que no está: " + ruta)
+# fase 3: todo lo que el arranque copia a T existe, y nadie pide ya nombres con versión
+v = json.load(open("sistema/versiones.json", encoding="utf-8"))
+for ruta in v["copiar_a_T"]:
+    if not os.path.exists(ruta): fallos.append("versiones.json copia un archivo que no está: " + ruta)
+for f in ("sistema/orquestador.md", "sistema/arranque.md"):
+    txt = open(f, encoding="utf-8").read()
+    for viejo in re.findall(r"T/(?:parte\d-v[\d.]+|final-v\d)\.md", txt): fallos.append(f"{f} usa un nombre con versión: {viejo}")
 for x in fallos: print("FALLO:", x)
 print("comprobación OK" if not fallos else "comprobación CON FALLOS")
 sys.exit(1 if fallos else 0)

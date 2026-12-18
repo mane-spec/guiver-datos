@@ -1,0 +1,30 @@
+name: Estudio contexto (rama estudio-base)
+on:
+  push:
+    branches: [estudio-base]
+    paths: ["aprendizajes/base/2026-12-18-contexto/*.py", ".github/workflows/estudio-contexto.yml"]
+permissions:
+  contents: write
+jobs:
+  estudio:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Prueba A (escenarios por contexto)
+        working-directory: aprendizajes/base/2026-12-18-contexto
+        run: python3 contexto_eventos.py --bajar && python3 contexto_eventos.py
+        continue-on-error: true
+      - name: Prueba B (aviso 16:00 BCE)
+        working-directory: aprendizajes/base/2026-12-18-contexto
+        run: python3 contexto_aviso16.py --bajar && python3 contexto_aviso16.py
+        continue-on-error: true
+      - name: Guardar
+        run: |
+          git config user.name "guiver-datos-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add aprendizajes/base/2026-12-18-contexto/
+          git commit -m "Contexto: resultados de las pruebas A y B" || echo "sin cambios"
+          git pull --rebase -q && git push

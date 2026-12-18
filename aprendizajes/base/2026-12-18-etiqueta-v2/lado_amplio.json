@@ -1,0 +1,60 @@
+{
+ "dias": 2723,
+ "real_%": {
+  "bajista": 29.9,
+  "plano": 34.4,
+  "alcista": 35.7
+ },
+ "acierto_lado_%": 54.1,
+ "siempre_alcista_%": 54.4,
+ "top10%_mas_bajista": {
+  "P_prevista_%": 36.8,
+  "real": {
+   "bajista": 35.3,
+   "plano": 32.0,
+   "alcista": 32.7
+  },
+  "off_%": null
+ },
+ "top20%_mas_bajista": {
+  "P_prevista_%": 34.5,
+  "real": {
+   "bajista": 30.7,
+   "plano": 34.6,
+   "alcista": 34.7
+  },
+  "off_%": null
+ },
+ "top10%_mas_alcista": {
+  "P_prevista_%": 44.1,
+  "real": {
+   "bajista": 29.4,
+   "plano": 30.1,
+   "alcista": 40.4
+  },
+  "off_%": null
+ },
+ "top20%_mas_alcista": {
+  "P_prevista_%": 41.4,
+  "real": {
+   "bajista": 29.6,
+   "plano": 30.7,
+   "alcista": 39.7
+  },
+  "off_%": null
+ },
+ "P_bajista_rango_%": [
+  15.8,
+  24.5,
+  28.9,
+  34.8,
+  65.5
+ ],
+ "P_alcista_rango_%": [
+  8.3,
+  29.1,
+  34.5,
+  41.6,
+  63.2
+ ]
+}

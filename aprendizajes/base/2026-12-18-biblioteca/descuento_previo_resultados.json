@@ -1,0 +1,38 @@
+{
+ "cpi|2006_2018": {
+  "a_2Y_previo_anticipa_sorpresa": "41/89",
+  "b_nasdaq_previo_mismo_lado_del_dia": "52/97",
+  "base_alcista": "54/97",
+  "c_caliente_ya_descontado_alcista": "5/8 (62 %)",
+  "c_caliente_no_descontado_alcista": "8/15 (53 %)",
+  "c_frio_ya_descontado_alcista": "5/7 (71 %)",
+  "c_frio_no_descontado_alcista": "16/25 (64 %)"
+ },
+ "cpi|2019_2025": {
+  "a_2Y_previo_anticipa_sorpresa": "27/50",
+  "b_nasdaq_previo_mismo_lado_del_dia": "22/48",
+  "base_alcista": "33/48",
+  "c_caliente_ya_descontado_alcista": "3/8 (38 %)",
+  "c_caliente_no_descontado_alcista": "6/9 (67 %)",
+  "c_frio_ya_descontado_alcista": "5/6 (83 %)",
+  "c_frio_no_descontado_alcista": "10/12 (83 %)"
+ },
+ "nfp|2006_2018": {
+  "a_2Y_previo_anticipa_sorpresa": "54/94",
+  "b_nasdaq_previo_mismo_lado_del_dia": "62/104",
+  "base_alcista": "60/104",
+  "c_caliente_ya_descontado_alcista": "6/6 (100 %)",
+  "c_caliente_no_descontado_alcista": "24/30 (80 %)",
+  "c_frio_ya_descontado_alcista": "4/11 (36 %)",
+  "c_frio_no_descontado_alcista": "7/23 (30 %)"
+ },
+ "nfp|2019_2025": {
+  "a_2Y_previo_anticipa_sorpresa": "28/56",
+  "b_nasdaq_previo_mismo_lado_del_dia": "30/55",
+  "base_alcista": "31/55",
+  "c_caliente_ya_descontado_alcista": "4/5 (80 %)",
+  "c_caliente_no_descontado_alcista": "11/21 (52 %)",
+  "c_frio_ya_descontado_alcista": "2/4 (50 %)",
+  "c_frio_no_descontado_alcista": "7/12 (58 %)"
+ }
+}

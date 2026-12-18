@@ -1,0 +1,25 @@
+name: Estudio motor 7 v2.1 (rama estudio-base)
+on:
+  push:
+    branches: [estudio-base]
+    paths: ["aprendizajes/base/2026-12-18-etiqueta-v2/motor7_v21.py", ".github/workflows/estudio-motor7-v21.yml"]
+permissions:
+  contents: write
+jobs:
+  estudio:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Descargar VIX3M y calcular
+        working-directory: aprendizajes/base/2026-12-18-etiqueta-v2
+        run: pip install -q numpy scikit-learn && python3 motor7_v21.py --bajar && python3 -W ignore motor7_v21.py
+      - name: Guardar
+        run: |
+          git config user.name "guiver-datos-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add aprendizajes/base/2026-12-18-etiqueta-v2/
+          git commit -m "Motor 7 v2.1: VIX3M de FRED y resultados" || echo "sin cambios"
+          git pull --rebase -q && git push

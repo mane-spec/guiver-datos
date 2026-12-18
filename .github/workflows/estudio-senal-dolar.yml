@@ -1,8 +1,5 @@
 name: Estudio señal del dólar (rama senal-dolar)
 on:
-  push:
-    branches: [senal-dolar]
-    paths: ["aprendizajes/base/2026-12-18-senal-dolar/*.py", ".github/workflows/estudio-senal-dolar.yml"]
   workflow_dispatch:
 permissions:
   contents: write

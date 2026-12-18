@@ -1,0 +1,743 @@
+{
+ "periodo": [
+  "2023-12-19",
+  "2026-12-16"
+ ],
+ "total": {
+  "n": 751,
+  "on": 86,
+  "neu": 573,
+  "off": 92,
+  "pct": [
+   11.5,
+   76.3,
+   12.3
+  ],
+  "lat_alcista": 197,
+  "lat_bajista": 144,
+  "plano": 232,
+  "nc": 0
+ },
+ "por_ano": {
+  "2023": {
+   "n": 8,
+   "on": 0,
+   "neu": 8,
+   "off": 0,
+   "pct": [
+    0.0,
+    100.0,
+    0.0
+   ],
+   "lat_alcista": 4,
+   "lat_bajista": 1,
+   "plano": 3,
+   "nc": 0
+  },
+  "2024": {
+   "n": 252,
+   "on": 20,
+   "neu": 209,
+   "off": 23,
+   "pct": [
+    7.9,
+    82.9,
+    9.1
+   ],
+   "lat_alcista": 70,
+   "lat_bajista": 46,
+   "plano": 93,
+   "nc": 0
+  },
+  "2025": {
+   "n": 250,
+   "on": 37,
+   "neu": 180,
+   "off": 33,
+   "pct": [
+    14.8,
+    72.0,
+    13.2
+   ],
+   "lat_alcista": 58,
+   "lat_bajista": 42,
+   "plano": 80,
+   "nc": 0
+  },
+  "2026": {
+   "n": 241,
+   "on": 29,
+   "neu": 176,
+   "off": 36,
+   "pct": [
+    12.0,
+    73.0,
+    14.9
+   ],
+   "lat_alcista": 65,
+   "lat_bajista": 55,
+   "plano": 56,
+   "nc": 0
+  }
+ },
+ "por_trimestre": {
+  "2023-T4": {
+   "n": 8,
+   "on": 0,
+   "neu": 8,
+   "off": 0,
+   "pct": [
+    0.0,
+    100.0,
+    0.0
+   ],
+   "lat_alcista": 4,
+   "lat_bajista": 1,
+   "plano": 3,
+   "nc": 0
+  },
+  "2024-T1": {
+   "n": 61,
+   "on": 3,
+   "neu": 54,
+   "off": 4,
+   "pct": [
+    4.9,
+    88.5,
+    6.6
+   ],
+   "lat_alcista": 21,
+   "lat_bajista": 13,
+   "plano": 20,
+   "nc": 0
+  },
+  "2024-T2": {
+   "n": 63,
+   "on": 6,
+   "neu": 51,
+   "off": 6,
+   "pct": [
+    9.5,
+    81.0,
+    9.5
+   ],
+   "lat_alcista": 12,
+   "lat_bajista": 12,
+   "plano": 27,
+   "nc": 0
+  },
+  "2024-T3": {
+   "n": 64,
+   "on": 7,
+   "neu": 50,
+   "off": 7,
+   "pct": [
+    10.9,
+    78.1,
+    10.9
+   ],
+   "lat_alcista": 19,
+   "lat_bajista": 10,
+   "plano": 21,
+   "nc": 0
+  },
+  "2024-T4": {
+   "n": 64,
+   "on": 4,
+   "neu": 54,
+   "off": 6,
+   "pct": [
+    6.2,
+    84.4,
+    9.4
+   ],
+   "lat_alcista": 18,
+   "lat_bajista": 11,
+   "plano": 25,
+   "nc": 0
+  },
+  "2025-T1": {
+   "n": 60,
+   "on": 11,
+   "neu": 34,
+   "off": 15,
+   "pct": [
+    18.3,
+    56.7,
+    25.0
+   ],
+   "lat_alcista": 11,
+   "lat_bajista": 10,
+   "plano": 13,
+   "nc": 0
+  },
+  "2025-T2": {
+   "n": 62,
+   "on": 12,
+   "neu": 41,
+   "off": 9,
+   "pct": [
+    19.4,
+    66.1,
+    14.5
+   ],
+   "lat_alcista": 14,
+   "lat_bajista": 7,
+   "plano": 20,
+   "nc": 0
+  },
+  "2025-T3": {
+   "n": 64,
+   "on": 6,
+   "neu": 56,
+   "off": 2,
+   "pct": [
+    9.4,
+    87.5,
+    3.1
+   ],
+   "lat_alcista": 15,
+   "lat_bajista": 11,
+   "plano": 30,
+   "nc": 0
+  },
+  "2025-T4": {
+   "n": 64,
+   "on": 8,
+   "neu": 49,
+   "off": 7,
+   "pct": [
+    12.5,
+    76.6,
+    10.9
+   ],
+   "lat_alcista": 18,
+   "lat_bajista": 14,
+   "plano": 17,
+   "nc": 0
+  },
+  "2026-T1": {
+   "n": 61,
+   "on": 11,
+   "neu": 38,
+   "off": 12,
+   "pct": [
+    18.0,
+    62.3,
+    19.7
+   ],
+   "lat_alcista": 10,
+   "lat_bajista": 14,
+   "plano": 14,
+   "nc": 0
+  },
+  "2026-T2": {
+   "n": 62,
+   "on": 8,
+   "neu": 50,
+   "off": 4,
+   "pct": [
+    12.9,
+    80.6,
+    6.5
+   ],
+   "lat_alcista": 23,
+   "lat_bajista": 13,
+   "plano": 14,
+   "nc": 0
+  },
+  "2026-T3": {
+   "n": 64,
+   "on": 2,
+   "neu": 54,
+   "off": 8,
+   "pct": [
+    3.1,
+    84.4,
+    12.5
+   ],
+   "lat_alcista": 19,
+   "lat_bajista": 16,
+   "plano": 19,
+   "nc": 0
+  },
+  "2026-T4": {
+   "n": 54,
+   "on": 8,
+   "neu": 34,
+   "off": 12,
+   "pct": [
+    14.8,
+    63.0,
+    22.2
+   ],
+   "lat_alcista": 13,
+   "lat_bajista": 12,
+   "plano": 9,
+   "nc": 0
+  }
+ },
+ "por_mes_del_ano": {
+  "01": {
+   "n": 61,
+   "on": 10,
+   "neu": 43,
+   "off": 8,
+   "pct": [
+    16.4,
+    70.5,
+    13.1
+   ],
+   "lat_alcista": 12,
+   "lat_bajista": 9,
+   "plano": 22,
+   "nc": 0
+  },
+  "02": {
+   "n": 58,
+   "on": 5,
+   "neu": 44,
+   "off": 9,
+   "pct": [
+    8.6,
+    75.9,
+    15.5
+   ],
+   "lat_alcista": 18,
+   "lat_bajista": 12,
+   "plano": 14,
+   "nc": 0
+  },
+  "03": {
+   "n": 63,
+   "on": 10,
+   "neu": 39,
+   "off": 14,
+   "pct": [
+    15.9,
+    61.9,
+    22.2
+   ],
+   "lat_alcista": 12,
+   "lat_bajista": 16,
+   "plano": 11,
+   "nc": 0
+  },
+  "04": {
+   "n": 64,
+   "on": 11,
+   "neu": 44,
+   "off": 9,
+   "pct": [
+    17.2,
+    68.8,
+    14.1
+   ],
+   "lat_alcista": 20,
+   "lat_bajista": 11,
+   "plano": 13,
+   "nc": 0
+  },
+  "05": {
+   "n": 63,
+   "on": 6,
+   "neu": 53,
+   "off": 4,
+   "pct": [
+    9.5,
+    84.1,
+    6.3
+   ],
+   "lat_alcista": 18,
+   "lat_bajista": 12,
+   "plano": 23,
+   "nc": 0
+  },
+  "06": {
+   "n": 60,
+   "on": 9,
+   "neu": 45,
+   "off": 6,
+   "pct": [
+    15.0,
+    75.0,
+    10.0
+   ],
+   "lat_alcista": 11,
+   "lat_bajista": 9,
+   "plano": 25,
+   "nc": 0
+  },
+  "07": {
+   "n": 66,
+   "on": 3,
+   "neu": 58,
+   "off": 5,
+   "pct": [
+    4.5,
+    87.9,
+    7.6
+   ],
+   "lat_alcista": 17,
+   "lat_bajista": 11,
+   "plano": 30,
+   "nc": 0
+  },
+  "08": {
+   "n": 64,
+   "on": 7,
+   "neu": 53,
+   "off": 4,
+   "pct": [
+    10.9,
+    82.8,
+    6.2
+   ],
+   "lat_alcista": 22,
+   "lat_bajista": 12,
+   "plano": 19,
+   "nc": 0
+  },
+  "09": {
+   "n": 62,
+   "on": 5,
+   "neu": 49,
+   "off": 8,
+   "pct": [
+    8.1,
+    79.0,
+    12.9
+   ],
+   "lat_alcista": 14,
+   "lat_bajista": 14,
+   "plano": 21,
+   "nc": 0
+  },
+  "10": {
+   "n": 68,
+   "on": 7,
+   "neu": 52,
+   "off": 9,
+   "pct": [
+    10.3,
+    76.5,
+    13.2
+   ],
+   "lat_alcista": 21,
+   "lat_bajista": 16,
+   "plano": 15,
+   "nc": 0
+  },
+  "11": {
+   "n": 59,
+   "on": 10,
+   "neu": 38,
+   "off": 11,
+   "pct": [
+    16.9,
+    64.4,
+    18.6
+   ],
+   "lat_alcista": 12,
+   "lat_bajista": 7,
+   "plano": 19,
+   "nc": 0
+  },
+  "12": {
+   "n": 63,
+   "on": 3,
+   "neu": 55,
+   "off": 5,
+   "pct": [
+    4.8,
+    87.3,
+    7.9
+   ],
+   "lat_alcista": 20,
+   "lat_bajista": 15,
+   "plano": 20,
+   "nc": 0
+  }
+ },
+ "dias_semana": {
+  "lun": {
+   "n": 142,
+   "on": 19,
+   "neu": 107,
+   "off": 16,
+   "pct": [
+    13.4,
+    75.4,
+    11.3
+   ],
+   "lat_alcista": 34,
+   "lat_bajista": 30,
+   "plano": 43,
+   "nc": 0
+  },
+  "mar": {
+   "n": 157,
+   "on": 17,
+   "neu": 120,
+   "off": 20,
+   "pct": [
+    10.8,
+    76.4,
+    12.7
+   ],
+   "lat_alcista": 34,
+   "lat_bajista": 36,
+   "plano": 50,
+   "nc": 0
+  },
+  "mie": {
+   "n": 154,
+   "on": 18,
+   "neu": 124,
+   "off": 12,
+   "pct": [
+    11.7,
+    80.5,
+    7.8
+   ],
+   "lat_alcista": 52,
+   "lat_bajista": 29,
+   "plano": 43,
+   "nc": 0
+  },
+  "jue": {
+   "n": 148,
+   "on": 13,
+   "neu": 115,
+   "off": 20,
+   "pct": [
+    8.8,
+    77.7,
+    13.5
+   ],
+   "lat_alcista": 36,
+   "lat_bajista": 32,
+   "plano": 47,
+   "nc": 0
+  },
+  "vie": {
+   "n": 150,
+   "on": 19,
+   "neu": 107,
+   "off": 24,
+   "pct": [
+    12.7,
+    71.3,
+    16.0
+   ],
+   "lat_alcista": 41,
+   "lat_bajista": 17,
+   "plano": 49,
+   "nc": 0
+  }
+ },
+ "lados": {
+  "sube": 283,
+  "baja": 236,
+  "plano": 232
+ },
+ "factores": {
+  "sofr_ge_iorb (víspera)": {
+   "n": 203,
+   "on": 28,
+   "neu": 144,
+   "off": 31,
+   "pct": [
+    13.8,
+    70.9,
+    15.3
+   ],
+   "lat_alcista": 50,
+   "lat_bajista": 42,
+   "plano": 52,
+   "nc": 0
+  },
+  "sofr_lt_iorb (víspera)": {
+   "n": 548,
+   "on": 58,
+   "neu": 429,
+   "off": 61,
+   "pct": [
+    10.6,
+    78.3,
+    11.1
+   ],
+   "lat_alcista": 147,
+   "lat_bajista": 102,
+   "plano": 180,
+   "nc": 0
+  },
+  "hy_5d_ge_+15pb (víspera)": {
+   "n": 90,
+   "on": 21,
+   "neu": 51,
+   "off": 18,
+   "pct": [
+    23.3,
+    56.7,
+    20.0
+   ],
+   "lat_alcista": 20,
+   "lat_bajista": 17,
+   "plano": 14,
+   "nc": 0
+  },
+  "hy_5d_le_-10pb (víspera)": {
+   "n": 156,
+   "on": 14,
+   "neu": 129,
+   "off": 13,
+   "pct": [
+    9.0,
+    82.7,
+    8.3
+   ],
+   "lat_alcista": 42,
+   "lat_bajista": 31,
+   "plano": 56,
+   "nc": 0
+  },
+  "rebote: S&P víspera <= -2%": {
+   "n": 17,
+   "on": 5,
+   "neu": 10,
+   "off": 2,
+   "pct": [
+    29.4,
+    58.8,
+    11.8
+   ],
+   "lat_alcista": 5,
+   "lat_bajista": 2,
+   "plano": 3,
+   "nc": 0
+  },
+  "tras día on": {
+   "n": 86,
+   "on": 12,
+   "neu": 67,
+   "off": 7,
+   "pct": [
+    14.0,
+    77.9,
+    8.1
+   ],
+   "lat_alcista": 29,
+   "lat_bajista": 14,
+   "plano": 24,
+   "nc": 0
+  },
+  "tras día off": {
+   "n": 92,
+   "on": 17,
+   "neu": 62,
+   "off": 13,
+   "pct": [
+    18.5,
+    67.4,
+    14.1
+   ],
+   "lat_alcista": 22,
+   "lat_bajista": 18,
+   "plano": 22,
+   "nc": 0
+  },
+  "primer día hábil del mes": {
+   "n": 36,
+   "on": 3,
+   "neu": 24,
+   "off": 9,
+   "pct": [
+    8.3,
+    66.7,
+    25.0
+   ],
+   "lat_alcista": 6,
+   "lat_bajista": 5,
+   "plano": 13,
+   "nc": 0
+  },
+  "último día hábil del mes": {
+   "n": 36,
+   "on": 4,
+   "neu": 26,
+   "off": 6,
+   "pct": [
+    11.1,
+    72.2,
+    16.7
+   ],
+   "lat_alcista": 3,
+   "lat_bajista": 8,
+   "plano": 15,
+   "nc": 0
+  },
+  "VIX víspera >= 25": {
+   "n": 48,
+   "on": 16,
+   "neu": 25,
+   "off": 7,
+   "pct": [
+    33.3,
+    52.1,
+    14.6
+   ],
+   "lat_alcista": 13,
+   "lat_bajista": 8,
+   "plano": 4,
+   "nc": 0
+  },
+  "VIX víspera < 15": {
+   "n": 192,
+   "on": 4,
+   "neu": 171,
+   "off": 17,
+   "pct": [
+    2.1,
+    89.1,
+    8.9
+   ],
+   "lat_alcista": 46,
+   "lat_bajista": 40,
+   "plano": 85,
+   "nc": 0
+  }
+ },
+ "concordancia_con_oficial": {
+  "dias": 27,
+  "iguales": 22,
+  "distintos": [
+   {
+    "fecha": "2026-11-16",
+    "oficial": "neu",
+    "historico": "off"
+   },
+   {
+    "fecha": "2026-11-17",
+    "oficial": "neu",
+    "historico": "off"
+   },
+   {
+    "fecha": "2026-11-19",
+    "oficial": "neu",
+    "historico": "off"
+   },
+   {
+    "fecha": "2026-11-30",
+    "oficial": "neu",
+    "historico": "on"
+   },
+   {
+    "fecha": "2026-12-04",
+    "oficial": "neu",
+    "historico": "off"
+   }
+  ]
+ },
+ "limitaciones": "4 canales (sin MOVE ni oro/cobre); RSP→S&P 500; Russell→Nasdaq US Small Cap; DXY→DTWEXBGS; AUD/JPY y USD/JPY con fixing de mediodía NY."
+}

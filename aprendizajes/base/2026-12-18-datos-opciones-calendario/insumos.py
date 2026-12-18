@@ -120,6 +120,11 @@ def opciones():
             r1 = round(v["VIX9D"] / v["VIX"], 4) if v["VIX9D"] and v["VIX"] else ""
             r2 = round(v["VIX"] / v["VIX3M"], 4) if v["VIX"] and v["VIX3M"] else ""
             w.writerow([f.isoformat()] + ["" if v[s] is None else v[s] for s in CBOE] + [r1, r2])
+    for s in CBOE:
+        with open(os.path.join(AQUI, f"{s.lower()}.csv"), "w", newline="") as fh:
+            w = csv.writer(fh); w.writerow(["fecha", "valor"])
+            for f in sorted(series[s]):
+                if DESDE <= f <= HASTA: w.writerow([f.isoformat(), series[s][f]])
     res = {}
     for s in CBOE:
         d = {f: x for f, x in series[s].items() if DESDE <= f <= HASTA}
@@ -147,17 +152,32 @@ def opciones():
 def leer_alfred(k):
     p = os.path.join(DATOS, f"alfred_{k}.txt")
     if not os.path.exists(p): return set()
-    return {dt.date.fromisoformat(m) for m in re.findall(r"\b(\d{4}-\d{2}-\d{2})\b", open(p, encoding="utf-8", errors="ignore").read())}
+    # solo las líneas que son una fecha (la cabecera también lleva fechas: «File Created», «Period End»)
+    return {dt.date.fromisoformat(l.strip()) for l in open(p, encoding="utf-8", errors="ignore") if re.fullmatch(r"\d{4}-\d{2}-\d{2}", l.strip())}
 
 
-def _mes(t): return MESES.index(t.lower()) + 1
+def depurar(evs, quedarse):
+    """ALFRED guarda también publicaciones que no son el informe mensual: revisión anual de factores estacionales del CPI
+    (febrero, unos días antes del CPI) y correcciones o revisiones de referencia del empleo (días después del informe).
+    Si un mes tiene dos fechas, el CPI se queda con la última y el empleo con la primera. Devuelve (fechas, descartadas)."""
+    por_mes = defaultdict(list)
+    for f in evs: por_mes[(f.year, f.month)].append(f)
+    buenas, fuera = set(), []
+    for k, fs in por_mes.items():
+        fs.sort(); elegida = fs[-1] if quedarse == "ultima" else fs[0]
+        buenas.add(elegida); fuera += [f for f in fs if f != elegida]
+    return buenas, sorted(fuera)
+
+
+def _mes(t): return [x[:3] for x in MESES].index(t.lower()[:3]) + 1
 
 
 def fomc_historico():
     """fomchistoricalAAAA.htm: títulos tipo «January 30-31 Meeting - 2007», «April 30-May 1 Meeting», «March 10 Conference Call»."""
     prog, extra = set(), set()
-    pat = re.compile(r"(January|February|March|April|May|June|July|August|September|October|November|December)\s+(\d{1,2})"
-                     r"(?:\s*[-–]\s*(?:(January|February|March|April|May|June|July|August|September|October|November|December)\s+)?(\d{1,2}))?"
+    M = r"(?:January|February|March|April|May|June|July|August|September|October|November|December|Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sep|Oct|Nov|Dec)"
+    pat = re.compile(r"(" + M + r"(?:/" + M + r")?)\s+(\d{1,2})"
+                     r"(?:\s*[-–]\s*(?:(" + M + r")\s+)?(\d{1,2}))?"
                      r"\s*(?:\((unscheduled)\)\s*)?(Meeting|Conference Call)(?:\s*\((unscheduled)\))?\s*-\s*(\d{4})", re.I)
     for a in range(2006, 2021):
         p = os.path.join(DATOS, f"fed_{a}.htm")
@@ -168,6 +188,8 @@ def fomc_historico():
             m1, d1, m2, d2, u1, tipo, u2, an = m.groups()
             an = int(an)
             if an != a: continue
+            if "/" in m1:  # «Jan/Feb 31-1»: el día de la decisión cae en el segundo mes
+                m1 = m1.split("/")[1] if d2 and int(d2) < int(d1) else m1.split("/")[0]
             mes = _mes(m2) if m2 else _mes(m1)
             dia = int(d2) if d2 else int(d1)
             f = dt.date(an, mes, dia)
@@ -196,7 +218,7 @@ def fomc_actual():
             f = dt.date(an, mes, int(nums[-1]))
             # el bloque de reunión de la misma fila dice si es no programada (notation vote, unscheduled)
             cola = bloque[m.end(): m.end() + 400].lower()
-            if "unscheduled" in fecha_t.lower() or "unscheduled" in cola.split("fomc-meeting__month")[0]: extra.add(f)
+            if "notation" in fecha_t.lower() or "unscheduled" in fecha_t.lower() or "unscheduled" in cola.split("fomc-meeting__month")[0]: extra.add(f)
             else: prog.add(f)
     return prog, extra
 
@@ -209,11 +231,18 @@ def laborables():
 
 
 def calendario():
-    cpi = {f for f in leer_alfred("cpi") if DESDE <= f <= HASTA}
-    nfp = {f for f in leer_alfred("nfp") if DESDE <= f <= HASTA}
+    cpi, cpi_fuera = depurar({f for f in leer_alfred("cpi") if DESDE <= f <= HASTA}, "ultima")
+    nfp, nfp_fuera = depurar({f for f in leer_alfred("nfp") if DESDE <= f <= HASTA}, "primera")
     hp, he = fomc_historico(); ap, ae = fomc_actual()
     fomc = {f for f in hp | ap if DESDE <= f <= HASTA}
-    extra = {f for f in (he | ae) if DESDE <= f <= HASTA} - fomc
+    extra_reunion = {f for f in (he | ae) if DESDE <= f <= HASTA} - fomc
+    # Las llamadas no programadas suelen anunciarse a la mañana siguiente (8-ene-2008 → 22-ene, 7-oct-2008 → 8-oct,
+    # 2-mar-2020 → 3-mar, dom 15-mar-2020 → lun 16-mar): se marcan en el siguiente día laborable.
+    def siguiente(f):
+        f += dt.timedelta(days=1)
+        while f.weekday() >= 5: f += dt.timedelta(days=1)
+        return f
+    extra = {siguiente(f) for f in extra_reunion}
     dias = list(laborables())
     idx = {f: i for i, f in enumerate(dias)}
 
@@ -254,7 +283,15 @@ def calendario():
         return out
     finde = sorted(f.isoformat() for f in cpi | nfp | fomc if f.weekday() >= 5)
     nfp_no_viernes = sorted(f.isoformat() for f in nfp if f.weekday() != 4)
-    return {"fomc_por_año": por_año(fomc), "fomc_extra": sorted(f.isoformat() for f in extra),
+    json.dump({"nota": "Fechas 2006-2026. FOMC: día de la decisión de las reuniones programadas (federalreserve.gov). "
+               "fomc_extra: día laborable siguiente a una reunión o llamada no programada (no todas cambiaron tipos). "
+               "CPI y NFP: publicaciones de ALFRED (release 10 y 50) depuradas (ver insumos.py). Generado por insumos.py.",
+               "fomc": sorted(f.isoformat() for f in fomc), "fomc_extra": sorted(f.isoformat() for f in extra),
+               "cpi": sorted(f.isoformat() for f in cpi), "nfp": sorted(f.isoformat() for f in nfp)},
+              open(os.path.join(AQUI, "calendario_eventos.json"), "w"), indent=1)
+    return {"cpi_descartadas": [f.isoformat() for f in cpi_fuera], "nfp_descartadas": [f.isoformat() for f in nfp_fuera],
+            "fomc_por_año": por_año(fomc), "fomc_extra_reunion": sorted(f.isoformat() for f in extra_reunion),
+            "fomc_extra": sorted(f.isoformat() for f in extra),
             "cpi_por_año": por_año(cpi), "nfp_por_año": por_año(nfp),
             "cpi_meses_sin_exactamente_1": meses_raros(cpi), "nfp_meses_sin_exactamente_1": meses_raros(nfp),
             "eventos_en_fin_de_semana": finde, "nfp_no_en_viernes": nfp_no_viernes,
@@ -298,7 +335,8 @@ def main():
         L.append(f"| {s} | " + (" | ".join(str(x[k]) for k in ("desde", "hasta", "dias", "min", "mediana", "max")) if x.get("ok") else "sin datos | | | | | ") + " |")
     L += ["", f"Comprobación VIX Cboe frente a VIXCLS de FRED: {o['comprobacion_vix_fred']}", "",
           f"VIX9D/VIX: {o.get('vix9d_vix')}", "", "## Calendario", "",
-          f"- FOMC programadas por año: {c['fomc_por_año']}", f"- FOMC no programadas (aparte): {c['fomc_extra']}",
+          f"- FOMC programadas por año: {c['fomc_por_año']}", f"- FOMC no programadas (fecha de la reunión): {c['fomc_extra_reunion']}",
+          f"- … marcadas en fomc_extra el siguiente día laborable: {c['fomc_extra']}",
           f"- CPI por año: {c['cpi_por_año']}", f"- NFP por año: {c['nfp_por_año']}",
           f"- Meses con CPI distinto de 1: {c['cpi_meses_sin_exactamente_1']}",
           f"- Meses con NFP distinto de 1: {c['nfp_meses_sin_exactamente_1']}",

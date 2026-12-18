@@ -1,0 +1,375 @@
+{
+ "periodo": [
+  "2006-02-02",
+  "2026-12-11"
+ ],
+ "total": {
+  "n": 5196,
+  "on": 8.1,
+  "neu": 83.1,
+  "off": 8.8,
+  "lat_alcista": 1378,
+  "lat_bajista": 1049,
+  "plano": 1892
+ },
+ "por_ano": {
+  "2006": {
+   "n": 229,
+   "on": 3.1,
+   "neu": 95.2,
+   "off": 1.7,
+   "lat_alcista": 67,
+   "lat_bajista": 56,
+   "plano": 95
+  },
+  "2007": {
+   "n": 248,
+   "on": 9.3,
+   "neu": 78.6,
+   "off": 12.1,
+   "lat_alcista": 76,
+   "lat_bajista": 40,
+   "plano": 79
+  },
+  "2008": {
+   "n": 251,
+   "on": 8.0,
+   "neu": 78.9,
+   "off": 13.1,
+   "lat_alcista": 47,
+   "lat_bajista": 57,
+   "plano": 94
+  },
+  "2009": {
+   "n": 250,
+   "on": 10.8,
+   "neu": 80.0,
+   "off": 9.2,
+   "lat_alcista": 74,
+   "lat_bajista": 36,
+   "plano": 90
+  },
+  "2010": {
+   "n": 249,
+   "on": 8.8,
+   "neu": 78.3,
+   "off": 12.9,
+   "lat_alcista": 65,
+   "lat_bajista": 33,
+   "plano": 97
+  },
+  "2011": {
+   "n": 250,
+   "on": 11.2,
+   "neu": 78.4,
+   "off": 10.4,
+   "lat_alcista": 48,
+   "lat_bajista": 55,
+   "plano": 93
+  },
+  "2012": {
+   "n": 248,
+   "on": 8.9,
+   "neu": 80.6,
+   "off": 10.5,
+   "lat_alcista": 71,
+   "lat_bajista": 38,
+   "plano": 91
+  },
+  "2013": {
+   "n": 250,
+   "on": 9.6,
+   "neu": 82.8,
+   "off": 7.6,
+   "lat_alcista": 66,
+   "lat_bajista": 42,
+   "plano": 99
+  },
+  "2014": {
+   "n": 249,
+   "on": 6.4,
+   "neu": 83.1,
+   "off": 10.4,
+   "lat_alcista": 69,
+   "lat_bajista": 50,
+   "plano": 88
+  },
+  "2015": {
+   "n": 250,
+   "on": 4.8,
+   "neu": 86.8,
+   "off": 8.4,
+   "lat_alcista": 59,
+   "lat_bajista": 61,
+   "plano": 97
+  },
+  "2016": {
+   "n": 250,
+   "on": 8.0,
+   "neu": 83.2,
+   "off": 8.8,
+   "lat_alcista": 62,
+   "lat_bajista": 50,
+   "plano": 96
+  },
+  "2017": {
+   "n": 248,
+   "on": 8.1,
+   "neu": 84.7,
+   "off": 7.3,
+   "lat_alcista": 67,
+   "lat_bajista": 40,
+   "plano": 103
+  },
+  "2018": {
+   "n": 248,
+   "on": 11.3,
+   "neu": 77.0,
+   "off": 11.7,
+   "lat_alcista": 50,
+   "lat_bajista": 64,
+   "plano": 77
+  },
+  "2019": {
+   "n": 248,
+   "on": 10.1,
+   "neu": 80.2,
+   "off": 9.7,
+   "lat_alcista": 67,
+   "lat_bajista": 47,
+   "plano": 85
+  },
+  "2020": {
+   "n": 249,
+   "on": 7.2,
+   "neu": 84.3,
+   "off": 8.4,
+   "lat_alcista": 76,
+   "lat_bajista": 43,
+   "plano": 91
+  },
+  "2021": {
+   "n": 248,
+   "on": 7.3,
+   "neu": 85.9,
+   "off": 6.9,
+   "lat_alcista": 74,
+   "lat_bajista": 52,
+   "plano": 87
+  },
+  "2022": {
+   "n": 249,
+   "on": 7.6,
+   "neu": 83.9,
+   "off": 8.4,
+   "lat_alcista": 67,
+   "lat_bajista": 59,
+   "plano": 83
+  },
+  "2023": {
+   "n": 248,
+   "on": 8.1,
+   "neu": 86.3,
+   "off": 5.6,
+   "lat_alcista": 65,
+   "lat_bajista": 55,
+   "plano": 94
+  },
+  "2024": {
+   "n": 250,
+   "on": 7.2,
+   "neu": 86.0,
+   "off": 6.8,
+   "lat_alcista": 73,
+   "lat_bajista": 52,
+   "plano": 90
+  },
+  "2025": {
+   "n": 248,
+   "on": 7.7,
+   "neu": 86.3,
+   "off": 6.0,
+   "lat_alcista": 69,
+   "lat_bajista": 60,
+   "plano": 85
+  },
+  "2026": {
+   "n": 236,
+   "on": 6.8,
+   "neu": 86.0,
+   "off": 7.2,
+   "lat_alcista": 66,
+   "lat_bajista": 59,
+   "plano": 78
+  }
+ },
+ "signos_forex": {
+  "AUDJPY": {
+   "corr": 0.408,
+   "signo": 1,
+   "n": 2496
+  },
+  "NZDJPY": {
+   "corr": 0.401,
+   "signo": 1,
+   "n": 2496
+  },
+  "EURJPY": {
+   "corr": 0.351,
+   "signo": 1,
+   "n": 2496
+  },
+  "CADJPY": {
+   "corr": 0.39,
+   "signo": 1,
+   "n": 2496
+  },
+  "EURCHF": {
+   "corr": 0.231,
+   "signo": 1,
+   "n": 2496
+  },
+  "USDJPY": {
+   "corr": 0.27,
+   "signo": 1,
+   "n": 2496
+  },
+  "AUDUSD": {
+   "corr": 0.327,
+   "signo": 1,
+   "n": 2496
+  },
+  "USD_amplio": {
+   "corr": -0.291,
+   "signo": -1,
+   "n": 2471
+  }
+ },
+ "pares_en_el_bloque": [
+  "AUDJPY",
+  "NZDJPY",
+  "EURJPY",
+  "CADJPY",
+  "EURCHF",
+  "USDJPY",
+  "AUDUSD",
+  "USD_amplio"
+ ],
+ "pares_usuario_por_dia": {
+  "EURUSD": {
+   "on": {
+    "n": 422,
+    "sube_%": 68.7,
+    "media_%": 0.301
+   },
+   "off": {
+    "n": 455,
+    "sube_%": 34.5,
+    "media_%": -0.274
+   },
+   "neu": {
+    "n": 4319,
+    "sube_%": 49.0,
+    "media_%": -0.001
+   }
+  },
+  "GBPUSD": {
+   "on": {
+    "n": 422,
+    "sube_%": 70.9,
+    "media_%": 0.326
+   },
+   "off": {
+    "n": 455,
+    "sube_%": 29.0,
+    "media_%": -0.395
+   },
+   "neu": {
+    "n": 4319,
+    "sube_%": 49.9,
+    "media_%": 0.005
+   }
+  },
+  "EURGBP": {
+   "on": {
+    "n": 422,
+    "sube_%": 48.6,
+    "media_%": -0.023
+   },
+   "off": {
+    "n": 455,
+    "sube_%": 54.9,
+    "media_%": 0.125
+   },
+   "neu": {
+    "n": 4319,
+    "sube_%": 48.0,
+    "media_%": -0.005
+   }
+  },
+  "USD_amplio": {
+   "on": {
+    "n": 417,
+    "sube_%": 19.9,
+    "media_%": -0.26
+   },
+   "off": {
+    "n": 451,
+    "sube_%": 79.2,
+    "media_%": 0.298
+   },
+   "neu": {
+    "n": 4293,
+    "sube_%": 49.2,
+    "media_%": -0.0
+   }
+  },
+  "USDJPY": {
+   "on": {
+    "n": 422,
+    "sube_%": 84.8,
+    "media_%": 0.534
+   },
+   "off": {
+    "n": 455,
+    "sube_%": 15.2,
+    "media_%": -0.565
+   },
+   "neu": {
+    "n": 4319,
+    "sube_%": 51.6,
+    "media_%": 0.017
+   }
+  },
+  "USDCHF": {
+   "on": {
+    "n": 422,
+    "sube_%": 49.8,
+    "media_%": -0.035
+   },
+   "off": {
+    "n": 455,
+    "sube_%": 47.3,
+    "media_%": -0.002
+   },
+   "neu": {
+    "n": 4319,
+    "sube_%": 50.2,
+    "media_%": -0.003
+   }
+  }
+ },
+ "concordancia_cesta_anterior": {
+  "dias": 742,
+  "iguales": 629,
+  "matriz": {
+   "neu→on": 12,
+   "neu→neu": 545,
+   "off→neu": 50,
+   "on→on": 42,
+   "off→off": 42,
+   "on→neu": 44,
+   "neu→off": 7
+  }
+ }
+}

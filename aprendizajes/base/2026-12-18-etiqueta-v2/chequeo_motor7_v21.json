@@ -1,0 +1,63 @@
+{
+ "brier_fuerte": {
+  "motor7_v21": 0.1346,
+  "frecuencia_5_anios": 0.1365,
+  "solo_calendario_platt": 0.1362
+ },
+ "motor_menos_frec5": {
+  "mejora_%": 1.45,
+  "IC_semanas": [
+   -0.002,
+   -0.003,
+   -0.001
+  ],
+  "IC_meses": [
+   -0.002,
+   -0.003,
+   -0.001
+  ]
+ },
+ "motor_menos_solo_calendario": {
+  "mejora_%": 1.19,
+  "IC_semanas": [
+   -0.0016,
+   -0.0024,
+   -0.0008
+  ],
+  "IC_meses": [
+   -0.0016,
+   -0.0024,
+   -0.0008
+  ]
+ },
+ "calendario_menos_frec5": {
+  "mejora_%": 0.26,
+  "IC_meses": [
+   -0.0004,
+   -0.0008,
+   0.0
+  ]
+ },
+ "por_anio_mejora_%_frente_frec5": {
+  "2016": 2.0,
+  "2017": 1.6,
+  "2018": 0.4,
+  "2019": 2.2,
+  "2020": 1.0,
+  "2021": 4.0,
+  "2022": -0.9,
+  "2023": 1.2,
+  "2024": 1.6,
+  "2025": 0.6,
+  "2026": 2.8
+ },
+ "decil_alto": {
+  "prevista_%": 25.1,
+  "real_%": 27.2
+ },
+ "decil_bajo": {
+  "prevista_%": 11.1,
+  "real_%": 10.7
+ },
+ "base_prueba_%": 16.3
+}

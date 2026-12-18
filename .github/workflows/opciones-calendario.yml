@@ -1,0 +1,24 @@
+name: Insumos paso 7 - opciones Cboe y calendario macro (rama datos-opciones)
+# Solo a mano (para gastar el mínimo de Actions): los datos ya están descargados y versionados en datos/.
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  insumos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Descargar y procesar
+        working-directory: aprendizajes/base/2026-12-18-datos-opciones-calendario
+        run: python3 insumos.py --bajar && python3 insumos.py
+      - name: Guardar
+        run: |
+          git config user.name "guiver-datos-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add aprendizajes/base/2026-12-18-datos-opciones-calendario/
+          git commit -m "Insumos paso 7: datos de Cboe, fechas de ALFRED y de la Fed, opciones.csv y calendario.csv" || echo "sin cambios"
+          git pull --rebase -q && git push

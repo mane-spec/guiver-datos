@@ -22,14 +22,15 @@ A = os.path.join(D, "alfred")
 if os.path.isdir(A):
     for fn in os.listdir(A):
         if fn.endswith(".csv"): ALF[fn[:-4]] = leer_csv(os.path.join(A, fn))
+VFECHAS = {s: sorted((c.rsplit("_", 1)[1], c) for c in cols if "_" in c) for s, cols in ALF.items()}
 _cache = {}
 def vint(fecha):
-    """{serie: {observación: valor}} tal como se publicaba en la fecha (vintage de ALFRED con esa fecha)."""
+    """{serie: {observación: valor}} tal como se conocía en 'fecha': la última vintage de ALFRED con fecha <= 'fecha'."""
     if fecha not in _cache:
         tag = fecha.replace("-", ""); v = {}
-        for s, cols in ALF.items():
-            c = cols.get(f"{s}_{tag}")
-            if c: v[s] = c
+        for s, lst in VFECHAS.items():
+            i = bisect.bisect_right([x[0] for x in lst], tag) - 1
+            if i >= 0: v[s] = ALF[s][lst[i][1]]
         _cache[fecha] = v or None
     return _cache[fecha]
 

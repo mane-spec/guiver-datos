@@ -53,14 +53,14 @@ def main():
         if os.path.exists(p): estado[s] = "ya"; continue
         if time.time() - INICIO > LIMITE: estado[s] = "pendiente"; continue
         cols = {}; filas = {}
-        for k in range(0, len(fechas), 60):
-            for b in lote(s, fechas[k:k + 60]):
+        for k in range(0, len(fechas), 12):   # ALFRED dibuja como mucho 12 líneas por gráfico
+            for b in lote(s, fechas[k:k + 12]):
                 rr = list(csv.reader(b.decode().splitlines())); cab = rr[0]
                 for r in rr[1:]:
                     for c, v in zip(cab[1:], r[1:]):
                         if v not in ("", "."): filas.setdefault(r[0], {})[c] = v
                 for c in cab[1:]: cols[c] = 1
-            time.sleep(0.5)
+            time.sleep(0.2)
         if time.time() - INICIO > LIMITE: estado[s] = "pendiente (cortada)"; continue
         cab = sorted(cols)
         with open(p, "w", newline="") as fh:

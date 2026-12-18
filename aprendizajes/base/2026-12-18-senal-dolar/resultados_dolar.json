@@ -1,0 +1,2182 @@
+{
+ "protocolo": "Paso 9 del plan (18-dic-2026): señal propia del dólar para EURUSD y GBPUSD, separada del risk-on/off.\n\nPregunta: con los datos del domingo, ¿los tipos a 2 años (EE. UU. frente al Bund y al Gilt) y los bancos centrales dan\nmejores probabilidades del día de EURUSD/GBPUSD que la frecuencia histórica? Sin opciones (consejo 4).\n\nEtiqueta propia de cada par (no usa el dólar amplio ni la cesta risk-on/off):\n  z = cambio del día (H.10, mediodía de NY, de un día hábil al siguiente) / σ de las 60 sesiones anteriores.\n  Cinco clases ordenadas del lado del dólar: «USD fuerte» (el par cae, z ≤ −U), «lateral USD» (−U < z ≤ −0,25), «plano»,\n  «lateral contra USD» (0,25 ≤ z < U), «USD débil» (z ≥ U). U se fija con 2007–2015 para que el 20 % de los días sean fuertes.\nProtocolo del domingo (como el motor 7): para cada semana, día base = último día H.10 de la semana anterior; objetivo = cada\n  día H.10 de la semana (h = día de la semana, 1 = lunes). Tipos y bancos centrales al cierre del JUEVES (principal y prudente:\n  el cierre del viernes de EE. UU. es posterior al mediodía del viernes, donde empieza el lunes de la etiqueta). Contrastes:\n  cierre del viernes, y curva AAA del BCE en lugar del Bund (nunca como sustituto silencioso).\nHipótesis económica (escrita antes): nivel del diferencial = carry (el par tiende a subir si EE. UU. paga menos: sesgo\n  diminuto a diario); cambios de 20–60 sesiones = posible infrarreacción (diferencial a favor de EE. UU. → par baja). Se espera\n  poco a diario; algo, si acaso, a la semana.\nVariables (fijadas antes de mirar la prueba):\n  A «tipos»: diferencial 2Y (EE. UU. − Alemania / Reino Unido): nivel (z de 1 año), cambio 5, 20 y 60 sesiones.\n  B «tipos + bancos centrales» (PRINCIPAL): A + diferencial de tipo oficial (Fed techo − facilidad de depósito BCE / Bank\n    Rate), ciclo relativo (signo del último cambio en 183 días, EE. UU. − otro) y camino esperado relativo\n    ((2Y − oficial) EE. UU. − (2Y − oficial) del otro).\n  C «B + inercia del par» (5 y 20 sesiones, en σ). Referencia ingenua extra: «solo inercia».\n  Todas con h1…h5. Logística multinomial (5 clases), estandarizada, C = 0,1.\nValidación (consejo del 18-dic): reentreno ANUAL hacia delante (cada año 2016…2026 con 2007…año−1), porque en 2009–2015 los\n  tipos oficiales apenas se movieron y un modelo congelado no aprende de ellos. El congelado 2007–2015 queda como contraste.\nReferencias: frecuencia histórica de cada clase POR DÍA DE LA SEMANA (el lunes incluye el fin de semana); semana: 50 %,\n  inercia de la semana previa y carry.\nCriterio de éxito (fijado antes, dos pruebas principales con los dos pares juntos, porque comparten el dólar; IC 95 % por\n  bootstrap de bloques de 13 semanas, Bonferroni para dos pruebas):\n  1) Día: Δ RPS de B frente a la frecuencia por h. 2) Semana (viernes→viernes): acierto del signo de B frente al 50 %.\n  Mínimo útil: −0,5 % del RPS en el día; +3 puntos de acierto en la semana.\n  Salidas: VALE (IC entero mejor que 0 y mejora ≥ mínimo) · NO VALE (ni el extremo favorable del IC llega al mínimo útil) ·\n  NO CONCLUYENTE (el resto). Lo demás (variantes, por par, tramos, días fuertes, calibración) es diagnóstico, no decide.\nLímites conocidos: H.10 es el mediodía de NY (no la vela de las 17:00) y se publica los lunes (en vivo haría falta otra\n  fuente del viernes); DGS2 es rendimiento a la par y Bund/Gilt cupón cero; 2016–2026 no se había usado para el dólar.",
+ "descarga": {
+  "DGS2": 5493,
+  "DEXUSEU": 5498,
+  "DEXUSUK": 5498,
+  "DFEDTARU": 6576,
+  "DFEDTAR": 1445,
+  "ECBDFR": 8021,
+  "DE2Y_bundesbank": 5582,
+  "EA2Y_bce": 5613,
+  "BOE_bank_rate": 5550,
+  "UK2Y_boe": 12124,
+  "descargado_utc": "2026-12-18T16:01:50"
+ },
+ "corte jueves": {
+  "pares": {
+   "EURUSD": {
+    "U": 1.3,
+    "dias": 4996,
+    "desde": "2007-01-02",
+    "hasta": "2026-12-11",
+    "reparto_2007_2015_%": [
+     10.7,
+     27.4,
+     22.5,
+     30.1,
+     9.4
+    ]
+   },
+   "GBPUSD": {
+    "U": 1.259,
+    "dias": 4996,
+    "desde": "2007-01-02",
+    "hasta": "2026-12-11",
+    "reparto_2007_2015_%": [
+     11.1,
+     27.6,
+     21.7,
+     30.6,
+     8.9
+    ]
+   }
+  },
+  "PRINCIPAL_dia": {
+   "RPS": 0.16024,
+   "RPS_ref": 0.15978,
+   "dRPS_IC90": [
+    0.00046,
+    0.00015,
+    0.00077
+   ],
+   "dRPS_%": 0.29,
+   "dBrier_dia_fuerte_IC90": [
+    -3e-05,
+    -0.00077,
+    0.00068
+   ],
+   "signo_diario_acierto_%": 50.5,
+   "lado_dias_fuertes": {
+    "n": 991,
+    "acierto_%": 51.2,
+    "menos_50_pts_IC90": [
+     1.2,
+     -1.2,
+     3.7
+    ]
+   },
+   "calibracion_USD_fuerte": [
+    [
+     6.9,
+     8.5
+    ],
+    [
+     8.4,
+     9.1
+    ],
+    [
+     9.3,
+     9.0
+    ],
+    [
+     10.5,
+     9.7
+    ],
+    [
+     12.4,
+     10.5
+    ]
+   ],
+   "calibracion_USD_debil": [
+    [
+     6.0,
+     7.2
+    ],
+    [
+     7.4,
+     8.9
+    ],
+    [
+     8.4,
+     8.3
+    ],
+    [
+     9.6,
+     8.9
+    ],
+    [
+     12.2,
+     10.5
+    ]
+   ],
+   "dRPS_IC95": [
+    0.00046,
+    9e-05,
+    0.00084
+   ],
+   "veredicto": "NO VALE (la mejora plausible es menor que el mínimo útil)"
+  },
+  "PRINCIPAL_semana": {
+   "semanas": 1145,
+   "acierto_%": 50.1,
+   "acierto_menos_50_pts_IC90": [
+    0.1,
+    -2.4,
+    2.8
+   ],
+   "ref_inercia_semana_previa_%": 47.5,
+   "ref_carry_%": 50.5,
+   "Brier_menos_0.25_IC90": [
+    0.00209,
+    5e-05,
+    0.00422
+   ],
+   "acierto_menos_50_IC95": [
+    0.1,
+    -2.8,
+    3.3
+   ],
+   "veredicto": "NO CONCLUYENTE"
+  },
+  "variantes_reentreno_anual": {
+   "A_tipos": {
+    "dia": {
+     "RPS": 0.16002,
+     "RPS_ref": 0.15978,
+     "dRPS_IC90": [
+      0.00024,
+      6e-05,
+      0.00043
+     ],
+     "dRPS_%": 0.15,
+     "dBrier_dia_fuerte_IC90": [
+      -0.00011,
+      -0.0007,
+      0.00042
+     ],
+     "signo_diario_acierto_%": 49.9,
+     "lado_dias_fuertes": {
+      "n": 991,
+      "acierto_%": 52.8,
+      "menos_50_pts_IC90": [
+       2.8,
+       -0.1,
+       5.7
+      ]
+     },
+     "calibracion_USD_fuerte": [
+      [
+       8.1,
+       9.8
+      ],
+      [
+       9.3,
+       7.1
+      ],
+      [
+       10.2,
+       9.1
+      ],
+      [
+       11.3,
+       10.0
+      ],
+      [
+       13.0,
+       10.8
+      ]
+     ],
+     "calibracion_USD_debil": [
+      [
+       6.4,
+       7.2
+      ],
+      [
+       7.8,
+       7.8
+      ],
+      [
+       8.8,
+       9.1
+      ],
+      [
+       10.0,
+       9.2
+      ],
+      [
+       12.5,
+       10.4
+      ]
+     ]
+    },
+    "semana": {
+     "semanas": 1145,
+     "acierto_%": 49.7,
+     "acierto_menos_50_pts_IC90": [
+      -0.3,
+      -3.1,
+      2.4
+     ],
+     "ref_inercia_semana_previa_%": 47.5,
+     "ref_carry_%": 50.5,
+     "Brier_menos_0.25_IC90": [
+      0.00126,
+      -0.00011,
+      0.00265
+     ]
+    },
+    "por_par": {
+     "EURUSD": [
+      0.0002,
+      -6e-05,
+      0.00048
+     ],
+     "EURUSD_semana_acierto_%": 49.7,
+     "GBPUSD": [
+      0.00028,
+      5e-05,
+      0.00056
+     ],
+     "GBPUSD_semana_acierto_%": 49.7
+    },
+    "por_tramo": {
+     "2016-2019": [
+      0.00014,
+      -0.0001,
+      0.00037
+     ],
+     "2020-2022": [
+      0.00063,
+      0.00014,
+      0.0011
+     ],
+     "2023-2026": [
+      4e-05,
+      -0.00022,
+      0.00031
+     ]
+    },
+    "sin_dias_extremos": [
+     0.00022,
+     4e-05,
+     0.00041
+    ]
+   },
+   "B_tipos_bancos": {
+    "dia": {
+     "RPS": 0.16024,
+     "RPS_ref": 0.15978,
+     "dRPS_IC90": [
+      0.00046,
+      0.00015,
+      0.00077
+     ],
+     "dRPS_%": 0.29,
+     "dBrier_dia_fuerte_IC90": [
+      -3e-05,
+      -0.00077,
+      0.00068
+     ],
+     "signo_diario_acierto_%": 50.5,
+     "lado_dias_fuertes": {
+      "n": 991,
+      "acierto_%": 51.2,
+      "menos_50_pts_IC90": [
+       1.2,
+       -1.2,
+       3.7
+      ]
+     },
+     "calibracion_USD_fuerte": [
+      [
+       6.9,
+       8.5
+      ],
+      [
+       8.4,
+       9.1
+      ],
+      [
+       9.3,
+       9.0
+      ],
+      [
+       10.5,
+       9.7
+      ],
+      [
+       12.4,
+       10.5
+      ]
+     ],
+     "calibracion_USD_debil": [
+      [
+       6.0,
+       7.2
+      ],
+      [
+       7.4,
+       8.9
+      ],
+      [
+       8.4,
+       8.3
+      ],
+      [
+       9.6,
+       8.9
+      ],
+      [
+       12.2,
+       10.5
+      ]
+     ]
+    },
+    "semana": {
+     "semanas": 1145,
+     "acierto_%": 50.1,
+     "acierto_menos_50_pts_IC90": [
+      0.1,
+      -2.4,
+      2.8
+     ],
+     "ref_inercia_semana_previa_%": 47.5,
+     "ref_carry_%": 50.5,
+     "Brier_menos_0.25_IC90": [
+      0.00209,
+      5e-05,
+      0.00422
+     ]
+    },
+    "por_par": {
+     "EURUSD": [
+      0.0005,
+      5e-05,
+      0.00097
+     ],
+     "EURUSD_semana_acierto_%": 48.3,
+     "GBPUSD": [
+      0.00041,
+      0.00014,
+      0.00071
+     ],
+     "GBPUSD_semana_acierto_%": 51.9
+    },
+    "por_tramo": {
+     "2016-2019": [
+      0.00067,
+      3e-05,
+      0.00141
+     ],
+     "2020-2022": [
+      0.00059,
+      6e-05,
+      0.00112
+     ],
+     "2023-2026": [
+      0.00014,
+      -0.00018,
+      0.00048
+     ]
+    },
+    "sin_dias_extremos": [
+     0.00044,
+     0.00013,
+     0.00075
+    ]
+   },
+   "C_B_inercia": {
+    "dia": {
+     "RPS": 0.16024,
+     "RPS_ref": 0.15978,
+     "dRPS_IC90": [
+      0.00046,
+      0.0001,
+      0.00084
+     ],
+     "dRPS_%": 0.29,
+     "dBrier_dia_fuerte_IC90": [
+      -0.00049,
+      -0.00159,
+      0.0006
+     ],
+     "signo_diario_acierto_%": 50.6,
+     "lado_dias_fuertes": {
+      "n": 991,
+      "acierto_%": 51.7,
+      "menos_50_pts_IC90": [
+       1.7,
+       -0.8,
+       4.4
+      ]
+     },
+     "calibracion_USD_fuerte": [
+      [
+       6.7,
+       7.9
+      ],
+      [
+       8.3,
+       8.7
+      ],
+      [
+       9.4,
+       8.2
+      ],
+      [
+       10.6,
+       12.0
+      ],
+      [
+       12.7,
+       10.0
+      ]
+     ],
+     "calibracion_USD_debil": [
+      [
+       5.5,
+       6.5
+      ],
+      [
+       7.2,
+       7.5
+      ],
+      [
+       8.4,
+       9.3
+      ],
+      [
+       9.8,
+       9.8
+      ],
+      [
+       13.2,
+       10.7
+      ]
+     ]
+    },
+    "semana": {
+     "semanas": 1145,
+     "acierto_%": 52.1,
+     "acierto_menos_50_pts_IC90": [
+      2.1,
+      0.1,
+      4.1
+     ],
+     "ref_inercia_semana_previa_%": 47.5,
+     "ref_carry_%": 50.5,
+     "Brier_menos_0.25_IC90": [
+      0.0031,
+      0.0005,
+      0.0059
+     ]
+    },
+    "por_par": {
+     "EURUSD": [
+      0.00053,
+      0.0,
+      0.00109
+     ],
+     "EURUSD_semana_acierto_%": 50.6,
+     "GBPUSD": [
+      0.0004,
+      9e-05,
+      0.00074
+     ],
+     "GBPUSD_semana_acierto_%": 53.5
+    },
+    "por_tramo": {
+     "2016-2019": [
+      0.00079,
+      3e-05,
+      0.00161
+     ],
+     "2020-2022": [
+      0.00062,
+      -1e-05,
+      0.0013
+     ],
+     "2023-2026": [
+      2e-05,
+      -0.0004,
+      0.00046
+     ]
+    },
+    "sin_dias_extremos": [
+     0.00045,
+     9e-05,
+     0.00082
+    ]
+   },
+   "solo_inercia": {
+    "dia": {
+     "RPS": 0.15985,
+     "RPS_ref": 0.15978,
+     "dRPS_IC90": [
+      7e-05,
+      -2e-05,
+      0.00017
+     ],
+     "dRPS_%": 0.05,
+     "dBrier_dia_fuerte_IC90": [
+      -0.00026,
+      -0.00067,
+      0.00013
+     ],
+     "signo_diario_acierto_%": 49.7,
+     "lado_dias_fuertes": {
+      "n": 991,
+      "acierto_%": 51.5,
+      "menos_50_pts_IC90": [
+       1.5,
+       -1.6,
+       4.5
+      ]
+     },
+     "calibracion_USD_fuerte": [
+      [
+       8.0,
+       7.2
+      ],
+      [
+       9.2,
+       8.2
+      ],
+      [
+       10.2,
+       10.4
+      ],
+      [
+       11.3,
+       9.4
+      ],
+      [
+       13.1,
+       11.5
+      ]
+     ],
+     "calibracion_USD_debil": [
+      [
+       6.7,
+       7.6
+      ],
+      [
+       7.9,
+       7.7
+      ],
+      [
+       8.8,
+       7.6
+      ],
+      [
+       9.7,
+       10.0
+      ],
+      [
+       11.6,
+       10.9
+      ]
+     ]
+    },
+    "semana": {
+     "semanas": 1145,
+     "acierto_%": 49.3,
+     "acierto_menos_50_pts_IC90": [
+      -0.7,
+      -3.0,
+      1.7
+     ],
+     "ref_inercia_semana_previa_%": 47.5,
+     "ref_carry_%": 50.5,
+     "Brier_menos_0.25_IC90": [
+      0.00135,
+      0.00032,
+      0.00241
+     ]
+    },
+    "por_par": {
+     "EURUSD": [
+      8e-05,
+      -3e-05,
+      0.0002
+     ],
+     "EURUSD_semana_acierto_%": 48.9,
+     "GBPUSD": [
+      6e-05,
+      -5e-05,
+      0.00017
+     ],
+     "GBPUSD_semana_acierto_%": 49.8
+    },
+    "por_tramo": {
+     "2016-2019": [
+      0.00018,
+      -1e-05,
+      0.00037
+     ],
+     "2020-2022": [
+      8e-05,
+      -9e-05,
+      0.00024
+     ],
+     "2023-2026": [
+      -4e-05,
+      -0.00015,
+      6e-05
+     ]
+    },
+    "sin_dias_extremos": [
+     8e-05,
+     -1e-05,
+     0.00017
+    ]
+   }
+  },
+  "B_congelado_2007_2015": {
+   "dRPS_IC90": [
+    0.00059,
+    0.0002,
+    0.00102
+   ],
+   "coef_USD_debil_menos_USD_fuerte": {
+    "spread_z1a": 0.128,
+    "d5": 0.03,
+    "d20": -0.29,
+    "d60": -0.01,
+    "oficial_dif": 0.077,
+    "ciclo_rel": -0.076,
+    "camino_rel": -0.023
+   }
+  },
+  "coef_semana_todo_el_periodo": {
+   "spread_z1a": 0.072,
+   "d5": -0.061,
+   "d20": -0.017,
+   "d60": -0.033,
+   "oficial_dif": 0.049,
+   "ciclo_rel": -0.07,
+   "camino_rel": -0.073
+  },
+  "clases_por_quintil_d20": {
+   "2007-2015": {
+    "q1": [
+     10.6,
+     27.0,
+     21.2,
+     29.0,
+     12.3
+    ],
+    "q2": [
+     10.1,
+     26.4,
+     21.9,
+     33.2,
+     8.4
+    ],
+    "q3": [
+     9.1,
+     26.9,
+     24.7,
+     30.9,
+     8.3
+    ],
+    "q4": [
+     11.3,
+     29.9,
+     19.5,
+     29.7,
+     9.6
+    ],
+    "q5": [
+     13.3,
+     27.3,
+     23.4,
+     28.9,
+     7.1
+    ]
+   },
+   "2016-2026": {
+    "q1": [
+     10.5,
+     30.0,
+     21.2,
+     27.8,
+     10.5
+    ],
+    "q2": [
+     9.4,
+     29.7,
+     23.3,
+     29.8,
+     7.8
+    ],
+    "q3": [
+     7.6,
+     28.7,
+     23.2,
+     31.9,
+     8.6
+    ],
+    "q4": [
+     9.7,
+     28.4,
+     22.7,
+     30.9,
+     8.3
+    ],
+    "q5": [
+     9.7,
+     30.0,
+     23.4,
+     28.2,
+     8.6
+    ]
+   }
+  }
+ },
+ "corte viernes": {
+  "pares": {
+   "EURUSD": {
+    "U": 1.3,
+    "dias": 4996,
+    "desde": "2007-01-02",
+    "hasta": "2026-12-11",
+    "reparto_2007_2015_%": [
+     10.7,
+     27.4,
+     22.5,
+     30.1,
+     9.4
+    ]
+   },
+   "GBPUSD": {
+    "U": 1.259,
+    "dias": 4996,
+    "desde": "2007-01-02",
+    "hasta": "2026-12-11",
+    "reparto_2007_2015_%": [
+     11.1,
+     27.6,
+     21.7,
+     30.6,
+     8.9
+    ]
+   }
+  },
+  "PRINCIPAL_dia": {
+   "RPS": 0.16019,
+   "RPS_ref": 0.15978,
+   "dRPS_IC90": [
+    0.00041,
+    8e-05,
+    0.00079
+   ],
+   "dRPS_%": 0.26,
+   "dBrier_dia_fuerte_IC90": [
+    9e-05,
+    -0.00073,
+    0.0009
+   ],
+   "signo_diario_acierto_%": 50.4,
+   "lado_dias_fuertes": {
+    "n": 991,
+    "acierto_%": 52.1,
+    "menos_50_pts_IC90": [
+     2.1,
+     -0.6,
+     5.0
+    ]
+   },
+   "calibracion_USD_fuerte": [
+    [
+     6.9,
+     8.6
+    ],
+    [
+     8.3,
+     9.7
+    ],
+    [
+     9.2,
+     8.3
+    ],
+    [
+     10.4,
+     9.0
+    ],
+    [
+     12.1,
+     11.2
+    ]
+   ],
+   "calibracion_USD_debil": [
+    [
+     6.0,
+     7.5
+    ],
+    [
+     7.5,
+     9.2
+    ],
+    [
+     8.5,
+     7.5
+    ],
+    [
+     9.7,
+     8.4
+    ],
+    [
+     12.2,
+     11.1
+    ]
+   ],
+   "dRPS_IC95": [
+    0.00041,
+    2e-05,
+    0.00085
+   ],
+   "veredicto": "NO VALE (la mejora plausible es menor que el mínimo útil)"
+  },
+  "PRINCIPAL_semana": {
+   "semanas": 1145,
+   "acierto_%": 50.2,
+   "acierto_menos_50_pts_IC90": [
+    0.2,
+    -1.8,
+    2.2
+   ],
+   "ref_inercia_semana_previa_%": 47.5,
+   "ref_carry_%": 50.4,
+   "Brier_menos_0.25_IC90": [
+    0.00172,
+    -0.00046,
+    0.00392
+   ],
+   "acierto_menos_50_IC95": [
+    0.2,
+    -2.1,
+    2.7
+   ],
+   "veredicto": "NO VALE (la mejora plausible es menor que el mínimo útil)"
+  },
+  "variantes_reentreno_anual": {
+   "A_tipos": {
+    "dia": {
+     "RPS": 0.15993,
+     "RPS_ref": 0.15978,
+     "dRPS_IC90": [
+      0.00015,
+      -2e-05,
+      0.00033
+     ],
+     "dRPS_%": 0.09,
+     "dBrier_dia_fuerte_IC90": [
+      -4e-05,
+      -0.00068,
+      0.00058
+     ],
+     "signo_diario_acierto_%": 50.4,
+     "lado_dias_fuertes": {
+      "n": 991,
+      "acierto_%": 53.2,
+      "menos_50_pts_IC90": [
+       3.2,
+       0.4,
+       6.0
+      ]
+     },
+     "calibracion_USD_fuerte": [
+      [
+       8.4,
+       10.5
+      ],
+      [
+       9.3,
+       6.2
+      ],
+      [
+       10.2,
+       9.3
+      ],
+      [
+       11.2,
+       9.5
+      ],
+      [
+       12.7,
+       11.2
+      ]
+     ],
+     "calibracion_USD_debil": [
+      [
+       6.4,
+       6.9
+      ],
+      [
+       7.8,
+       8.6
+      ],
+      [
+       8.8,
+       9.1
+      ],
+      [
+       10.0,
+       8.0
+      ],
+      [
+       12.4,
+       11.3
+      ]
+     ]
+    },
+    "semana": {
+     "semanas": 1145,
+     "acierto_%": 49.8,
+     "acierto_menos_50_pts_IC90": [
+      -0.2,
+      -2.7,
+      2.1
+     ],
+     "ref_inercia_semana_previa_%": 47.5,
+     "ref_carry_%": 50.4,
+     "Brier_menos_0.25_IC90": [
+      0.00047,
+      -0.0007,
+      0.00166
+     ]
+    },
+    "por_par": {
+     "EURUSD": [
+      0.00012,
+      -9e-05,
+      0.00034
+     ],
+     "EURUSD_semana_acierto_%": 48.3,
+     "GBPUSD": [
+      0.00018,
+      -7e-05,
+      0.00047
+     ],
+     "GBPUSD_semana_acierto_%": 51.2
+    },
+    "por_tramo": {
+     "2016-2019": [
+      6e-05,
+      -0.00019,
+      0.00031
+     ],
+     "2020-2022": [
+      0.0005,
+      9e-05,
+      0.00094
+     ],
+     "2023-2026": [
+      -2e-05,
+      -0.0003,
+      0.00024
+     ]
+    },
+    "sin_dias_extremos": [
+     0.00014,
+     -3e-05,
+     0.00032
+    ]
+   },
+   "B_tipos_bancos": {
+    "dia": {
+     "RPS": 0.16019,
+     "RPS_ref": 0.15978,
+     "dRPS_IC90": [
+      0.00041,
+      8e-05,
+      0.00079
+     ],
+     "dRPS_%": 0.26,
+     "dBrier_dia_fuerte_IC90": [
+      9e-05,
+      -0.00073,
+      0.0009
+     ],
+     "signo_diario_acierto_%": 50.4,
+     "lado_dias_fuertes": {
+      "n": 991,
+      "acierto_%": 52.1,
+      "menos_50_pts_IC90": [
+       2.1,
+       -0.6,
+       5.0
+      ]
+     },
+     "calibracion_USD_fuerte": [
+      [
+       6.9,
+       8.6
+      ],
+      [
+       8.3,
+       9.7
+      ],
+      [
+       9.2,
+       8.3
+      ],
+      [
+       10.4,
+       9.0
+      ],
+      [
+       12.1,
+       11.2
+      ]
+     ],
+     "calibracion_USD_debil": [
+      [
+       6.0,
+       7.5
+      ],
+      [
+       7.5,
+       9.2
+      ],
+      [
+       8.5,
+       7.5
+      ],
+      [
+       9.7,
+       8.4
+      ],
+      [
+       12.2,
+       11.1
+      ]
+     ]
+    },
+    "semana": {
+     "semanas": 1145,
+     "acierto_%": 50.2,
+     "acierto_menos_50_pts_IC90": [
+      0.2,
+      -1.8,
+      2.2
+     ],
+     "ref_inercia_semana_previa_%": 47.5,
+     "ref_carry_%": 50.4,
+     "Brier_menos_0.25_IC90": [
+      0.00172,
+      -0.00046,
+      0.00392
+     ]
+    },
+    "por_par": {
+     "EURUSD": [
+      0.00047,
+      5e-05,
+      0.00096
+     ],
+     "EURUSD_semana_acierto_%": 49.6,
+     "GBPUSD": [
+      0.00035,
+      4e-05,
+      0.00071
+     ],
+     "GBPUSD_semana_acierto_%": 50.9
+    },
+    "por_tramo": {
+     "2016-2019": [
+      0.00069,
+      -9e-05,
+      0.00156
+     ],
+     "2020-2022": [
+      0.00048,
+      -3e-05,
+      0.00097
+     ],
+     "2023-2026": [
+      9e-05,
+      -0.0002,
+      0.00039
+     ]
+    },
+    "sin_dias_extremos": [
+     0.0004,
+     7e-05,
+     0.00076
+    ]
+   },
+   "C_B_inercia": {
+    "dia": {
+     "RPS": 0.16019,
+     "RPS_ref": 0.15978,
+     "dRPS_IC90": [
+      0.00041,
+      3e-05,
+      0.00084
+     ],
+     "dRPS_%": 0.26,
+     "dBrier_dia_fuerte_IC90": [
+      -0.00032,
+      -0.00152,
+      0.00089
+     ],
+     "signo_diario_acierto_%": 50.6,
+     "lado_dias_fuertes": {
+      "n": 991,
+      "acierto_%": 52.0,
+      "menos_50_pts_IC90": [
+       2.0,
+       -0.6,
+       4.8
+      ]
+     },
+     "calibracion_USD_fuerte": [
+      [
+       6.6,
+       7.4
+      ],
+      [
+       8.2,
+       9.2
+      ],
+      [
+       9.3,
+       9.1
+      ],
+      [
+       10.5,
+       10.2
+      ],
+      [
+       12.7,
+       10.8
+      ]
+     ],
+     "calibracion_USD_debil": [
+      [
+       5.5,
+       6.7
+      ],
+      [
+       7.3,
+       8.0
+      ],
+      [
+       8.4,
+       9.0
+      ],
+      [
+       9.9,
+       9.6
+      ],
+      [
+       13.4,
+       10.6
+      ]
+     ]
+    },
+    "semana": {
+     "semanas": 1145,
+     "acierto_%": 52.3,
+     "acierto_menos_50_pts_IC90": [
+      2.3,
+      -0.1,
+      4.8
+     ],
+     "ref_inercia_semana_previa_%": 47.5,
+     "ref_carry_%": 50.4,
+     "Brier_menos_0.25_IC90": [
+      0.00242,
+      -0.00039,
+      0.00523
+     ]
+    },
+    "por_par": {
+     "EURUSD": [
+      0.00048,
+      -2e-05,
+      0.00106
+     ],
+     "EURUSD_semana_acierto_%": 51.3,
+     "GBPUSD": [
+      0.00035,
+      -2e-05,
+      0.00074
+     ],
+     "GBPUSD_semana_acierto_%": 53.3
+    },
+    "por_tramo": {
+     "2016-2019": [
+      0.00083,
+      -6e-05,
+      0.00183
+     ],
+     "2020-2022": [
+      0.0005,
+      -4e-05,
+      0.00108
+     ],
+     "2023-2026": [
+      -7e-05,
+      -0.00045,
+      0.00031
+     ]
+    },
+    "sin_dias_extremos": [
+     0.0004,
+     1e-05,
+     0.00083
+    ]
+   },
+   "solo_inercia": {
+    "dia": {
+     "RPS": 0.15985,
+     "RPS_ref": 0.15978,
+     "dRPS_IC90": [
+      7e-05,
+      -2e-05,
+      0.00017
+     ],
+     "dRPS_%": 0.05,
+     "dBrier_dia_fuerte_IC90": [
+      -0.00026,
+      -0.00067,
+      0.00013
+     ],
+     "signo_diario_acierto_%": 49.7,
+     "lado_dias_fuertes": {
+      "n": 991,
+      "acierto_%": 51.5,
+      "menos_50_pts_IC90": [
+       1.5,
+       -1.6,
+       4.5
+      ]
+     },
+     "calibracion_USD_fuerte": [
+      [
+       8.0,
+       7.2
+      ],
+      [
+       9.2,
+       8.2
+      ],
+      [
+       10.2,
+       10.4
+      ],
+      [
+       11.3,
+       9.4
+      ],
+      [
+       13.1,
+       11.5
+      ]
+     ],
+     "calibracion_USD_debil": [
+      [
+       6.7,
+       7.6
+      ],
+      [
+       7.9,
+       7.7
+      ],
+      [
+       8.8,
+       7.6
+      ],
+      [
+       9.7,
+       10.0
+      ],
+      [
+       11.6,
+       10.9
+      ]
+     ]
+    },
+    "semana": {
+     "semanas": 1145,
+     "acierto_%": 49.3,
+     "acierto_menos_50_pts_IC90": [
+      -0.7,
+      -3.0,
+      1.7
+     ],
+     "ref_inercia_semana_previa_%": 47.5,
+     "ref_carry_%": 50.4,
+     "Brier_menos_0.25_IC90": [
+      0.00135,
+      0.00032,
+      0.00241
+     ]
+    },
+    "por_par": {
+     "EURUSD": [
+      8e-05,
+      -3e-05,
+      0.0002
+     ],
+     "EURUSD_semana_acierto_%": 48.9,
+     "GBPUSD": [
+      6e-05,
+      -5e-05,
+      0.00017
+     ],
+     "GBPUSD_semana_acierto_%": 49.8
+    },
+    "por_tramo": {
+     "2016-2019": [
+      0.00018,
+      -1e-05,
+      0.00037
+     ],
+     "2020-2022": [
+      8e-05,
+      -9e-05,
+      0.00024
+     ],
+     "2023-2026": [
+      -4e-05,
+      -0.00015,
+      6e-05
+     ]
+    },
+    "sin_dias_extremos": [
+     8e-05,
+     -1e-05,
+     0.00017
+    ]
+   }
+  },
+  "B_congelado_2007_2015": {
+   "dRPS_IC90": [
+    0.00059,
+    0.00017,
+    0.00108
+   ],
+   "coef_USD_debil_menos_USD_fuerte": {
+    "spread_z1a": 0.068,
+    "d5": 0.047,
+    "d20": -0.209,
+    "d60": -0.023,
+    "oficial_dif": 0.103,
+    "ciclo_rel": -0.06,
+    "camino_rel": -0.008
+   }
+  },
+  "coef_semana_todo_el_periodo": {
+   "spread_z1a": 0.05,
+   "d5": -0.025,
+   "d20": -0.072,
+   "d60": -0.013,
+   "oficial_dif": 0.046,
+   "ciclo_rel": -0.059,
+   "camino_rel": -0.065
+  },
+  "clases_por_quintil_d20": {
+   "2007-2015": {
+    "q1": [
+     10.2,
+     25.2,
+     22.6,
+     29.5,
+     12.4
+    ],
+    "q2": [
+     9.5,
+     28.2,
+     21.3,
+     31.6,
+     9.3
+    ],
+    "q3": [
+     11.0,
+     26.3,
+     21.2,
+     33.3,
+     8.2
+    ],
+    "q4": [
+     10.7,
+     29.3,
+     22.5,
+     29.5,
+     8.0
+    ],
+    "q5": [
+     12.9,
+     28.5,
+     23.1,
+     27.7,
+     7.8
+    ]
+   },
+   "2016-2026": {
+    "q1": [
+     9.8,
+     29.6,
+     21.8,
+     28.3,
+     10.5
+    ],
+    "q2": [
+     9.6,
+     28.4,
+     22.3,
+     31.0,
+     8.7
+    ],
+    "q3": [
+     7.5,
+     28.1,
+     23.1,
+     32.1,
+     9.2
+    ],
+    "q4": [
+     10.3,
+     30.6,
+     21.8,
+     30.3,
+     7.0
+    ],
+    "q5": [
+     9.6,
+     30.1,
+     24.9,
+     27.0,
+     8.4
+    ]
+   }
+  }
+ },
+ "corte jueves · BCE AAA en vez del Bund": {
+  "pares": {
+   "EURUSD": {
+    "U": 1.3,
+    "dias": 4996,
+    "desde": "2007-01-02",
+    "hasta": "2026-12-11",
+    "reparto_2007_2015_%": [
+     10.7,
+     27.4,
+     22.5,
+     30.1,
+     9.4
+    ]
+   },
+   "GBPUSD": {
+    "U": 1.259,
+    "dias": 4996,
+    "desde": "2007-01-02",
+    "hasta": "2026-12-11",
+    "reparto_2007_2015_%": [
+     11.1,
+     27.6,
+     21.7,
+     30.6,
+     8.9
+    ]
+   }
+  },
+  "PRINCIPAL_dia": {
+   "RPS": 0.16019,
+   "RPS_ref": 0.15978,
+   "dRPS_IC90": [
+    0.00041,
+    0.0001,
+    0.00074
+   ],
+   "dRPS_%": 0.26,
+   "dBrier_dia_fuerte_IC90": [
+    -0.0001,
+    -0.00094,
+    0.0007
+   ],
+   "signo_diario_acierto_%": 50.3,
+   "lado_dias_fuertes": {
+    "n": 991,
+    "acierto_%": 51.6,
+    "menos_50_pts_IC90": [
+     1.6,
+     -1.1,
+     4.5
+    ]
+   },
+   "calibracion_USD_fuerte": [
+    [
+     7.0,
+     8.2
+    ],
+    [
+     8.4,
+     9.0
+    ],
+    [
+     9.3,
+     9.8
+    ],
+    [
+     10.5,
+     8.5
+    ],
+    [
+     12.4,
+     11.3
+    ]
+   ],
+   "calibracion_USD_debil": [
+    [
+     6.0,
+     7.0
+    ],
+    [
+     7.5,
+     9.3
+    ],
+    [
+     8.5,
+     7.9
+    ],
+    [
+     9.7,
+     8.6
+    ],
+    [
+     12.3,
+     11.0
+    ]
+   ],
+   "dRPS_IC95": [
+    0.00041,
+    4e-05,
+    0.00082
+   ],
+   "veredicto": "NO VALE (la mejora plausible es menor que el mínimo útil)"
+  },
+  "PRINCIPAL_semana": {
+   "semanas": 1145,
+   "acierto_%": 50.0,
+   "acierto_menos_50_pts_IC90": [
+    0.0,
+    -2.4,
+    2.5
+   ],
+   "ref_inercia_semana_previa_%": 47.5,
+   "ref_carry_%": 50.5,
+   "Brier_menos_0.25_IC90": [
+    0.00171,
+    -0.00029,
+    0.00373
+   ],
+   "acierto_menos_50_IC95": [
+    0.0,
+    -2.8,
+    3.0
+   ],
+   "veredicto": "NO CONCLUYENTE"
+  },
+  "variantes_reentreno_anual": {
+   "A_tipos": {
+    "dia": {
+     "RPS": 0.15995,
+     "RPS_ref": 0.15978,
+     "dRPS_IC90": [
+      0.00017,
+      2e-05,
+      0.00035
+     ],
+     "dRPS_%": 0.11,
+     "dBrier_dia_fuerte_IC90": [
+      -0.00017,
+      -0.0009,
+      0.00046
+     ],
+     "signo_diario_acierto_%": 49.8,
+     "lado_dias_fuertes": {
+      "n": 991,
+      "acierto_%": 53.6,
+      "menos_50_pts_IC90": [
+       3.6,
+       0.3,
+       6.9
+      ]
+     },
+     "calibracion_USD_fuerte": [
+      [
+       8.2,
+       10.1
+      ],
+      [
+       9.3,
+       6.5
+      ],
+      [
+       10.2,
+       9.6
+      ],
+      [
+       11.3,
+       9.5
+      ],
+      [
+       12.9,
+       11.1
+      ]
+     ],
+     "calibracion_USD_debil": [
+      [
+       6.3,
+       6.8
+      ],
+      [
+       7.8,
+       8.5
+      ],
+      [
+       8.8,
+       9.2
+      ],
+      [
+       10.0,
+       8.3
+      ],
+      [
+       12.6,
+       10.9
+      ]
+     ]
+    },
+    "semana": {
+     "semanas": 1145,
+     "acierto_%": 50.5,
+     "acierto_menos_50_pts_IC90": [
+      0.5,
+      -2.0,
+      2.9
+     ],
+     "ref_inercia_semana_previa_%": 47.5,
+     "ref_carry_%": 50.5,
+     "Brier_menos_0.25_IC90": [
+      0.00081,
+      -0.00035,
+      0.00196
+     ]
+    },
+    "por_par": {
+     "EURUSD": [
+      0.00013,
+      -0.0001,
+      0.00038
+     ],
+     "EURUSD_semana_acierto_%": 49.9,
+     "GBPUSD": [
+      0.00022,
+      4e-05,
+      0.00044
+     ],
+     "GBPUSD_semana_acierto_%": 51.0
+    },
+    "por_tramo": {
+     "2016-2019": [
+      0.00011,
+      -0.0001,
+      0.00032
+     ],
+     "2020-2022": [
+      0.00049,
+      8e-05,
+      0.00093
+     ],
+     "2023-2026": [
+      -0.0,
+      -0.00022,
+      0.00024
+     ]
+    },
+    "sin_dias_extremos": [
+     0.00016,
+     0.0,
+     0.00033
+    ]
+   },
+   "B_tipos_bancos": {
+    "dia": {
+     "RPS": 0.16019,
+     "RPS_ref": 0.15978,
+     "dRPS_IC90": [
+      0.00041,
+      0.0001,
+      0.00074
+     ],
+     "dRPS_%": 0.26,
+     "dBrier_dia_fuerte_IC90": [
+      -0.0001,
+      -0.00094,
+      0.0007
+     ],
+     "signo_diario_acierto_%": 50.3,
+     "lado_dias_fuertes": {
+      "n": 991,
+      "acierto_%": 51.6,
+      "menos_50_pts_IC90": [
+       1.6,
+       -1.1,
+       4.5
+      ]
+     },
+     "calibracion_USD_fuerte": [
+      [
+       7.0,
+       8.2
+      ],
+      [
+       8.4,
+       9.0
+      ],
+      [
+       9.3,
+       9.8
+      ],
+      [
+       10.5,
+       8.5
+      ],
+      [
+       12.4,
+       11.3
+      ]
+     ],
+     "calibracion_USD_debil": [
+      [
+       6.0,
+       7.0
+      ],
+      [
+       7.5,
+       9.3
+      ],
+      [
+       8.5,
+       7.9
+      ],
+      [
+       9.7,
+       8.6
+      ],
+      [
+       12.3,
+       11.0
+      ]
+     ]
+    },
+    "semana": {
+     "semanas": 1145,
+     "acierto_%": 50.0,
+     "acierto_menos_50_pts_IC90": [
+      0.0,
+      -2.4,
+      2.5
+     ],
+     "ref_inercia_semana_previa_%": 47.5,
+     "ref_carry_%": 50.5,
+     "Brier_menos_0.25_IC90": [
+      0.00171,
+      -0.00029,
+      0.00373
+     ]
+    },
+    "por_par": {
+     "EURUSD": [
+      0.00045,
+      -1e-05,
+      0.00092
+     ],
+     "EURUSD_semana_acierto_%": 49.0,
+     "GBPUSD": [
+      0.00037,
+      0.0001,
+      0.00065
+     ],
+     "GBPUSD_semana_acierto_%": 51.0
+    },
+    "por_tramo": {
+     "2016-2019": [
+      0.00067,
+      -3e-05,
+      0.00146
+     ],
+     "2020-2022": [
+      0.00046,
+      -3e-05,
+      0.00097
+     ],
+     "2023-2026": [
+      0.0001,
+      -0.00018,
+      0.00041
+     ]
+    },
+    "sin_dias_extremos": [
+     0.00039,
+     7e-05,
+     0.00072
+    ]
+   },
+   "C_B_inercia": {
+    "dia": {
+     "RPS": 0.16019,
+     "RPS_ref": 0.15978,
+     "dRPS_IC90": [
+      0.00041,
+      4e-05,
+      0.0008
+     ],
+     "dRPS_%": 0.26,
+     "dBrier_dia_fuerte_IC90": [
+      -0.00055,
+      -0.00175,
+      0.00064
+     ],
+     "signo_diario_acierto_%": 50.1,
+     "lado_dias_fuertes": {
+      "n": 991,
+      "acierto_%": 51.8,
+      "menos_50_pts_IC90": [
+       1.8,
+       -0.8,
+       4.5
+      ]
+     },
+     "calibracion_USD_fuerte": [
+      [
+       6.8,
+       7.6
+      ],
+      [
+       8.3,
+       8.8
+      ],
+      [
+       9.4,
+       9.0
+      ],
+      [
+       10.6,
+       10.5
+      ],
+      [
+       12.8,
+       10.9
+      ]
+     ],
+     "calibracion_USD_debil": [
+      [
+       5.6,
+       6.4
+      ],
+      [
+       7.2,
+       7.6
+      ],
+      [
+       8.5,
+       9.2
+      ],
+      [
+       9.9,
+       10.0
+      ],
+      [
+       13.4,
+       10.6
+      ]
+     ]
+    },
+    "semana": {
+     "semanas": 1145,
+     "acierto_%": 52.0,
+     "acierto_menos_50_pts_IC90": [
+      2.0,
+      -0.1,
+      4.1
+     ],
+     "ref_inercia_semana_previa_%": 47.5,
+     "ref_carry_%": 50.5,
+     "Brier_menos_0.25_IC90": [
+      0.00261,
+      0.00014,
+      0.00523
+     ]
+    },
+    "por_par": {
+     "EURUSD": [
+      0.00047,
+      -6e-05,
+      0.00102
+     ],
+     "EURUSD_semana_acierto_%": 51.0,
+     "GBPUSD": [
+      0.00036,
+      6e-05,
+      0.00068
+     ],
+     "GBPUSD_semana_acierto_%": 53.0
+    },
+    "por_tramo": {
+     "2016-2019": [
+      0.0008,
+      3e-05,
+      0.00167
+     ],
+     "2020-2022": [
+      0.00047,
+      -0.00014,
+      0.00112
+     ],
+     "2023-2026": [
+      -2e-05,
+      -0.00039,
+      0.00039
+     ]
+    },
+    "sin_dias_extremos": [
+     0.0004,
+     3e-05,
+     0.00079
+    ]
+   },
+   "solo_inercia": {
+    "dia": {
+     "RPS": 0.15985,
+     "RPS_ref": 0.15978,
+     "dRPS_IC90": [
+      7e-05,
+      -2e-05,
+      0.00017
+     ],
+     "dRPS_%": 0.05,
+     "dBrier_dia_fuerte_IC90": [
+      -0.00026,
+      -0.00067,
+      0.00013
+     ],
+     "signo_diario_acierto_%": 49.7,
+     "lado_dias_fuertes": {
+      "n": 991,
+      "acierto_%": 51.5,
+      "menos_50_pts_IC90": [
+       1.5,
+       -1.6,
+       4.5
+      ]
+     },
+     "calibracion_USD_fuerte": [
+      [
+       8.0,
+       7.2
+      ],
+      [
+       9.2,
+       8.2
+      ],
+      [
+       10.2,
+       10.4
+      ],
+      [
+       11.3,
+       9.4
+      ],
+      [
+       13.1,
+       11.5
+      ]
+     ],
+     "calibracion_USD_debil": [
+      [
+       6.7,
+       7.6
+      ],
+      [
+       7.9,
+       7.7
+      ],
+      [
+       8.8,
+       7.6
+      ],
+      [
+       9.7,
+       10.0
+      ],
+      [
+       11.6,
+       10.9
+      ]
+     ]
+    },
+    "semana": {
+     "semanas": 1145,
+     "acierto_%": 49.3,
+     "acierto_menos_50_pts_IC90": [
+      -0.7,
+      -3.0,
+      1.7
+     ],
+     "ref_inercia_semana_previa_%": 47.5,
+     "ref_carry_%": 50.5,
+     "Brier_menos_0.25_IC90": [
+      0.00135,
+      0.00032,
+      0.00241
+     ]
+    },
+    "por_par": {
+     "EURUSD": [
+      8e-05,
+      -3e-05,
+      0.0002
+     ],
+     "EURUSD_semana_acierto_%": 48.9,
+     "GBPUSD": [
+      6e-05,
+      -5e-05,
+      0.00017
+     ],
+     "GBPUSD_semana_acierto_%": 49.8
+    },
+    "por_tramo": {
+     "2016-2019": [
+      0.00018,
+      -1e-05,
+      0.00037
+     ],
+     "2020-2022": [
+      8e-05,
+      -9e-05,
+      0.00024
+     ],
+     "2023-2026": [
+      -4e-05,
+      -0.00015,
+      6e-05
+     ]
+    },
+    "sin_dias_extremos": [
+     8e-05,
+     -1e-05,
+     0.00017
+    ]
+   }
+  },
+  "B_congelado_2007_2015": {
+   "dRPS_IC90": [
+    0.00055,
+    0.00016,
+    0.001
+   ],
+   "coef_USD_debil_menos_USD_fuerte": {
+    "spread_z1a": 0.112,
+    "d5": 0.015,
+    "d20": -0.256,
+    "d60": -0.011,
+    "oficial_dif": 0.086,
+    "ciclo_rel": -0.068,
+    "camino_rel": -0.026
+   }
+  },
+  "coef_semana_todo_el_periodo": {
+   "spread_z1a": 0.059,
+   "d5": -0.066,
+   "d20": -0.009,
+   "d60": -0.026,
+   "oficial_dif": 0.052,
+   "ciclo_rel": -0.067,
+   "camino_rel": -0.073
+  },
+  "clases_por_quintil_d20": {
+   "2007-2015": {
+    "q1": [
+     10.6,
+     27.5,
+     21.4,
+     28.3,
+     12.2
+    ],
+    "q2": [
+     11.3,
+     24.9,
+     23.0,
+     31.8,
+     9.0
+    ],
+    "q3": [
+     9.0,
+     28.6,
+     23.2,
+     30.6,
+     8.6
+    ],
+    "q4": [
+     10.4,
+     28.7,
+     20.3,
+     31.8,
+     8.8
+    ],
+    "q5": [
+     13.1,
+     27.8,
+     22.8,
+     29.2,
+     7.1
+    ]
+   },
+   "2016-2026": {
+    "q1": [
+     10.4,
+     29.7,
+     21.4,
+     28.0,
+     10.4
+    ],
+    "q2": [
+     9.3,
+     30.0,
+     23.3,
+     29.6,
+     7.8
+    ],
+    "q3": [
+     8.1,
+     28.1,
+     24.3,
+     30.5,
+     9.1
+    ],
+    "q4": [
+     9.3,
+     29.0,
+     20.9,
+     33.2,
+     7.6
+    ],
+    "q5": [
+     9.7,
+     30.0,
+     23.9,
+     27.4,
+     9.0
+    ]
+   }
+  }
+ }
+}

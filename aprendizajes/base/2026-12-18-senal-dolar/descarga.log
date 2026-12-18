@@ -1,0 +1,21 @@
+/home/runner/work/guiver-datos/guiver-datos/aprendizajes/base/2026-12-18-senal-dolar/senal_dolar.py:137: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  estado["descargado_utc"] = dt.datetime.utcnow().isoformat(timespec="seconds")
+ok DGS2: 5493 filas 2005-01-03 → 2026-12-16 (FRED)
+ok DEXUSEU: 5498 filas 2005-01-03 → 2026-12-11 (FRED)
+ok DEXUSUK: 5498 filas 2005-01-03 → 2026-12-11 (FRED)
+ok DFEDTARU: 6576 filas 2008-12-16 → 2026-12-17 (FRED)
+ok DFEDTAR: 1445 filas 2005-01-01 → 2008-12-15 (FRED)
+ok ECBDFR: 8021 filas 2005-01-01 → 2026-12-17 (FRED)
+ok DE2Y: 5582 filas 2005-01-03 → 2026-12-18 (Bundesbank)
+ok EA2Y_AAA: 5613 filas 2005-01-03 → 2026-12-17 (BCE)
+ok BOE_RATE: 5550 filas 2005-01-04 → 2026-12-17 (Banco de Inglaterra IADB)
+  gilt 2Y GLC Nominal daily data_1979 to 1984.xlsx 1517
+  gilt 2Y GLC Nominal daily data_1985 to 1989.xlsx 1264
+  gilt 2Y GLC Nominal daily data_1990 to 1994.xlsx 1265
+  gilt 2Y GLC Nominal daily data_1995 to 1999.xlsx 1264
+  gilt 2Y GLC Nominal daily data_2000 to 2004.xlsx 1264
+  gilt 2Y GLC Nominal daily data_2005 to 2015.xlsx 2779
+  gilt 2Y GLC Nominal daily data_2016 to 2024.xlsx 2273
+  gilt 2Y GLC Nominal daily data_2025 to present.xlsx 485
+  gilt 2Y GLC Nominal daily data current month.xlsx 13
+ok UK2Y: 12124 filas 1979-01-02 → 2026-12-17 (Banco de Inglaterra, curva nominal)

@@ -34,7 +34,12 @@ def main():
     d = {s: leer(s) for s in SERIES}; f = {s: sorted(v) for s, v in d.items()}
     cal = json.load(open(CAL)); tipos = {"cpi": set(cal["cpi"]), "nfp": set(cal["nfp"]), "fomc": set(cal["fomc"])}
     dias = {r["fecha"]: r["clase"] for r in csv.DictReader(open(EV))}
-    sp, y10 = d["SP500"], d["DGS10"]; fsp = f["SP500"]
+    # FRED solo da el S&P 500 desde 2016: se usa el Nasdaq (cesta-fx/datos), que cubre 2006-2026 (corrección de datos, 18-dic)
+    nq = {}
+    for r in list(csv.reader(open(os.path.join(AQUI, "..", "2026-12-18-cesta-fx", "datos", "NASDAQCOM.csv"))))[1:]:
+        try: nq[r[0]] = float(r[1])
+        except (ValueError, IndexError): pass
+    sp, y10 = nq, d["DGS10"]; fsp = sorted(nq)
     def regimen_inflacion(fecha):
         i = bisect.bisect_left(fsp, fecha) - 1
         if i < 64: return None

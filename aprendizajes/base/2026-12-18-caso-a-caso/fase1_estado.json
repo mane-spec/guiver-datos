@@ -1,6 +1,20 @@
 {
  "eventos": 655,
- "vintages": 1291,
- "hechas_ahora": 0,
- "faltan": 1291
+ "fechas_vintage": 1291,
+ "series": {
+  "CPIAUCSL": 1291,
+  "CPILFESL": "pendiente (cortada)",
+  "PCEPILFE": "pendiente",
+  "PAYEMS": "pendiente",
+  "UNRATE": "pendiente",
+  "CES0500000003": "pendiente",
+  "INDPRO": "pendiente",
+  "RSAFS": "pendiente",
+  "UMCSENT": "pendiente",
+  "CFNAI": "pendiente",
+  "HOUST": "pendiente",
+  "ICSA": "pendiente",
+  "PCEC96": "pendiente",
+  "DGORDER": "pendiente"
+ }
 }

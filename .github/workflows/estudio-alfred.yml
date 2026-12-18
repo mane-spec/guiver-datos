@@ -12,7 +12,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        grupo: ["CPILFESL,PCEPILFE", "PAYEMS,UNRATE", "CES0500000003,ICSA,UMCSENT", "INDPRO,RSAFS,CFNAI", "HOUST,PCEC96,DGORDER"]
+        grupo: ["CES0500000003", "ICSA", "UMCSENT", "CFNAI"]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5

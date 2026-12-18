@@ -41,7 +41,8 @@ def main():
     DIA = {"CPIAUCSL": "cpi", "CPILFESL": "cpi", "PAYEMS": "nfp", "UNRATE": "nfp", "CES0500000003": "nfp"}
     def fechas_de(s):   # víspera de todos los eventos + el propio día solo para la serie que se publica ese día
         extra = {f for f in cal[DIA[s]] if "2006-01-01" <= f <= "2026-12-17"} if s in DIA else set()
-        return sorted(set(visperas) | extra)
+        todas = sorted(set(visperas) | extra)
+        return [f for f in todas if f >= "2010-03-01"] if s == "CES0500000003" else todas   # sin vintages antes de 2010
     fechas = visperas
     A = os.path.join(D, "alfred"); os.makedirs(A, exist_ok=True)
     estado = {}

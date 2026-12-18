@@ -1,0 +1,26 @@
+{
+ "dias_fuertes": 432,
+ "on_%": 49.3,
+ "h1": {
+  "n_con_condicion": 23,
+  "on_%_con": 43.5,
+  "on_%_resto": 49.6,
+  "dif_pts": -6.2,
+  "IC95": [
+   -25.6,
+   14.7
+  ],
+  "PASA": false
+ },
+ "h2": {
+  "n_con_condicion": 4,
+  "on_%_con": 50.0,
+  "on_%_resto": 49.3,
+  "dif_pts": 0.7,
+  "IC95": [
+   -52.0,
+   52.2
+  ],
+  "PASA": false
+ }
+}

@@ -1,0 +1,26 @@
+{
+ "dias_fuertes": 113,
+ "on_real_%": 55.8,
+ "q_hist_media_%": 58.1,
+ "q_v69_media_%": 39.8,
+ "brier_v69": 0.2748,
+ "brier_hist": 0.2481,
+ "v69_menos_hist_IC90_meses": [
+  0.0267,
+  -0.0004,
+  0.0542
+ ],
+ "dias_con_algun_factor": 71,
+ "con_factor_off": {
+  "n": 71,
+  "on_real_%": 54.9
+ },
+ "con_factor_on": {
+  "n": 0,
+  "on_real_%": NaN
+ },
+ "sin_factor": {
+  "n": 42,
+  "on_real_%": 57.1
+ }
+}

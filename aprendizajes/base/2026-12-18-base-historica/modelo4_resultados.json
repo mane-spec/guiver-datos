@@ -1,0 +1,776 @@
+{
+ "protocolo": "FIJADO ANTES DE MIRAR RESULTADOS (consejo del 18-dic; no se cambia después):\n1. Situación real del informe: se escribe el domingo con lo publicado hasta entonces y predice los días hábiles de la\n   semana siguiente. h = posición del día en esa semana (1 = primer día hábil, normalmente el lunes, que se informa aparte).\n2. Retrasos de publicación respetados: el HY (OAS y rentabilidad) y el SOFR del viernes no están publicados el domingo →\n   se usa el último dato hasta el jueves; dólar amplio de la Fed con 7 días; NFCI 5; STLFSI 6; TGA semanal 1.\n   Cierres de mercado del viernes (VIX, VIX 3M, S&P, Treasuries, WTI, ON RRP) sí se conocen.\n3. Calendario del día objetivo (día de la semana, inicio/fin de mes, FOMC, CPI, empleo, subasta larga) y h como variables.\n4. Modelos comparados (definidos aquí, sin elegir después):\n   - base: frecuencia pasada de on/neu/off (y de sube/baja)\n   - referencia «VIX + calendario»: logística en dos pasos solo con VIX (nivel, percentil 1 año, VIX/VIX3M) + calendario + h\n   - logística en dos pasos con VIX + crédito + calendario + eventos + h\n   - boosting en dos pasos con todas las variables + h\n   - combinado = media de las dos anteriores\n5. Validación hacia delante por mes del día objetivo desde ene-2025 (solo se entrena con días objetivo anteriores al mes).\n6. Incertidumbre: bootstrap por semanas (2 000 remuestreos), intervalo del 90 % de la diferencia de RPS y de Brier con laterales\n   frente a la referencia, y de la dirección con laterales frente a «siempre sube».\n7. Reglas de decisión: un modelo aporta en el horizonte h si su RPS es menor que el de la referencia y el intervalo de la\n   diferencia queda por debajo de 0. El lado aporta si la dirección supera a «siempre sube» con el intervalo por encima de 0.",
+ "filas": 747,
+ "modelos": {
+  "base": {
+   "brier_lat": 0.4247,
+   "brier": 0.4446,
+   "rps": 0.1214,
+   "dir_lat_pct": 48.0,
+   "dir_lat": "142/296",
+   "dir_fuertes_pct": 47.2,
+   "dir_fuertes": "58/123",
+   "media_on_off": [
+    11.1,
+    11.4
+   ]
+  },
+  "referencia VIX + calendario": {
+   "brier_lat": 0.4054,
+   "brier": 0.429,
+   "rps": 0.1189,
+   "dir_lat_pct": 54.1,
+   "dir_lat": "192/355",
+   "dir_fuertes_pct": 48.9,
+   "dir_fuertes": "66/135",
+   "media_on_off": [
+    14.7,
+    10.3
+   ]
+  },
+  "logística VIX + crédito + calendario": {
+   "brier_lat": 0.4169,
+   "brier": 0.4391,
+   "rps": 0.1212,
+   "dir_lat_pct": 54.1,
+   "dir_lat": "192/355",
+   "dir_fuertes_pct": 48.1,
+   "dir_fuertes": "65/135",
+   "media_on_off": [
+    14.0,
+    10.4
+   ]
+  },
+  "boosting con todo": {
+   "brier_lat": 0.4014,
+   "brier": 0.4296,
+   "rps": 0.1173,
+   "dir_lat_pct": 52.7,
+   "dir_lat": "187/355",
+   "dir_fuertes_pct": 55.6,
+   "dir_fuertes": "75/135",
+   "media_on_off": [
+    14.9,
+    11.5
+   ]
+  },
+  "combinado": {
+   "brier_lat": 0.4002,
+   "brier": 0.4253,
+   "rps": 0.1172,
+   "dir_lat_pct": 52.4,
+   "dir_lat": "186/355",
+   "dir_fuertes_pct": 49.6,
+   "dir_fuertes": "67/135",
+   "media_on_off": [
+    14.4,
+    11.0
+   ]
+  }
+ },
+ "por_h": {
+  "base": {
+   "1": {
+    "brier_lat": 0.479,
+    "brier": 0.4997,
+    "rps": 0.1369,
+    "dir_lat_pct": 50.0,
+    "dir_lat": "32/64",
+    "dir_fuertes_pct": 42.9,
+    "dir_fuertes": "12/28",
+    "media_on_off": [
+     11.1,
+     11.4
+    ]
+   },
+   "2": {
+    "brier_lat": 0.398,
+    "brier": 0.4178,
+    "rps": 0.1136,
+    "dir_lat_pct": 46.7,
+    "dir_lat": "28/60",
+    "dir_fuertes_pct": 48.0,
+    "dir_fuertes": "12/25",
+    "media_on_off": [
+     11.1,
+     11.4
+    ]
+   },
+   "3": {
+    "brier_lat": 0.3138,
+    "brier": 0.3351,
+    "rps": 0.0901,
+    "dir_lat_pct": 41.7,
+    "dir_lat": "25/60",
+    "dir_fuertes_pct": 44.4,
+    "dir_fuertes": "8/18",
+    "media_on_off": [
+     11.0,
+     11.4
+    ]
+   },
+   "4": {
+    "brier_lat": 0.4383,
+    "brier": 0.4576,
+    "rps": 0.125,
+    "dir_lat_pct": 51.6,
+    "dir_lat": "32/62",
+    "dir_fuertes_pct": 50.0,
+    "dir_fuertes": "13/26",
+    "media_on_off": [
+     11.0,
+     11.4
+    ]
+   },
+   "5": {
+    "brier_lat": 0.5126,
+    "brier": 0.5308,
+    "rps": 0.1465,
+    "dir_lat_pct": 50.0,
+    "dir_lat": "25/50",
+    "dir_fuertes_pct": 50.0,
+    "dir_fuertes": "13/26",
+    "media_on_off": [
+     11.1,
+     11.4
+    ]
+   }
+  },
+  "referencia VIX + calendario": {
+   "1": {
+    "brier_lat": 0.416,
+    "brier": 0.4464,
+    "rps": 0.1251,
+    "dir_lat_pct": 56.4,
+    "dir_lat": "44/78",
+    "dir_fuertes_pct": 62.5,
+    "dir_fuertes": "20/32",
+    "media_on_off": [
+     15.7,
+     12.3
+    ]
+   },
+   "2": {
+    "brier_lat": 0.3979,
+    "brier": 0.4254,
+    "rps": 0.1168,
+    "dir_lat_pct": 47.2,
+    "dir_lat": "34/72",
+    "dir_fuertes_pct": 46.2,
+    "dir_fuertes": "12/26",
+    "media_on_off": [
+     13.4,
+     12.0
+    ]
+   },
+   "3": {
+    "brier_lat": 0.3008,
+    "brier": 0.3065,
+    "rps": 0.0846,
+    "dir_lat_pct": 69.0,
+    "dir_lat": "49/71",
+    "dir_fuertes_pct": 70.0,
+    "dir_fuertes": "14/20",
+    "media_on_off": [
+     13.6,
+     5.8
+    ]
+   },
+   "4": {
+    "brier_lat": 0.4593,
+    "brier": 0.4841,
+    "rps": 0.1326,
+    "dir_lat_pct": 37.8,
+    "dir_lat": "28/74",
+    "dir_fuertes_pct": 24.1,
+    "dir_fuertes": "7/29",
+    "media_on_off": [
+     12.9,
+     11.0
+    ]
+   },
+   "5": {
+    "brier_lat": 0.4662,
+    "brier": 0.4976,
+    "rps": 0.1401,
+    "dir_lat_pct": 61.7,
+    "dir_lat": "37/60",
+    "dir_fuertes_pct": 46.4,
+    "dir_fuertes": "13/28",
+    "media_on_off": [
+     19.0,
+     10.3
+    ]
+   }
+  },
+  "logística VIX + crédito + calendario": {
+   "1": {
+    "brier_lat": 0.4247,
+    "brier": 0.4542,
+    "rps": 0.1237,
+    "dir_lat_pct": 64.1,
+    "dir_lat": "50/78",
+    "dir_fuertes_pct": 65.6,
+    "dir_fuertes": "21/32",
+    "media_on_off": [
+     14.8,
+     12.4
+    ]
+   },
+   "2": {
+    "brier_lat": 0.4104,
+    "brier": 0.4344,
+    "rps": 0.121,
+    "dir_lat_pct": 51.4,
+    "dir_lat": "37/72",
+    "dir_fuertes_pct": 46.2,
+    "dir_fuertes": "12/26",
+    "media_on_off": [
+     12.4,
+     12.2
+    ]
+   },
+   "3": {
+    "brier_lat": 0.3096,
+    "brier": 0.3176,
+    "rps": 0.0866,
+    "dir_lat_pct": 62.0,
+    "dir_lat": "44/71",
+    "dir_fuertes_pct": 60.0,
+    "dir_fuertes": "12/20",
+    "media_on_off": [
+     12.8,
+     6.2
+    ]
+   },
+   "4": {
+    "brier_lat": 0.467,
+    "brier": 0.4904,
+    "rps": 0.1343,
+    "dir_lat_pct": 36.5,
+    "dir_lat": "27/74",
+    "dir_fuertes_pct": 31.0,
+    "dir_fuertes": "9/29",
+    "media_on_off": [
+     12.4,
+     11.1
+    ]
+   },
+   "5": {
+    "brier_lat": 0.4879,
+    "brier": 0.5149,
+    "rps": 0.1459,
+    "dir_lat_pct": 56.7,
+    "dir_lat": "34/60",
+    "dir_fuertes_pct": 39.3,
+    "dir_fuertes": "11/28",
+    "media_on_off": [
+     18.2,
+     10.5
+    ]
+   }
+  },
+  "boosting con todo": {
+   "1": {
+    "brier_lat": 0.4218,
+    "brier": 0.4573,
+    "rps": 0.1251,
+    "dir_lat_pct": 53.8,
+    "dir_lat": "42/78",
+    "dir_fuertes_pct": 50.0,
+    "dir_fuertes": "16/32",
+    "media_on_off": [
+     15.4,
+     12.9
+    ]
+   },
+   "2": {
+    "brier_lat": 0.385,
+    "brier": 0.4081,
+    "rps": 0.1117,
+    "dir_lat_pct": 38.9,
+    "dir_lat": "28/72",
+    "dir_fuertes_pct": 46.2,
+    "dir_fuertes": "12/26",
+    "media_on_off": [
+     14.0,
+     12.6
+    ]
+   },
+   "3": {
+    "brier_lat": 0.3261,
+    "brier": 0.3466,
+    "rps": 0.0906,
+    "dir_lat_pct": 62.0,
+    "dir_lat": "44/71",
+    "dir_fuertes_pct": 75.0,
+    "dir_fuertes": "15/20",
+    "media_on_off": [
+     14.1,
+     7.2
+    ]
+   },
+   "4": {
+    "brier_lat": 0.4182,
+    "brier": 0.4404,
+    "rps": 0.1244,
+    "dir_lat_pct": 51.4,
+    "dir_lat": "38/74",
+    "dir_fuertes_pct": 48.3,
+    "dir_fuertes": "14/29",
+    "media_on_off": [
+     13.7,
+     12.5
+    ]
+   },
+   "5": {
+    "brier_lat": 0.4698,
+    "brier": 0.5124,
+    "rps": 0.139,
+    "dir_lat_pct": 58.3,
+    "dir_lat": "35/60",
+    "dir_fuertes_pct": 64.3,
+    "dir_fuertes": "18/28",
+    "media_on_off": [
+     17.7,
+     12.6
+    ]
+   }
+  },
+  "combinado": {
+   "1": {
+    "brier_lat": 0.4155,
+    "brier": 0.448,
+    "rps": 0.1226,
+    "dir_lat_pct": 57.7,
+    "dir_lat": "45/78",
+    "dir_fuertes_pct": 62.5,
+    "dir_fuertes": "20/32",
+    "media_on_off": [
+     15.1,
+     12.6
+    ]
+   },
+   "2": {
+    "brier_lat": 0.3897,
+    "brier": 0.4133,
+    "rps": 0.1144,
+    "dir_lat_pct": 38.9,
+    "dir_lat": "28/72",
+    "dir_fuertes_pct": 42.3,
+    "dir_fuertes": "11/26",
+    "media_on_off": [
+     13.2,
+     12.4
+    ]
+   },
+   "3": {
+    "brier_lat": 0.3105,
+    "brier": 0.3248,
+    "rps": 0.087,
+    "dir_lat_pct": 62.0,
+    "dir_lat": "44/71",
+    "dir_fuertes_pct": 65.0,
+    "dir_fuertes": "13/20",
+    "media_on_off": [
+     13.5,
+     6.7
+    ]
+   },
+   "4": {
+    "brier_lat": 0.4332,
+    "brier": 0.456,
+    "rps": 0.1273,
+    "dir_lat_pct": 40.5,
+    "dir_lat": "30/74",
+    "dir_fuertes_pct": 31.0,
+    "dir_fuertes": "9/29",
+    "media_on_off": [
+     13.1,
+     11.8
+    ]
+   },
+   "5": {
+    "brier_lat": 0.4655,
+    "brier": 0.5003,
+    "rps": 0.1394,
+    "dir_lat_pct": 65.0,
+    "dir_lat": "39/60",
+    "dir_fuertes_pct": 50.0,
+    "dir_fuertes": "14/28",
+    "media_on_off": [
+     17.9,
+     11.5
+    ]
+   }
+  }
+ },
+ "bootstrap": {
+  "base": {
+   "RPS − referencia": [
+    0.0024,
+    [
+     -0.0001,
+     0.005
+    ]
+   ],
+   "Brier lat − referencia": [
+    0.0192,
+    [
+     0.0055,
+     0.0341
+    ]
+   ],
+   "por_h (RPS − referencia)": {
+    "1": [
+     0.0119,
+     [
+      0.0027,
+      0.0214
+     ]
+    ],
+    "2": [
+     -0.0033,
+     [
+      -0.0087,
+      0.0028
+     ]
+    ],
+    "3": [
+     0.0055,
+     [
+      -0.0039,
+      0.0155
+     ]
+    ],
+    "4": [
+     -0.0077,
+     [
+      -0.0145,
+      -0.0017
+     ]
+    ],
+    "5": [
+     0.0064,
+     [
+      -0.0051,
+      0.0185
+     ]
+    ]
+   }
+  },
+  "logística VIX + crédito + calendario": {
+   "RPS − referencia": [
+    0.0023,
+    [
+     0.0004,
+     0.0042
+    ]
+   ],
+   "Brier lat − referencia": [
+    0.0115,
+    [
+     0.0022,
+     0.0222
+    ]
+   ],
+   "por_h (RPS − referencia)": {
+    "1": [
+     -0.0014,
+     [
+      -0.0068,
+      0.0034
+     ]
+    ],
+    "2": [
+     0.0042,
+     [
+      -0.0009,
+      0.01
+     ]
+    ],
+    "3": [
+     0.002,
+     [
+      -0.0021,
+      0.0061
+     ]
+    ],
+    "4": [
+     0.0016,
+     [
+      -0.0026,
+      0.0058
+     ]
+    ],
+    "5": [
+     0.0057,
+     [
+      0.001,
+      0.0108
+     ]
+    ]
+   }
+  },
+  "boosting con todo": {
+   "RPS − referencia": [
+    -0.0017,
+    [
+     -0.0047,
+     0.0012
+    ]
+   ],
+   "Brier lat − referencia": [
+    -0.0041,
+    [
+     -0.0151,
+     0.0073
+    ]
+   ],
+   "por_h (RPS − referencia)": {
+    "1": [
+     0.0001,
+     [
+      -0.0083,
+      0.0082
+     ]
+    ],
+    "2": [
+     -0.0051,
+     [
+      -0.0131,
+      0.0021
+     ]
+    ],
+    "3": [
+     0.006,
+     [
+      0.0006,
+      0.0116
+     ]
+    ],
+    "4": [
+     -0.0082,
+     [
+      -0.0162,
+      -0.0013
+     ]
+    ],
+    "5": [
+     -0.0011,
+     [
+      -0.012,
+      0.0095
+     ]
+    ]
+   }
+  },
+  "combinado": {
+   "RPS − referencia": [
+    -0.0017,
+    [
+     -0.0038,
+     0.0002
+    ]
+   ],
+   "Brier lat − referencia": [
+    -0.0053,
+    [
+     -0.013,
+     0.0023
+    ]
+   ],
+   "por_h (RPS − referencia)": {
+    "1": [
+     -0.0025,
+     [
+      -0.0083,
+      0.0029
+     ]
+    ],
+    "2": [
+     -0.0024,
+     [
+      -0.0077,
+      0.0029
+     ]
+    ],
+    "3": [
+     0.0024,
+     [
+      -0.0017,
+      0.0066
+     ]
+    ],
+    "4": [
+     -0.0054,
+     [
+      -0.0106,
+      -0.0004
+     ]
+    ],
+    "5": [
+     -0.0007,
+     [
+      -0.0072,
+      0.0055
+     ]
+    ]
+   }
+  }
+ },
+ "bootstrap_direccion_vs_siempre_sube": {
+  "referencia VIX + calendario": [
+   0.0085,
+   [
+    -0.038,
+    0.0531
+   ]
+  ],
+  "logística VIX + crédito + calendario": [
+   0.0085,
+   [
+    -0.0441,
+    0.0585
+   ]
+  ],
+  "boosting con todo": [
+   -0.0056,
+   [
+    -0.0639,
+    0.0444
+   ]
+  ],
+  "combinado": [
+   -0.0085,
+   [
+    -0.0583,
+    0.0384
+   ]
+  ]
+ },
+ "bootstrap_direccion_por_h": {
+  "referencia VIX + calendario": {
+   "1": [
+    0.0513,
+    [
+     -0.039,
+     0.1447
+    ]
+   ],
+   "2": [
+    -0.0278,
+    [
+     -0.1507,
+     0.0921
+    ]
+   ],
+   "3": [
+    0.0282,
+    [
+     0.0,
+     0.0625
+    ]
+   ],
+   "4": [
+    -0.0676,
+    [
+     -0.1806,
+     0.0405
+    ]
+   ],
+   "5": [
+    0.0667,
+    [
+     -0.0175,
+     0.1552
+    ]
+   ]
+  },
+  "combinado": {
+   "1": [
+    0.0641,
+    [
+     -0.0519,
+     0.1875
+    ]
+   ],
+   "2": [
+    -0.1111,
+    [
+     -0.2572,
+     0.0286
+    ]
+   ],
+   "3": [
+    -0.0423,
+    [
+     -0.0845,
+     -0.0127
+    ]
+   ],
+   "4": [
+    -0.0405,
+    [
+     -0.1843,
+     0.0964
+    ]
+   ],
+   "5": [
+    0.1,
+    [
+     0.0,
+     0.1887
+    ]
+   ]
+  }
+ },
+ "decision_aporta_frente_a_referencia": {
+  "base": {
+   "global": false,
+   "por_h": {
+    "1": false,
+    "2": false,
+    "3": false,
+    "4": true,
+    "5": false
+   }
+  },
+  "logística VIX + crédito + calendario": {
+   "global": false,
+   "por_h": {
+    "1": false,
+    "2": false,
+    "3": false,
+    "4": false,
+    "5": false
+   }
+  },
+  "boosting con todo": {
+   "global": false,
+   "por_h": {
+    "1": false,
+    "2": false,
+    "3": false,
+    "4": true,
+    "5": false
+   }
+  },
+  "combinado": {
+   "global": false,
+   "por_h": {
+    "1": false,
+    "2": false,
+    "3": false,
+    "4": true,
+    "5": false
+   }
+  }
+ },
+ "decision_lado_aporta": {
+  "referencia VIX + calendario": false,
+  "logística VIX + crédito + calendario": false,
+  "boosting con todo": false,
+  "combinado": false
+ }
+}

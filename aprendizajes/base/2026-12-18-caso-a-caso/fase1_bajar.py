@@ -33,22 +33,38 @@ def main():
         b = get("https://www.matteoiacoviello.com/gpr_files/data_gpr_daily_recent.xls") if s == "GPR" else fredgraph([s], cosd="1995-01-01")
         if b: open(p, "wb").write(b); print("ok", s)
         else: print("FALLO", s)
-    # 2) vintages
+    # 2) vintages por serie, en lotes de fechas (ALFRED: id=X,X,...&vintage_date=d1,d2,...)
     cal = json.load(open(CAL))
     ev = sorted({f for k in ("cpi", "nfp", "fomc") for f in cal[k] if "2006-01-01" <= f <= "2026-12-17"})
     fechas = sorted({(dt.date.fromisoformat(f) - dt.timedelta(days=1)).isoformat() for f in ev} | set(ev))
-    hechas = 0
-    for f in fechas:
-        p = os.path.join(V, f + ".csv")
-        if os.path.exists(p): continue
-        if time.time() - INICIO > LIMITE: print("corte por tiempo; faltan", len([x for x in fechas if not os.path.exists(os.path.join(V, x + '.csv'))])); break
-        cosd = (dt.date.fromisoformat(f) - dt.timedelta(days=4 * 366)).isoformat()
-        b = fredgraph(REVISABLES, vintage_date=f, cosd=cosd, coed=f)
-        if b and b.startswith(b"observation_date"): open(p, "wb").write(b); hechas += 1
-        else: print("FALLO vintage", f)
-        time.sleep(0.4)
-    faltan = [x for x in fechas if not os.path.exists(os.path.join(V, x + ".csv"))]
-    json.dump({"eventos": len(ev), "vintages": len(fechas), "hechas_ahora": hechas, "faltan": len(faltan)},
+    A = os.path.join(D, "alfred"); os.makedirs(A, exist_ok=True)
+    estado = {}
+    def lote(s, fs):
+        u = ("https://alfred.stlouisfed.org/graph/alfredgraph.csv?id=" + ",".join([s] * len(fs)) +
+             "&vintage_date=" + ",".join(fs) + "&cosd=2000-01-01")
+        b = get(u, intentos=2)
+        if b and b.startswith(b"observation_date"): return [b]
+        if len(fs) == 1: print("FALLO", s, fs[0]); return []
+        m = len(fs) // 2; return lote(s, fs[:m]) + lote(s, fs[m:])
+    for s in REVISABLES:
+        p = os.path.join(A, f"{s}.csv")
+        if os.path.exists(p): estado[s] = "ya"; continue
+        if time.time() - INICIO > LIMITE: estado[s] = "pendiente"; continue
+        cols = {}; filas = {}
+        for k in range(0, len(fechas), 60):
+            for b in lote(s, fechas[k:k + 60]):
+                rr = list(csv.reader(b.decode().splitlines())); cab = rr[0]
+                for r in rr[1:]:
+                    for c, v in zip(cab[1:], r[1:]):
+                        if v not in ("", "."): filas.setdefault(r[0], {})[c] = v
+                for c in cab[1:]: cols[c] = 1
+            time.sleep(0.5)
+        cab = sorted(cols)
+        with open(p, "w", newline="") as fh:
+            w = csv.writer(fh); w.writerow(["observation_date"] + cab)
+            for f in sorted(filas): w.writerow([f] + [filas[f].get(c, "") for c in cab])
+        estado[s] = len(cab); print("ok", s, len(cab), "vintages")
+    json.dump({"eventos": len(ev), "fechas_vintage": len(fechas), "series": estado},
               open(os.path.join(AQUI, "fase1_estado.json"), "w"), indent=1)
-    print("hechas", hechas, "faltan", len(faltan))
+
 if __name__ == "__main__": main()

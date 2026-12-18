@@ -47,7 +47,10 @@ FRED = {
     "DGS5": ("%", "P3-B", "Treasury 5Y"),
     "SP500": ("índice", "P3-F", "cierre S&P 500"),
     "NASDAQ100": ("índice", "P3-F", "cierre Nasdaq 100"),
+    "VIXCLS": ("índice", "P3-motor7", "VIX al cierre; 400 días para el percentil de 1 año (motor 7)"),
+    "VXVCLS": ("índice", "P3-motor7", "VIX a 3 meses (estructura VIX/VIX3M, motor 7)"),
 }
+FRED_VENTANA_DIAS = {"VIXCLS": 400}   # series que necesitan más historia que la ventana general de 12 semanas
 
 NYFED = "https://markets.newyorkfed.org/api"
 FISCAL = "https://api.fiscaldata.treasury.gov/services/api/fiscal_service"
@@ -86,7 +89,7 @@ SIFMA_HASTA = dt.date(2027, 1, 1)
 SERIES_BONOS_DIARIAS = {"IORB", "DGS2", "DGS5", "BAMLC0A0CM", "BAMLH0A0HYM2", "BAMLH0A2HYB",
                         "BAMLH0A3HYC", "BAMLH0A0HYM2EY", "BAMLH0A2HYBEY", "BAMLH0A3HYCEY"}
 # Series con otro calendario (bolsa, fixing del BCE): retraso en lun–vie, como antes.
-CALENDARIO_PROPIO = ("SP500", "NASDAQ100", "AUDJPY")
+CALENDARIO_PROPIO = ("SP500", "NASDAQ100", "AUDJPY", "VIXCLS", "VXVCLS")
 
 
 def calendario_bonos(filas):
@@ -198,8 +201,9 @@ def parse_fiscal(js):
 # ------------------------------------------------------------------ fuentes
 def f_fred(corte, desde, filas, man):
     for serie, (unidad, parte, nota) in FRED.items():
+        d0 = corte - dt.timedelta(days=FRED_VENTANA_DIAS[serie]) if serie in FRED_VENTANA_DIAS else desde
         url = (f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={serie}"
-               f"&cosd={desde.isoformat()}&coed={corte.isoformat()}")
+               f"&cosd={d0.isoformat()}&coed={corte.isoformat()}")
         try:
             obs = parse_fred(get(url), serie)
             obs = [o for o in obs if o[0] <= corte.isoformat()]

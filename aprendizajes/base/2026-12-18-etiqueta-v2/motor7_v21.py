@@ -10,8 +10,7 @@ Variables (todas conocidas el domingo):
   - (FOMC, CPI y subastas solo hay fechas oficiales 2024–2026 en el repo; quedan para el paso 6b.)
 Modelo: P(día fuerte) logística. Lado: reparto histórico de los días fuertes (on/off) y de los neutrales, con los días de
 entrenamiento (no hay señal del lado demostrada).
-Recalibración: los 3 últimos años del entrenamiento se predicen con un modelo entrenado sin ellos, y con esas predicciones
-se ajusta una curva isotónica que corrige la probabilidad final. Se mide con y sin recalibrar.
+Recalibración de Platt con los 5 últimos años del entrenamiento (predichos con un modelo entrenado sin ellos). Se mide con y sin recalibrar.
 Validación hacia delante por años: para cada año de 2016 a 2026 se entrena con 2007…año−1. IC 90 % por semanas.
 Uso: python3 motor7_v21.py --bajar (en GitHub Actions, baja VXVCLS de FRED) ; python3 motor7_v21.py
 """
@@ -19,7 +18,6 @@ import csv, json, os, sys, math, random, datetime as dt, urllib.request, time
 from collections import Counter, defaultdict
 import numpy as np
 from sklearn.linear_model import LogisticRegression
-from sklearn.isotonic import IsotonicRegression
 AQUI = os.path.dirname(os.path.abspath(__file__))
 FX = os.path.join(AQUI, "..", "2026-12-18-cesta-fx", "datos")
 UA = "GuiverResearch-datos/1.0 (+github actions; estudio motor 7 v2.1)"
@@ -110,15 +108,19 @@ def reparto(train):
 def a_clases(pf, q, rep):
     return np.column_stack([pf * q, (1 - pf) * rep[0], (1 - pf) * rep[1], (1 - pf) * rep[2], pf * (1 - q)])
 
-def motor(train, test, recal=True):
-    mod = ajustar(train); pf = p_fuerte(mod, test); iso = None
+def _logit(p): p = np.clip(p, 1e-4, 1 - 1e-4); return np.log(p / (1 - p)).reshape(-1, 1)
+
+def motor(train, test, recal=True, anios_cal=5):
+    """Recalibración de Platt (2 parámetros): los últimos `anios_cal` años del entrenamiento se predicen con un modelo
+    entrenado sin ellos y se ajusta p' = σ(a·logit(p) + b). (La isotónica con 3 años se probó y sobreajustaba.)"""
+    mod = ajustar(train); pf = p_fuerte(mod, test); cal = None
     if recal:
-        anios = sorted({r["fecha"][:4] for r in train}); corte = anios[-3]
+        anios = sorted({r["fecha"][:4] for r in train}); corte = anios[-anios_cal]
         a = [r for r in train if r["fecha"][:4] < corte]; b = [r for r in train if r["fecha"][:4] >= corte]
         pb = p_fuerte(ajustar(a), b); yb = np.array([r["clase"] in ("on", "off") for r in b], dtype=float)
-        iso = IsotonicRegression(y_min=0.01, y_max=0.99, out_of_bounds="clip").fit(pb, yb); pf = iso.predict(pf)
+        cal = LogisticRegression(C=1e6, max_iter=3000).fit(_logit(pb), yb); pf = cal.predict_proba(_logit(pf))[:, 1]
     q, rep = reparto(train)
-    return a_clases(pf, q, rep), pf, mod, iso
+    return a_clases(pf, q, rep), pf, mod, cal
 
 def puntuar(test, P):
     Y = np.array([np.eye(5)[CLASES.index(r["clase"])] for r in test])
@@ -166,7 +168,7 @@ def main():
     q, rep = reparto(fs)
     coef = {"vars": VARS, "mediana": mod["med"].tolist(), "media": mod["mu"].tolist(), "desv": mod["sd"].tolist(),
             "intercepto": float(mod["m"].intercept_[0]), "coef": mod["m"].coef_[0].tolist(),
-            "isotonica": {"x": iso.X_thresholds_.tolist(), "y": iso.y_thresholds_.tolist()},
+            "platt": {"a": float(iso.coef_[0][0]), "b": float(iso.intercept_[0])},
             "on_si_fuerte": q, "neutral_reparto": dict(zip(["lateral alcista", "plano", "lateral bajista"], rep.tolist())),
             "etiqueta": "v2.1", "pares_entrenamiento": len(fs), "desde": fs[0]["fecha"], "hasta": fs[-1]["fecha"]}
     json.dump(coef, open(os.path.join(AQUI, "motor7_v21_coef.json"), "w"), indent=1)

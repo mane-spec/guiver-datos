@@ -48,3 +48,12 @@ Criterio: hay señal si supera el 60 % con n ≥ 20 y p < 0,01. Pista si p < 0,0
 - 2b (2006–2020, DTWEXBGS, 180 NFP): 43 % en contra, frente a 49 % en el control. **NO PASA.** La regla queda descartada y no se reajusta.
   - Salvedad: es una medida de cierres sin mechas. Solo velas H1 antiguas de otro bróker podrían reabrirla.
 - Revisión anónima omitida: el resultado fuera de muestra la deja sin objeto.
+
+## Preregistro 3: día a día de la semana del dato (Mario, 22:20: «todos los días de esa semana»)
+- Para cada día previo de la misma semana (lunes a jueves) y para la mañana del día del dato (00:00 a 14:00 del servidor): asimetría de mechas de ESE día = (máximo − apertura) − (apertura − mínimo), en ATR de 20 días. Se agrupa por días antes del dato (D-1 a D-4) y por día de la semana.
+- Se compara con dos cosas:
+  - El shock del USD en la vela del dato (USDX).
+  - El lado del riesgo del dato al cierre (AUDJPY+NAS100+SP500).
+- Velas H1 desde oct-2024. Velas diarias de VT de 2021 a oct-2024 como comprobación; en diario, el «shock» es el día entero del dato.
+- Criterio: una casilla vale si en H1 da más del 60 % o menos del 40 % con p < 0,01, y en diario 2021–24 va en el mismo sentido con p < 0,05. Son unas 40 casillas; sin las dos condiciones es ruido.
+- Resultado del preregistro 3: ninguna de las unas 40 casillas pasa. Lo más fuerte en H1 era el lunes de la semana del NFP: el USD va en contra el 76 % (p=0,015). En diario 2021–24 ese lunes da 46,5 %: no se repite. La mañana del dato frente al lado del riesgo da 60 % (p=0,20).

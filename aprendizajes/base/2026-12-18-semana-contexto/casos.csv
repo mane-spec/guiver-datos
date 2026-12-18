@@ -1,0 +1,51 @@
+id,fecha,tipo,limpio,sorp,R,U,descontado,p_caliente,lado_si_caliente,lado_si_frio,p_on_tras_dato,p_usd_sube_tras_dato,confianza,reconozco_fecha
+E83000,2024-11-01,nfp,False,frio,0.059,0.507,frio,0.4,on,off,0.55,0.5,baja,posible 1-nov-2024 (empleo de octubre distorsionado por huracanes y huelga); razono solo con la ficha
+E56023,2024-11-13,cpi,False,en_linea,0.052,0.941,caliente,0.35,off,on,0.57,0.4,media,posiblemente IPC de octubre de 2024 (13-nov-2024)
+E63124,2024-12-06,nfp,False,caliente,0.094,0.21700000000000003,frio,0.5,on,off,0.55,0.5,baja,"creo que es el empleo de noviembre de 2024 (6-dic-2024), tras el 12 mil de octubre distorsionado por huracanes y huelga; razono solo con la ficha"
+E53200,2024-12-11,cpi,False,en_linea,0.642,0.02400000000000002,caliente,0.35,off,on,0.6,0.4,media,posiblemente IPC de noviembre de 2024 (11-dic-2024)
+E75460,2025-01-10,nfp,False,caliente,-0.907,0.727,caliente,0.5,off,on,0.45,0.55,baja,"creo que es el empleo de diciembre de 2024 (10-ene-2025), con 227 mil de dato anterior; razono solo con la ficha"
+E45436,2025-01-15,cpi,False,frio,0.644,-0.20099999999999996,caliente,0.5,off,on,0.6,0.4,media,probablemente IPC de diciembre 2024 (miércoles 15 de enero de 2025); razono solo con la ficha
+E77482,2025-02-07,nfp,False,frio,-0.632,0.33599999999999997,frio,0.45,off,on,0.5,0.55,baja,"creo que es el empleo de enero de 2025 (7-feb-2025), con 256 mil de dato anterior; razono solo con la ficha"
+E29680,2025-02-12,cpi,False,caliente,0.136,0.020999999999999908,frio,0.4,off,on,0.55,0.45,baja,no
+E51695,2025-03-07,nfp,False,en_linea,0.253,0.129,frio,0.4,on,off,0.48,0.5,baja,posiblemente empleo de febrero de 2025 (7-mar-2025)
+E58577,2025-03-12,cpi,False,frio,-0.032,-0.13099999999999998,nada claro,0.4,off,on,0.55,0.45,baja,posiblemente IPC de febrero de 2025 (12-mar-2025)
+E80151,2025-04-04,nfp,False,caliente,-1.041,1.446,frio,0.5,on,off,0.35,0.45,baja,"creo que es el empleo de marzo de 2025 (4-abr-2025), tras los aranceles del 2 de abril y la represalia china; razono solo con la ficha"
+E31566,2025-04-10,cpi,False,frio,-0.391,-1.139,nada claro,0.4,off,on,0.4,0.4,baja,"probablemente IPC de marzo 2025 (jueves 10 de abril de 2025, tras la pausa arancelaria); razono solo con la ficha"
+E28686,2025-05-02,nfp,False,caliente,0.295,0.3,caliente,0.5,on,off,0.58,0.5,media,probablemente nóminas de abril 2025 (viernes 2 de mayo de 2025); razono solo con la ficha
+E26501,2025-05-13,cpi,False,frio,0.517,-0.698,nada claro,0.45,off,on,0.55,0.45,media,"creo que es el IPC de abril de 2025 (13 de mayo de 2025, tras la tregua arancelaria EE. UU.-China del lunes); he razonado solo con la ficha"
+E89730,2025-06-06,nfp,False,en_linea,0.448,0.29300000000000004,caliente,0.5,on,off,0.55,0.5,baja,posible 6-jun-2025 (empleo de mayo); razono solo con la ficha
+E75743,2025-06-11,cpi,False,frio,-0.278,-0.6459999999999999,nada claro,0.4,off,on,0.6,0.45,media,"creo que es el IPC de noviembre de 2024 (11-dic-2024), una semana antes de la Fed; razono solo con la ficha"
+E96754,2025-07-03,nfp,False,caliente,0.698,0.405,frio,0.45,on,neutro,0.55,0.5,baja,posible 3-jul-2025 (empleo de junio); razono solo con la ficha
+E51114,2025-07-15,cpi,False,frio,-0.568,0.954,frio,0.42,off,on,0.48,0.5,baja,posiblemente IPC de junio de 2025 (15-jul-2025)
+E91803,2025-08-01,nfp,False,frio,-1.241,-2.352,caliente,0.45,on,off,0.45,0.4,media,posible 1-ago-2025 (empleo de julio); razono solo con la ficha
+E66495,2025-08-12,cpi,False,en_linea,0.83,-0.716,caliente,0.4,off,on,0.55,0.45,baja,no
+E87439,2025-09-05,nfp,False,frio,-0.437,-0.502,frio,0.4,on,neutro,0.5,0.4,baja,posible 5-sep-2025 (empleo de agosto); razono solo con la ficha
+E21044,2025-09-11,cpi,False,en_linea,0.479,-0.9750000000000001,nada claro,0.45,off,on,0.55,0.45,media,no
+E15710,2025-10-24,cpi,False,frio,0.259,-0.16999999999999998,nada claro,0.45,off,on,0.55,0.45,media,no
+E31236,2025-11-20,nfp,False,caliente,-1.749,-0.21500000000000002,caliente,0.5,off,on,0.45,0.45,baja,probablemente nóminas de septiembre 2025 publicadas con retraso (jueves 20 de noviembre de 2025); razono solo con la ficha
+E57218,2025-12-16,nfp,False,en_linea,-0.084,0.5750000000000001,frio,0.5,on,off,0.47,0.52,baja,posiblemente empleo de noviembre de 2025 publicado con retraso (16-dic-2025)
+E93323,2025-12-18,cpi,False,,0.144,-0.20399999999999996,nada claro,0.4,off,on,0.55,0.45,baja,"posible 18-dic-2025 (IPC de noviembre tras el cierre del gobierno), poco seguro"
+E33053,2026-01-09,nfp,False,en_linea,0.493,0.23399999999999999,caliente,0.45,on,off,0.55,0.48,baja,probablemente nóminas de diciembre 2025 (9 de enero de 2026); razono solo con la ficha
+E57167,2026-01-13,cpi,False,frio,-0.101,0.41000000000000003,nada claro,0.4,off,on,0.52,0.45,baja,posiblemente IPC de diciembre de 2025 (13-ene-2026)
+E54032,2026-02-11,nfp,False,caliente,-0.002,0.286,frio,0.48,on,off,0.5,0.55,baja,posiblemente empleo de enero de 2026 publicado con retraso (11-feb-2026)
+E78174,2026-02-13,cpi,False,frio,0.043,-0.24,nada claro,0.4,off,on,0.45,0.5,baja,no
+E48710,2026-03-06,nfp,False,frio,-0.221,-1.182,nada claro,0.45,on,off,0.45,0.47,baja,"no seguro (quizá nóminas de febrero 2026, con shock petrolero)"
+E70449,2026-03-11,cpi,False,en_linea,0.025,0.41500000000000004,nada claro,0.45,off,on,0.55,0.5,baja,no
+E17916,2026-04-03,nfp,False,caliente,-0.117,0.22599999999999998,nada claro,0.5,on,off,0.5,0.5,baja,no
+E74850,2026-04-10,cpi,False,frio,0.037,-0.047,frio,0.45,off,on,0.5,0.5,baja,no
+E61414,2026-05-08,nfp,False,caliente,0.464,-0.153,frio,0.5,on,off,0.48,0.52,baja,no
+E42282,2026-05-12,cpi,False,caliente,0.101,0.059,caliente,0.5,off,on,0.55,0.45,baja,"no (shock petrolero; quizá IPC de abril 2026, sin certeza)"
+E36145,2026-06-05,nfp,False,caliente,-2.356,2.043,caliente,0.5,off,on,0.55,0.45,baja,"no (quizá nóminas de mayo 2026, sin certeza)"
+E85998,2026-06-10,cpi,False,frio,-0.328,0.118,caliente,0.4,off,on,0.55,0.45,baja,"no (parece una etapa de inflación alta, quizá 2008)"
+E89177,2026-07-02,nfp,True,frio,-0.119,-0.483,frio,0.45,on,off,0.55,0.5,baja,no
+E77932,2026-07-14,cpi,True,frio,0.455,-0.30199999999999994,caliente,0.45,off,on,0.55,0.45,baja,no
+E28550,2026-08-07,nfp,True,frio,0.219,-0.42400000000000004,nada claro,0.5,on,off,0.55,0.5,baja,no
+E88891,2026-08-12,cpi,True,en_linea,0.002,0.38399999999999995,nada claro,0.5,off,on,0.55,0.5,baja,no
+E14495,2026-09-04,nfp,True,caliente,-0.395,0.177,frio,0.45,on,off,0.5,0.52,baja,no
+E60054,2026-09-11,cpi,True,caliente,-0.005,-0.10400000000000001,caliente,0.45,off,on,0.5,0.45,baja,no
+E95691,2026-10-02,nfp,True,frio,0.287,-0.30500000000000005,caliente,0.45,on,neutro,0.5,0.5,baja,"posible 6-oct-2017 (empleo de septiembre con huracanes), poco seguro"
+E19882,2026-10-14,cpi,True,caliente,-1.161,0.6039999999999999,nada claro,0.42,off,on,0.55,0.45,baja,no
+E19840,2026-11-06,nfp,True,caliente,0.033,0.432,frio,0.5,on,off,0.45,0.45,baja,no
+E31031,2026-11-10,cpi,True,caliente,-0.153,1.005,frio,0.5,off,on,0.43,0.52,media,"no (ciclo de subidas con el BCE subiendo; quizá 2000 o 2022, sin certeza)"
+E11616,2026-12-04,nfp,True,frio,-0.302,-0.466,caliente,0.5,off,on,0.52,0.45,media,no
+E16956,2026-12-10,cpi,True,en_linea,-1.01,1.7009999999999998,caliente,0.42,off,on,0.55,0.45,media,no

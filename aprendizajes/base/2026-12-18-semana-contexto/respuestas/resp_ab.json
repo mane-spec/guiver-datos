@@ -1,0 +1,112 @@
+{
+ "E28686": {
+  "lectura": "Manda el crecimiento: la Fed está en ciclo de bajadas con reunión en 5 días, el 2 años muy por debajo del oficial (se descuentan recortes), Filadelfia hundida, petróleo -15 % e incertidumbre en p99; la inflación baja y no es el problema. El consenso (135k frente a 228k) ya asume un enfriamiento. La semana pasó de un lunes con dólar débil a martes-jueves con USDJPY y AUDJPY subiendo con fuerza (jueves USDJPY +1.15 ATR, AUDJPY +0.68 ATR): el mercado descontó alivio / un dato no tan malo. El día del dato el dólar devuelve algo (-0.38 ATR) pero AUDJPY y Nasdaq siguen arriba. Escenarios: un dato fuerte confirma el alivio (risk-on y dólar arriba, aunque con recorrido limitado porque ya se ha comprado); uno flojo reaviva el miedo a recesión con la Fed cerca (risk-off, dólar abajo).",
+  "descontado": "caliente",
+  "p_caliente": 0.5,
+  "lado_si_caliente": "on",
+  "lado_si_frio": "off",
+  "p_on_tras_dato": 0.58,
+  "p_usd_sube_tras_dato": 0.5,
+  "confianza": "media",
+  "reconozco_fecha": "probablemente nóminas de abril 2025 (viernes 2 de mayo de 2025); razono solo con la ficha"
+ },
+ "E29680": {
+  "lectura": "Fed bajando tipos con reunión lejana (35 días); inflación subyacente normal y estable, petróleo -4.7 %, consumo y Filadelfia fuertes: la inflación pesa pero no hay pánico. La previsión (0.3 frente a 0.2) es caliente. Sin embargo, la semana no la descontó: el lunes fue risk-on fuerte (Nasdaq +1.0 ATR, AUDJPY +1.06 ATR, VIX -0.71 ATR), el martes el USDX cayó -0.66 ATR, y el día del dato sube USDJPY (yen débil) pero el USDX sigue plano. Bolsa arriba y dólar débil no son posicionamiento para un dato caliente. Escenarios: un dato caliente tiene recorrido para risk-off y dólar arriba; uno en línea o frío prolonga la tendencia risk-on con el dólar flojo.",
+  "descontado": "frio",
+  "p_caliente": 0.4,
+  "lado_si_caliente": "off",
+  "lado_si_frio": "on",
+  "p_on_tras_dato": 0.55,
+  "p_usd_sube_tras_dato": 0.45,
+  "confianza": "baja",
+  "reconozco_fecha": "no"
+ },
+ "E31031": {
+  "lectura": "Manda la inflación, en pleno ciclo de subidas: el 2 años y las letras se sitúan por encima del oficial, la subyacente del último mes fue alta, el BCE también sube y el Nasdaq cae un 7.7 % en el mes. El consenso pide una fuerte moderación (0.3 frente a 0.6, subyacente 0.2). El lunes el mercado lo compró de golpe: Nasdaq +1.54 ATR, VIX -2.39 ATR, USDX -1.20 ATR. Ya ha descontado un dato frío. El día del dato devuelve parte (Nasdaq -0.20 ATR, el EURUSD pierde su máximo de +0.47 ATR). Escenarios: un dato frío o en línea tiene poco recorrido y puede dar venta del dato; uno caliente, sobre todo en la subyacente (0.2 es un listón bajo con el último mes alto), pilla al mercado mal posicionado: risk-off fuerte y dólar arriba.",
+  "descontado": "frio",
+  "p_caliente": 0.5,
+  "lado_si_caliente": "off",
+  "lado_si_frio": "on",
+  "p_on_tras_dato": 0.43,
+  "p_usd_sube_tras_dato": 0.52,
+  "confianza": "media",
+  "reconozco_fecha": "no (ciclo de subidas con el BCE subiendo; quizá 2000 o 2022, sin certeza)"
+ },
+ "E31236": {
+  "lectura": "Fed en ciclo de bajadas con reunión en 20 días, pero la subyacente de 3 meses está alta y el 2 años sube +0.1 en 20 sesiones: el mercado va quitando la bajada próxima, y las nóminas están muy flojas (22k). Manda la mezcla de tipos y empleo: un dato fuerte saca la bajada de la mesa, y eso pesa a una bolsa nerviosa (VIX p82). Semana: el lunes y el martes, risk-off con el dólar arriba (VIX +1.73 ATR, Nasdaq -0.81 ATR el martes); el miércoles, rebote fuerte con el USDX +1.27 ATR; el día del dato, dólar y bolsa suben antes de las 14:30. El dólar ya descuenta un dato no débil o una Fed menos dovish. Escenarios: un dato caliente tiene poco recorrido en dólar y puede volverse risk-off por tipos, tras una bolsa que llega comprada; uno frío baja el dólar y da alivio por tipos, salvo que sea tan débil que asuste.",
+  "descontado": "caliente",
+  "p_caliente": 0.5,
+  "lado_si_caliente": "off",
+  "lado_si_frio": "on",
+  "p_on_tras_dato": 0.45,
+  "p_usd_sube_tras_dato": 0.45,
+  "confianza": "baja",
+  "reconozco_fecha": "probablemente nóminas de septiembre 2025 publicadas con retraso (jueves 20 de noviembre de 2025); razono solo con la ficha"
+ },
+ "E31566": {
+  "lectura": "Manda el shock de política y estrés (VIX p97, incertidumbre p99): el IPC es secundario y de un periodo anterior al shock. Semana extrema: el lunes, latigazo con mechas enormes (Nasdaq de -0.35 a +3.26 ATR); el martes, risk-off (VIX +2.61 ATR); el miércoles, rally histórico (Nasdaq +3.39 ATR, AUDJPY +2.36 ATR); el día del dato, devolución con venta fuerte del dólar (USDX -1.26 ATR, USDJPY -1.35 ATR) y bolsa abajo. El mercado no está descontando el IPC sino el riesgo de política (venta de activos de EE. UU.). Escenarios: un dato frío (con el petróleo a -5.5 %) daría algo de alivio vía Fed, uno caliente algo de risk-off, pero el flujo de titulares y la devolución del rally dominarán la tarde.",
+  "descontado": "nada claro",
+  "p_caliente": 0.4,
+  "lado_si_caliente": "off",
+  "lado_si_frio": "on",
+  "p_on_tras_dato": 0.4,
+  "p_usd_sube_tras_dato": 0.4,
+  "confianza": "baja",
+  "reconozco_fecha": "probablemente IPC de marzo 2025 (jueves 10 de abril de 2025, tras la pausa arancelaria); razono solo con la ficha"
+ },
+ "E33053": {
+  "lectura": "Manda el empleo: paro alto y subiendo (+0.4 pp en 3 meses), nóminas muy flojas, Fed bajando tipos con reunión en 19 días y el 2 años neutro (no hay recorte inminente descontado). Inflación estable y petróleo plano; geopolítica alta (p96) pero VIX bajo (p40). La semana fue de dólar subiendo poco a poco de martes a jueves (+0.59, +0.45, +0.29 ATR) y bolsa arriba al principio, plana después: descuenta suavemente un dato no débil. El día del dato, USDJPY +0.87 ATR (yen débil) y bolsa plana. Escenarios: un dato caliente o un paro estable da risk-on de crecimiento y dólar arriba, con recorrido algo limitado; uno frío, con el paro subiendo, reaviva el miedo a recesión y los recortes: dólar abajo y algo de risk-off.",
+  "descontado": "caliente",
+  "p_caliente": 0.45,
+  "lado_si_caliente": "on",
+  "lado_si_frio": "off",
+  "p_on_tras_dato": 0.55,
+  "p_usd_sube_tras_dato": 0.48,
+  "confianza": "baja",
+  "reconozco_fecha": "probablemente nóminas de diciembre 2025 (9 de enero de 2026); razono solo con la ficha"
+ },
+ "E36145": {
+  "lectura": "Contexto raro: la Fed está en ciclo de bajadas, pero el 2 años está por encima del oficial (se descuentan subidas) y sube +0.2 en 20 sesiones, con la subyacente del último mes alta. Mandan los tipos y la inflación, aunque el empleo esté muy flojo (media de 3 meses muy baja) y el petróleo caiga un 8.4 %. Con subidas descontadas, un dato fuerte es risk-off (más subidas) y uno flojo, alivio. Semana: el dólar sube de lunes a miércoles (+0.58, +0.08, +0.53 ATR) y la bolsa cae el miércoles, el jueves y la mañana del dato (Nasdaq -0.57 ATR antes de las 14:30), con el Nasdaq muy subido en el mes (+5.9 %). El mercado ha ido descontando un dato fuerte o hawkish. Escenarios: un dato en línea o frío puede girar la bolsa al alza y el dólar a la baja; uno caliente tiene recorrido limitado tras la venta previa.",
+  "descontado": "caliente",
+  "p_caliente": 0.5,
+  "lado_si_caliente": "off",
+  "lado_si_frio": "on",
+  "p_on_tras_dato": 0.55,
+  "p_usd_sube_tras_dato": 0.45,
+  "confianza": "baja",
+  "reconozco_fecha": "no (quizá nóminas de mayo 2026, sin certeza)"
+ },
+ "E42282": {
+  "lectura": "Manda la inflación por un shock energético-geopolítico: el dato anterior fue 0.9 % y el consenso pide 0.6 % (subyacente 0.3), la geopolítica está en p96, suben las expectativas de inflación y el 2 años sube +0.2 en 20 sesiones (bajadas fuera de precio), aunque el Nasdaq sube un 15 % en el mes. El lunes fue risk-on (AUDJPY +0.96 ATR) sin señal sobre el dato. La mañana del dato sí lo descuenta caliente: USDX +0.62 ATR, Nasdaq -0.56 ATR y VIX al alza. Escenarios: con la cobertura hecha esa misma mañana, un dato en línea o frío en la subyacente puede dar la vuelta (bolsa arriba, dólar abajo); uno caliente tiene algo de recorrido por el sobrecalentamiento de la bolsa, pero parte ya está en precio.",
+  "descontado": "caliente",
+  "p_caliente": 0.5,
+  "lado_si_caliente": "off",
+  "lado_si_frio": "on",
+  "p_on_tras_dato": 0.55,
+  "p_usd_sube_tras_dato": 0.45,
+  "confianza": "baja",
+  "reconozco_fecha": "no (shock petrolero; quizá IPC de abril 2026, sin certeza)"
+ },
+ "E45436": {
+  "lectura": "Manda la inflación: la subyacente de 3 meses está alta (p74), el último mes también, el petróleo sube un 9.3 % y las expectativas suben; la Fed baja tipos pero el 2 años sube, con reunión en 14 días. En el mes, dólar +1.6 % y Nasdaq -4.4 %: el mercado ya está posicionado para inflación caliente. En la semana, el lunes el dólar marcó +0.74 ATR y lo devolvió entero (mecha de rechazo); el martes, USDX -0.61 ATR y EURUSD +0.79 ATR; la mañana del dato, USDJPY -0.78 ATR. El posicionamiento caliente se está deshaciendo antes del dato. Escenarios: un dato en línea o frío en la subyacente puede provocar el giro risk-on y la caída del dólar; uno caliente, sobre todo si solo es por energía en el general, tiene poco recorrido.",
+  "descontado": "caliente",
+  "p_caliente": 0.5,
+  "lado_si_caliente": "off",
+  "lado_si_frio": "on",
+  "p_on_tras_dato": 0.6,
+  "p_usd_sube_tras_dato": 0.4,
+  "confianza": "media",
+  "reconozco_fecha": "probablemente IPC de diciembre 2024 (miércoles 15 de enero de 2025); razono solo con la ficha"
+ },
+ "E48710": {
+  "lectura": "Manda la geopolítica y un shock petrolero (petróleo +29 % en el mes, riesgo geopolítico p99, VIX p83) que mete miedo a la estanflación; las nóminas están flojas y la Fed baja tipos con reunión en 12 días, sin cambios en el 2 años. Semana dominada por el dólar refugio: el USDX sube el lunes (+1.32 ATR), el martes (+1.11 ATR), el jueves y la mañana del dato (+0.65 ATR), y la bolsa y el VIX oscilan con los titulares (VIX +1.11 ATR el jueves, +0.98 ATR antes del dato). El mercado no descuenta el dato en sí sino el riesgo; el dólar ya está muy comprado. Escenarios: un dato fuerte aleja la recesión (algo de alivio risk-on, dólar con poco recorrido extra); uno débil más el petróleo apuntan a estanflación (risk-off), pero también a una Fed más dovish que puede frenar el dólar. Los titulares de fin de semana pesan más que el dato.",
+  "descontado": "nada claro",
+  "p_caliente": 0.45,
+  "lado_si_caliente": "on",
+  "lado_si_frio": "off",
+  "p_on_tras_dato": 0.45,
+  "p_usd_sube_tras_dato": 0.47,
+  "confianza": "baja",
+  "reconozco_fecha": "no seguro (quizá nóminas de febrero 2026, con shock petrolero)"
+ }
+}

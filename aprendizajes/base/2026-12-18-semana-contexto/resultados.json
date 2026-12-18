@@ -1,0 +1,157 @@
+{
+ "todos": {
+  "lado_riesgo_antes_del_dato": {
+   "n": 42,
+   "aciertos": 29,
+   "pct": 69.0,
+   "p": 0.02
+  },
+  "brier_riesgo": 0.23,
+  "usd_antes_del_dato": {
+   "n": 35,
+   "aciertos": 22,
+   "pct": 62.9,
+   "p": 0.175
+  },
+  "acierta_sorpresa": {
+   "n": 24,
+   "aciertos": 18,
+   "pct": 75.0
+  },
+  "escenario_con_sorpresa_conocida": {
+   "n": 36,
+   "aciertos": 20,
+   "pct": 55.6,
+   "p": 0.618
+  },
+  "descontado_coincide_con_dato": {
+   "n": 35,
+   "aciertos": 12
+  },
+  "reconoce_fecha": 31
+ },
+ "limpio_jul_dic_2026": {
+  "lado_riesgo_antes_del_dato": {
+   "n": 9,
+   "aciertos": 4,
+   "pct": 44.4,
+   "p": 1
+  },
+  "brier_riesgo": 0.252,
+  "usd_antes_del_dato": {
+   "n": 8,
+   "aciertos": 5,
+   "pct": 62.5,
+   "p": 0.727
+  },
+  "acierta_sorpresa": {
+   "n": 6,
+   "aciertos": 3,
+   "pct": 50.0
+  },
+  "escenario_con_sorpresa_conocida": {
+   "n": 9,
+   "aciertos": 6,
+   "pct": 66.7,
+   "p": 0.508
+  },
+  "descontado_coincide_con_dato": {
+   "n": 9,
+   "aciertos": 2
+  },
+  "reconoce_fecha": 2
+ },
+ "contaminado": {
+  "lado_riesgo_antes_del_dato": {
+   "n": 33,
+   "aciertos": 25,
+   "pct": 75.8,
+   "p": 0.005
+  },
+  "brier_riesgo": 0.223,
+  "usd_antes_del_dato": {
+   "n": 27,
+   "aciertos": 17,
+   "pct": 63.0,
+   "p": 0.248
+  },
+  "acierta_sorpresa": {
+   "n": 18,
+   "aciertos": 15,
+   "pct": 83.3
+  },
+  "escenario_con_sorpresa_conocida": {
+   "n": 27,
+   "aciertos": 14,
+   "pct": 51.9,
+   "p": 1
+  },
+  "descontado_coincide_con_dato": {
+   "n": 26,
+   "aciertos": 10
+  },
+  "reconoce_fecha": 29
+ },
+ "cpi": {
+  "lado_riesgo_antes_del_dato": {
+   "n": 23,
+   "aciertos": 16,
+   "pct": 69.6,
+   "p": 0.093
+  },
+  "brier_riesgo": 0.23,
+  "usd_antes_del_dato": {
+   "n": 20,
+   "aciertos": 12,
+   "pct": 60.0,
+   "p": 0.503
+  },
+  "acierta_sorpresa": {
+   "n": 14,
+   "aciertos": 11,
+   "pct": 78.6
+  },
+  "escenario_con_sorpresa_conocida": {
+   "n": 17,
+   "aciertos": 9,
+   "pct": 52.9,
+   "p": 1
+  },
+  "descontado_coincide_con_dato": {
+   "n": 13,
+   "aciertos": 4
+  },
+  "reconoce_fecha": 13
+ },
+ "nfp": {
+  "lado_riesgo_antes_del_dato": {
+   "n": 19,
+   "aciertos": 13,
+   "pct": 68.4,
+   "p": 0.167
+  },
+  "brier_riesgo": 0.231,
+  "usd_antes_del_dato": {
+   "n": 15,
+   "aciertos": 10,
+   "pct": 66.7,
+   "p": 0.302
+  },
+  "acierta_sorpresa": {
+   "n": 10,
+   "aciertos": 7,
+   "pct": 70.0
+  },
+  "escenario_con_sorpresa_conocida": {
+   "n": 19,
+   "aciertos": 11,
+   "pct": 57.9,
+   "p": 0.648
+  },
+  "descontado_coincide_con_dato": {
+   "n": 22,
+   "aciertos": 8
+  },
+  "reconoce_fecha": 18
+ }
+}

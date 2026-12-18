@@ -1,0 +1,402 @@
+{
+"E83000": {
+"fecha": "2024-11-01",
+"tipo": "nfp",
+"real": "12",
+"consenso": "100",
+"real_sub": null,
+"consenso_sub": null
+},
+"E56023": {
+"fecha": "2024-11-13",
+"tipo": "cpi",
+"real": "0.3",
+"consenso": "0.3",
+"real_sub": null,
+"consenso_sub": null
+},
+"E63124": {
+"fecha": "2024-12-06",
+"tipo": "nfp",
+"real": "227",
+"consenso": "200",
+"real_sub": null,
+"consenso_sub": null
+},
+"E53200": {
+"fecha": "2024-12-11",
+"tipo": "cpi",
+"real": "0.3",
+"consenso": "0.3",
+"real_sub": null,
+"consenso_sub": null
+},
+"E75460": {
+"fecha": "2025-01-10",
+"tipo": "nfp",
+"real": "256",
+"consenso": "165",
+"real_sub": null,
+"consenso_sub": null
+},
+"E45436": {
+"fecha": "2025-01-15",
+"tipo": "cpi",
+"real": "0.2",
+"consenso": "0.3",
+"real_sub": null,
+"consenso_sub": null
+},
+"E77482": {
+"fecha": "2025-02-07",
+"tipo": "nfp",
+"real": "143",
+"consenso": "170",
+"real_sub": null,
+"consenso_sub": null
+},
+"E29680": {
+"fecha": "2025-02-12",
+"tipo": "cpi",
+"real": "0.4",
+"consenso": "0.3",
+"real_sub": null,
+"consenso_sub": null
+},
+"E51695": {
+"fecha": "2025-03-07",
+"tipo": "nfp",
+"real": "151",
+"consenso": "160",
+"real_sub": null,
+"consenso_sub": null
+},
+"E58577": {
+"fecha": "2025-03-12",
+"tipo": "cpi",
+"real": "0.2",
+"consenso": "0.3",
+"real_sub": null,
+"consenso_sub": null
+},
+"E80151": {
+"fecha": "2025-04-04",
+"tipo": "nfp",
+"real": "228",
+"consenso": "137",
+"real_sub": null,
+"consenso_sub": null
+},
+"E31566": {
+"fecha": "2025-04-10",
+"tipo": "cpi",
+"real": "0.1",
+"consenso": "0.3",
+"real_sub": null,
+"consenso_sub": null
+},
+"E28686": {
+"fecha": "2025-05-02",
+"tipo": "nfp",
+"real": "177",
+"consenso": "135",
+"real_sub": null,
+"consenso_sub": null
+},
+"E26501": {
+"fecha": "2025-05-13",
+"tipo": "cpi",
+"real": "0.2",
+"consenso": "0.3",
+"real_sub": null,
+"consenso_sub": null
+},
+"E89730": {
+"fecha": "2025-06-06",
+"tipo": "nfp",
+"real": "139",
+"consenso": "126",
+"real_sub": null,
+"consenso_sub": null
+},
+"E75743": {
+"fecha": "2025-06-11",
+"tipo": "cpi",
+"real": "0.1",
+"consenso": "0.3",
+"real_sub": null,
+"consenso_sub": null
+},
+"E96754": {
+"fecha": "2025-07-03",
+"tipo": "nfp",
+"real": "147",
+"consenso": "110",
+"real_sub": null,
+"consenso_sub": null
+},
+"E51114": {
+"fecha": "2025-07-15",
+"tipo": "cpi",
+"real": "0.2",
+"consenso": "0.3",
+"real_sub": null,
+"consenso_sub": null
+},
+"E91803": {
+"fecha": "2025-08-01",
+"tipo": "nfp",
+"real": "73",
+"consenso": "105",
+"real_sub": null,
+"consenso_sub": null
+},
+"E66495": {
+"fecha": "2025-08-12",
+"tipo": "cpi",
+"real": "0.3",
+"consenso": "0.3",
+"real_sub": null,
+"consenso_sub": null
+},
+"E87439": {
+"fecha": "2025-09-05",
+"tipo": "nfp",
+"real": "22",
+"consenso": "75",
+"real_sub": null,
+"consenso_sub": null
+},
+"E21044": {
+"fecha": "2025-09-11",
+"tipo": "cpi",
+"real": "0.3",
+"consenso": "0.3",
+"real_sub": null,
+"consenso_sub": null
+},
+"E15710": {
+"fecha": "2025-10-24",
+"tipo": "cpi",
+"real": "0.2",
+"consenso": "0.3",
+"real_sub": null,
+"consenso_sub": null
+},
+"E31236": {
+"fecha": "2025-11-20",
+"tipo": "nfp",
+"real": "119",
+"consenso": "50",
+"real_sub": null,
+"consenso_sub": null
+},
+"E57218": {
+"fecha": "2025-12-16",
+"tipo": "nfp",
+"real": "64",
+"consenso": "50",
+"real_sub": null,
+"consenso_sub": null
+},
+"E93323": {
+"fecha": "2025-12-18",
+"tipo": "cpi",
+"real": "",
+"consenso": "0.3",
+"real_sub": null,
+"consenso_sub": null
+},
+"E33053": {
+"fecha": "2026-01-09",
+"tipo": "nfp",
+"real": "50",
+"consenso": "60",
+"real_sub": "",
+"consenso_sub": ""
+},
+"E57167": {
+"fecha": "2026-01-13",
+"tipo": "cpi",
+"real": "0.3",
+"consenso": "0.3",
+"real_sub": "0.2",
+"consenso_sub": "0.3"
+},
+"E54032": {
+"fecha": "2026-02-11",
+"tipo": "nfp",
+"real": "130",
+"consenso": "70",
+"real_sub": "",
+"consenso_sub": ""
+},
+"E78174": {
+"fecha": "2026-02-13",
+"tipo": "cpi",
+"real": "0.2",
+"consenso": "0.3",
+"real_sub": "0.3",
+"consenso_sub": "0.3"
+},
+"E48710": {
+"fecha": "2026-03-06",
+"tipo": "nfp",
+"real": "-92",
+"consenso": "59",
+"real_sub": "",
+"consenso_sub": ""
+},
+"E70449": {
+"fecha": "2026-03-11",
+"tipo": "cpi",
+"real": "0.3",
+"consenso": "0.3",
+"real_sub": "0.2",
+"consenso_sub": "0.2"
+},
+"E17916": {
+"fecha": "2026-04-03",
+"tipo": "nfp",
+"real": "178",
+"consenso": "60",
+"real_sub": "",
+"consenso_sub": ""
+},
+"E74850": {
+"fecha": "2026-04-10",
+"tipo": "cpi",
+"real": "0.9",
+"consenso": "0.9",
+"real_sub": "0.2",
+"consenso_sub": "0.3"
+},
+"E61414": {
+"fecha": "2026-05-08",
+"tipo": "nfp",
+"real": "115",
+"consenso": "62",
+"real_sub": "",
+"consenso_sub": ""
+},
+"E42282": {
+"fecha": "2026-05-12",
+"tipo": "cpi",
+"real": "0.6",
+"consenso": "0.6",
+"real_sub": "0.4",
+"consenso_sub": "0.3"
+},
+"E36145": {
+"fecha": "2026-06-05",
+"tipo": "nfp",
+"real": "172",
+"consenso": "85",
+"real_sub": "",
+"consenso_sub": ""
+},
+"E85998": {
+"fecha": "2026-06-10",
+"tipo": "cpi",
+"real": "0.5",
+"consenso": "0.5",
+"real_sub": "0.2",
+"consenso_sub": "0.3"
+},
+"E89177": {
+"fecha": "2026-07-02",
+"tipo": "nfp",
+"real": "57",
+"consenso": "110",
+"real_sub": "",
+"consenso_sub": ""
+},
+"E77932": {
+"fecha": "2026-07-14",
+"tipo": "cpi",
+"real": "-0.4",
+"consenso": "-0.1",
+"real_sub": "0.0",
+"consenso_sub": "0.2"
+},
+"E28550": {
+"fecha": "2026-08-07",
+"tipo": "nfp",
+"real": "-23",
+"consenso": "80",
+"real_sub": "",
+"consenso_sub": ""
+},
+"E88891": {
+"fecha": "2026-08-12",
+"tipo": "cpi",
+"real": "0.1",
+"consenso": "0.1",
+"real_sub": "0.2",
+"consenso_sub": "0.2"
+},
+"E14495": {
+"fecha": "2026-09-04",
+"tipo": "nfp",
+"real": "162",
+"consenso": "56",
+"real_sub": "",
+"consenso_sub": ""
+},
+"E60054": {
+"fecha": "2026-09-11",
+"tipo": "cpi",
+"real": "0.4",
+"consenso": "0.4",
+"real_sub": "0.3",
+"consenso_sub": "0.2"
+},
+"E95691": {
+"fecha": "2026-10-02",
+"tipo": "nfp",
+"real": "29",
+"consenso": "90",
+"real_sub": "",
+"consenso_sub": ""
+},
+"E19882": {
+"fecha": "2026-10-14",
+"tipo": "cpi",
+"real": "0.6",
+"consenso": "0.6",
+"real_sub": "0.3",
+"consenso_sub": "0.2"
+},
+"E19840": {
+"fecha": "2026-11-06",
+"tipo": "nfp",
+"real": "165",
+"consenso": "65",
+"real_sub": "",
+"consenso_sub": ""
+},
+"E31031": {
+"fecha": "2026-11-10",
+"tipo": "cpi",
+"real": "0.4",
+"consenso": "0.3",
+"real_sub": "0.3",
+"consenso_sub": "0.2"
+},
+"E11616": {
+"fecha": "2026-12-04",
+"tipo": "nfp",
+"real": "-6",
+"consenso": "90",
+"real_sub": "",
+"consenso_sub": ""
+},
+"E16956": {
+"fecha": "2026-12-10",
+"tipo": "cpi",
+"real": "-0.1",
+"consenso": "-0.1",
+"real_sub": "0.2",
+"consenso_sub": "0.2"
+}
+}

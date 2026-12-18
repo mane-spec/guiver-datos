@@ -1,0 +1,65 @@
+EVENTO DE HOY: informe de empleo de EE. UU..
+
+Todo lo que sigue se conocía la víspera. Niveles = percentil frente a los 10 años anteriores.
+
+INFLACIÓN
+- Subyacente interanual: normal (p51); hace 6 meses → ahora: estable (+0.1 pp)
+- Subyacente últimos 3 meses anualizada: normal (p67); último mes: alto
+- Salarios interanual: sin dato; expectativas de inflación de mercado (1 mes): baja (-0.1 pp)
+- Petróleo 1 mes: estable (-2.3 %)
+EMPLEO
+- Nóminas: último muy bajo, media 3 meses bajo; paro normal, cambio 3 meses estable (+0.0 pp); distancia al mínimo de 12 meses estable (+0.1 pp)
+- Peticiones de paro 4 semanas frente a las 13 anteriores: sin dato
+ACTIVIDAD Y CONSUMO
+- Encuestas manufactureras regionales: Filadelfia normal (baja (-20 pts 3m)), Nueva York muy alto (sube (+9.9 pts 3m))
+- Producción industrial 3m sube (+1.0 %); pedidos duraderos 3m sube (+2.9 %); índice de actividad de Chicago (3m) sin dato
+- Ventas minoristas 3m sube (+1.7 %); consumo real 3m sube (+0.7 %); confianza del consumidor sin dato (sin dato)
+TIPOS Y LO QUE DESCUENTA EL MERCADO
+- Ciclo de la Fed (6 meses): subida; próxima reunión en 33 días
+- 2 años menos tipo oficial: alto (positivo = se descuentan subidas); letras 3 meses menos tipo oficial: alto
+- 2 años en 20 sesiones: baja (-0.3 pp); pendiente 10a−2a: normal
+GLOBAL
+- BCE 6 meses: sube (+0.5 pp); dólar amplio 1 mes estable (+0.5 %); Nasdaq 1 mes baja (-12 %)
+LIQUIDEZ, ESTRÉS, INCERTIDUMBRE Y GEOPOLÍTICA
+- Liquidez neta de la Fed 4 semanas: baja (-1.3 %); condiciones financieras (NFCI): normal, estable (+0.0)
+- VIX: percentil 92; incertidumbre de política económica (7 días): percentil 94; riesgo geopolítico (7 días): percentil 58
+
+PREVISIÓN (consenso conocido desde el fin de semana)
+- Nóminas: consenso 65 mil, dato anterior 29 mil
+
+LO QUE HIZO EL MERCADO ESA SEMANA, DÍA A DÍA (día de 23:00 a 23:00 de Madrid; ATR = rango medio diario de 20 días)
+lunes:
+  USDX: -0.16 % (-0.34 ATR; máx +0.07, mín -1.17 ATR)
+  EURUSD: +0.28 % (+0.48 ATR; máx +1.23, mín -0.09 ATR)
+  USDJPY: +0.34 % (+0.68 ATR; máx +0.72, mín -0.03 ATR)
+  AUDJPY: -0.11 % (-0.14 ATR; máx +0.46, mín -0.26 ATR)
+  NAS100: -1.40 % (-0.70 ATR; máx +0.46, mín -0.92 ATR)
+  VIX: +0.25 pts (+0.25 ATR; máx +0.39, mín -1.23 ATR)
+martes:
+  USDX: +0.06 % (+0.14 ATR; máx +0.35, mín -0.33 ATR)
+  EURUSD: +0.10 % (+0.16 ATR; máx +0.41, mín -0.07 ATR)
+  USDJPY: +0.55 % (+1.12 ATR; máx +1.19, mín -0.12 ATR)
+  AUDJPY: +0.04 % (+0.05 ATR; máx +0.28, mín -0.65 ATR)
+  NAS100: +0.82 % (+0.39 ATR; máx +0.45, mín -0.24 ATR)
+  VIX: -0.52 pts (-0.49 ATR; máx +0.54, mín -0.58 ATR)
+miércoles:
+  USDX: -0.15 % (-0.33 ATR; máx +0.01, mín -1.02 ATR)
+  EURUSD: +0.34 % (+0.60 ATR; máx +1.31, mín -0.15 ATR)
+  USDJPY: -0.15 % (-0.29 ATR; máx +0.10, mín -1.58 ATR)
+  AUDJPY: +0.48 % (+0.65 ATR; máx +1.04, mín -1.06 ATR)
+  NAS100: +0.80 % (+0.38 ATR; máx +0.92, mín -1.35 ATR)
+  VIX: -2.08 pts (-1.87 ATR; máx +1.36, mín -2.01 ATR)
+jueves:
+  USDX: +0.25 % (+0.54 ATR; máx +0.72, mín -0.39 ATR)
+  EURUSD: -0.07 % (-0.13 ATR; máx +0.66, mín -0.38 ATR)
+  USDJPY: -0.43 % (-0.82 ATR; máx +0.15, mín -1.00 ATR)
+  AUDJPY: -1.50 % (-1.90 ATR; máx +0.25, mín -2.01 ATR)
+  NAS100: -7.17 % (-3.20 ATR; máx +0.02, mín -3.24 ATR)
+  VIX: +7.43 pts (+5.86 ATR; máx +5.88, mín -0.06 ATR)
+día del dato, hasta las 14:00 de Madrid:
+  USDX: +0.43 % (+0.94 ATR; máx +1.02, mín -0.09 ATR)
+  EURUSD: -0.45 % (-0.79 ATR; máx +0.25, mín -0.87 ATR)
+  USDJPY: +0.42 % (+0.78 ATR; máx +0.84, mín -0.49 ATR)
+  AUDJPY: -0.36 % (-0.42 ATR; máx +0.30, mín -1.08 ATR)
+  NAS100: +1.60 % (+0.60 ATR; máx +0.81, mín -0.43 ATR)
+  VIX: -0.88 pts (-0.55 ATR; máx +0.13, mín -1.33 ATR)

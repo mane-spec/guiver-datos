@@ -2,7 +2,7 @@ name: Estudio base histórica (rama estudio-base)
 on:
   push:
     branches: [estudio-base]
-    paths: ["aprendizajes/base/**/estudio.py", ".github/workflows/estudio-base.yml"]
+    paths: ["aprendizajes/base/**/estudio.py", "aprendizajes/base/**/modelo.py", ".github/workflows/estudio-base.yml"]
 permissions:
   contents: write
 jobs:
@@ -15,11 +15,11 @@ jobs:
         with: { python-version: "3.12" }
       - name: Descargar y calcular
         working-directory: aprendizajes/base/2026-12-18-base-historica
-        run: python3 estudio.py --bajar && python3 estudio.py
+        run: python3 estudio.py --bajar && python3 estudio.py && python3 modelo.py --bajar && python3 modelo.py
       - name: Guardar
         run: |
           git config user.name "guiver-datos-bot"
           git config user.email "actions@users.noreply.github.com"
           git add aprendizajes/base/
-          git commit -m "Estudio base histórica: datos de FRED y resultados" || echo "sin cambios"
+          git commit -m "Estudio base histórica: datos de FRED, resultados y modelo en dos pasos" || echo "sin cambios"
           git push

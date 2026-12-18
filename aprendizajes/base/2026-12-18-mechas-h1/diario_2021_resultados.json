@@ -1,0 +1,38 @@
+{
+ "evento_nfp": {
+  "n": 44,
+  "aciertos": 21,
+  "pct": 47.7,
+  "p": 0.8804
+ },
+ "evento_todos": {
+  "n": 116,
+  "aciertos": 52,
+  "pct": 44.8,
+  "p": 0.3071
+ },
+ "evento_cpi": {
+  "n": 43,
+  "aciertos": 16,
+  "pct": 37.2,
+  "p": 0.1263
+ },
+ "evento_fomc": {
+  "n": 29,
+  "aciertos": 15,
+  "pct": 51.7,
+  "p": 1.0
+ },
+ "sin_evento_nada": {
+  "n": 836,
+  "aciertos": 446,
+  "pct": 53.3,
+  "p": 0.0571
+ },
+ "sin_evento_todos": {
+  "n": 836,
+  "aciertos": 446,
+  "pct": 53.3,
+  "p": 0.0571
+ }
+}

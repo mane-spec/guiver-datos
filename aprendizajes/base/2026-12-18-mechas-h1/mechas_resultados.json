@@ -1,0 +1,238 @@
+{
+ "T1_escenario_cpi": {
+  "n": 18,
+  "aciertos": 10,
+  "pct": 55.6,
+  "p": 0.8145
+ },
+ "T2a_neto_previo_anticipa_shockUSD_cpi": {
+  "n": 25,
+  "aciertos": 14,
+  "pct": 56.0,
+  "p": 0.69
+ },
+ "T2b_mechas_previas_anticipan_shockUSD_cpi": {
+  "n": 25,
+  "aciertos": 14,
+  "pct": 56.0,
+  "p": 0.69
+ },
+ "T3_descontado_continua_cpi": {
+  "n": 4,
+  "aciertos": 2,
+  "pct": 50.0,
+  "p": 1.0
+ },
+ "T3_resto_continua_cpi": {
+  "n": 21,
+  "aciertos": 7,
+  "pct": 33.3,
+  "p": 0.1892
+ },
+ "T4a_neto_previo_riesgo_anticipa_reac_cpi": {
+  "n": 25,
+  "aciertos": 19,
+  "pct": 76.0,
+  "p": 0.0146
+ },
+ "T4b_mechas_previas_riesgo_anticipan_reac_cpi": {
+  "n": 25,
+  "aciertos": 17,
+  "pct": 68.0,
+  "p": 0.1078
+ },
+ "T5_mechazo_y_vuelta_cpi": {
+  "n": 25,
+  "casos": 0,
+  "fechas": []
+ },
+ "X_caliente_sube_USD_cpi": {
+  "n": 18,
+  "aciertos": 15,
+  "pct": 83.3,
+  "p": 0.0075
+ },
+ "X_shock_riesgo_sigue_al_cierre_cpi": {
+  "n": 25,
+  "aciertos": 17,
+  "pct": 68.0,
+  "p": 0.1078
+ },
+ "T1_escenario_nfp": {
+  "n": 6,
+  "aciertos": 5,
+  "pct": 83.3,
+  "p": 0.2188
+ },
+ "T2a_neto_previo_anticipa_shockUSD_nfp": {
+  "n": 25,
+  "aciertos": 8,
+  "pct": 32.0,
+  "p": 0.1078
+ },
+ "T2b_mechas_previas_anticipan_shockUSD_nfp": {
+  "n": 25,
+  "aciertos": 8,
+  "pct": 32.0,
+  "p": 0.1078
+ },
+ "T3_descontado_continua_nfp": {
+  "n": 2,
+  "aciertos": 1,
+  "pct": 50.0,
+  "p": 1.0
+ },
+ "T3_resto_continua_nfp": {
+  "n": 23,
+  "aciertos": 11,
+  "pct": 47.8,
+  "p": 1.0
+ },
+ "T4a_neto_previo_riesgo_anticipa_reac_nfp": {
+  "n": 25,
+  "aciertos": 14,
+  "pct": 56.0,
+  "p": 0.69
+ },
+ "T4b_mechas_previas_riesgo_anticipan_reac_nfp": {
+  "n": 25,
+  "aciertos": 17,
+  "pct": 68.0,
+  "p": 0.1078
+ },
+ "T5_mechazo_y_vuelta_nfp": {
+  "n": 25,
+  "casos": 0,
+  "fechas": []
+ },
+ "X_caliente_sube_USD_nfp": {
+  "n": 21,
+  "aciertos": 17,
+  "pct": 81.0,
+  "p": 0.0072
+ },
+ "X_shock_riesgo_sigue_al_cierre_nfp": {
+  "n": 25,
+  "aciertos": 15,
+  "pct": 60.0,
+  "p": 0.4244
+ },
+ "T1_escenario_fomc": {
+  "n": 0,
+  "aciertos": 0,
+  "pct": null,
+  "p": 1.0
+ },
+ "T2a_neto_previo_anticipa_shockUSD_fomc": {
+  "n": 18,
+  "aciertos": 9,
+  "pct": 50.0,
+  "p": 1.0
+ },
+ "T2b_mechas_previas_anticipan_shockUSD_fomc": {
+  "n": 18,
+  "aciertos": 9,
+  "pct": 50.0,
+  "p": 1.0
+ },
+ "T3_descontado_continua_fomc": {
+  "n": 6,
+  "aciertos": 6,
+  "pct": 100.0,
+  "p": 0.0312
+ },
+ "T3_resto_continua_fomc": {
+  "n": 12,
+  "aciertos": 8,
+  "pct": 66.7,
+  "p": 0.3877
+ },
+ "T4a_neto_previo_riesgo_anticipa_reac_fomc": {
+  "n": 18,
+  "aciertos": 11,
+  "pct": 61.1,
+  "p": 0.4807
+ },
+ "T4b_mechas_previas_riesgo_anticipan_reac_fomc": {
+  "n": 18,
+  "aciertos": 12,
+  "pct": 66.7,
+  "p": 0.2379
+ },
+ "T5_mechazo_y_vuelta_fomc": {
+  "n": 18,
+  "casos": 0,
+  "fechas": []
+ },
+ "X_caliente_sube_USD_fomc": {
+  "n": 0,
+  "aciertos": 0,
+  "pct": null,
+  "p": 1.0
+ },
+ "X_shock_riesgo_sigue_al_cierre_fomc": {
+  "n": 18,
+  "aciertos": 13,
+  "pct": 72.2,
+  "p": 0.0963
+ },
+ "T1_escenario_todos": {
+  "n": 24,
+  "aciertos": 15,
+  "pct": 62.5,
+  "p": 0.3075
+ },
+ "T2a_neto_previo_anticipa_shockUSD_todos": {
+  "n": 68,
+  "aciertos": 31,
+  "pct": 45.6,
+  "p": 0.5446
+ },
+ "T2b_mechas_previas_anticipan_shockUSD_todos": {
+  "n": 68,
+  "aciertos": 31,
+  "pct": 45.6,
+  "p": 0.5446
+ },
+ "T3_descontado_continua_todos": {
+  "n": 11,
+  "aciertos": 8,
+  "pct": 72.7,
+  "p": 0.2266
+ },
+ "T3_resto_continua_todos": {
+  "n": 57,
+  "aciertos": 27,
+  "pct": 47.4,
+  "p": 0.7914
+ },
+ "T4a_neto_previo_riesgo_anticipa_reac_todos": {
+  "n": 68,
+  "aciertos": 44,
+  "pct": 64.7,
+  "p": 0.0205
+ },
+ "T4b_mechas_previas_riesgo_anticipan_reac_todos": {
+  "n": 68,
+  "aciertos": 46,
+  "pct": 67.6,
+  "p": 0.0049
+ },
+ "T5_mechazo_y_vuelta_todos": {
+  "n": 68,
+  "casos": 0,
+  "fechas": []
+ },
+ "X_caliente_sube_USD_todos": {
+  "n": 39,
+  "aciertos": 32,
+  "pct": 82.1,
+  "p": 0.0001
+ },
+ "X_shock_riesgo_sigue_al_cierre_todos": {
+  "n": 68,
+  "aciertos": 45,
+  "pct": 66.2,
+  "p": 0.0103
+ }
+}

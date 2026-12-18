@@ -1,0 +1,26 @@
+fecha,tipo,real,consenso,real_sub,consenso_sub,fuente,nota
+2026-01-09,nfp,50,60,,,TradingEconomics (news 515997),dic-2025; comprobado = tu dato; luego revisado a 48
+2026-02-11,nfp,130,70,,,TradingEconomics (news 525025),ene-2026; fecha correcta (retrasada desde el 6-feb por el cierre parcial de finales de enero); dic revisado a 48
+2026-03-06,nfp,-92,59,,,TradingEconomics (news 531383),feb-2026; huelga contribuyó a la caída; FactSet citaba 60
+2026-04-03,nfp,178,60,,,TradingEconomics (news 539066); WashTimes/JEC,mar-2026
+2026-05-08,nfp,115,62,,,TradingEconomics (news 549111); BLS TED,abr-2026; FactSet citaba 65
+2026-06-05,nfp,172,85,,,TradingEconomics (news 556788/556889); JEC,may-2026
+2026-07-02,nfp,57,110,,,TradingEconomics (news 563774); IBKR,jun-2026; publicado jueves por festivo 3-jul
+2026-08-07,nfp,-23,80,,,TradingEconomics (news 573792),jul-2026; FactSet citaba 97.5
+2026-09-04,nfp,162,56,,,TradingEconomics (news 581282); Semafor,ago-2026; FactSet citaba 65
+2026-10-02,nfp,29,90,,,TradingEconomics (news 589046); PBS/FoxBusiness; FactSet,sep-2026; luego revisado a 60
+2026-11-06,nfp,165,65,,,TradingEconomics (calendario NFP),oct-2026; luego revisado a 144
+2026-12-04,nfp,-6,90,,,TradingEconomics (calendario NFP),nov-2026
+2025-12-18,cpi,,,,,Reuters vía AOL; CBS,nov-2025 retrasado por cierre; BLS NO publicó variación m/m (falta oct); 2 meses sep-nov: general +0.2 y sub +0.2; a/a real 2.7 vs consenso Reuters 3.1; sub a/a real 2.6
+2026-01-13,cpi,0.3,0.3,0.2,0.3,Econoday/CME (666985),dic-2025; fila extra (no pedida) para completar la serie
+2026-02-13,cpi,0.2,0.3,0.3,0.3,Econoday/CME (666986); TradingEconomics,ene-2026; Econoday dice 0.2 en el texto para el consenso sub (incoherente); TE: en línea
+2026-03-11,cpi,0.3,0.3,0.2,0.2,Econoday/CME (666987); TradingEconomics,feb-2026
+2026-04-10,cpi,0.9,0.9,0.2,0.3,Econoday/CME (666988); TradingEconomics; BLS TED,mar-2026; shock energético (guerra Irán)
+2026-05-12,cpi,0.6,0.6,0.4,0.3,Econoday/CME (666989),abr-2026
+2026-06-10,cpi,0.5,0.5,0.2,0.3,Econoday/CME (666990),may-2026
+2026-07-14,cpi,-0.4,-0.1,0.0,0.2,Econoday/CME (666991),jun-2026
+2026-08-12,cpi,0.1,0.1,0.2,0.2,Econoday/CME (666992),jul-2026
+2026-09-11,cpi,0.4,0.4,0.3,0.2,Econoday/CME (666993),ago-2026
+2026-10-14,cpi,0.6,0.6,0.3,0.2,Econoday/CME (666994); TradingEconomics,sep-2026
+2026-11-10,cpi,0.4,0.3,0.3,0.2,Econoday/CME (666995); TradingEconomics,oct-2026
+2026-12-10,cpi,-0.1,-0.1,0.2,0.2,Econoday/CME (666996); TradingEconomics,nov-2026

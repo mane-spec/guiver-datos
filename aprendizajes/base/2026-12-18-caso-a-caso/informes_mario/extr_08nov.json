@@ -1,0 +1,227 @@
+{
+ "informe": "2026-11-08",
+ "previsiones": [
+  {
+   "fecha_objetivo": "2026-11-10",
+   "evento": "IPC EE.UU. mensual (oct)",
+   "activo": "IPC EE.UU.",
+   "prevision": "IPC mensual 0,6% → 0,3%; subyacente mensual 0,3% → 0,2% (más bajo que el anterior)",
+   "tipo": "incondicional",
+   "condicion": "",
+   "conviccion": "no dice",
+   "contexto_que_usa": "previsiones de consenso; datos de inflación previos altos",
+   "cita": "IPC mensual: 0,6% → 0,3%"
+  },
+  {
+   "fecha_objetivo": "2026-11-13",
+   "evento": "IPP EE.UU. mensual",
+   "activo": "IPP EE.UU.",
+   "prevision": "IPP mensual 1,3% → 0,4%; subyacente mensual 0,7% → 0,3% (más bajo que el anterior)",
+   "tipo": "incondicional",
+   "condicion": "",
+   "conviccion": "no dice",
+   "contexto_que_usa": "previsiones de consenso (nota: en la tabla de datos el IPP subyacente mensual previo figura como 0,2%, aquí como 0,7%)",
+   "cita": "IPP mensual. 1,3% → 0,4%"
+  },
+  {
+   "fecha_objetivo": "semana",
+   "evento": "Datos de inflación EE.UU. (IPC e IPP)",
+   "activo": "USD",
+   "prevision": "USD neutral bajista",
+   "tipo": "incondicional",
+   "condicion": "",
+   "conviccion": "media",
+   "contexto_que_usa": "empleo muy bueno la semana pasada, pero se esperan IPC/IPP y subyacentes más bajos que los anteriores",
+   "cita": "USD neutral bajista"
+  },
+  {
+   "fecha_objetivo": "2026-11-11",
+   "evento": "IPC Alemania (final)",
+   "activo": "EUR",
+   "prevision": "IPC Alemania mensual -0,2% y anual 2,8%, iguales al preliminar; 'descontado'",
+   "tipo": "incondicional",
+   "condicion": "",
+   "conviccion": "no dice",
+   "contexto_que_usa": "dato preliminar ya conocido",
+   "cita": "IPC Alemania mensual: -0,2% → -0,2% (descontado)"
+  },
+  {
+   "fecha_objetivo": "2026-11-13",
+   "evento": "PIB Eurozona 3T (preliminar)",
+   "activo": "EUR",
+   "prevision": "PIB anual 1,3% → 1,3%; trimestral 0,4% → 0,4% (sin cambios)",
+   "tipo": "incondicional",
+   "condicion": "",
+   "conviccion": "no dice",
+   "contexto_que_usa": "previsión de consenso",
+   "cita": "P PIB Trimestral 3T: 0,4% → 0,4%"
+  },
+  {
+   "fecha_objetivo": "semana",
+   "evento": "Inflación y crecimiento Eurozona",
+   "activo": "EUR",
+   "prevision": "EUR neutral",
+   "tipo": "incondicional",
+   "condicion": "",
+   "conviccion": "no dice",
+   "contexto_que_usa": "inflación parcialmente descontada y más baja que la anterior; crecimiento igual; bajada reciente del petróleo mejora la balanza comercial",
+   "cita": "EUR neutral"
+  },
+  {
+   "fecha_objetivo": "2026-11-12",
+   "evento": "PIB Reino Unido (mensual y 3T preliminar)",
+   "activo": "GBP",
+   "prevision": "PIB mensual 0,1% → 0,0%; PIB trimestral 3T 0,5% → 0,7%; no cree que mueva mucho",
+   "tipo": "incondicional",
+   "condicion": "",
+   "conviccion": "no dice",
+   "contexto_que_usa": "el BoE ya descontó un crecimiento más resiliente de lo esperado",
+   "cita": "no creo que vaya a mover mucho"
+  },
+  {
+   "fecha_objetivo": "semana",
+   "evento": "Contexto BoE/PIB",
+   "activo": "GBP",
+   "prevision": "GBP neutral alcista",
+   "tipo": "incondicional",
+   "condicion": "",
+   "conviccion": "media",
+   "contexto_que_usa": "BoE hawkish data dependiente (subida unánime a 4%), PIB trimestral esperado mejor",
+   "cita": "GBP neutral alcista"
+  },
+  {
+   "fecha_objetivo": "2026-11-13",
+   "evento": "IPP Suiza mensual",
+   "activo": "CHF",
+   "prevision": "IPP mensual 0,3% → 0,2% (bajada)",
+   "tipo": "incondicional",
+   "condicion": "",
+   "conviccion": "no dice",
+   "contexto_que_usa": "previsión de consenso",
+   "cita": "Previsión de una bajada del IPP mensual."
+  },
+  {
+   "fecha_objetivo": "semana",
+   "evento": "Sin datos relevantes",
+   "activo": "CHF",
+   "prevision": "CHF neutral",
+   "tipo": "incondicional",
+   "condicion": "",
+   "conviccion": "no dice",
+   "contexto_que_usa": "SNB neutral dovish, bajada del IPP",
+   "cita": "CHF neutral"
+  },
+  {
+   "fecha_objetivo": "semana",
+   "evento": "Sin previsiones",
+   "activo": "CAD",
+   "prevision": "CAD ligeramente bajista",
+   "tipo": "incondicional",
+   "condicion": "",
+   "conviccion": "media",
+   "contexto_que_usa": "caída del petróleo y malos datos de empleo del viernes; 'dirección relativamente clara'",
+   "cita": "CAD ligeramente bajista"
+  },
+  {
+   "fecha_objetivo": "semana",
+   "evento": "Sin previsiones",
+   "activo": "JPY",
+   "prevision": "JPY neutral",
+   "tipo": "incondicional",
+   "condicion": "",
+   "conviccion": "no dice",
+   "contexto_que_usa": "sin previsiones; BoJ data dependiente",
+   "cita": "Neutral"
+  },
+  {
+   "fecha_objetivo": "semana",
+   "evento": "Sin previsiones",
+   "activo": "AUD",
+   "prevision": "AUD neutral (puede tener apoyo por flujos especulativos)",
+   "tipo": "condicional",
+   "condicion": "bajada de rentabilidad de los Treasuries y un posible alto el fuego/acuerdo de la guerra; depende de con quién se compare",
+   "conviccion": "baja",
+   "contexto_que_usa": "curva de bonos poco convincente; rentabilidad de Treasuries a la baja; posible alto el fuego",
+   "cita": "esta divisa puede tener apoyo por flujos especulativos"
+  },
+  {
+   "fecha_objetivo": "semana",
+   "evento": "Sin previsiones",
+   "activo": "NZD",
+   "prevision": "NZD ligeramente alcista (riesgosa)",
+   "tipo": "condicional",
+   "condicion": "mismo razonamiento que AUD (bajada de Treasuries, posible alto el fuego), aún más por ser la más especulativa",
+   "conviccion": "baja",
+   "contexto_que_usa": "malos datos de empleo la semana anterior (en contra); flujos especulativos/risk (a favor)",
+   "cita": "NZD ligeramente alcista (riesgosa)"
+  },
+  {
+   "fecha_objetivo": "semana",
+   "evento": "Petróleo / geopolítica",
+   "activo": "petróleo",
+   "prevision": "seguirá cayendo",
+   "tipo": "incondicional",
+   "condicion": "",
+   "conviccion": "media",
+   "contexto_que_usa": "cierta relajación geopolítica",
+   "cita": "tengo el sesgo de que probablemente va a seguir haciéndolo por cierta relajación geopolítica"
+  },
+  {
+   "fecha_objetivo": "semana",
+   "evento": "Expectativas de tipos Fed",
+   "activo": "Fed / tipos EE.UU.",
+   "prevision": "menos presión a expectativas de subidas de tipos de la Fed",
+   "tipo": "incondicional",
+   "condicion": "",
+   "conviccion": "no dice",
+   "contexto_que_usa": "previsiones de inflación EE.UU. más bajas",
+   "cita": "lo que va a dar menos presión a expectativas de subidas de tipos de la FED"
+  },
+  {
+   "fecha_objetivo": "semana",
+   "evento": "Trade 1",
+   "activo": "XAUUSD",
+   "prevision": "long",
+   "tipo": "incondicional",
+   "condicion": "",
+   "conviccion": "no dice",
+   "contexto_que_usa": "inflación EE.UU. prevista más baja → menos presión de subidas Fed; bajada reciente de tipos reales; posicionamiento extremo en largo en el COT",
+   "cita": "XAUUSD (long)"
+  },
+  {
+   "fecha_objetivo": "semana",
+   "evento": "Trade 2",
+   "activo": "GBPUSD",
+   "prevision": "long",
+   "tipo": "incondicional",
+   "condicion": "",
+   "conviccion": "no dice",
+   "contexto_que_usa": "datos de inflación de EE.UU.; zona técnica",
+   "cita": "GBPUSD (long)"
+  },
+  {
+   "fecha_objetivo": "semana",
+   "evento": "Trade 3",
+   "activo": "GBPCAD",
+   "prevision": "long",
+   "tipo": "incondicional",
+   "condicion": "",
+   "conviccion": "no dice",
+   "contexto_que_usa": "malos datos de empleo de Canadá; caída del petróleo (sesgo de que sigue); mejora del PIB trimestral UK",
+   "cita": "GBPCAD (long)"
+  },
+  {
+   "fecha_objetivo": "semana",
+   "evento": "Trade 4",
+   "activo": "USDCHF",
+   "prevision": "short",
+   "tipo": "incondicional",
+   "condicion": "",
+   "conviccion": "no dice",
+   "contexto_que_usa": "expectativas de tipos del USD (lo explicado en los trades anteriores)",
+   "cita": "USDCHF (short)"
+  }
+ ],
+ "metodo": "Recorre divisa por divisa (USD, EUR, GBP, CHF, CAD, JPY, AUD, NZD) con el mismo esquema: última decisión del banco central y su tono, comentarios de miembros (Central Bank Watch), su interpretación, tablas de inflación/empleo/crecimiento (anterior → actual) y la agenda de la semana con consenso. Decide el lado de cada divisa sobre todo por la dirección esperada de los datos de la semana frente al anterior (inflación más baja → divisa más débil) y si ya están descontados; sin agenda, usa los últimos datos de empleo, el petróleo y la geopolítica (alto el fuego, apetito especulativo). Luego cruza divisa fuerte contra débil para los trades (GBP y XAU contra USD; GBP contra CAD; corto USDCHF), añadiendo tipos reales, COT y zona técnica como apoyo.",
+ "probabilidades_riesgo": "El informe no da probabilidades risk-on/neutral/risk-off por día."
+}

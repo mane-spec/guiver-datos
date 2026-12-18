@@ -17,16 +17,25 @@ def leer_csv(p):
             except ValueError: pass
     return out
 
+ALF = {}
+A = os.path.join(D, "alfred")
+if os.path.isdir(A):
+    for fn in os.listdir(A):
+        if fn.endswith(".csv"): ALF[fn[:-4]] = leer_csv(os.path.join(A, fn))
 _cache = {}
 def vint(fecha):
+    """{serie: {observación: valor}} tal como se publicaba en la fecha (vintage de ALFRED con esa fecha)."""
     if fecha not in _cache:
-        p = os.path.join(V, fecha + ".csv")
-        _cache[fecha] = leer_csv(p) if os.path.exists(p) else None
+        tag = fecha.replace("-", ""); v = {}
+        for s, cols in ALF.items():
+            c = cols.get(f"{s}_{tag}")
+            if c: v[s] = c
+        _cache[fecha] = v or None
     return _cache[fecha]
 
 ACT = {}
 for f in os.listdir(D):
-    if f.endswith(".csv"):
+    if f.endswith(".csv") and os.path.isfile(os.path.join(D, f)):
         s = leer_csv(os.path.join(D, f)); ACT.update(s)
 FS = {k: sorted(v) for k, v in ACT.items()}
 

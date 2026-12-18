@@ -1,0 +1,238 @@
+{
+ "informe": "2026-12-06",
+ "previsiones": [
+  {
+   "fecha_objetivo": "2026-12-09",
+   "evento": "Decisión de tipos Fed",
+   "activo": "tipos Fed",
+   "prevision": "4,00% → 4,25% (subida 25 pb)",
+   "tipo": "incondicional",
+   "condicion": "",
+   "conviccion": "no dice",
+   "contexto_que_usa": "tabla 'Previsión macroeconómica' (anterior → previsto); no dice si es consenso o suya; Fed hawkish en Central Bank Watch",
+   "cita": "Decisión de tipos: 4,00% → 4,25%"
+  },
+  {
+   "fecha_objetivo": "2026-12-10",
+   "evento": "IPC EE.UU. (nov)",
+   "activo": "IPC EE.UU.",
+   "prevision": "subyacente anual 2,6%→2,9%; subyacente mensual 0,3%→0,2%; general anual 3,7%→3,7%; general mensual 0,4%→-0,1%",
+   "tipo": "incondicional",
+   "condicion": "",
+   "conviccion": "no dice",
+   "contexto_que_usa": "tabla 'Previsión macroeconómica' (anterior → previsto); no dice si es consenso o suya; lo atribuye a efecto base",
+   "cita": "a nivel mensual se ve una caída de la inflación a nivel general y subyacente, pero de forma anual permanece igual o incluso se espera más alta, probablemente por el efecto base"
+  },
+  {
+   "fecha_objetivo": "semana",
+   "evento": "Outlook EE.UU.",
+   "activo": "USD",
+   "prevision": "neutral bajista (sesgo ligeramente bajista); lo decisivo es el miércoles tras la decisión",
+   "tipo": "incondicional",
+   "condicion": "dirección sujeta a la conferencia de Warsh del miércoles",
+   "conviccion": "baja",
+   "contexto_que_usa": "NFP -6k y nóminas privadas 6k débiles → posible relajación del ritmo de subidas; foco en conferencia de Warsh (miércoles) e IPC (jueves)",
+   "cita": "me quedaría más neutral con un sesgo ligeramente bajista, pero lo importante es el miércoles después de la decisión"
+  },
+  {
+   "fecha_objetivo": "semana",
+   "evento": "Fed tras empleo débil",
+   "activo": "Fed / USD",
+   "prevision": "el empleo débil puede llevar a cierta relajación o a 'levantar el pie del acelerador' de las subidas",
+   "tipo": "condicional",
+   "condicion": "implícito: si la Fed modera el tono por el empleo",
+   "conviccion": "baja",
+   "contexto_que_usa": "NFP negativa, escasez de nóminas privadas",
+   "cita": "Esto puede conllevar a cierta relajación o a levantar más el pie del acelerador hacia más subidas de tipos"
+  },
+  {
+   "fecha_objetivo": "2026-12-07",
+   "evento": "PIB 3T eurozona (final)",
+   "activo": "PIB eurozona",
+   "prevision": "trimestral 0,4%→0,4%; anual 0,5%→1,3% (descontado)",
+   "tipo": "incondicional",
+   "condicion": "",
+   "conviccion": "no dice",
+   "contexto_que_usa": "tabla 'Previsión macroeconómica' (anterior → previsto); no dice si es consenso o suya; lo marca como 'descontado'",
+   "cita": "PIB Trimestral 3T: 0,4% → 0,4% (descontado)"
+  },
+  {
+   "fecha_objetivo": "2026-12-10",
+   "evento": "IPC Alemania (final)",
+   "activo": "IPC Alemania",
+   "prevision": "mensual -0,2%→-0,5%; anual 2,8%→2,6% (descontado)",
+   "tipo": "incondicional",
+   "condicion": "",
+   "conviccion": "no dice",
+   "contexto_que_usa": "tabla 'Previsión macroeconómica' (anterior → previsto); no dice si es consenso o suya; 'descontado'",
+   "cita": "IPC Alemania mensual: -0,2% → -0,5% (descontado)"
+  },
+  {
+   "fecha_objetivo": "semana",
+   "evento": "Outlook eurozona",
+   "activo": "EUR",
+   "prevision": "ligeramente bajista; euro debilitado",
+   "tipo": "incondicional",
+   "condicion": "",
+   "conviccion": "media",
+   "contexto_que_usa": "datos de la semana descontados; desempleo más alto (6,6%), inflación más baja (IPC P 3,7%, subyacente 2,4%)",
+   "cita": "sigo viendo a un euro debilitado. El sesempleo más alto, inflación más baja"
+  },
+  {
+   "fecha_objetivo": "2026-12-11",
+   "evento": "PIB mensual Reino Unido",
+   "activo": "PIB R.U.",
+   "prevision": "0,2% → 0,1% (peor que el anterior)",
+   "tipo": "incondicional",
+   "condicion": "",
+   "conviccion": "no dice",
+   "contexto_que_usa": "tabla 'Previsión macroeconómica' (anterior → previsto); no dice si es consenso o suya; coincide con lo que anticipó el BoE (desaceleración)",
+   "cita": "PIB mensual: 0,2% → 0,1%"
+  },
+  {
+   "fecha_objetivo": "semana",
+   "evento": "Outlook Reino Unido",
+   "activo": "GBP",
+   "prevision": "ligeramente bajista",
+   "tipo": "incondicional",
+   "condicion": "",
+   "conviccion": "media",
+   "contexto_que_usa": "previsión de PIB mensual peor; BoE espera menor crecimiento en próximos meses",
+   "cita": "Previsión de PIB mensual peor que el anterior ... GBP ligeramente bajista"
+  },
+  {
+   "fecha_objetivo": "2026-12-07",
+   "evento": "Tasa de desempleo Suiza",
+   "activo": "desempleo Suiza",
+   "prevision": "3,1% → 3,1%",
+   "tipo": "incondicional",
+   "condicion": "",
+   "conviccion": "no dice",
+   "contexto_que_usa": "tabla 'Previsión macroeconómica' (anterior → previsto); no dice si es consenso o suya",
+   "cita": "Tasa de desempleo desestacionalizada: 3,1% → 3,1%"
+  },
+  {
+   "fecha_objetivo": "2026-12-10",
+   "evento": "Decisión de tipos SNB",
+   "activo": "tipos SNB",
+   "prevision": "0,00% → 0,00% (sin cambio)",
+   "tipo": "incondicional",
+   "condicion": "",
+   "conviccion": "no dice",
+   "contexto_que_usa": "tabla 'Previsión macroeconómica' (anterior → previsto); no dice si es consenso o suya",
+   "cita": "Decisión de tipos de interés: 0,00% → 0,00%"
+  },
+  {
+   "fecha_objetivo": "semana",
+   "evento": "Outlook Suiza",
+   "activo": "CHF",
+   "prevision": "neutral; lo principal es la decisión del jueves",
+   "tipo": "incondicional",
+   "condicion": "",
+   "conviccion": "no dice",
+   "contexto_que_usa": "inflación de la semana anterior más baja (IPC 1,4%, mensual -0,3%); decisión de tipos el jueves",
+   "cita": "CHF neutral"
+  },
+  {
+   "fecha_objetivo": "2026-12-09",
+   "evento": "Decisión de tipos BoC",
+   "activo": "tipos BoC",
+   "prevision": "2,50% → 2,75% (subida 25 pb)",
+   "tipo": "incondicional",
+   "condicion": "",
+   "conviccion": "no dice",
+   "contexto_que_usa": "tabla 'Previsión macroeconómica' (anterior → previsto); no dice si es consenso o suya; 'espera una subida de 25pb'",
+   "cita": "donde espera una subida de 25pb"
+  },
+  {
+   "fecha_objetivo": "2026-12-07 a 2026-12-09",
+   "evento": "Outlook Canadá",
+   "activo": "CAD",
+   "prevision": "neutral alcista, con cierto apoyo, hasta la decisión de tipos del miércoles",
+   "tipo": "condicional",
+   "condicion": "válido solo hasta la decisión del miércoles",
+   "conviccion": "media",
+   "contexto_que_usa": "PIB mejor de lo esperado por el BoC; empleo bueno sobre el papel pero bonos bajaron yields (front y long end); subida esperada de 25 pb",
+   "cita": "CAD neutral alcista (hasta la decisión de tipos)"
+  },
+  {
+   "fecha_objetivo": "2026-12-08",
+   "evento": "Gasto de los hogares y PIB 3T Japón",
+   "activo": "datos Japón",
+   "prevision": "gasto hogares -2,8%→0,5%; PIB trimestral 3T 0,0%→0,0%",
+   "tipo": "incondicional",
+   "condicion": "",
+   "conviccion": "no dice",
+   "contexto_que_usa": "tabla 'Previsión macroeconómica' (anterior → previsto); no dice si es consenso o suya",
+   "cita": "Gasto de los hogares; -2,8% → 0,5%"
+  },
+  {
+   "fecha_objetivo": "semana",
+   "evento": "Outlook Japón",
+   "activo": "JPY",
+   "prevision": "neutral (misma visión que antes)",
+   "tipo": "incondicional",
+   "condicion": "",
+   "conviccion": "no dice",
+   "contexto_que_usa": "sin motivo nuevo; BoJ data dependiente",
+   "cita": "Mantengo la misma visión sobre el JPY."
+  },
+  {
+   "fecha_objetivo": "2026-12-08",
+   "evento": "Decisión de tipos RBA",
+   "activo": "tipos RBA",
+   "prevision": "4,85% → 4,85% (sin cambio)",
+   "tipo": "incondicional",
+   "condicion": "",
+   "conviccion": "no dice",
+   "contexto_que_usa": "tabla 'Previsión macroeconómica' (anterior → previsto); no dice si es consenso o suya; Bullock prefiere pausa y ver datos",
+   "cita": "Decisión de tipos de interés: 4,85% → 4,85%"
+  },
+  {
+   "fecha_objetivo": "semana",
+   "evento": "Outlook Australia",
+   "activo": "AUD",
+   "prevision": "neutral bajista; visión más clara tras la decisión",
+   "tipo": "incondicional",
+   "condicion": "revisará tras la decisión del martes",
+   "conviccion": "baja",
+   "contexto_que_usa": "decisión de tipos; empleo débil (desempleo 4,9%, -43,5k), PMI servicios 46,2",
+   "cita": "Tras la decisión de tipos se tendrá una mejor visión a futuro sobre la divisa."
+  },
+  {
+   "fecha_objetivo": "2026-12-09",
+   "evento": "Decisión de tipos RBNZ",
+   "activo": "tipos RBNZ",
+   "prevision": "2,75% → 3,00% (subida 25 pb)",
+   "tipo": "incondicional",
+   "condicion": "",
+   "conviccion": "no dice",
+   "contexto_que_usa": "tabla 'Previsión macroeconómica' (anterior → previsto); no dice si es consenso o suya; RBNZ hawkish",
+   "cita": "Decisión de tipos de interés: 2,75% → 3,00%"
+  },
+  {
+   "fecha_objetivo": "semana",
+   "evento": "Outlook Nueva Zelanda",
+   "activo": "NZD",
+   "prevision": "neutral bajista; visión más clara tras la decisión",
+   "tipo": "incondicional",
+   "condicion": "revisará tras la decisión del miércoles",
+   "conviccion": "baja",
+   "contexto_que_usa": "igual que AUD: espera a la decisión de tipos",
+   "cita": "Lo mismo que con el AUD, después de la decisión tendré mejor visión"
+  },
+  {
+   "fecha_objetivo": "semana",
+   "evento": "Trade",
+   "activo": "EURGBP",
+   "prevision": "short; buscar buen punto de entrada, posible par en rango",
+   "tipo": "incondicional",
+   "condicion": "entrar en buen punto; posible mucho rango",
+   "conviccion": "media",
+   "contexto_que_usa": "eurozona con inflación de menor persistencia (sesgo débil EUR); contexto R.U. mejor que eurozona pese a PIB peor",
+   "cita": "EUR/GBP (short) ... es posible que sea un trade en un par de mucho rangueo"
+  }
+ ],
+ "metodo": "Lee divisa por divisa (EE.UU., Eurozona, R.U., Suiza, Canadá, Japón, Australia, N. Zelanda) con la misma plantilla: última decisión del banco central y comentarios del presidente, tono, Central Bank Watch (frases de miembros), su interpretación de política monetaria, panel de datos (inflación, empleo, crecimiento) anterior→actual, calendario de la semana con previsiones, y un Outlook corto que termina en un sesgo por divisa. Decide el lado combinando tono del banco central con la sorpresa de los últimos datos (p.ej. empleo débil en EE.UU. → USD neutral bajista; desempleo alto e inflación baja → EUR bajista; PIB mejor → CAD alcista). Cuando hay decisión de tipos en la semana se queda neutral y aplaza la visión a después del evento. Cierra con tabla de direcciones y un trade de par cruzando la divisa más débil contra otra con mejor contexto (EUR/GBP short).",
+ "probabilidades_riesgo": "El informe no da probabilidades risk-on/neutral/risk-off por día."
+}

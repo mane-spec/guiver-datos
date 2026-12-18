@@ -1,0 +1,431 @@
+{
+ "nota_subastas": "128 días con subasta de 10Y/20Y/30Y",
+ "eventos": {
+  "FOMC": {
+   "n": 24,
+   "on": 4.2,
+   "neu": 87.5,
+   "off": 8.3,
+   "sube": 7,
+   "baja": 6,
+   "plano": 11
+  },
+  "CPI": {
+   "n": 33,
+   "on": 15.2,
+   "neu": 78.8,
+   "off": 6.1,
+   "sube": 17,
+   "baja": 7,
+   "plano": 9
+  },
+  "Empleo (NFP)": {
+   "n": 33,
+   "on": 24.2,
+   "neu": 48.5,
+   "off": 27.3,
+   "sube": 12,
+   "baja": 13,
+   "plano": 8
+  },
+  "Subasta 10Y/20Y/30Y": {
+   "n": 126,
+   "on": 14.3,
+   "neu": 76.2,
+   "off": 9.5,
+   "sube": 55,
+   "baja": 46,
+   "plano": 25
+  },
+  "Sin evento": {
+   "n": 553,
+   "on": 10.3,
+   "neu": 77.4,
+   "off": 12.3,
+   "sube": 199,
+   "baja": 170,
+   "plano": 184
+  },
+  "Todos": {
+   "n": 750,
+   "on": 11.5,
+   "neu": 76.3,
+   "off": 12.3,
+   "sube": 282,
+   "baja": 236,
+   "plano": 232
+  }
+ },
+ "test": {
+  "base (frecuencia pasada)": {
+   "brier_lat": 0.4254,
+   "brier": 0.4449,
+   "rps": 0.1215,
+   "dir_lat_pct": 48.0,
+   "dir_lat": "142/296",
+   "dir_fuertes_pct": 47.2,
+   "dir_fuertes": "58/123",
+   "media_on_off": [
+    11.0,
+    11.3
+   ]
+  },
+  "VIX + crédito + calendario (modelo2)": {
+   "brier_lat": 0.3994,
+   "brier": 0.4187,
+   "rps": 0.1186,
+   "dir_lat_pct": 58.6,
+   "dir_lat": "208/355",
+   "dir_fuertes_pct": 57.0,
+   "dir_fuertes": "77/135",
+   "media_on_off": [
+    15.1,
+    9.5
+   ]
+  },
+  "boosting con todo (modelo2)": {
+   "brier_lat": 0.398,
+   "brier": 0.4256,
+   "rps": 0.1162,
+   "dir_lat_pct": 57.2,
+   "dir_lat": "203/355",
+   "dir_fuertes_pct": 63.0,
+   "dir_fuertes": "85/135",
+   "media_on_off": [
+    15.0,
+    11.2
+   ]
+  },
+  "VIX + crédito + calendario + eventos": {
+   "brier_lat": 0.3992,
+   "brier": 0.4186,
+   "rps": 0.119,
+   "dir_lat_pct": 58.6,
+   "dir_lat": "208/355",
+   "dir_fuertes_pct": 56.3,
+   "dir_fuertes": "76/135",
+   "media_on_off": [
+    15.1,
+    9.7
+   ]
+  },
+  "boosting con todo + eventos": {
+   "brier_lat": 0.3965,
+   "brier": 0.4248,
+   "rps": 0.116,
+   "dir_lat_pct": 57.2,
+   "dir_lat": "203/355",
+   "dir_fuertes_pct": 63.0,
+   "dir_fuertes": "85/135",
+   "media_on_off": [
+    15.1,
+    11.4
+   ]
+  },
+  "combinado (media de los dos sin eventos)": {
+   "brier_lat": 0.3905,
+   "brier": 0.4139,
+   "rps": 0.1151,
+   "dir_lat_pct": 57.2,
+   "dir_lat": "203/355",
+   "dir_fuertes_pct": 60.7,
+   "dir_fuertes": "82/135",
+   "media_on_off": [
+    15.0,
+    10.4
+   ]
+  },
+  "combinado + eventos": {
+   "brier_lat": 0.3882,
+   "brier": 0.412,
+   "rps": 0.1149,
+   "dir_lat_pct": 56.9,
+   "dir_lat": "202/355",
+   "dir_fuertes_pct": 60.7,
+   "dir_fuertes": "82/135",
+   "media_on_off": [
+    15.1,
+    10.5
+   ]
+  }
+ },
+ "por_ano": {
+  "base (frecuencia pasada)": {
+   "2025": {
+    "brier_lat": 0.4406,
+    "brier": 0.4557,
+    "rps": 0.1244,
+    "dir_lat_pct": 45.2,
+    "dir_lat": "57/126",
+    "dir_fuertes_pct": 45.9,
+    "dir_fuertes": "28/61",
+    "media_on_off": [
+     10.4,
+     11.2
+    ]
+   },
+   "2026": {
+    "brier_lat": 0.4096,
+    "brier": 0.4337,
+    "rps": 0.1184,
+    "dir_lat_pct": 50.0,
+    "dir_lat": "85/170",
+    "dir_fuertes_pct": 48.4,
+    "dir_fuertes": "30/62",
+    "media_on_off": [
+     11.6,
+     11.4
+    ]
+   }
+  },
+  "VIX + crédito + calendario (modelo2)": {
+   "2025": {
+    "brier_lat": 0.4055,
+    "brier": 0.4215,
+    "rps": 0.1207,
+    "dir_lat_pct": 60.0,
+    "dir_lat": "102/170",
+    "dir_fuertes_pct": 61.4,
+    "dir_fuertes": "43/70",
+    "media_on_off": [
+     16.0,
+     8.6
+    ]
+   },
+   "2026": {
+    "brier_lat": 0.3931,
+    "brier": 0.4158,
+    "rps": 0.1164,
+    "dir_lat_pct": 57.3,
+    "dir_lat": "106/185",
+    "dir_fuertes_pct": 52.3,
+    "dir_fuertes": "34/65",
+    "media_on_off": [
+     14.1,
+     10.6
+    ]
+   }
+  },
+  "boosting con todo (modelo2)": {
+   "2025": {
+    "brier_lat": 0.3994,
+    "brier": 0.4236,
+    "rps": 0.1163,
+    "dir_lat_pct": 58.8,
+    "dir_lat": "100/170",
+    "dir_fuertes_pct": 61.4,
+    "dir_fuertes": "43/70",
+    "media_on_off": [
+     14.9,
+     10.9
+    ]
+   },
+   "2026": {
+    "brier_lat": 0.3965,
+    "brier": 0.4277,
+    "rps": 0.1161,
+    "dir_lat_pct": 55.7,
+    "dir_lat": "103/185",
+    "dir_fuertes_pct": 64.6,
+    "dir_fuertes": "42/65",
+    "media_on_off": [
+     15.1,
+     11.6
+    ]
+   }
+  },
+  "VIX + crédito + calendario + eventos": {
+   "2025": {
+    "brier_lat": 0.4045,
+    "brier": 0.4221,
+    "rps": 0.1208,
+    "dir_lat_pct": 57.6,
+    "dir_lat": "98/170",
+    "dir_fuertes_pct": 58.6,
+    "dir_fuertes": "41/70",
+    "media_on_off": [
+     16.1,
+     8.8
+    ]
+   },
+   "2026": {
+    "brier_lat": 0.3937,
+    "brier": 0.415,
+    "rps": 0.1171,
+    "dir_lat_pct": 59.5,
+    "dir_lat": "110/185",
+    "dir_fuertes_pct": 53.8,
+    "dir_fuertes": "35/65",
+    "media_on_off": [
+     14.0,
+     10.7
+    ]
+   }
+  },
+  "boosting con todo + eventos": {
+   "2025": {
+    "brier_lat": 0.3991,
+    "brier": 0.4234,
+    "rps": 0.1162,
+    "dir_lat_pct": 58.8,
+    "dir_lat": "100/170",
+    "dir_fuertes_pct": 61.4,
+    "dir_fuertes": "43/70",
+    "media_on_off": [
+     14.9,
+     11.0
+    ]
+   },
+   "2026": {
+    "brier_lat": 0.3939,
+    "brier": 0.4262,
+    "rps": 0.1157,
+    "dir_lat_pct": 55.7,
+    "dir_lat": "103/185",
+    "dir_fuertes_pct": 64.6,
+    "dir_fuertes": "42/65",
+    "media_on_off": [
+     15.3,
+     11.8
+    ]
+   }
+  },
+  "combinado (media de los dos sin eventos)": {
+   "2025": {
+    "brier_lat": 0.3912,
+    "brier": 0.4112,
+    "rps": 0.1153,
+    "dir_lat_pct": 60.6,
+    "dir_lat": "103/170",
+    "dir_fuertes_pct": 61.4,
+    "dir_fuertes": "43/70",
+    "media_on_off": [
+     15.4,
+     9.7
+    ]
+   },
+   "2026": {
+    "brier_lat": 0.3898,
+    "brier": 0.4167,
+    "rps": 0.1149,
+    "dir_lat_pct": 54.1,
+    "dir_lat": "100/185",
+    "dir_fuertes_pct": 60.0,
+    "dir_fuertes": "39/65",
+    "media_on_off": [
+     14.6,
+     11.1
+    ]
+   }
+  },
+  "combinado + eventos": {
+   "2025": {
+    "brier_lat": 0.3885,
+    "brier": 0.4095,
+    "rps": 0.115,
+    "dir_lat_pct": 59.4,
+    "dir_lat": "101/170",
+    "dir_fuertes_pct": 60.0,
+    "dir_fuertes": "42/70",
+    "media_on_off": [
+     15.5,
+     9.9
+    ]
+   },
+   "2026": {
+    "brier_lat": 0.3878,
+    "brier": 0.4146,
+    "rps": 0.1149,
+    "dir_lat_pct": 54.6,
+    "dir_lat": "101/185",
+    "dir_fuertes_pct": 61.5,
+    "dir_fuertes": "40/65",
+    "media_on_off": [
+     14.7,
+     11.3
+    ]
+   }
+  }
+ },
+ "mejor": "combinado + eventos",
+ "mejor_terciles_movimiento": {
+  "bajo": {
+   "n": 163,
+   "on": 4.9,
+   "neu": 89.6,
+   "off": 5.5,
+   "sube": 49,
+   "baja": 57,
+   "plano": 57
+  },
+  "medio": {
+   "n": 163,
+   "on": 14.1,
+   "neu": 69.3,
+   "off": 16.6,
+   "sube": 67,
+   "baja": 52,
+   "plano": 44
+  },
+  "alto": {
+   "n": 165,
+   "on": 21.2,
+   "neu": 58.8,
+   "off": 20.0,
+   "sube": 73,
+   "baja": 57,
+   "plano": 35
+  }
+ },
+ "mejor_terciles_lado": {
+  "bajo": {
+   "n": 163,
+   "on": 4.3,
+   "neu": 82.8,
+   "off": 12.9,
+   "sube": 51,
+   "baja": 59,
+   "plano": 53
+  },
+  "medio": {
+   "n": 163,
+   "on": 10.4,
+   "neu": 76.1,
+   "off": 13.5,
+   "sube": 56,
+   "baja": 56,
+   "plano": 51
+  },
+  "alto": {
+   "n": 165,
+   "on": 25.5,
+   "neu": 58.8,
+   "off": 15.8,
+   "sube": 82,
+   "baja": 51,
+   "plano": 32
+  }
+ },
+ "mejor_calibracion_movimiento": [
+  {
+   "prevista": 7.9,
+   "real": 9.2
+  },
+  {
+   "prevista": 14.2,
+   "real": 16.3
+  },
+  {
+   "prevista": 21.0,
+   "real": 31.6
+  },
+  {
+   "prevista": 32.2,
+   "real": 32.7
+  },
+  {
+   "prevista": 52.5,
+   "real": 47.5
+  }
+ ]
+}

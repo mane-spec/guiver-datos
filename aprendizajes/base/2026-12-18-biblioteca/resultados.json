@@ -1,0 +1,554 @@
+{
+ "celdas": {
+  "cpi|caliente|manda inflacion|2006_2018": {
+   "n": 7,
+   "alcista_%": 86,
+   "IC95": [
+    49,
+    97
+   ],
+   "on": 3,
+   "off": 1,
+   "fuerza_media": {
+    "USD": -0.14,
+    "JPY": -0.24,
+    "CHF": -0.13,
+    "AUD": 0.06,
+    "NZD": 0.16,
+    "EUR": -0.02,
+    "GBP": 0.19,
+    "CAD": 0.12
+   }
+  },
+  "cpi|caliente|manda inflacion|2019_2025": {
+   "n": 10,
+   "alcista_%": 30,
+   "IC95": [
+    11,
+    60
+   ],
+   "on": 1,
+   "off": 0,
+   "fuerza_media": {
+    "USD": 0.51,
+    "JPY": -0.12,
+    "CHF": -0.07,
+    "AUD": -0.31,
+    "NZD": -0.25,
+    "EUR": 0.03,
+    "GBP": 0.2,
+    "CAD": 0.02
+   }
+  },
+  "cpi|caliente|manda resto|2006_2018": {
+   "n": 16,
+   "alcista_%": 44,
+   "IC95": [
+    23,
+    67
+   ],
+   "on": 2,
+   "off": 4,
+   "fuerza_media": {
+    "USD": 0.09,
+    "JPY": 0.15,
+    "CHF": -0.04,
+    "AUD": -0.11,
+    "NZD": -0.23,
+    "EUR": -0.08,
+    "GBP": 0.16,
+    "CAD": 0.07
+   }
+  },
+  "cpi|caliente|manda resto|2019_2025": {
+   "n": 7,
+   "alcista_%": 86,
+   "IC95": [
+    49,
+    97
+   ],
+   "on": 3,
+   "off": 0,
+   "fuerza_media": {
+    "USD": 0.03,
+    "JPY": -0.38,
+    "CHF": 0.14,
+    "AUD": 0.23,
+    "NZD": -0.02,
+    "EUR": 0.17,
+    "GBP": -0.28,
+    "CAD": 0.11
+   }
+  },
+  "cpi|frio|manda inflacion|2006_2018": {
+   "n": 8,
+   "alcista_%": 75,
+   "IC95": [
+    41,
+    93
+   ],
+   "on": 1,
+   "off": 0,
+   "fuerza_media": {
+    "USD": -0.24,
+    "JPY": -0.27,
+    "CHF": 0.09,
+    "AUD": 0.16,
+    "NZD": -0.22,
+    "EUR": 0.22,
+    "GBP": 0.13,
+    "CAD": 0.13
+   }
+  },
+  "cpi|frio|manda inflacion|2019_2025": {
+   "n": 10,
+   "alcista_%": 90,
+   "IC95": [
+    60,
+    98
+   ],
+   "on": 1,
+   "off": 0,
+   "fuerza_media": {
+    "USD": -0.81,
+    "JPY": 0.26,
+    "CHF": -0.04,
+    "AUD": 0.45,
+    "NZD": 0.42,
+    "EUR": -0.03,
+    "GBP": 0.12,
+    "CAD": -0.38
+   }
+  },
+  "cpi|frio|manda resto|2006_2018": {
+   "n": 24,
+   "alcista_%": 62,
+   "IC95": [
+    43,
+    79
+   ],
+   "on": 5,
+   "off": 4,
+   "fuerza_media": {
+    "USD": -0.16,
+    "JPY": -0.01,
+    "CHF": 0.35,
+    "AUD": -0.13,
+    "NZD": -0.14,
+    "EUR": 0.17,
+    "GBP": 0.15,
+    "CAD": -0.24
+   }
+  },
+  "cpi|frio|manda resto|2019_2025": {
+   "n": 8,
+   "alcista_%": 75,
+   "IC95": [
+    41,
+    93
+   ],
+   "on": 1,
+   "off": 1,
+   "fuerza_media": {
+    "USD": -0.2,
+    "JPY": -0.09,
+    "CHF": -0.07,
+    "AUD": 0.13,
+    "NZD": 0.04,
+    "EUR": -0.01,
+    "GBP": 0.21,
+    "CAD": -0.01
+   }
+  },
+  "cpi|en_linea|manda inflacion|2006_2018": {
+   "n": 3,
+   "alcista_%": 100,
+   "IC95": [
+    44,
+    100
+   ],
+   "on": 0,
+   "off": 0,
+   "fuerza_media": {
+    "USD": 0.07,
+    "JPY": -0.08,
+    "CHF": -0.09,
+    "AUD": 0.43,
+    "NZD": 0.18,
+    "EUR": -0.15,
+    "GBP": 0.06,
+    "CAD": -0.42
+   }
+  },
+  "cpi|en_linea|manda inflacion|2019_2025": {
+   "n": 7,
+   "alcista_%": 86,
+   "IC95": [
+    49,
+    97
+   ],
+   "on": 4,
+   "off": 0,
+   "fuerza_media": {
+    "USD": -0.31,
+    "JPY": -0.03,
+    "CHF": -0.02,
+    "AUD": 0.11,
+    "NZD": 0.07,
+    "EUR": 0.08,
+    "GBP": 0.12,
+    "CAD": -0.02
+   }
+  },
+  "cpi|en_linea|manda resto|2006_2018": {
+   "n": 37,
+   "alcista_%": 46,
+   "IC95": [
+    31,
+    62
+   ],
+   "on": 4,
+   "off": 8,
+   "fuerza_media": {
+    "USD": 0.09,
+    "JPY": 0.11,
+    "CHF": 0.08,
+    "AUD": -0.19,
+    "NZD": -0.03,
+    "EUR": -0.02,
+    "GBP": -0.03,
+    "CAD": -0.02
+   }
+  },
+  "cpi|en_linea|manda resto|2019_2025": {
+   "n": 6,
+   "alcista_%": 50,
+   "IC95": [
+    19,
+    81
+   ],
+   "on": 0,
+   "off": 0,
+   "fuerza_media": {
+    "USD": 0.02,
+    "JPY": 0.0,
+    "CHF": -0.01,
+    "AUD": -0.01,
+    "NZD": 0.24,
+    "EUR": -0.22,
+    "GBP": -0.04,
+    "CAD": 0.02
+   }
+  },
+  "nfp|caliente|manda inflacion|2006_2018": {
+   "n": 2,
+   "alcista_%": 100,
+   "IC95": [
+    34,
+    100
+   ],
+   "on": 1,
+   "off": 0,
+   "fuerza_media": {
+    "USD": 0.15,
+    "JPY": -0.74,
+    "CHF": -0.09,
+    "AUD": 0.26,
+    "NZD": -0.18,
+    "EUR": 0.04,
+    "GBP": -0.05,
+    "CAD": 0.6
+   }
+  },
+  "nfp|caliente|manda inflacion|2019_2025": {
+   "n": 7,
+   "alcista_%": 71,
+   "IC95": [
+    36,
+    92
+   ],
+   "on": 3,
+   "off": 1,
+   "fuerza_media": {
+    "USD": -0.12,
+    "JPY": -0.28,
+    "CHF": 0.05,
+    "AUD": 0.27,
+    "NZD": 0.09,
+    "EUR": -0.05,
+    "GBP": -0.11,
+    "CAD": 0.15
+   }
+  },
+  "nfp|caliente|manda resto|2006_2018": {
+   "n": 34,
+   "alcista_%": 82,
+   "IC95": [
+    66,
+    92
+   ],
+   "on": 12,
+   "off": 3,
+   "fuerza_media": {
+    "USD": 0.23,
+    "JPY": -0.49,
+    "CHF": -0.21,
+    "AUD": 0.15,
+    "NZD": 0.14,
+    "EUR": -0.04,
+    "GBP": -0.03,
+    "CAD": 0.24
+   }
+  },
+  "nfp|caliente|manda resto|2019_2025": {
+   "n": 19,
+   "alcista_%": 53,
+   "IC95": [
+    32,
+    73
+   ],
+   "on": 4,
+   "off": 4,
+   "fuerza_media": {
+    "USD": 0.08,
+    "JPY": -0.05,
+    "CHF": 0.14,
+    "AUD": -0.19,
+    "NZD": -0.09,
+    "EUR": -0.04,
+    "GBP": 0.15,
+    "CAD": 0.0
+   }
+  },
+  "nfp|frio|manda inflacion|2006_2018": {
+   "n": 3,
+   "alcista_%": 33,
+   "IC95": [
+    6,
+    79
+   ],
+   "on": 0,
+   "off": 1,
+   "fuerza_media": {
+    "USD": -0.1,
+    "JPY": 0.2,
+    "CHF": 0.17,
+    "AUD": -0.0,
+    "NZD": -0.52,
+    "EUR": 0.06,
+    "GBP": 0.32,
+    "CAD": -0.14
+   }
+  },
+  "nfp|frio|manda inflacion|2019_2025": {
+   "n": 4,
+   "alcista_%": 75,
+   "IC95": [
+    30,
+    95
+   ],
+   "on": 0,
+   "off": 1,
+   "fuerza_media": {
+    "USD": -0.24,
+    "JPY": -0.03,
+    "CHF": -0.02,
+    "AUD": 0.31,
+    "NZD": 0.2,
+    "EUR": -0.03,
+    "GBP": -0.07,
+    "CAD": -0.13
+   }
+  },
+  "nfp|frio|manda resto|2006_2018": {
+   "n": 31,
+   "alcista_%": 32,
+   "IC95": [
+    19,
+    50
+   ],
+   "on": 1,
+   "off": 9,
+   "fuerza_media": {
+    "USD": -0.03,
+    "JPY": 0.26,
+    "CHF": 0.23,
+    "AUD": -0.21,
+    "NZD": -0.16,
+    "EUR": 0.01,
+    "GBP": 0.06,
+    "CAD": -0.16
+   }
+  },
+  "nfp|frio|manda resto|2019_2025": {
+   "n": 12,
+   "alcista_%": 50,
+   "IC95": [
+    25,
+    75
+   ],
+   "on": 2,
+   "off": 4,
+   "fuerza_media": {
+    "USD": -0.29,
+    "JPY": 0.19,
+    "CHF": 0.1,
+    "AUD": -0.1,
+    "NZD": -0.01,
+    "EUR": 0.11,
+    "GBP": -0.01,
+    "CAD": -0.0
+   }
+  },
+  "nfp|en_linea|manda inflacion|2006_2018": {
+   "n": 4,
+   "alcista_%": 25,
+   "IC95": [
+    5,
+    70
+   ],
+   "on": 1,
+   "off": 2,
+   "fuerza_media": {
+    "USD": 0.1,
+    "JPY": -0.17,
+    "CHF": 0.09,
+    "AUD": -0.14,
+    "NZD": -0.14,
+    "EUR": 0.06,
+    "GBP": -0.1,
+    "CAD": 0.3
+   }
+  },
+  "nfp|en_linea|manda inflacion|2019_2025": {
+   "n": 4,
+   "alcista_%": 50,
+   "IC95": [
+    15,
+    85
+   ],
+   "on": 0,
+   "off": 0,
+   "fuerza_media": {
+    "USD": -0.63,
+    "JPY": -0.03,
+    "CHF": -0.1,
+    "AUD": 0.35,
+    "NZD": 0.29,
+    "EUR": 0.04,
+    "GBP": 0.07,
+    "CAD": 0.02
+   }
+  },
+  "nfp|en_linea|manda resto|2006_2018": {
+   "n": 30,
+   "alcista_%": 60,
+   "IC95": [
+    42,
+    75
+   ],
+   "on": 6,
+   "off": 2,
+   "fuerza_media": {
+    "USD": 0.01,
+    "JPY": -0.21,
+    "CHF": -0.02,
+    "AUD": 0.04,
+    "NZD": 0.11,
+    "EUR": -0.09,
+    "GBP": -0.05,
+    "CAD": 0.22
+   }
+  },
+  "nfp|en_linea|manda resto|2019_2025": {
+   "n": 9,
+   "alcista_%": 56,
+   "IC95": [
+    27,
+    81
+   ],
+   "on": 1,
+   "off": 2,
+   "fuerza_media": {
+    "USD": 0.05,
+    "JPY": 0.27,
+    "CHF": 0.34,
+    "AUD": -0.25,
+    "NZD": -0.31,
+    "EUR": 0.1,
+    "GBP": -0.11,
+    "CAD": -0.09
+   }
+  }
+ },
+ "prueba": {
+  "cpi": {
+   "n": 48,
+   "brier_celdas": 0.2407,
+   "brier_base": 0.232,
+   "acierto": 28,
+   "acierto_mayoritario": 33,
+   "p_vs_base": 0.9539,
+   "celdas_usadas": {
+    "('cpi', 'caliente', 'resto')": 0.44,
+    "('cpi', 'frio', 'resto')": 0.62,
+    "('cpi', 'en_linea', 'resto')": 0.46
+   }
+  },
+  "nfp": {
+   "n": 55,
+   "brier_celdas": 0.2816,
+   "brier_base": 0.2461,
+   "acierto": 31,
+   "acierto_mayoritario": 31,
+   "p_vs_base": 0.5562,
+   "celdas_usadas": {
+    "('nfp', 'frio', 'resto')": 0.32,
+    "('nfp', 'en_linea', 'resto')": 0.6,
+    "('nfp', 'caliente', 'resto')": 0.82
+   }
+  }
+ },
+ "escenarios_ia": {
+  "cpi|2006_2018": {
+   "n": 38,
+   "acierto_%": 50,
+   "IC95": [
+    35,
+    65
+   ]
+  },
+  "cpi|2019_2025": {
+   "n": 31,
+   "acierto_%": 71,
+   "IC95": [
+    53,
+    84
+   ]
+  },
+  "nfp|2006_2018": {
+   "n": 64,
+   "acierto_%": 70,
+   "IC95": [
+    58,
+    80
+   ]
+  },
+  "nfp|2019_2025": {
+   "n": 31,
+   "acierto_%": 68,
+   "IC95": [
+    50,
+    81
+   ]
+  },
+  "fomc|2006_2018": {
+   "n": 3,
+   "acierto_%": 67,
+   "IC95": [
+    21,
+    94
+   ]
+  }
+ }
+}

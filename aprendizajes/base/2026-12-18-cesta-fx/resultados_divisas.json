@@ -1,0 +1,720 @@
+{
+ "A": {
+  "dias": {
+   "on": 422,
+   "neu": 4319,
+   "off": 455
+  },
+  "fuerza_divisa": {
+   "EUR": {
+    "on": 0.078,
+    "neu": -0.006,
+    "off": -0.015
+   },
+   "GBP": {
+    "on": 0.106,
+    "neu": 0.001,
+    "off": -0.156
+   },
+   "AUD": {
+    "on": 0.484,
+    "neu": 0.018,
+    "off": -0.621
+   },
+   "NZD": {
+    "on": 0.41,
+    "neu": 0.011,
+    "off": -0.512
+   },
+   "USD": {
+    "on": -0.263,
+    "neu": -0.003,
+    "off": 0.301
+   },
+   "CAD": {
+    "on": 0.275,
+    "neu": -0.003,
+    "off": -0.254
+   },
+   "CHF": {
+    "on": -0.221,
+    "neu": 0.003,
+    "off": 0.305
+   },
+   "JPY": {
+    "on": -0.869,
+    "neu": -0.021,
+    "off": 0.952
+   }
+  },
+  "pares": {
+   "EURGBP": {
+    "on": {
+     "sube_%": 48.6,
+     "media_%": -0.025
+    },
+    "off": {
+     "sube_%": 54.9,
+     "media_%": 0.123
+    },
+    "separacion": -6.3
+   },
+   "EURAUD": {
+    "on": {
+     "sube_%": 24.6,
+     "media_%": -0.355
+    },
+    "off": {
+     "sube_%": 76.3,
+     "media_%": 0.531
+    },
+    "separacion": -51.7
+   },
+   "EURNZD": {
+    "on": {
+     "sube_%": 29.6,
+     "media_%": -0.291
+    },
+    "off": {
+     "sube_%": 70.5,
+     "media_%": 0.435
+    },
+    "separacion": -40.9
+   },
+   "EURUSD": {
+    "on": {
+     "sube_%": 68.7,
+     "media_%": 0.299
+    },
+    "off": {
+     "sube_%": 34.5,
+     "media_%": -0.276
+    },
+    "separacion": 34.2
+   },
+   "EURCAD": {
+    "on": {
+     "sube_%": 37.4,
+     "media_%": -0.172
+    },
+    "off": {
+     "sube_%": 62.0,
+     "media_%": 0.209
+    },
+    "separacion": -24.6
+   },
+   "EURCHF": {
+    "on": {
+     "sube_%": 76.3,
+     "media_%": 0.262
+    },
+    "off": {
+     "sube_%": 20.0,
+     "media_%": -0.28
+    },
+    "separacion": 56.3
+   },
+   "EURJPY": {
+    "on": {
+     "sube_%": 95.5,
+     "media_%": 0.829
+    },
+    "off": {
+     "sube_%": 7.9,
+     "media_%": -0.846
+    },
+    "separacion": 87.6
+   },
+   "GBPAUD": {
+    "on": {
+     "sube_%": 28.0,
+     "media_%": -0.33
+    },
+    "off": {
+     "sube_%": 74.9,
+     "media_%": 0.408
+    },
+    "separacion": -46.9
+   },
+   "GBPNZD": {
+    "on": {
+     "sube_%": 34.4,
+     "media_%": -0.266
+    },
+    "off": {
+     "sube_%": 67.9,
+     "media_%": 0.312
+    },
+    "separacion": -33.5
+   },
+   "GBPUSD": {
+    "on": {
+     "sube_%": 70.9,
+     "media_%": 0.323
+    },
+    "off": {
+     "sube_%": 29.0,
+     "media_%": -0.399
+    },
+    "separacion": 41.9
+   },
+   "GBPCAD": {
+    "on": {
+     "sube_%": 40.3,
+     "media_%": -0.147
+    },
+    "off": {
+     "sube_%": 58.0,
+     "media_%": 0.086
+    },
+    "separacion": -17.7
+   },
+   "GBPCHF": {
+    "on": {
+     "sube_%": 65.9,
+     "media_%": 0.287
+    },
+    "off": {
+     "sube_%": 29.0,
+     "media_%": -0.403
+    },
+    "separacion": 36.9
+   },
+   "GBPJPY": {
+    "on": {
+     "sube_%": 93.4,
+     "media_%": 0.854
+    },
+    "off": {
+     "sube_%": 9.5,
+     "media_%": -0.969
+    },
+    "separacion": 83.9
+   },
+   "AUDNZD": {
+    "on": {
+     "sube_%": 56.2,
+     "media_%": 0.064
+    },
+    "off": {
+     "sube_%": 40.2,
+     "media_%": -0.096
+    },
+    "separacion": 16.0
+   },
+   "AUDUSD": {
+    "on": {
+     "sube_%": 82.5,
+     "media_%": 0.654
+    },
+    "off": {
+     "sube_%": 13.4,
+     "media_%": -0.807
+    },
+    "separacion": 69.1
+   },
+   "AUDCAD": {
+    "on": {
+     "sube_%": 61.8,
+     "media_%": 0.183
+    },
+    "off": {
+     "sube_%": 30.3,
+     "media_%": -0.321
+    },
+    "separacion": 31.5
+   },
+   "AUDCHF": {
+    "on": {
+     "sube_%": 84.1,
+     "media_%": 0.617
+    },
+    "off": {
+     "sube_%": 10.8,
+     "media_%": -0.811
+    },
+    "separacion": 73.3
+   },
+   "AUDJPY": {
+    "on": {
+     "sube_%": 98.8,
+     "media_%": 1.184
+    },
+    "off": {
+     "sube_%": 1.5,
+     "media_%": -1.377
+    },
+    "separacion": 97.3
+   },
+   "NZDUSD": {
+    "on": {
+     "sube_%": 76.8,
+     "media_%": 0.589
+    },
+    "off": {
+     "sube_%": 19.8,
+     "media_%": -0.711
+    },
+    "separacion": 57.0
+   },
+   "NZDCAD": {
+    "on": {
+     "sube_%": 57.6,
+     "media_%": 0.119
+    },
+    "off": {
+     "sube_%": 37.1,
+     "media_%": -0.225
+    },
+    "separacion": 20.5
+   },
+   "NZDCHF": {
+    "on": {
+     "sube_%": 79.6,
+     "media_%": 0.553
+    },
+    "off": {
+     "sube_%": 16.5,
+     "media_%": -0.715
+    },
+    "separacion": 63.1
+   },
+   "NZDJPY": {
+    "on": {
+     "sube_%": 96.7,
+     "media_%": 1.12
+    },
+    "off": {
+     "sube_%": 3.5,
+     "media_%": -1.281
+    },
+    "separacion": 93.2
+   },
+   "USDCAD": {
+    "on": {
+     "sube_%": 17.3,
+     "media_%": -0.471
+    },
+    "off": {
+     "sube_%": 82.9,
+     "media_%": 0.486
+    },
+    "separacion": -65.6
+   },
+   "USDCHF": {
+    "on": {
+     "sube_%": 49.8,
+     "media_%": -0.037
+    },
+    "off": {
+     "sube_%": 47.3,
+     "media_%": -0.004
+    },
+    "separacion": 2.5
+   },
+   "USDJPY": {
+    "on": {
+     "sube_%": 84.8,
+     "media_%": 0.53
+    },
+    "off": {
+     "sube_%": 15.2,
+     "media_%": -0.57
+    },
+    "separacion": 69.6
+   },
+   "CADCHF": {
+    "on": {
+     "sube_%": 77.7,
+     "media_%": 0.434
+    },
+    "off": {
+     "sube_%": 21.3,
+     "media_%": -0.49
+    },
+    "separacion": 56.4
+   },
+   "CADJPY": {
+    "on": {
+     "sube_%": 97.6,
+     "media_%": 1.001
+    },
+    "off": {
+     "sube_%": 5.1,
+     "media_%": -1.055
+    },
+    "separacion": 92.5
+   },
+   "CHFJPY": {
+    "on": {
+     "sube_%": 85.5,
+     "media_%": 0.567
+    },
+    "off": {
+     "sube_%": 16.3,
+     "media_%": -0.566
+    },
+    "separacion": 69.2
+   }
+  }
+ },
+ "B": {
+  "dias": {
+   "on": 699,
+   "neu": 3789,
+   "off": 708
+  },
+  "fuerza_divisa": {
+   "EUR": {
+    "on": 0.001,
+    "neu": -0.003,
+    "off": 0.019
+   },
+   "GBP": {
+    "on": 0.049,
+    "neu": -0.001,
+    "off": -0.073
+   },
+   "AUD": {
+    "on": 0.206,
+    "neu": 0.022,
+    "off": -0.328
+   },
+   "NZD": {
+    "on": 0.148,
+    "neu": 0.018,
+    "off": -0.26
+   },
+   "USD": {
+    "on": -0.06,
+    "neu": -0.009,
+    "off": 0.128
+   },
+   "CAD": {
+    "on": 0.106,
+    "neu": 0.006,
+    "off": -0.153
+   },
+   "CHF": {
+    "on": -0.112,
+    "neu": -0.003,
+    "off": 0.209
+   },
+   "JPY": {
+    "on": -0.339,
+    "neu": -0.029,
+    "off": 0.459
+   }
+  },
+  "pares": {
+   "EURGBP": {
+    "on": {
+     "sube_%": 46.4,
+     "media_%": -0.043
+    },
+    "off": {
+     "sube_%": 52.4,
+     "media_%": 0.081
+    },
+    "separacion": -6.0
+   },
+   "EURAUD": {
+    "on": {
+     "sube_%": 35.9,
+     "media_%": -0.18
+    },
+    "off": {
+     "sube_%": 66.9,
+     "media_%": 0.304
+    },
+    "separacion": -31.0
+   },
+   "EURNZD": {
+    "on": {
+     "sube_%": 39.6,
+     "media_%": -0.129
+    },
+    "off": {
+     "sube_%": 61.9,
+     "media_%": 0.244
+    },
+    "separacion": -22.3
+   },
+   "EURUSD": {
+    "on": {
+     "sube_%": 52.2,
+     "media_%": 0.053
+    },
+    "off": {
+     "sube_%": 45.3,
+     "media_%": -0.095
+    },
+    "separacion": 6.9
+   },
+   "EURCAD": {
+    "on": {
+     "sube_%": 43.8,
+     "media_%": -0.093
+    },
+    "off": {
+     "sube_%": 58.8,
+     "media_%": 0.151
+    },
+    "separacion": -15.0
+   },
+   "EURCHF": {
+    "on": {
+     "sube_%": 61.4,
+     "media_%": 0.099
+    },
+    "off": {
+     "sube_%": 34.5,
+     "media_%": -0.166
+    },
+    "separacion": 26.9
+   },
+   "EURJPY": {
+    "on": {
+     "sube_%": 68.2,
+     "media_%": 0.297
+    },
+    "off": {
+     "sube_%": 32.9,
+     "media_%": -0.384
+    },
+    "separacion": 35.3
+   },
+   "GBPAUD": {
+    "on": {
+     "sube_%": 39.5,
+     "media_%": -0.137
+    },
+    "off": {
+     "sube_%": 62.9,
+     "media_%": 0.223
+    },
+    "separacion": -23.4
+   },
+   "GBPNZD": {
+    "on": {
+     "sube_%": 44.3,
+     "media_%": -0.086
+    },
+    "off": {
+     "sube_%": 58.5,
+     "media_%": 0.163
+    },
+    "separacion": -14.2
+   },
+   "GBPUSD": {
+    "on": {
+     "sube_%": 53.9,
+     "media_%": 0.096
+    },
+    "off": {
+     "sube_%": 41.9,
+     "media_%": -0.176
+    },
+    "separacion": 12.0
+   },
+   "GBPCAD": {
+    "on": {
+     "sube_%": 47.2,
+     "media_%": -0.05
+    },
+    "off": {
+     "sube_%": 56.4,
+     "media_%": 0.07
+    },
+    "separacion": -9.2
+   },
+   "GBPCHF": {
+    "on": {
+     "sube_%": 58.9,
+     "media_%": 0.141
+    },
+    "off": {
+     "sube_%": 39.7,
+     "media_%": -0.247
+    },
+    "separacion": 19.2
+   },
+   "GBPJPY": {
+    "on": {
+     "sube_%": 69.4,
+     "media_%": 0.34
+    },
+    "off": {
+     "sube_%": 30.4,
+     "media_%": -0.465
+    },
+    "separacion": 39.0
+   },
+   "AUDNZD": {
+    "on": {
+     "sube_%": 54.6,
+     "media_%": 0.051
+    },
+    "off": {
+     "sube_%": 43.4,
+     "media_%": -0.059
+    },
+    "separacion": 11.2
+   },
+   "AUDUSD": {
+    "on": {
+     "sube_%": 62.4,
+     "media_%": 0.233
+    },
+    "off": {
+     "sube_%": 31.5,
+     "media_%": -0.399
+    },
+    "separacion": 30.9
+   },
+   "AUDCAD": {
+    "on": {
+     "sube_%": 56.2,
+     "media_%": 0.087
+    },
+    "off": {
+     "sube_%": 38.3,
+     "media_%": -0.153
+    },
+    "separacion": 17.9
+   },
+   "AUDCHF": {
+    "on": {
+     "sube_%": 68.8,
+     "media_%": 0.279
+    },
+    "off": {
+     "sube_%": 27.1,
+     "media_%": -0.47
+    },
+    "separacion": 41.7
+   },
+   "AUDJPY": {
+    "on": {
+     "sube_%": 73.7,
+     "media_%": 0.477
+    },
+    "off": {
+     "sube_%": 27.0,
+     "media_%": -0.688
+    },
+    "separacion": 46.7
+   },
+   "NZDUSD": {
+    "on": {
+     "sube_%": 57.7,
+     "media_%": 0.182
+    },
+    "off": {
+     "sube_%": 37.4,
+     "media_%": -0.339
+    },
+    "separacion": 20.3
+   },
+   "NZDCAD": {
+    "on": {
+     "sube_%": 53.4,
+     "media_%": 0.036
+    },
+    "off": {
+     "sube_%": 45.5,
+     "media_%": -0.093
+    },
+    "separacion": 7.9
+   },
+   "NZDCHF": {
+    "on": {
+     "sube_%": 63.2,
+     "media_%": 0.228
+    },
+    "off": {
+     "sube_%": 31.1,
+     "media_%": -0.41
+    },
+    "separacion": 32.1
+   },
+   "NZDJPY": {
+    "on": {
+     "sube_%": 71.8,
+     "media_%": 0.426
+    },
+    "off": {
+     "sube_%": 29.0,
+     "media_%": -0.629
+    },
+    "separacion": 42.8
+   },
+   "USDCAD": {
+    "on": {
+     "sube_%": 40.2,
+     "media_%": -0.145
+    },
+    "off": {
+     "sube_%": 66.5,
+     "media_%": 0.246
+    },
+    "separacion": -26.3
+   },
+   "USDCHF": {
+    "on": {
+     "sube_%": 53.1,
+     "media_%": 0.046
+    },
+    "off": {
+     "sube_%": 45.9,
+     "media_%": -0.071
+    },
+    "separacion": 7.2
+   },
+   "USDJPY": {
+    "on": {
+     "sube_%": 67.1,
+     "media_%": 0.244
+    },
+    "off": {
+     "sube_%": 31.4,
+     "media_%": -0.289
+    },
+    "separacion": 35.7
+   },
+   "CADCHF": {
+    "on": {
+     "sube_%": 61.8,
+     "media_%": 0.191
+    },
+    "off": {
+     "sube_%": 33.3,
+     "media_%": -0.317
+    },
+    "separacion": 28.5
+   },
+   "CADJPY": {
+    "on": {
+     "sube_%": 70.5,
+     "media_%": 0.39
+    },
+    "off": {
+     "sube_%": 28.5,
+     "media_%": -0.535
+    },
+    "separacion": 42.0
+   },
+   "CHFJPY": {
+    "on": {
+     "sube_%": 64.2,
+     "media_%": 0.198
+    },
+    "off": {
+     "sube_%": 37.0,
+     "media_%": -0.219
+    },
+    "separacion": 27.2
+   }
+  }
+ }
+}

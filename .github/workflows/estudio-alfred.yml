@@ -1,0 +1,30 @@
+name: Estudio ALFRED en paralelo (rama estudio-base)
+on:
+  push:
+    branches: [estudio-base]
+    paths: ["aprendizajes/base/2026-12-18-caso-a-caso/ALFRED"]
+permissions:
+  contents: write
+jobs:
+  serie:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        grupo: ["CPILFESL,PCEPILFE", "PAYEMS,UNRATE", "CES0500000003,ICSA,UMCSENT", "INDPRO,RSAFS,CFNAI", "HOUST,PCEC96,DGORDER"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Bajar
+        working-directory: aprendizajes/base/2026-12-18-caso-a-caso
+        run: python3 fase1_bajar.py --series ${{ matrix.grupo }}
+      - name: Guardar
+        if: always()
+        run: |
+          git config user.name "guiver-datos-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add aprendizajes/base/2026-12-18-caso-a-caso/
+          git commit -m "Caso a caso: vintages ALFRED de ${{ matrix.grupo }}" || exit 0
+          for i in 1 2 3 4 5; do git pull --rebase -q && git push && break; sleep $((RANDOM % 20 + 5)); done

@@ -28,7 +28,7 @@ def fredgraph(ids, **kw):
     return get("https://fred.stlouisfed.org/graph/fredgraph.csv?" + urllib.parse.urlencode(q, safe=","))
 def main():
     # 1) series actuales completas
-    for s in ACTUALES + ["GPR"]:
+    for s in ([] if "--series" in __import__("sys").argv else ACTUALES + ["GPR"]):
         p = os.path.join(D, f"{s}.csv" if s != "GPR" else "gpr_daily.xls")
         if os.path.exists(p): continue
         b = get("https://www.matteoiacoviello.com/gpr_files/data_gpr_daily_recent.xls") if s == "GPR" else fredgraph([s], cosd="1995-01-01")
@@ -37,7 +37,12 @@ def main():
     # 2) vintages por serie, en lotes de fechas (ALFRED: id=X,X,...&vintage_date=d1,d2,...)
     cal = json.load(open(CAL))
     ev = sorted({f for k in ("cpi", "nfp", "fomc") for f in cal[k] if "2006-01-01" <= f <= "2026-12-17"})
-    fechas = sorted({(dt.date.fromisoformat(f) - dt.timedelta(days=1)).isoformat() for f in ev} | set(ev))
+    visperas = sorted({(dt.date.fromisoformat(f) - dt.timedelta(days=1)).isoformat() for f in ev})
+    DIA = {"CPIAUCSL": "cpi", "CPILFESL": "cpi", "PAYEMS": "nfp", "UNRATE": "nfp", "CES0500000003": "nfp"}
+    def fechas_de(s):   # víspera de todos los eventos + el propio día solo para la serie que se publica ese día
+        extra = {f for f in cal[DIA[s]] if "2006-01-01" <= f <= "2026-12-17"} if s in DIA else set()
+        return sorted(set(visperas) | extra)
+    fechas = visperas
     A = os.path.join(D, "alfred"); os.makedirs(A, exist_ok=True)
     estado = {}
     def lote(s, fs):
@@ -48,7 +53,10 @@ def main():
         if b and b.startswith(b"observation_date"): return [b]
         if len(fs) == 1: print("FALLO", s, fs[0]); return []
         m = len(fs) // 2; return lote(s, fs[:m]) + lote(s, fs[m:])
-    for s in REVISABLES:
+    import sys
+    elegidas = sys.argv[sys.argv.index("--series") + 1].split(",") if "--series" in sys.argv else REVISABLES
+    for s in elegidas:
+        fechas = fechas_de(s)
         p = os.path.join(A, f"{s}.csv")
         if os.path.exists(p): estado[s] = "ya"; continue
         if time.time() - INICIO > LIMITE: estado[s] = "pendiente"; continue
@@ -67,7 +75,7 @@ def main():
             w = csv.writer(fh); w.writerow(["observation_date"] + cab)
             for f in sorted(filas): w.writerow([f] + [filas[f].get(c, "") for c in cab])
         estado[s] = len(cab); print("ok", s, len(cab), "vintages")
-    json.dump({"eventos": len(ev), "fechas_vintage": len(fechas), "series": estado},
-              open(os.path.join(AQUI, "fase1_estado.json"), "w"), indent=1)
+    nombre = "fase1_estado_" + "_".join(elegidas)[:40] + ".json" if "--series" in sys.argv else "fase1_estado.json"
+    json.dump({"eventos": len(ev), "series": estado}, open(os.path.join(AQUI, nombre), "w"), indent=1)
 
 if __name__ == "__main__": main()

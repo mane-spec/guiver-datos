@@ -1,0 +1,132 @@
+{
+ "cpi": {
+  "n_entreno": 1,
+  "n_prueba": 54,
+  "acierto_%": 70.4,
+  "siempre_alcista_%": 70.4,
+  "p_valor": 0.567,
+  "PASA": false,
+  "mapa_teorico_acierto_%": 63.0,
+  "casillas_prueba": {
+   "(False, False, False)": {
+    "n": 8,
+    "alcista_%": 50.0
+   },
+   "(False, False, True)": {
+    "n": 8,
+    "alcista_%": 75.0
+   },
+   "(False, True, False)": {
+    "n": 7,
+    "alcista_%": 71.4
+   },
+   "(False, True, True)": {
+    "n": 5,
+    "alcista_%": 100.0
+   },
+   "(True, False, False)": {
+    "n": 5,
+    "alcista_%": 60.0
+   },
+   "(True, False, True)": {
+    "n": 7,
+    "alcista_%": 28.6
+   },
+   "(True, True, False)": {
+    "n": 8,
+    "alcista_%": 100.0
+   },
+   "(True, True, True)": {
+    "n": 6,
+    "alcista_%": 83.3
+   }
+  }
+ },
+ "nfp": {
+  "n_entreno": 2,
+  "n_prueba": 70,
+  "acierto_%": 35.7,
+  "siempre_alcista_%": 50.0,
+  "p_valor": 0.9942,
+  "PASA": false,
+  "mapa_teorico_acierto_%": 75.7,
+  "casillas_prueba": {
+   "(False, False, False)": {
+    "n": 13,
+    "alcista_%": 15.4
+   },
+   "(False, False, True)": {
+    "n": 13,
+    "alcista_%": 69.2
+   },
+   "(False, True, False)": {
+    "n": 10,
+    "alcista_%": 20.0
+   },
+   "(False, True, True)": {
+    "n": 10,
+    "alcista_%": 100.0
+   },
+   "(True, False, False)": {
+    "n": 9,
+    "alcista_%": 77.8
+   },
+   "(True, False, True)": {
+    "n": 4,
+    "alcista_%": 25.0
+   },
+   "(True, True, False)": {
+    "n": 4,
+    "alcista_%": 25.0
+   },
+   "(True, True, True)": {
+    "n": 7,
+    "alcista_%": 42.9
+   }
+  }
+ },
+ "fomc": {
+  "n_entreno": 4,
+  "n_prueba": 38,
+  "acierto_%": 55.3,
+  "siempre_alcista_%": 55.3,
+  "p_valor": 0.5669,
+  "PASA": false,
+  "mapa_teorico_acierto_%": 60.5,
+  "casillas_prueba": {
+   "(False, False, False)": {
+    "n": 7,
+    "alcista_%": 57.1
+   },
+   "(False, False, True)": {
+    "n": 4,
+    "alcista_%": 50.0
+   },
+   "(False, True, False)": {
+    "n": 2,
+    "alcista_%": 100.0
+   },
+   "(False, True, True)": {
+    "n": 9,
+    "alcista_%": 55.6
+   },
+   "(True, False, False)": {
+    "n": 2,
+    "alcista_%": 100.0
+   },
+   "(True, False, True)": {
+    "n": 4,
+    "alcista_%": 25.0
+   },
+   "(True, True, False)": {
+    "n": 7,
+    "alcista_%": 71.4
+   },
+   "(True, True, True)": {
+    "n": 3,
+    "alcista_%": 0.0
+   }
+  }
+ },
+ "VEREDICTO": "NO PASA: sin lado en días de evento"
+}

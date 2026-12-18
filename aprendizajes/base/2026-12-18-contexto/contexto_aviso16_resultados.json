@@ -1,0 +1,40 @@
+{
+ "umbral_p10": -1.226,
+ "umbral_p90": 1.26,
+ "off": {
+  "dias": 245,
+  "bolsa_acierta": 139,
+  "acierto_bolsa": 0.567,
+  "p_vs_50": 0.0203,
+  "forex_resto_acierta": 0.478,
+  "forex_resto_n": 245,
+  "clases_dia_completo": {
+   "lateral bajista": 112,
+   "plano": 38,
+   "off": 72,
+   "lateral alcista": 22,
+   "on": 1
+  },
+  "lado_amplio_acierta": 0.751,
+  "pasa": false
+ },
+ "on": {
+  "dias": 203,
+  "bolsa_acierta": 147,
+  "acierto_bolsa": 0.724,
+  "p_vs_50": 0.0,
+  "forex_resto_acierta": 0.557,
+  "forex_resto_n": 203,
+  "clases_dia_completo": {
+   "on": 72,
+   "lateral alcista": 91,
+   "plano": 27,
+   "lateral bajista": 11,
+   "off": 2
+  },
+  "lado_amplio_acierta": 0.803,
+  "pasa": true
+ },
+ "veredicto": "PASA",
+ "nota": "Bolsa = bloque rv de la etiqueta v2.1 (cierre D-1 -> cierre D; incluye la noche, que a las 16:00 ya se ve en futuros, así que la prueba es generosa). Forex resto = tipos BCE D -> H.10 D, media de 7 pares."
+}

@@ -74,7 +74,11 @@ def prob(series_csv, corte, datos3=None):
     out = []
     for h, d in enumerate(habiles, start=1):
         f = d["fecha"]; fd = dt.date.fromisoformat(f)
-        prev = dt.date.fromisoformat(corte) if h == 1 else dt.date.fromisoformat(habiles[h - 2]["fecha"])
+        if h == 1:   # último día hábil antes de la semana OBJ: el del último cierre del VIX (cubre fines de semana y festivos)
+            prev = dt.date.fromisoformat(vx["fecha"]) if vx else dt.date.fromisoformat(corte)
+            while prev.weekday() >= 5: prev -= dt.timedelta(days=1)
+        else:
+            prev = dt.date.fromisoformat(habiles[h - 2]["fecha"])
         nxt = fd + dt.timedelta(days=1)
         while not es_habil(nxt, festivos): nxt += dt.timedelta(days=1)
         ids = {(e["id"] if isinstance(e, dict) else e) for e in d.get("dispersion", [])}
@@ -153,6 +157,8 @@ def selftest():
     d3c = {"dias": [{"fecha": "2027-01-11"}, {"fecha": "2027-01-12"}, {"fecha": "2027-01-13"}, {"fecha": "2027-01-14"}, {"fecha": "2027-01-15"}]}
     r4 = prob(p, "2026-12-18", d3c)
     assert r["dias"][4]["p_fuerte"] > r4["dias"][4]["p_fuerte"], "el viernes de empleo debe tener más movimiento que otro viernes"
+    r5 = prob(p, "2027-01-03", {"dias": [{"fecha": "2027-01-04"}]})
+    assert "inicio de mes" in r5["dias"][0]["eventos"], "con corte en domingo, el lunes 4-ene es inicio de mes"
     # sin VIX: queda en la base y avisa
     open(p, "w").write("serie,fecha,valor,unidad,fuente,estado,retraso_dias,nota\n")
     r3 = prob(p, "2026-12-18"); assert r3["avisos"] and r3["dias"][0]["prob"]["on"] + r3["dias"][0]["prob"]["neu"] + r3["dias"][0]["prob"]["off"] == 100

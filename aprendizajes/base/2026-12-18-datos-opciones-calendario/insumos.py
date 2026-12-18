@@ -6,7 +6,7 @@
    Salida: opciones.csv (fecha, cierres y ratios VIX9D/VIX y VIX/VIX3M). Comprobación: el VIX de Cboe frente a VIXCLS de FRED.
 2) Calendario 2006–2026 de días con evento macro de EE. UU.:
    - FOMC: día de la decisión (último día de la reunión). Fuente: federalreserve.gov (fomchistoricalAAAA.htm hasta 2020,
-     fomccalendars.htm desde 2021). Las reuniones/llamadas no programadas van aparte (fomc_extra).
+     fomccalendars.htm desde 2021). Las reuniones/llamadas no programadas van aparte (fomc_extra_solo_analisis: no se conocían de antemano, no usar como variable de la previsión).
    - CPI y Employment Situation (NFP): fechas de publicación de ALFRED (St. Louis Fed), release 10 (CPI) y 50 (empleo).
    Salida: calendario.csv con una fila por día laborable (lun–vie) y variables 0/1 más distancias en días laborables.
 Todo lo que se conoce de antemano (el calendario) sirve el domingo para la semana siguiente; las opciones, con el cierre del viernes.
@@ -95,6 +95,8 @@ def leer_cboe(s):
         try: v = float(r[col])
         except ValueError: continue
         if f and v > 0: out[f] = v
+    if s == "VVIX":  # 2006 trae valores imposibles (15,71 el 15-mar-2006…; el VVIX no baja de ~60) y huecos: empieza en 2007
+        out = {f: v for f, v in out.items() if f >= dt.date(2007, 1, 1) and v >= 50}
     return out
 
 
@@ -218,14 +220,32 @@ def fomc_actual():
             f = dt.date(an, mes, int(nums[-1]))
             # el bloque de reunión de la misma fila dice si es no programada (notation vote, unscheduled)
             cola = bloque[m.end(): m.end() + 400].lower()
-            if "notation" in fecha_t.lower() or "unscheduled" in fecha_t.lower() or "unscheduled" in cola.split("fomc-meeting__month")[0]: extra.add(f)
+            if "notation" in fecha_t.lower(): continue  # votos por escrito: no son reuniones
+            if "unscheduled" in fecha_t.lower() or "unscheduled" in cola.split("fomc-meeting__month")[0]: extra.add(f)
             else: prog.add(f)
     return prog, extra
 
 
+# 2027: fechas ya publicadas (copia de sistema/motor/calendario_eventos.json de main, 18-dic-2026). FOMC 2027 tentativo
+# hasta que la Fed lo confirme (la Fed aún no lista la reunión de diciembre de 2027). Marcadas con tentativo=1.
+FUTURO = {"fomc": ["2027-01-27", "2027-03-17", "2027-04-28", "2027-06-09", "2027-07-28", "2027-09-15", "2027-10-27", "2027-11-17"],
+          "cpi": ["2027-01-13", "2027-02-11", "2027-03-10", "2027-04-13", "2027-05-12", "2027-06-10", "2027-07-14", "2027-08-11",
+                  "2027-09-14", "2027-10-14", "2027-11-10", "2027-12-10"],
+          "nfp": ["2027-01-08", "2027-02-05", "2027-03-05", "2027-04-02", "2027-05-07", "2027-06-04", "2027-07-02", "2027-08-06",
+                  "2027-09-03", "2027-10-08", "2027-11-05", "2027-12-03"]}
+HASTA_CAL = dt.date(2027, 12, 31)
+# Festivos de la bolsa de EE. UU. (NYSE) posteriores al último cierre de Cboe; antes, día de mercado = día con cierre del VIX.
+FESTIVOS_FUTUROS = {"2026-12-25", "2027-01-01", "2027-01-18", "2027-02-15", "2027-03-26", "2027-05-31", "2027-06-18",
+                    "2027-07-05", "2027-09-06", "2027-11-25", "2027-12-24"}
+# Calendario alterado por cierres del gobierno: fechas de CPI/empleo cambiadas con poco aviso (el domingo previo no se
+# conocían). En estas ventanas, dias_hasta_cpi/nfp usan la fecha real → posible mirada al futuro; mejor excluirlas o marcarlas.
+ALTERADO = [(dt.date(2013, 10, 1), dt.date(2013, 11, 8)), (dt.date(2025, 10, 1), dt.date(2025, 12, 19)),
+            (dt.date(2026, 1, 30), dt.date(2026, 2, 13))]
+
+
 def laborables():
     f = DESDE
-    while f <= HASTA:
+    while f <= HASTA_CAL:
         if f.weekday() < 5: yield f
         f += dt.timedelta(days=1)
 
@@ -235,42 +255,47 @@ def calendario():
     nfp, nfp_fuera = depurar({f for f in leer_alfred("nfp") if DESDE <= f <= HASTA}, "primera")
     hp, he = fomc_historico(); ap, ae = fomc_actual()
     fomc = {f for f in hp | ap if DESDE <= f <= HASTA}
+    ultimo = max(fomc | cpi | nfp)
+    for k, dest in (("fomc", fomc), ("cpi", cpi), ("nfp", nfp)):
+        dest |= {dt.date.fromisoformat(x) for x in FUTURO[k] if dt.date.fromisoformat(x) > ultimo}
     extra_reunion = {f for f in (he | ae) if DESDE <= f <= HASTA} - fomc
-    # Las llamadas no programadas suelen anunciarse a la mañana siguiente (8-ene-2008 → 22-ene, 7-oct-2008 → 8-oct,
-    # 2-mar-2020 → 3-mar, dom 15-mar-2020 → lun 16-mar): se marcan en el siguiente día laborable.
-    def siguiente(f):
-        f += dt.timedelta(days=1)
-        while f.weekday() >= 5: f += dt.timedelta(days=1)
-        return f
-    extra = {siguiente(f) for f in extra_reunion}
+    vix = leer_cboe("VIX"); ult_vix = max(vix)
     dias = list(laborables())
-    idx = {f: i for i, f in enumerate(dias)}
+    mercado = [f for f in dias if (f in vix) if f <= ult_vix] + [f for f in dias if f > ult_vix and f.isoformat() not in FESTIVOS_FUTUROS]
+    es_mercado = set(mercado)
 
-    def distancias(evs):
-        evi = sorted(idx[f] for f in evs if f in idx)
-        hasta, desde = {}, {}
-        j = 0
-        for i in range(len(dias)):
+    def siguiente_mercado(f, incluido=False):
+        if not incluido: f += dt.timedelta(days=1)
+        while f not in es_mercado and f <= HASTA_CAL: f += dt.timedelta(days=1)
+        return f
+    # Reuniones/llamadas no programadas (criterio: las que la Fed lista como «unscheduled meeting» o «conference call»;
+    # no se cuentan los «notation vote»). Se marcan en el siguiente día de mercado, porque casi siempre se anunciaron
+    # a la mañana siguiente (21-ene-2008 → 22-ene, 7-oct-2008 → 8-oct, 2-mar-2020 → 3-mar, dom 15-mar-2020 → lun 16-mar).
+    # SOLO PARA ANÁLISIS: no se conocían el domingo anterior, así que no pueden ser variable de la previsión.
+    extra = {siguiente_mercado(f) for f in extra_reunion}
+    post_fomc = {siguiente_mercado(f) for f in fomc}
+    # para contar distancias en días de mercado, un evento en día sin bolsa (p. ej. empleo en Viernes Santo) cuenta en el siguiente
+    pos = {f: i for i, f in enumerate(mercado)}
+    def hasta(evs):
+        evi = sorted({pos[siguiente_mercado(f, True)] for f in evs if siguiente_mercado(f, True) in pos})
+        out, j = {}, 0
+        for i in range(len(mercado)):
             while j < len(evi) and evi[j] < i: j += 1
-            hasta[i] = evi[j] - i if j < len(evi) else ""
-            desde[i] = i - evi[j - 1] if j > 0 and evi[j - 1] <= i and (j == len(evi) or evi[j] != i) else (0 if j < len(evi) and evi[j] == i else "")
-        return hasta, desde
-    hf, df = distancias(fomc); hc, _ = distancias(cpi); hn, _ = distancias(nfp)
+            out[mercado[i]] = evi[j] - i if j < len(evi) else ""
+        return out
+    hf, hc, hn = hasta(fomc), hasta(cpi), hasta(nfp)
     with open(os.path.join(AQUI, "calendario.csv"), "w", newline="") as fh:
         w = csv.writer(fh)
-        w.writerow(["fecha", "fomc", "fomc_extra", "cpi", "nfp", "evento_macro", "vispera_fomc", "dias_hasta_fomc",
-                    "dias_desde_fomc", "dias_hasta_cpi", "dias_hasta_nfp", "semana_fomc", "semana_cpi", "semana_nfp"])
-        semana = defaultdict(set)
+        w.writerow(["fecha", "dia_mercado", "fomc", "post_fomc", "vispera_fomc", "cpi", "nfp", "evento_macro",
+                    "dias_hasta_fomc", "dias_hasta_cpi", "dias_hasta_nfp", "calendario_alterado", "tentativo", "fomc_extra_solo_analisis"])
         for f in dias:
-            k = f.isocalendar()[:2]
-            if f in fomc: semana[k].add("fomc")
-            if f in cpi: semana[k].add("cpi")
-            if f in nfp: semana[k].add("nfp")
-        for i, f in enumerate(dias):
-            s = semana[f.isocalendar()[:2]]
-            w.writerow([f.isoformat(), int(f in fomc), int(f in extra), int(f in cpi), int(f in nfp),
-                        int(f in fomc or f in cpi or f in nfp), int(hf[i] == 1), hf[i], df[i], hc[i], hn[i],
-                        int("fomc" in s), int("cpi" in s), int("nfp" in s)])
+            m = f in es_mercado
+            alt = any(a <= f <= b for a, b in ALTERADO)
+            w.writerow([f.isoformat(), int(m), int(f in fomc), int(f in post_fomc), int(m and hf.get(f) == 1),
+                        int(f in cpi), int(f in nfp), int(f in fomc or f in cpi or f in nfp),
+                        hf.get(f, ""), hc.get(f, ""), hn.get(f, ""), int(alt), int(f > dt.date(2026, 12, 18)), int(f in extra)])
+    eventos_sin_mercado = sorted(f"{f.isoformat()} {k}" for k, evs in (("fomc", fomc), ("cpi", cpi), ("nfp", nfp))
+                                 for f in evs if f not in es_mercado)
     # comprobaciones
     def por_año(evs): return dict(sorted(Counter(f.year for f in evs).items()))
     def meses_raros(evs):
@@ -281,23 +306,25 @@ def calendario():
                 if dt.date(a, m, 1) > dt.date(2026, 12, 18): continue
                 if c[(a, m)] != 1: out.append(f"{a}-{m:02d}:{c[(a, m)]}")
         return out
+    fomc_h = {f for f in fomc if f <= HASTA}; cpi_h = {f for f in cpi if f <= HASTA}; nfp_h = {f for f in nfp if f <= HASTA}
     finde = sorted(f.isoformat() for f in cpi | nfp | fomc if f.weekday() >= 5)
     nfp_no_viernes = sorted(f.isoformat() for f in nfp if f.weekday() != 4)
-    json.dump({"nota": "Fechas 2006-2026. FOMC: día de la decisión de las reuniones programadas (federalreserve.gov). "
-               "fomc_extra: día laborable siguiente a una reunión o llamada no programada (no todas cambiaron tipos). "
+    json.dump({"nota": "Fechas 2006-2027 (2027 tentativo, copiado de sistema/motor/calendario_eventos.json). FOMC: día de la decisión de las reuniones programadas (federalreserve.gov). "
+               "fomc_extra_solo_analisis (NO usar como variable de la previsión: no se conocía de antemano): día de mercado siguiente a una reunión o llamada no programada (no todas cambiaron tipos). "
                "CPI y NFP: publicaciones de ALFRED (release 10 y 50) depuradas (ver insumos.py). Generado por insumos.py.",
-               "fomc": sorted(f.isoformat() for f in fomc), "fomc_extra": sorted(f.isoformat() for f in extra),
+               "fomc": sorted(f.isoformat() for f in fomc), "fomc_extra_solo_analisis": sorted(f.isoformat() for f in extra),
                "cpi": sorted(f.isoformat() for f in cpi), "nfp": sorted(f.isoformat() for f in nfp)},
               open(os.path.join(AQUI, "calendario_eventos.json"), "w"), indent=1)
     return {"cpi_descartadas": [f.isoformat() for f in cpi_fuera], "nfp_descartadas": [f.isoformat() for f in nfp_fuera],
-            "fomc_por_año": por_año(fomc), "fomc_extra_reunion": sorted(f.isoformat() for f in extra_reunion),
+            "fomc_por_año": por_año(fomc_h), "fomc_extra_reunion": sorted(f.isoformat() for f in extra_reunion),
             "fomc_extra": sorted(f.isoformat() for f in extra),
-            "cpi_por_año": por_año(cpi), "nfp_por_año": por_año(nfp),
-            "cpi_meses_sin_exactamente_1": meses_raros(cpi), "nfp_meses_sin_exactamente_1": meses_raros(nfp),
+            "cpi_por_año": por_año(cpi_h), "nfp_por_año": por_año(nfp_h),
+            "cpi_meses_sin_exactamente_1": meses_raros(cpi_h), "nfp_meses_sin_exactamente_1": meses_raros(nfp_h),
             "eventos_en_fin_de_semana": finde, "nfp_no_en_viernes": nfp_no_viernes,
             "coinciden_fomc_cpi": sorted(f.isoformat() for f in fomc & cpi),
+            "eventos_en_dia_sin_bolsa": eventos_sin_mercado, "dias_mercado": len(mercado),
             "dias_laborables": len(dias), "dias_con_evento": sum(1 for f in dias if f in fomc or f in cpi or f in nfp),
-            "fomc_lista": sorted(f.isoformat() for f in fomc)}
+            "fomc_lista": sorted(f.isoformat() for f in fomc_h)}
 
 
 def comprobar_frente_motor(cal):
@@ -325,6 +352,9 @@ def main():
     res["calendario_frente_modelo3"] = comprobar_frente_motor(res["calendario"])
     if os.path.exists(os.path.join(DATOS, "descarga.json")):
         res["descarga"] = json.load(open(os.path.join(DATOS, "descarga.json")))
+    import hashlib
+    res["huellas_sha256"] = {n: hashlib.sha256(open(os.path.join(DATOS, n), "rb").read()).hexdigest()[:16]
+                             for n in sorted(os.listdir(DATOS)) if n != "descarga.json"}
     json.dump(res, open(os.path.join(AQUI, "resumen.json"), "w"), indent=1, ensure_ascii=False)
     o, c = res["opciones"], res["calendario"]
     L = ["# Insumos del paso 7: opciones (Cboe) y calendario macro", "",
@@ -336,7 +366,9 @@ def main():
     L += ["", f"Comprobación VIX Cboe frente a VIXCLS de FRED: {o['comprobacion_vix_fred']}", "",
           f"VIX9D/VIX: {o.get('vix9d_vix')}", "", "## Calendario", "",
           f"- FOMC programadas por año: {c['fomc_por_año']}", f"- FOMC no programadas (fecha de la reunión): {c['fomc_extra_reunion']}",
-          f"- … marcadas en fomc_extra el siguiente día laborable: {c['fomc_extra']}",
+          f"- … marcadas en fomc_extra_solo_analisis el siguiente día de mercado: {c['fomc_extra']}",
+          f"- Eventos en día sin bolsa (cuentan en el siguiente día de mercado para dias_hasta_*): {c['eventos_en_dia_sin_bolsa']}",
+          f"- Días de mercado: {c['dias_mercado']}",
           f"- CPI por año: {c['cpi_por_año']}", f"- NFP por año: {c['nfp_por_año']}",
           f"- Meses con CPI distinto de 1: {c['cpi_meses_sin_exactamente_1']}",
           f"- Meses con NFP distinto de 1: {c['nfp_meses_sin_exactamente_1']}",

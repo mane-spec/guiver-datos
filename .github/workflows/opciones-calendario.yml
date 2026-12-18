@@ -1,8 +1,6 @@
 name: Insumos paso 7 - opciones Cboe y calendario macro (rama datos-opciones)
+# Solo a mano (para gastar el mínimo de Actions): los datos ya están descargados y versionados en datos/.
 on:
-  push:
-    branches: [datos-opciones]
-    paths: ["aprendizajes/base/2026-12-18-datos-opciones-calendario/*.py", ".github/workflows/opciones-calendario.yml"]
   workflow_dispatch:
 permissions:
   contents: write

@@ -31,6 +31,9 @@ def bajar():
             except Exception as e:
                 print("reintento", s, e); time.sleep(5 * (i + 1))
 
+if __name__ == "__main__" and "--bajar" in sys.argv:   # descargar antes de construir los datos del módulo
+    bajar(); sys.exit(0)
+
 def leer(s):
     p = os.path.join(AQUI, "datos", f"{s}.csv"); out = {}
     if not os.path.exists(p): return out

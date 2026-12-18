@@ -1,0 +1,159 @@
+{
+ "pares_prueba": 2723,
+ "semanas": 571,
+ "vix_term_disponible_desde": "2007-12-04",
+ "motor7_v21_sin_recalibrar": {
+  "rps": 0.147,
+  "brier_5": 0.7456,
+  "brier_fuerte": 0.1347,
+  "calibracion_dia_fuerte": [
+   {
+    "prevista": 12.2,
+    "real": 10.8
+   },
+   {
+    "prevista": 15.0,
+    "real": 12.9
+   },
+   {
+    "prevista": 17.0,
+    "real": 14.2
+   },
+   {
+    "prevista": 19.7,
+    "real": 20.2
+   },
+   {
+    "prevista": 26.0,
+    "real": 23.4
+   }
+  ],
+  "menos_frecuencia_IC90": {
+   "rps": [
+    -0.0003,
+    -0.0005,
+    -0.0001
+   ],
+   "brier_5": [
+    -0.0017,
+    -0.0028,
+    -0.0006
+   ],
+   "brier_fuerte": [
+    -0.0022,
+    -0.0035,
+    -0.0009
+   ]
+  },
+  "mejora_brier_fuerte_%": 1.61
+ },
+ "motor7_v21_recalibrado": {
+  "rps": 0.1472,
+  "brier_5": 0.7464,
+  "brier_fuerte": 0.1355,
+  "calibracion_dia_fuerte": [
+   {
+    "prevista": 9.1,
+    "real": 13.1
+   },
+   {
+    "prevista": 13.0,
+    "real": 11.9
+   },
+   {
+    "prevista": 15.4,
+    "real": 14.7
+   },
+   {
+    "prevista": 18.7,
+    "real": 17.1
+   },
+   {
+    "prevista": 26.8,
+    "real": 24.7
+   }
+  ],
+  "menos_frecuencia_IC90": {
+   "rps": [
+    -0.0001,
+    -0.0004,
+    0.0002
+   ],
+   "brier_5": [
+    -0.0009,
+    -0.0023,
+    0.0005
+   ],
+   "brier_fuerte": [
+    -0.0014,
+    -0.003,
+    0.0002
+   ]
+  },
+  "mejora_brier_fuerte_%": 1.03
+ },
+ "frecuencia": {
+  "rps": 0.1473,
+  "brier_5": 0.7473,
+  "brier_fuerte": 0.1369,
+  "calibracion_dia_fuerte": [
+   {
+    "prevista": 17.9,
+    "real": 15.3
+   },
+   {
+    "prevista": 18.2,
+    "real": 14.0
+   },
+   {
+    "prevista": 18.7,
+    "real": 18.4
+   },
+   {
+    "prevista": 18.9,
+    "real": 17.5
+   },
+   {
+    "prevista": 19.1,
+    "real": 16.5
+   }
+  ]
+ },
+ "por_h_brier_fuerte": {
+  "1": {
+   "recalibrado": 0.1482,
+   "frecuencia": 0.1488
+  },
+  "2": {
+   "recalibrado": 0.1375,
+   "frecuencia": 0.1389
+  },
+  "3": {
+   "recalibrado": 0.1105,
+   "frecuencia": 0.1116
+  },
+  "4": {
+   "recalibrado": 0.1392,
+   "frecuencia": 0.1424
+  },
+  "5": {
+   "recalibrado": 0.144,
+   "frecuencia": 0.1447
+  }
+ },
+ "coeficientes": {
+  "vix_log": -0.151,
+  "vix_pctl": 0.135,
+  "vix_term": 0.244,
+  "lunes": -0.072,
+  "viernes": 0.132,
+  "inicio_mes": 0.091,
+  "fin_mes": -0.021,
+  "empleo": 0.096,
+  "h1": 0.121,
+  "h2": 0.058,
+  "h3": -0.091,
+  "h4": 0.02,
+  "h5": -0.119
+ }
+}

@@ -48,49 +48,49 @@
   "mejora_brier_fuerte_%": 1.61
  },
  "motor7_v21_recalibrado": {
-  "rps": 0.1472,
-  "brier_5": 0.7464,
-  "brier_fuerte": 0.1355,
+  "rps": 0.147,
+  "brier_5": 0.7455,
+  "brier_fuerte": 0.1346,
   "calibracion_dia_fuerte": [
    {
-    "prevista": 9.1,
-    "real": 13.1
+    "prevista": 12.1,
+    "real": 11.0
    },
    {
-    "prevista": 13.0,
-    "real": 11.9
+    "prevista": 14.8,
+    "real": 13.8
    },
    {
-    "prevista": 15.4,
-    "real": 14.7
+    "prevista": 16.4,
+    "real": 13.4
    },
    {
-    "prevista": 18.7,
-    "real": 17.1
+    "prevista": 18.3,
+    "real": 19.3
    },
    {
-    "prevista": 26.8,
-    "real": 24.7
+    "prevista": 22.8,
+    "real": 23.9
    }
   ],
   "menos_frecuencia_IC90": {
    "rps": [
-    -0.0001,
-    -0.0004,
-    0.0002
+    -0.0003,
+    -0.0005,
+    -0.0001
    ],
    "brier_5": [
-    -0.0009,
-    -0.0023,
-    0.0005
+    -0.0018,
+    -0.0027,
+    -0.0009
    ],
    "brier_fuerte": [
-    -0.0014,
-    -0.003,
-    0.0002
+    -0.0024,
+    -0.0033,
+    -0.0013
    ]
   },
-  "mejora_brier_fuerte_%": 1.03
+  "mejora_brier_fuerte_%": 1.72
  },
  "frecuencia": {
   "rps": 0.1473,
@@ -99,45 +99,45 @@
   "calibracion_dia_fuerte": [
    {
     "prevista": 17.9,
-    "real": 15.3
+    "real": 14.3
    },
    {
     "prevista": 18.2,
-    "real": 14.0
+    "real": 15.6
    },
    {
     "prevista": 18.7,
-    "real": 18.4
-   },
-   {
-    "prevista": 18.9,
     "real": 17.5
    },
    {
+    "prevista": 18.9,
+    "real": 18.0
+   },
+   {
     "prevista": 19.1,
-    "real": 16.5
+    "real": 16.1
    }
   ]
  },
  "por_h_brier_fuerte": {
   "1": {
-   "recalibrado": 0.1482,
+   "recalibrado": 0.1472,
    "frecuencia": 0.1488
   },
   "2": {
-   "recalibrado": 0.1375,
+   "recalibrado": 0.137,
    "frecuencia": 0.1389
   },
   "3": {
-   "recalibrado": 0.1105,
+   "recalibrado": 0.1085,
    "frecuencia": 0.1116
   },
   "4": {
-   "recalibrado": 0.1392,
+   "recalibrado": 0.1389,
    "frecuencia": 0.1424
   },
   "5": {
-   "recalibrado": 0.144,
+   "recalibrado": 0.1433,
    "frecuencia": 0.1447
   }
  },

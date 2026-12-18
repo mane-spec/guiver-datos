@@ -1,0 +1,32 @@
+{
+ "original": {
+  "n": 68,
+  "aciertos": 46,
+  "pct": 67.6,
+  "p": 0.0049
+ },
+ "solo_forex": {
+  "n": 68,
+  "aciertos": 38,
+  "pct": 55.9,
+  "p": 0.3961
+ },
+ "solo_indices": {
+  "n": 68,
+  "aciertos": 43,
+  "pct": 63.2,
+  "p": 0.0385
+ },
+ "VIX_invertido": {
+  "n": 68,
+  "aciertos": 39,
+  "pct": 57.4,
+  "p": 0.275
+ },
+ "amplia": {
+  "n": 68,
+  "aciertos": 42,
+  "pct": 61.8,
+  "p": 0.0681
+ }
+}

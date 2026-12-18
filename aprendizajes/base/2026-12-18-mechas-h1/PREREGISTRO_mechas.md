@@ -42,3 +42,16 @@ Criterio: hay señal si una prueba supera el 60 % con n ≥ 20 y p < 0,01 binomi
   - El efecto solo aparece con el corte horario exacto, en 2 años y un solo bróker.
 - Decisión: es una pista para el registro en vivo y para comprobarla con H1 más antiguos si llegan. No entra en el informe.
 - T5: con el umbral de 1 ATR no hay ningún caso (umbral demasiado alto; no se reajusta a posteriori).
+
+## Controles añadidos y consejo (18-dic-2026, noche)
+- Zip completo (17 índices con VIX): las velas de USDX, SP500, NAS100 y AUDJPY son idénticas a las del primero. La H1 real empieza entre ago y oct-2024.
+- Sensibilidad a la cesta: solo forex 55,9 %, solo índices 63,2 %, VIX invertido 57,4 %, cesta amplia 61,8 %. Es frágil.
+- Al partir la reacción, la asimetría acierta el shock (primera hora) en 41/68 (60 %) y la continuación hasta el cierre en 36/68 (53 %): lo que queda después de la primera hora es ruido.
+- Fuga: comprobado que la vela del dato es la de las 15:00 también en las semanas de cambio de hora (12-mar-2025, 7-nov-2025, 11-mar-2026). La ventana previa acaba antes de esa vela.
+- Consejo (5 asesores y revisión), por unanimidad: fuera del informe.
+  - No mide la hipótesis de Mario: la semana no anticipa el dato (T2 45,6 %). Lo que se ve es continuidad de la primera hora.
+  - Falla fuera de muestra (44,8 %).
+  - En forex no funciona.
+  - No cabe en un informe del sábado: la ventana termina el mismo día del dato.
+  - No pasa Bonferroni estricto.
+- Decisión: descartada para el informe. Como mucho, anotarla en el registro en vivo al escribir el mapa antes de cada dato (si Mario exporta H1), sin gastar más en ella.

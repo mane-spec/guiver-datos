@@ -1,0 +1,79 @@
+{
+ "vispera_fomc": {
+  "entreno_2007_2017": {
+   "n": 59,
+   "acierto_%": 52.5,
+   "base_%": 54.2,
+   "p": 0.649,
+   "fuertes_on": 10,
+   "fuertes_off": 8
+  },
+  "prueba_2018_2026": {
+   "n": 41,
+   "acierto_%": 48.8,
+   "base_%": 54.1,
+   "p": 0.799,
+   "fuertes_on": 7,
+   "fuertes_off": 4
+  },
+  "PASA": false
+ },
+ "cambio_mes": {
+  "entreno_2007_2017": {
+   "n": 344,
+   "acierto_%": 52.0,
+   "base_%": 54.2,
+   "p": 0.801,
+   "fuertes_on": 50,
+   "fuertes_off": 58
+  },
+  "prueba_2018_2026": {
+   "n": 304,
+   "acierto_%": 54.3,
+   "base_%": 54.1,
+   "p": 0.4959,
+   "fuertes_on": 47,
+   "fuertes_off": 41
+  },
+  "PASA": false
+ },
+ "impuestos_empresas": {
+  "entreno_2007_2017": {
+   "n": 76,
+   "acierto_%": 36.8,
+   "base_%": 45.8,
+   "p": 0.9553,
+   "fuertes_on": 11,
+   "fuertes_off": 9
+  },
+  "prueba_2018_2026": {
+   "n": 51,
+   "acierto_%": 43.1,
+   "base_%": 45.9,
+   "p": 0.7041,
+   "fuertes_on": 7,
+   "fuertes_off": 3
+  },
+  "PASA": false
+ },
+ "rebalanceo_fin_mes": {
+  "entreno_2007_2017": {
+   "n": 153,
+   "acierto_%": 52.3,
+   "base_%": 48.7,
+   "p": 0.2114,
+   "fuertes_on": 25,
+   "fuertes_off": 23
+  },
+  "prueba_2018_2026": {
+   "n": 155,
+   "acierto_%": 51.6,
+   "base_%": 48.8,
+   "p": 0.2645,
+   "fuertes_on": 18,
+   "fuertes_off": 20
+  },
+  "PASA": false
+ },
+ "VEREDICTO": "ninguna pasa"
+}

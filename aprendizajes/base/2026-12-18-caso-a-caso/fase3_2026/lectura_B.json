@@ -1,0 +1,162 @@
+{
+ "E11888": {
+  "lectura": "Fed en pausa pero el 2 años y las letras descuentan subidas a 15 días; manda la inflación. Subyacente normal y petróleo -11 % restan presión al IPC, aunque el mercado ya teme una subida. Caliente = confirma subida, risk-off; frío = alivio, risk-on. Geopolítica alta (p86) añade fragilidad.",
+  "p_caliente": 0.42,
+  "lado_si_caliente": "off",
+  "lado_si_frio": "on",
+  "p_alcista": 0.55,
+  "p_on": 0.09,
+  "p_off": 0.07,
+  "reconozco_fecha": "no"
+ },
+ "E14469": {
+  "lectura": "Fed en pausa con subidas descontadas; inflación subyacente 3m baja, nóminas muy flojas y paro bajando. Petróleo +20 % reaviva el temor inflacionista. El empleo débil ya está en precio; un dato fuerte presionaría el 2 años (off), uno flojo refuerza la pausa (on, salvo que asuste por crecimiento). VIX bajo, liquidez cayendo.",
+  "p_caliente": 0.48,
+  "lado_si_caliente": "off",
+  "lado_si_frio": "on",
+  "p_alcista": 0.54,
+  "p_on": 0.08,
+  "p_off": 0.06,
+  "reconozco_fecha": "no"
+ },
+ "E29725": {
+  "lectura": "Ciclo de subidas y la reunión es hoy; 2 años y letras por encima del tipo oficial: la subida está descontada. El 2 años cayó 0,2 pp en 20 sesiones, así que el mercado espera algo menos duro; petróleo +21 % y último mes de subyacente alto dan riesgo de tono halcón. Duro = off, suave = on. Incertidumbre alta (p81).",
+  "p_caliente": 0.5,
+  "lado_si_caliente": "off",
+  "lado_si_frio": "on",
+  "p_alcista": 0.52,
+  "p_on": 0.09,
+  "p_off": 0.08,
+  "reconozco_fecha": "no"
+ },
+ "E36224": {
+  "lectura": "Fed subiendo y letras muy altas: manda la inflación. Subyacente 3m alta (p73) pero petróleo bajando y expectativas cayendo. Nasdaq -4,7 %, dólar fuerte, VIX p71 e incertidumbre p91: mercado tenso y sensible. Caliente = risk-off fuerte; frío = rebote de alivio.",
+  "p_caliente": 0.5,
+  "lado_si_caliente": "off",
+  "lado_si_frio": "on",
+  "p_alcista": 0.52,
+  "p_on": 0.11,
+  "p_off": 0.1,
+  "reconozco_fecha": "no"
+ },
+ "E43439": {
+  "lectura": "Fed subiendo, Nasdaq -12 % en un mes, VIX p92 e incertidumbre p94: mercado en estrés y sobrevendido. El 2 años cayó 0,3 pp, se empiezan a dudar las subidas. Con inflación al mando, un empleo fuerte es off; uno débil puede ser on por alivio de tipos, aunque con miedo a recesión el lado frío es dudoso. Alta volatilidad esperada.",
+  "p_caliente": 0.45,
+  "lado_si_caliente": "off",
+  "lado_si_frio": "on",
+  "p_alcista": 0.5,
+  "p_on": 0.13,
+  "p_off": 0.12,
+  "reconozco_fecha": "no"
+ },
+ "E45095": {
+  "lectura": "Fed en pausa, subyacente del último mes muy baja, actividad fuerte (Filadelfia, pedidos). Petróleo +10 % es el único foco inflacionista. Mercado tranquilo (VIX p35, Nasdaq +2 %). Un empleo fuerte con inflación contenida puede leerse como goldilocks moderado, pero el 2 años descuenta subidas: lado caliente algo off; frío on.",
+  "p_caliente": 0.5,
+  "lado_si_caliente": "off",
+  "lado_si_frio": "on",
+  "p_alcista": 0.56,
+  "p_on": 0.08,
+  "p_off": 0.06,
+  "reconozco_fecha": "no"
+ },
+ "E46559": {
+  "lectura": "Pausa de la Fed, subyacente del último mes muy baja pero petróleo +17 % amenaza el IPC general. Subidas descontadas en el 2 años; un IPC caliente reforzaría la subida (off), uno frío la alejaría (on). Mercado tranquilo, liquidez bajando.",
+  "p_caliente": 0.52,
+  "lado_si_caliente": "off",
+  "lado_si_frio": "on",
+  "p_alcista": 0.55,
+  "p_on": 0.09,
+  "p_off": 0.07,
+  "reconozco_fecha": "no"
+ },
+ "E47713": {
+  "lectura": "Reunión en 5 días con 2 años y letras muy altos: subida casi descontada; 2 años +0,4 pp. Petróleo +22 % y expectativas al alza: el IPC general probablemente salga alto. Caliente = refuerza subidas, off; frío = alivio, on. Incertidumbre p92.",
+  "p_caliente": 0.55,
+  "lado_si_caliente": "off",
+  "lado_si_frio": "on",
+  "p_alcista": 0.52,
+  "p_on": 0.09,
+  "p_off": 0.08,
+  "reconozco_fecha": "no"
+ },
+ "E60501": {
+  "lectura": "Pausa con subidas descontadas a 27 días; petróleo -27 % y expectativas cayendo restan presión inflacionista, lo que da más peso al crecimiento. Nasdaq -3,9 %, dólar fuerte. Un empleo fuerte con inflación cediendo podría ser neutro o ligeramente off por tipos; débil, on por menos subidas, aunque con riesgo de lectura de recesión.",
+  "p_caliente": 0.47,
+  "lado_si_caliente": "off",
+  "lado_si_frio": "on",
+  "p_alcista": 0.54,
+  "p_on": 0.09,
+  "p_off": 0.07,
+  "reconozco_fecha": "no"
+ },
+ "E60893": {
+  "lectura": "Fed subiendo, Nasdaq -7,7 %, incertidumbre p98 y VIX p68: mercado estresado. Subyacente último mes alto, petróleo bajando. Manda la inflación: IPC caliente = off fuerte; frío = rally de alivio potente. Mucha volatilidad en ambos lados.",
+  "p_caliente": 0.48,
+  "lado_si_caliente": "off",
+  "lado_si_frio": "on",
+  "p_alcista": 0.52,
+  "p_on": 0.13,
+  "p_off": 0.11,
+  "reconozco_fecha": "no"
+ },
+ "E64187": {
+  "lectura": "Reunión hoy con 2 años y letras muy altos: subida descontada; 2 años +0,3 pp. Subyacente 3m alta, dólar fuerte, VIX p76: mercado nervioso. El riesgo está en el tono: duro = off, el mercado ya está posicionado para dureza y un mensaje equilibrado podría dar rebote.",
+  "p_caliente": 0.45,
+  "lado_si_caliente": "off",
+  "lado_si_frio": "on",
+  "p_alcista": 0.53,
+  "p_on": 0.11,
+  "p_off": 0.09,
+  "reconozco_fecha": "no"
+ },
+ "E68543": {
+  "lectura": "Fed en pausa pero 2 años muy alto y +0,5 pp: el mercado descuenta una subida hoy o pronto. Petróleo +27 % y expectativas al alza empujan a dureza. Si la Fed no valida, alivio on; si sube y anuncia más, off. Incertidumbre y geopolítica altas.",
+  "p_caliente": 0.5,
+  "lado_si_caliente": "off",
+  "lado_si_frio": "on",
+  "p_alcista": 0.52,
+  "p_on": 0.1,
+  "p_off": 0.08,
+  "reconozco_fecha": "no"
+ },
+ "E71289": {
+  "lectura": "Fed subiendo, 2 años muy alto, reunión en 14 días. Subyacente 3m baja (p25), petróleo bajando: la inflación está cediendo. Nasdaq +3,3 %, VIX bajo: ánimo positivo. IPC caliente = off; frío = confirma desinflación, on.",
+  "p_caliente": 0.42,
+  "lado_si_caliente": "off",
+  "lado_si_frio": "on",
+  "p_alcista": 0.56,
+  "p_on": 0.09,
+  "p_off": 0.06,
+  "reconozco_fecha": "no"
+ },
+ "E73510": {
+  "lectura": "Reunión en 5 días con subida descontada (2 años y letras muy altos). Subyacente 3m alta pero petróleo -15 % y expectativas cayendo. Empleo fuerte = refuerza la dureza, off; débil = alivio de tipos, on. Dólar fuerte y Nasdaq flojo, incertidumbre alta.",
+  "p_caliente": 0.48,
+  "lado_si_caliente": "off",
+  "lado_si_frio": "on",
+  "p_alcista": 0.52,
+  "p_on": 0.09,
+  "p_off": 0.08,
+  "reconozco_fecha": "no"
+ },
+ "E85527": {
+  "lectura": "Fed en pausa, reunión hoy, subidas descontadas en el 2 años (+0,2 pp). Último mes de subyacente muy bajo resta argumentos a la dureza; petróleo +15 % y geopolítica p93 los suman. Liquidez subiendo apoya. Duro = off, suave = on.",
+  "p_caliente": 0.45,
+  "lado_si_caliente": "off",
+  "lado_si_frio": "on",
+  "p_alcista": 0.55,
+  "p_on": 0.09,
+  "p_off": 0.07,
+  "reconozco_fecha": "no"
+ },
+ "E96291": {
+  "lectura": "Fed subiendo, 2 años muy alto y +0,4 pp; reunión en 26 días. Subyacente 3m baja pero petróleo +9 %. Mercado tranquilo (VIX p46, Nasdaq +3 %). Empleo fuerte = más subidas, off; débil = alivio, on.",
+  "p_caliente": 0.5,
+  "lado_si_caliente": "off",
+  "lado_si_frio": "on",
+  "p_alcista": 0.55,
+  "p_on": 0.08,
+  "p_off": 0.06,
+  "reconozco_fecha": "no"
+ }
+}

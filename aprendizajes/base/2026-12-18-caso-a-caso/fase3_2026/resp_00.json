@@ -1,0 +1,17 @@
+{
+"E88402": {"año": 2013, "mes": 1, "confianza": "media", "pista": "EPU p99 (abismo fiscal), BCE depósito -0.25 (jul-2012), paro -0.4 normal, FOMC a 26 días (29-30 ene)"},
+"E26049": {"año": 2016, "mes": 5, "confianza": "media", "pista": "Fed subió dic-2015 y BCE bajó depósito -0.2 (dic+mar), petróleo +28% rebote primavera 2016, FOMC a 40 días (jun)"},
+"E62666": {"año": 2015, "mes": 1, "confianza": "media", "pista": "Petróleo -24% (colapso dic-2014), nóminas muy altas, dólar +2.5, BCE -0.1 (sep-2014), FOMC a 19 días"},
+"E15145": {"año": 2014, "mes": 10, "confianza": "media", "pista": "BCE -0.2 (jun+sep 2014), Empire/Filadelfia muy altos, petróleo -10%, Nasdaq -3.5 (oct-2014), FOMC a 7 días"},
+"E87234": {"año": 2015, "mes": 12, "confianza": "media", "pista": "Pausa con subida muy descontada (2a y letras muy altos), riesgo geopolítico p95 (París), petróleo -14%, FOMC a 12 días"},
+"E90692": {"año": 2013, "mes": 10, "confianza": "baja", "pista": "Pausa en ZLB, BCE depósito estable, QE (liquidez +2.9), Nasdaq +4.5 tras cierre de gobierno, subyacente cayendo"},
+"E58618": {"año": 2013, "mes": 3, "confianza": "baja", "pista": "ZLB, BCE estable, nóminas muy altas (feb-2013), Empire sube +10, petróleo -3.7, dólar +1.2"},
+"E28819": {"año": 2020, "mes": 7, "confianza": "alta", "pista": "COVID: paro +6.7 pp en 3m (jun 11.1 vs mar 4.4), consumo -11%, FOMC a 15 días (28-29 jul)"},
+"E49117": {"año": 2012, "mes": 9, "confianza": "media", "pista": "BCE depósito -0.25 (jul-2012), Empire cayendo, Nasdaq +4, FOMC a 6 días (QE3 13-sep)"},
+"E89671": {"año": 2017, "mes": 12, "confianza": "alta", "pista": "Fed subiendo, VIX p2, curva muy plana, paro muy bajo, Filadelfia muy alto, FOMC a 5 días (13-dic)"},
+"E20017": {"año": 2015, "mes": 4, "confianza": "media", "pista": "Petróleo +31% (rebote primavera 2015), dólar -2.1 tras pico de marzo, nóminas último normal/3m alto, BCE estable, FOMC a 12 días"},
+"E49835": {"año": 2020, "mes": 6, "confianza": "alta", "pista": "COVID: paro +9.8 pp, Filadelfia -79, petróleo +58%, decisión Fed (10-jun-2020)"},
+"E51620": {"año": 2012, "mes": 11, "confianza": "alta", "pista": "Nasdaq -7.1 y EPU p93 tras elecciones/abismo fiscal, BCE -0.25, FOMC a 27 días (11-12 dic)"},
+"E75591": {"año": 2020, "mes": 10, "confianza": "alta", "pista": "Recuperación COVID: paro -4.9 pp (ago 8.4 vs may 13.3), Nasdaq -5% en sept, VIX p91, FOMC a 34 días (5-nov)"},
+"E76277": {"año": 2018, "mes": 1, "confianza": "media", "pista": "Fed subiendo, VIX p3, paro muy bajo, Filadelfia muy alto, riesgo geopolítico alto (Corea del Norte), FOMC a 26 días (31-ene)"}
+}

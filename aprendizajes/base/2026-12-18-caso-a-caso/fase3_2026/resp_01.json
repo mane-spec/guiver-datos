@@ -1,0 +1,17 @@
+{
+ "E17689": {"año": 2014, "mes": 4, "confianza": "baja", "pista": "Fed en pausa (ZIRP), subyacente baja, Filadelfia alto y subiendo, IP/duraderos rebotando, VIX y NFCI muy bajos, BCE quieto: rebote tras el invierno de 2014"},
+ "E12255": {"año": 2015, "mes": 8, "confianza": "media", "pista": "petróleo -15 %, dólar fuerte, se descuentan subidas con la Fed en pausa (antes del despegue); reunión a 41 días = empleo 7-ago -> FOMC 16/17-sep-2015"},
+ "E31148": {"año": 2020, "mes": 10, "confianza": "alta", "pista": "paro -3.2 pp en 3m y a +4.4 del mínimo (7.9 % en sep-2020), rebote del +10 % en ventas/IP, VIX/EPU extremos; IPC 13-oct -> FOMC 5-nov (23 días)"},
+ "E18379": {"año": 2017, "mes": 7, "confianza": "media", "pista": "Fed subiendo, subyacente 3m muy floja (bache de 2017), VIX muy bajo, curva plana, riesgo geopolítico alto (Corea del Norte); empleo 7-jul -> FOMC 26-jul (19 días)"},
+ "E31778": {"año": 2019, "mes": 12, "confianza": "alta", "pista": "Fed bajando con subyacente máxima de la década y paro mínimo, curva muy plana, liquidez sube (compra de letras tras repo de sep-2019); empleo 6-dic -> FOMC 11-dic"},
+ "E18975": {"año": 2019, "mes": 4, "confianza": "media", "pista": "petróleo +15 % y Nasdaq +7 % (rebote tras dic-2018), ventas 3m negativas por el desplome de dic, subida en los 6m previos, 2a por debajo del oficial; IPC 10-abr -> FOMC 1-may (21 días)"},
+ "E32362": {"año": 2014, "mes": 11, "confianza": "baja", "pista": "Fed en pausa con nóminas muy altas, curva pendiente, petróleo cayendo, NFCI muy bajo, subyacente baja; IPC 20-nov -> FOMC 17-dic (27-28 días)"},
+ "E19337": {"año": 2014, "mes": 12, "confianza": "alta", "pista": "petróleo -17 %, Empire -31 pts en 3m (27.5 sep -> -3.6 dic), nóminas muy fuertes (321k), dólar fuerte, geopolítica alta (Rusia/rublo)"},
+ "E32410": {"año": 2020, "mes": 3, "confianza": "alta", "pista": "VIX p99, NFCI disparado, 2a -0.8 pp en 20 sesiones, Nasdaq -7.7 %, recorte reciente pero Filadelfia aún muy alto (feb-2020): víspera del empleo del 6-mar-2020"},
+ "E18758": {"año": 2016, "mes": 11, "confianza": "baja", "pista": "Fed en pausa tras la subida de dic-2015, subyacente ~2.2 (p74 en su década), Empire bajando y Filadelfia subiendo, dólar +1.5 % y Nasdaq -3 % antes de las elecciones; FOMC 2-nov-2016"},
+ "E14439": {"año": 2017, "mes": 10, "confianza": "alta", "pista": "VIX p0 (mínimos históricos), Filadelfia y Empire muy altos (sep-2017), subyacente -0.5 pp en 6m, Fed en ciclo de subidas, curva muy plana; empleo 6-oct -> FOMC 1-nov (26 días)"},
+ "E44496": {"año": 2020, "mes": 9, "confianza": "alta", "pista": "paro -4.9 pp en 3m (13.3 -> 8.4), ventas +30 % 3m, Filadelfia/Empire +50-58 pts, recortes de marzo dentro de los 6m; IPC 11-sep -> FOMC 16-sep (5 días)"},
+ "E43439": {"año": 2012, "mes": 5, "confianza": "baja", "pista": "Fed en pausa (ZIRP), BCE recortó -0.25 en los 6m previos, subyacente subiendo (~2.3), petróleo -8 %, Nasdaq -3.6 %, dólar arriba y EPU alto (crisis del euro); IPC 15-may -> FOMC 20-jun (36 días)"},
+ "E63789": {"año": 2015, "mes": 5, "confianza": "baja", "pista": "Fed en pausa pero el mercado descuenta subidas (antes del despegue), VIX bajo, petróleo rebotando +8 %, Empire flojo; IPC 22-may -> FOMC 17-jun (26 días)"},
+ "E62296": {"año": 2013, "mes": 8, "confianza": "baja", "pista": "pausa con liquidez de la Fed subiendo (QE3), NFCI muy bajo, subyacente -0.3 pp en 6m (~1.6 %), petróleo y Nasdaq al alza en julio-2013; empleo 2-ago -> FOMC 18-sep (47 días). Alternativa: ago-2025"}
+}

@@ -1,0 +1,163 @@
+{
+ "bloque1_calendario_oficial": {
+  "n": 2723,
+  "brier_ref": 0.13456,
+  "brier_cand": 0.13473,
+  "mejora_%": -0.12,
+  "dif_IC95_meses": [
+   0.00017,
+   -0.0001,
+   0.00043
+  ],
+  "rps_ref": 0.14701,
+  "rps_cand": 0.14703,
+  "calibracion_cand": [
+   {
+    "prevista": 12.3,
+    "real": 11.6
+   },
+   {
+    "prevista": 15.0,
+    "real": 12.9
+   },
+   {
+    "prevista": 16.7,
+    "real": 14.9
+   },
+   {
+    "prevista": 18.3,
+    "real": 18.9
+   },
+   {
+    "prevista": 22.2,
+    "real": 23.2
+   }
+  ],
+  "ENTRA": false
+ },
+ "corr_vix9d_vix_con_vix_vix3m": 0.74,
+ "bloque2_vix9d_vix": {
+  "n": 2723,
+  "brier_ref": 0.13486,
+  "brier_cand": 0.13438,
+  "mejora_%": 0.36,
+  "dif_IC95_meses": [
+   -0.00049,
+   -0.00089,
+   -0.00012
+  ],
+  "rps_ref": 0.14704,
+  "rps_cand": 0.14695,
+  "calibracion_cand": [
+   {
+    "prevista": 10.9,
+    "real": 11.9
+   },
+   {
+    "prevista": 13.4,
+    "real": 12.5
+   },
+   {
+    "prevista": 15.1,
+    "real": 14.3
+   },
+   {
+    "prevista": 17.2,
+    "real": 17.6
+   },
+   {
+    "prevista": 22.0,
+    "real": 25.0
+   }
+  ],
+  "ENTRA": true
+ },
+ "bloque3_vvix": {
+  "n": 2723,
+  "brier_ref": 0.13438,
+  "brier_cand": 0.13441,
+  "mejora_%": -0.02,
+  "dif_IC95_meses": [
+   3e-05,
+   -0.00035,
+   0.00041
+  ],
+  "rps_ref": 0.14695,
+  "rps_cand": 0.14695,
+  "calibracion_cand": [
+   {
+    "prevista": 10.7,
+    "real": 11.4
+   },
+   {
+    "prevista": 13.2,
+    "real": 12.9
+   },
+   {
+    "prevista": 14.7,
+    "real": 14.7
+   },
+   {
+    "prevista": 16.6,
+    "real": 16.9
+   },
+   {
+    "prevista": 21.2,
+    "real": 25.6
+   }
+  ],
+  "ENTRA": false
+ },
+ "bloque4_skew": {
+  "n": 2723,
+  "brier_ref": 0.13438,
+  "brier_cand": 0.13459,
+  "mejora_%": -0.16,
+  "dif_IC95_meses": [
+   0.00021,
+   -0.00024,
+   0.00071
+  ],
+  "rps_ref": 0.14695,
+  "rps_cand": 0.14698,
+  "calibracion_cand": [
+   {
+    "prevista": 10.5,
+    "real": 11.6
+   },
+   {
+    "prevista": 13.0,
+    "real": 12.9
+   },
+   {
+    "prevista": 14.6,
+    "real": 16.0
+   },
+   {
+    "prevista": 16.8,
+    "real": 16.4
+   },
+   {
+    "prevista": 21.6,
+    "real": 24.7
+   }
+  ],
+  "ENTRA": false
+ },
+ "referencia_final": [
+  "vix_log",
+  "vix_pctl",
+  "vix_term",
+  "lunes",
+  "viernes",
+  "inicio_mes",
+  "fin_mes",
+  "empleo",
+  "h1",
+  "h2",
+  "h3",
+  "h4",
+  "h5",
+  "vix9d_vix"
+ ]
+}

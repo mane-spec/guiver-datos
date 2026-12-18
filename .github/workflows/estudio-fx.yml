@@ -1,0 +1,25 @@
+name: Estudio cesta forex 50/50 (rama estudio-base)
+on:
+  push:
+    branches: [estudio-base]
+    paths: ["aprendizajes/base/2026-12-18-cesta-fx/*.py", ".github/workflows/estudio-fx.yml"]
+permissions:
+  contents: write
+jobs:
+  estudio:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Descargar y calcular
+        working-directory: aprendizajes/base/2026-12-18-cesta-fx
+        run: pip install -q numpy scikit-learn && python3 estudio_fx.py --bajar && python3 estudio_fx.py
+      - name: Guardar
+        run: |
+          git config user.name "guiver-datos-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add aprendizajes/base/2026-12-18-cesta-fx/
+          git commit -m "Estudio cesta forex 50/50: datos de FRED y resultados" || echo "sin cambios"
+          git pull --rebase -q && git push

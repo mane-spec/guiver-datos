@@ -16,7 +16,7 @@ jobs:
       - run: pip install -q openpyxl xlrd pandas
       - name: Ejecutar
         working-directory: aprendizajes/base/2026-12-18-caso-a-caso
-        run: for p in $(cat PASO); do python3 $p.py; done
+        run: for p in $(grep -v "^#" PASO); do python3 $p.py; done
       - name: Guardar
         if: always()
         run: |

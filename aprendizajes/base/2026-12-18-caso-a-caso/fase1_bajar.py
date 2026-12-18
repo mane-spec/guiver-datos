@@ -15,11 +15,12 @@ ACTUALES = ["DGS2", "DGS10", "DGS3MO", "DTB3", "DFF", "DFEDTAR", "DFEDTARU", "DF
             "WALCL", "WTREGEN", "RRPONTSYD", "NFCI", "ANFCI", "STLFSI4", "USEPUINDXD", "DTWEXBGS", "DTWEXB", "DCOILWTICO",
             "ECBDFR", "BAA10Y", "T10Y2Y", "NASDAQCOM", "GACDFSA066MSFRBPHI", "GACDISA066MSFRBNY", "IR3TIB01DEM156N",
             "IRLTLT01DEM156M", "TOTCI", "M2SL", "SAHMREALTIME"]
-INICIO = time.time(); LIMITE = 38 * 60
+INICIO = time.time(); LIMITE = 32 * 60
 def get(u, intentos=4):
     for i in range(intentos):
         try: return urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": UA}), timeout=90).read()
         except Exception as e:
+            if "404" in str(e): return None
             print("reintento", u[:110], e); time.sleep(4 * (i + 1))
     return None
 def fredgraph(ids, **kw):
@@ -40,6 +41,7 @@ def main():
     A = os.path.join(D, "alfred"); os.makedirs(A, exist_ok=True)
     estado = {}
     def lote(s, fs):
+        if time.time() - INICIO > LIMITE: return []
         u = ("https://alfred.stlouisfed.org/graph/alfredgraph.csv?id=" + ",".join([s] * len(fs)) +
              "&vintage_date=" + ",".join(fs) + "&cosd=2000-01-01")
         b = get(u, intentos=2)
@@ -59,6 +61,7 @@ def main():
                         if v not in ("", "."): filas.setdefault(r[0], {})[c] = v
                 for c in cab[1:]: cols[c] = 1
             time.sleep(0.5)
+        if time.time() - INICIO > LIMITE: estado[s] = "pendiente (cortada)"; continue
         cab = sorted(cols)
         with open(p, "w", newline="") as fh:
             w = csv.writer(fh); w.writerow(["observation_date"] + cab)

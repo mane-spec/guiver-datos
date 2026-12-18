@@ -1,0 +1,26 @@
+{
+ "h1_otros": {
+  "n": 393,
+  "aciertos": 202,
+  "pct": 51.4,
+  "p": 0.614
+ },
+ "h1_viernes": {
+  "n": 85,
+  "aciertos": 38,
+  "pct": 44.7,
+  "p": 0.3857
+ },
+ "diario_otros": {
+  "n": 688,
+  "aciertos": 352,
+  "pct": 51.2,
+  "p": 0.5674
+ },
+ "diario_viernes": {
+  "n": 143,
+  "aciertos": 64,
+  "pct": 44.8,
+  "p": 0.2416
+ }
+}

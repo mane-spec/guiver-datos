@@ -1,0 +1,206 @@
+{
+ "h1_P1_semanaUSD_anticipa_shockUSD_cpi": {
+  "n": 25,
+  "aciertos": 12,
+  "pct": 48.0,
+  "p": 1.0
+ },
+ "h1_P2_semanaRiesgo_lado_reac_cpi": {
+  "n": 25,
+  "aciertos": 14,
+  "pct": 56.0,
+  "p": 0.69
+ },
+ "h1_P2b_semanaRiesgo_continuacion_cpi": {
+  "n": 25,
+  "aciertos": 15,
+  "pct": 60.0,
+  "p": 0.4244
+ },
+ "h1_P3_semanaUSD_hacia_prevision_cpi": {
+  "n": 19,
+  "aciertos": 8,
+  "pct": 42.1,
+  "p": 0.6476
+ },
+ "h1_P4_estirado_hacia_prevision_shock_en_contra_cpi": {
+  "n": 8,
+  "aciertos": 6,
+  "pct": 75.0,
+  "p": 0.2891
+ },
+ "h1_P4_resto_shock_en_contra_cpi": {
+  "n": 11,
+  "aciertos": 7,
+  "pct": 63.6,
+  "p": 0.5488
+ },
+ "h1_P1_semanaUSD_anticipa_shockUSD_nfp": {
+  "n": 25,
+  "aciertos": 4,
+  "pct": 16.0,
+  "p": 0.0009
+ },
+ "h1_P2_semanaRiesgo_lado_reac_nfp": {
+  "n": 25,
+  "aciertos": 14,
+  "pct": 56.0,
+  "p": 0.69
+ },
+ "h1_P2b_semanaRiesgo_continuacion_nfp": {
+  "n": 25,
+  "aciertos": 15,
+  "pct": 60.0,
+  "p": 0.4244
+ },
+ "h1_P3_semanaUSD_hacia_prevision_nfp": {
+  "n": 19,
+  "aciertos": 9,
+  "pct": 47.4,
+  "p": 1.0
+ },
+ "h1_P4_estirado_hacia_prevision_shock_en_contra_nfp": {
+  "n": 9,
+  "aciertos": 7,
+  "pct": 77.8,
+  "p": 0.1797
+ },
+ "h1_P4_resto_shock_en_contra_nfp": {
+  "n": 10,
+  "aciertos": 2,
+  "pct": 20.0,
+  "p": 0.1094
+ },
+ "h1_P1_semanaUSD_anticipa_shockUSD_cpi+nfp": {
+  "n": 50,
+  "aciertos": 16,
+  "pct": 32.0,
+  "p": 0.0153
+ },
+ "h1_P2_semanaRiesgo_lado_reac_cpi+nfp": {
+  "n": 50,
+  "aciertos": 28,
+  "pct": 56.0,
+  "p": 0.4799
+ },
+ "h1_P2b_semanaRiesgo_continuacion_cpi+nfp": {
+  "n": 50,
+  "aciertos": 30,
+  "pct": 60.0,
+  "p": 0.2026
+ },
+ "h1_P3_semanaUSD_hacia_prevision_cpi+nfp": {
+  "n": 38,
+  "aciertos": 17,
+  "pct": 44.7,
+  "p": 0.6271
+ },
+ "h1_P4_estirado_hacia_prevision_shock_en_contra_cpi+nfp": {
+  "n": 17,
+  "aciertos": 13,
+  "pct": 76.5,
+  "p": 0.049
+ },
+ "h1_P4_resto_shock_en_contra_cpi+nfp": {
+  "n": 21,
+  "aciertos": 9,
+  "pct": 42.9,
+  "p": 0.6636
+ },
+ "h1_P1_semanaUSD_anticipa_shockUSD_fomc": {
+  "n": 18,
+  "aciertos": 11,
+  "pct": 61.1,
+  "p": 0.4807
+ },
+ "h1_P2_semanaRiesgo_lado_reac_fomc": {
+  "n": 18,
+  "aciertos": 6,
+  "pct": 33.3,
+  "p": 0.2379
+ },
+ "h1_P2b_semanaRiesgo_continuacion_fomc": {
+  "n": 18,
+  "aciertos": 8,
+  "pct": 44.4,
+  "p": 0.8145
+ },
+ "h1_P3_semanaUSD_hacia_prevision_fomc": {
+  "n": 0,
+  "aciertos": 0,
+  "pct": null,
+  "p": 1.0
+ },
+ "diario_P1_semanaUSD_anticipa_shockUSD_cpi": {
+  "n": 44,
+  "aciertos": 19,
+  "pct": 43.2,
+  "p": 0.4514
+ },
+ "diario_P2_semanaRiesgo_lado_dia_cpi": {
+  "n": 45,
+  "aciertos": 21,
+  "pct": 46.7,
+  "p": 0.766
+ },
+ "diario_P3_semanaUSD_hacia_prevision_cpi": {
+  "n": 27,
+  "aciertos": 9,
+  "pct": 33.3,
+  "p": 0.1221
+ },
+ "diario_P1_semanaUSD_anticipa_shockUSD_nfp": {
+  "n": 45,
+  "aciertos": 16,
+  "pct": 35.6,
+  "p": 0.0725
+ },
+ "diario_P2_semanaRiesgo_lado_dia_nfp": {
+  "n": 45,
+  "aciertos": 22,
+  "pct": 48.9,
+  "p": 1.0
+ },
+ "diario_P3_semanaUSD_hacia_prevision_nfp": {
+  "n": 38,
+  "aciertos": 23,
+  "pct": 60.5,
+  "p": 0.2559
+ },
+ "diario_P1_semanaUSD_anticipa_shockUSD_cpi+nfp": {
+  "n": 89,
+  "aciertos": 35,
+  "pct": 39.3,
+  "p": 0.0558
+ },
+ "diario_P2_semanaRiesgo_lado_dia_cpi+nfp": {
+  "n": 90,
+  "aciertos": 43,
+  "pct": 47.8,
+  "p": 0.752
+ },
+ "diario_P3_semanaUSD_hacia_prevision_cpi+nfp": {
+  "n": 65,
+  "aciertos": 32,
+  "pct": 49.2,
+  "p": 1.0
+ },
+ "diario_P1_semanaUSD_anticipa_shockUSD_fomc": {
+  "n": 29,
+  "aciertos": 15,
+  "pct": 51.7,
+  "p": 1.0
+ },
+ "diario_P2_semanaRiesgo_lado_dia_fomc": {
+  "n": 29,
+  "aciertos": 12,
+  "pct": 41.4,
+  "p": 0.4583
+ },
+ "diario_P3_semanaUSD_hacia_prevision_fomc": {
+  "n": 0,
+  "aciertos": 0,
+  "pct": null,
+  "p": 1.0
+ }
+}

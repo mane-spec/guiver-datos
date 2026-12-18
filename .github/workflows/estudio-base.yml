@@ -2,7 +2,7 @@ name: Estudio base histórica (rama estudio-base)
 on:
   push:
     branches: [estudio-base]
-    paths: ["aprendizajes/base/**/estudio.py", "aprendizajes/base/**/modelo.py", "aprendizajes/base/**/modelo2.py", "aprendizajes/base/**/modelo3.py", "aprendizajes/base/**/modelo4.py", ".github/workflows/estudio-base.yml"]
+    paths: ["aprendizajes/base/**/estudio.py", "aprendizajes/base/**/modelo.py", "aprendizajes/base/**/modelo2.py", "aprendizajes/base/**/modelo3.py", "aprendizajes/base/**/modelo4.py", "aprendizajes/base/**/modelo5.py", ".github/workflows/estudio-base.yml"]
 permissions:
   contents: write
 jobs:
@@ -15,7 +15,7 @@ jobs:
         with: { python-version: "3.12" }
       - name: Descargar y calcular
         working-directory: aprendizajes/base/2026-12-18-base-historica
-        run: python3 estudio.py --bajar && python3 estudio.py && python3 modelo.py --bajar && python3 modelo.py && pip install -q numpy scikit-learn && python3 modelo2.py --bajar && python3 modelo2.py && python3 modelo3.py --bajar && python3 modelo3.py && python3 modelo4.py
+        run: python3 estudio.py --bajar && python3 estudio.py && python3 modelo.py --bajar && python3 modelo.py && pip install -q numpy scikit-learn && python3 modelo2.py --bajar && python3 modelo2.py && python3 modelo3.py --bajar && python3 modelo3.py && python3 modelo4.py && python3 modelo5.py
       - name: Guardar
         run: |
           git config user.name "guiver-datos-bot"

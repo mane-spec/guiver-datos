@@ -1,0 +1,176 @@
+{
+ "motor7": {
+  "brier_lat": 0.4034,
+  "brier": 0.426,
+  "rps": 0.1179,
+  "dir_lat_pct": 48.0,
+  "dir_lat": "142/296",
+  "dir_fuertes_pct": 47.2,
+  "dir_fuertes": "58/123",
+  "media_on_off": [
+   12.2,
+   12.8
+  ]
+ },
+ "referencia": {
+  "brier_lat": 0.4054,
+  "brier": 0.429,
+  "rps": 0.1189,
+  "dir_lat_pct": 54.1,
+  "dir_lat": "192/355",
+  "dir_fuertes_pct": 48.9,
+  "dir_fuertes": "66/135",
+  "media_on_off": [
+   14.7,
+   10.3
+  ]
+ },
+ "base": {
+  "brier_lat": 0.4247,
+  "brier": 0.4446,
+  "rps": 0.1214,
+  "dir_lat_pct": 48.0,
+  "dir_lat": "142/296",
+  "dir_fuertes_pct": 47.2,
+  "dir_fuertes": "58/123",
+  "media_on_off": [
+   11.1,
+   11.4
+  ]
+ },
+ "por_h": {
+  "1": {
+   "brier_lat": 0.4202,
+   "brier": 0.4512,
+   "rps": 0.1271,
+   "dir_lat_pct": 50.0,
+   "dir_lat": "32/64",
+   "dir_fuertes_pct": 42.9,
+   "dir_fuertes": "12/28",
+   "media_on_off": [
+    13.6,
+    14.3
+   ]
+  },
+  "2": {
+   "brier_lat": 0.3878,
+   "brier": 0.4151,
+   "rps": 0.1118,
+   "dir_lat_pct": 46.7,
+   "dir_lat": "28/60",
+   "dir_fuertes_pct": 48.0,
+   "dir_fuertes": "12/25",
+   "media_on_off": [
+    12.3,
+    13.0
+   ]
+  },
+  "3": {
+   "brier_lat": 0.3114,
+   "brier": 0.3136,
+   "rps": 0.0899,
+   "dir_lat_pct": 41.7,
+   "dir_lat": "25/60",
+   "dir_fuertes_pct": 44.4,
+   "dir_fuertes": "8/18",
+   "media_on_off": [
+    9.4,
+    10.0
+   ]
+  },
+  "4": {
+   "brier_lat": 0.4467,
+   "brier": 0.4729,
+   "rps": 0.1264,
+   "dir_lat_pct": 51.6,
+   "dir_lat": "32/62",
+   "dir_fuertes_pct": 50.0,
+   "dir_fuertes": "13/26",
+   "media_on_off": [
+    11.7,
+    12.3
+   ]
+  },
+  "5": {
+   "brier_lat": 0.4634,
+   "brier": 0.4911,
+   "rps": 0.1388,
+   "dir_lat_pct": 50.0,
+   "dir_lat": "25/50",
+   "dir_fuertes_pct": 50.0,
+   "dir_fuertes": "13/26",
+   "media_on_off": [
+    14.3,
+    15.0
+   ]
+  }
+ },
+ "rps_motor7_menos_base": [
+  -0.0034,
+  [
+   -0.006,
+   -0.001
+  ]
+ ],
+ "brierlat_motor7_menos_base": [
+  -0.0213,
+  [
+   -0.0366,
+   -0.0067
+  ]
+ ],
+ "rps_motor7_menos_referencia": [
+  -0.001,
+  [
+   -0.003,
+   0.0008
+  ]
+ ],
+ "brierlat_motor7_menos_referencia": [
+  -0.0021,
+  [
+   -0.006,
+   0.0015
+  ]
+ ],
+ "calibracion_movimiento": [
+  {
+   "prevista": 8.5,
+   "real": 13.3
+  },
+  {
+   "prevista": 13.3,
+   "real": 16.3
+  },
+  {
+   "prevista": 20.5,
+   "real": 26.5
+  },
+  {
+   "prevista": 29.9,
+   "real": 38.8
+  },
+  {
+   "prevista": 52.7,
+   "real": 42.4
+  }
+ ],
+ "coeficientes": {
+  "vix_log": 0.199,
+  "vix_pctl_1a": 0.337,
+  "vix_term": 0.143,
+  "lunes": -0.366,
+  "viernes": -0.008,
+  "inicio_mes": 0.124,
+  "fin_mes": 0.092,
+  "fomc": -0.066,
+  "cpi": -0.015,
+  "nfp": 0.297,
+  "subasta_larga": 0.115,
+  "h1": 0.359,
+  "h2": -0.054,
+  "h3": -0.215,
+  "h4": -0.081,
+  "h5": -0.01
+ }
+}

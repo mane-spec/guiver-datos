@@ -1,0 +1,25 @@
+name: Estudio lado 2007-2015 (rama estudio-base)
+on:
+  push:
+    branches: [estudio-base]
+    paths: ["aprendizajes/base/2026-12-18-lado/*.py", ".github/workflows/estudio-lado.yml"]
+permissions:
+  contents: write
+jobs:
+  estudio:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Descargar 2Y y calcular
+        working-directory: aprendizajes/base/2026-12-18-lado
+        run: python3 lado_2007_2015.py --bajar && python3 lado_2007_2015.py
+      - name: Guardar
+        run: |
+          git config user.name "guiver-datos-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add aprendizajes/base/2026-12-18-lado/
+          git commit -m "Lado 2007-2015: DGS2 de FRED y resultados" || echo "sin cambios"
+          git pull --rebase -q && git push

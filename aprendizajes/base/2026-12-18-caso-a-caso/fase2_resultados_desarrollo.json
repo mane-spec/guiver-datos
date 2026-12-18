@@ -1,0 +1,53 @@
+{
+ "tramo": "desarrollo 2012-2021 (walk-forward)",
+ "cpi": {
+  "n": 74,
+  "brier_base": 0.2492,
+  "brier_dia": 0.2631,
+  "brier_si_se_conociera_la_sorpresa": 0.2674,
+  "acierto_lado_dia_%": 44.6,
+  "acierto_siempre_mayoritario_%": 62.2,
+  "acierto_con_sorpresa_conocida_%": 45.9,
+  "sorpresa_n": 67,
+  "sorpresa_brier_modelo": 0.231,
+  "sorpresa_brier_50": 0.25,
+  "sorpresa_acierto_%": 64.2,
+  "mejora_brier_IC95": [
+   -0.0001,
+   0.0289
+  ],
+  "p_mejora": 0.9735
+ },
+ "nfp": {
+  "n": 80,
+  "brier_base": 0.2408,
+  "brier_dia": 0.2593,
+  "brier_si_se_conociera_la_sorpresa": 0.2396,
+  "acierto_lado_dia_%": 53.8,
+  "acierto_siempre_mayoritario_%": 66.2,
+  "acierto_con_sorpresa_conocida_%": 60.0,
+  "sorpresa_n": 80,
+  "sorpresa_brier_modelo": 0.2594,
+  "sorpresa_brier_50": 0.25,
+  "sorpresa_acierto_%": 56.2,
+  "mejora_brier_IC95": [
+   0.0051,
+   0.0326
+  ],
+  "p_mejora": 0.997
+ },
+ "fomc": {
+  "n": 47,
+  "brier_base": 0.2147,
+  "brier_dia": 0.2082,
+  "brier_si_se_conociera_la_sorpresa": 0.2082,
+  "acierto_lado_dia_%": 70.2,
+  "acierto_siempre_mayoritario_%": 70.2,
+  "acierto_con_sorpresa_conocida_%": 70.2,
+  "mejora_brier_IC95": [
+   -0.0159,
+   0.0026
+  ],
+  "p_mejora": 0.0815
+ }
+}

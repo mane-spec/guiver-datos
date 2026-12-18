@@ -5,6 +5,7 @@
   "bce_cambio_6m": 1.0,
   "breakeven10_cambio_1m": 1.0,
   "ciclo_tipos": 1.0,
+  "consumo_real_3m_%": 1.0,
   "curva_10a_2a": 1.0,
   "descuento_2a_menos_fed": 1.0,
   "descuento_3m_menos_fed": 1.0,
@@ -35,16 +36,20 @@
   "paro_cambio_3m": 1.0,
   "paro_min12_dif": 1.0,
   "pce_sub_ia": 1.0,
+  "pedidos_duraderos_3m_%": 1.0,
   "petroleo_1m_%": 1.0,
+  "produccion_ind_3m_%": 1.0,
   "tipo": 1.0,
+  "ventas_minoristas_3m_%": 1.0,
+  "viviendas_3m_%": 1.0,
   "vix_pctl_10a": 1.0,
   "_clase": 0.99,
   "_dato_nominas": 0.38,
-  "_dato_sub_mm": 0.37,
+  "_dato_sub_mm": 0.34,
   "_decision": 0.25,
   "_esperado_nominas": 0.38,
-  "_esperado_sub_mm": 0.37,
+  "_esperado_sub_mm": 0.34,
   "_nota": 0.99,
-  "_sorpresa": 0.75
+  "_sorpresa": 0.71
  }
 }

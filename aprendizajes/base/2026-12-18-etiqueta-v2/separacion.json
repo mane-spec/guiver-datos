@@ -1,0 +1,121 @@
+{
+ "dias": 2723,
+ "P_off_rango_%": [
+  2.9,
+  5.1,
+  7.1,
+  9.7,
+  20.7
+ ],
+ "P_on_rango_%": [
+  3.5,
+  5.9,
+  8.0,
+  11.4,
+  24.1
+ ],
+ "todos": {
+  "n": 2723,
+  "on": 9.3,
+  "lateral alcista": 26.3,
+  "plano": 34.4,
+  "lateral bajista": 23.0,
+  "off": 7.0
+ },
+ "por_quintil_P_fuerte": [
+  {
+   "P_fuerte_media_%": 10.9,
+   "P_off_media_%": 5.0,
+   "P_on_media_%": 5.8,
+   "real": {
+    "n": 544,
+    "on": 7.4,
+    "lateral alcista": 28.3,
+    "plano": 33.3,
+    "lateral bajista": 26.5,
+    "off": 4.6
+   }
+  },
+  {
+   "P_fuerte_media_%": 13.4,
+   "P_off_media_%": 6.2,
+   "P_on_media_%": 7.1,
+   "real": {
+    "n": 544,
+    "on": 8.3,
+    "lateral alcista": 25.0,
+    "plano": 39.0,
+    "lateral bajista": 23.5,
+    "off": 4.2
+   }
+  },
+  {
+   "P_fuerte_media_%": 15.1,
+   "P_off_media_%": 7.1,
+   "P_on_media_%": 8.0,
+   "real": {
+    "n": 544,
+    "on": 6.6,
+    "lateral alcista": 25.2,
+    "plano": 39.3,
+    "lateral bajista": 21.1,
+    "off": 7.7
+   }
+  },
+  {
+   "P_fuerte_media_%": 17.2,
+   "P_off_media_%": 8.0,
+   "P_on_media_%": 9.2,
+   "real": {
+    "n": 544,
+    "on": 10.5,
+    "lateral alcista": 27.0,
+    "plano": 31.8,
+    "lateral bajista": 23.5,
+    "off": 7.2
+   }
+  },
+  {
+   "P_fuerte_media_%": 22.0,
+   "P_off_media_%": 10.1,
+   "P_on_media_%": 11.9,
+   "real": {
+    "n": 547,
+    "on": 13.9,
+    "lateral alcista": 26.1,
+    "plano": 28.7,
+    "lateral bajista": 20.1,
+    "off": 11.2
+   }
+  }
+ ],
+ "decil_alto": {
+  "P_off_%": 11.1,
+  "P_on_%": 13.1,
+  "real": {
+   "n": 272,
+   "on": 16.2,
+   "lateral alcista": 22.8,
+   "plano": 29.0,
+   "lateral bajista": 19.5,
+   "off": 12.5
+  }
+ },
+ "decil_bajo": {
+  "P_off_%": 4.6,
+  "P_on_%": 5.4,
+  "real": {
+   "n": 272,
+   "on": 7.7,
+   "lateral alcista": 33.8,
+   "plano": 30.1,
+   "lateral bajista": 25.0,
+   "off": 3.3
+  }
+ },
+ "direccion_con_laterales": {
+  "dias_con_direccion": 1786,
+  "acierto_%": 54.4,
+  "siempre_alcista_%": 54.4
+ }
+}

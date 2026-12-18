@@ -1,0 +1,357 @@
+{
+ "U": 0.99,
+ "objetivo_dias_fuertes_2007_2015": 19.2,
+ "reparto": {
+  "v1": {
+   "n": 5196,
+   "on": 8.1,
+   "lateral alcista": 26.5,
+   "plano": 36.4,
+   "lateral bajista": 20.2,
+   "off": 8.8
+  },
+  "v2b": {
+   "n": 5196,
+   "on": 7.9,
+   "lateral alcista": 28.0,
+   "plano": 34.8,
+   "lateral bajista": 21.6,
+   "off": 7.6
+  },
+  "v2.1 (U=0.99)": {
+   "n": 5179,
+   "on": 9.2,
+   "lateral alcista": 26.0,
+   "plano": 35.2,
+   "lateral bajista": 21.5,
+   "off": 8.1
+  },
+  "v2.1 (U=0.94)": {
+   "n": 5179,
+   "on": 9.9,
+   "lateral alcista": 26.4,
+   "plano": 33.6,
+   "lateral bajista": 21.5,
+   "off": 8.6
+  },
+  "v2.1 (U=1.04)": {
+   "n": 5179,
+   "on": 8.3,
+   "lateral alcista": 26.4,
+   "plano": 36.5,
+   "lateral bajista": 21.1,
+   "off": 7.7
+  }
+ },
+ "evaluacion": {
+  "v1": {
+   "n_train": 2243,
+   "n_test": 2722,
+   "reparto_test": {
+    "on": 8.1,
+    "lateral alcista": 27.0,
+    "plano": 35.6,
+    "lateral bajista": 21.3,
+    "off": 7.9
+   },
+   "rps": {
+    "modelo": 0.1453,
+    "frecuencia": 0.1458,
+    "repetir_vispera": 0.1766,
+    "mejora_modelo_%": 0.29,
+    "modelo_menos_frecuencia_IC90": [
+     -0.0004,
+     -0.0008,
+     -0.0
+    ]
+   },
+   "brier": {
+    "modelo": 0.7411,
+    "frecuencia": 0.7438,
+    "repetir_vispera": 0.9133,
+    "mejora_modelo_%": 0.36,
+    "modelo_menos_frecuencia_IC90": [
+     -0.0026,
+     -0.0044,
+     -0.0009
+    ]
+   },
+   "calibracion_dia_fuerte": [
+    {
+     "prevista": 10.7,
+     "real": 11.8
+    },
+    {
+     "prevista": 13.9,
+     "real": 10.1
+    },
+    {
+     "prevista": 16.4,
+     "real": 14.3
+    },
+    {
+     "prevista": 20.1,
+     "real": 18.9
+    },
+    {
+     "prevista": 29.9,
+     "real": 24.9
+    }
+   ],
+   "lado_en_dias_fuertes": {
+    "n": 436,
+    "acierto_%": 49.1,
+    "siempre_on_%": 50.7,
+    "error_estandar_pts": 2.4
+   }
+  },
+  "v2b": {
+   "n_train": 2243,
+   "n_test": 2722,
+   "reparto_test": {
+    "on": 8.2,
+    "lateral alcista": 28.2,
+    "plano": 34.8,
+    "lateral bajista": 22.0,
+    "off": 6.8
+   },
+   "rps": {
+    "modelo": 0.1437,
+    "frecuencia": 0.1442,
+    "repetir_vispera": 0.1748,
+    "mejora_modelo_%": 0.36,
+    "modelo_menos_frecuencia_IC90": [
+     -0.0005,
+     -0.001,
+     -0.0
+    ]
+   },
+   "brier": {
+    "modelo": 0.7392,
+    "frecuencia": 0.7407,
+    "repetir_vispera": 0.9115,
+    "mejora_modelo_%": 0.21,
+    "modelo_menos_frecuencia_IC90": [
+     -0.0016,
+     -0.0032,
+     -0.0001
+    ]
+   },
+   "calibracion_dia_fuerte": [
+    {
+     "prevista": 10.7,
+     "real": 8.8
+    },
+    {
+     "prevista": 13.1,
+     "real": 13.2
+    },
+    {
+     "prevista": 15.2,
+     "real": 13.2
+    },
+    {
+     "prevista": 18.2,
+     "real": 17.1
+    },
+    {
+     "prevista": 26.8,
+     "real": 22.9
+    }
+   ],
+   "lado_en_dias_fuertes": {
+    "n": 410,
+    "acierto_%": 49.5,
+    "siempre_on_%": 54.6,
+    "error_estandar_pts": 2.5
+   }
+  },
+  "v2.1 (U=0.99)": {
+   "n_train": 2245,
+   "n_test": 2722,
+   "reparto_test": {
+    "on": 9.3,
+    "lateral alcista": 26.3,
+    "plano": 34.4,
+    "lateral bajista": 23.0,
+    "off": 7.0
+   },
+   "rps": {
+    "modelo": 0.1473,
+    "frecuencia": 0.1474,
+    "repetir_vispera": 0.1809,
+    "mejora_modelo_%": 0.11,
+    "modelo_menos_frecuencia_IC90": [
+     -0.0002,
+     -0.0006,
+     0.0003
+    ]
+   },
+   "brier": {
+    "modelo": 0.747,
+    "frecuencia": 0.7482,
+    "repetir_vispera": 0.9155,
+    "mejora_modelo_%": 0.17,
+    "modelo_menos_frecuencia_IC90": [
+     -0.0013,
+     -0.0029,
+     0.0003
+    ]
+   },
+   "calibracion_dia_fuerte": [
+    {
+     "prevista": 12.7,
+     "real": 11.6
+    },
+    {
+     "prevista": 15.3,
+     "real": 12.7
+    },
+    {
+     "prevista": 17.2,
+     "real": 14.9
+    },
+    {
+     "prevista": 19.8,
+     "real": 19.1
+    },
+    {
+     "prevista": 28.4,
+     "real": 23.3
+    }
+   ],
+   "lado_en_dias_fuertes": {
+    "n": 444,
+    "acierto_%": 47.3,
+    "siempre_on_%": 57.2,
+    "error_estandar_pts": 2.4
+   }
+  },
+  "v2.1 (U=0.94)": {
+   "n_train": 2245,
+   "n_test": 2722,
+   "reparto_test": {
+    "on": 10.0,
+    "lateral alcista": 26.8,
+    "plano": 33.0,
+    "lateral bajista": 22.6,
+    "off": 7.6
+   },
+   "rps": {
+    "modelo": 0.1512,
+    "frecuencia": 0.1512,
+    "repetir_vispera": 0.1856,
+    "mejora_modelo_%": 0.02,
+    "modelo_menos_frecuencia_IC90": [
+     -0.0,
+     -0.0005,
+     0.0004
+    ]
+   },
+   "brier": {
+    "modelo": 0.7534,
+    "frecuencia": 0.7543,
+    "repetir_vispera": 0.9277,
+    "mejora_modelo_%": 0.12,
+    "modelo_menos_frecuencia_IC90": [
+     -0.0009,
+     -0.0026,
+     0.0007
+    ]
+   },
+   "calibracion_dia_fuerte": [
+    {
+     "prevista": 13.3,
+     "real": 13.4
+    },
+    {
+     "prevista": 16.1,
+     "real": 12.7
+    },
+    {
+     "prevista": 18.2,
+     "real": 16.7
+    },
+    {
+     "prevista": 21.0,
+     "real": 20.8
+    },
+    {
+     "prevista": 30.0,
+     "real": 24.5
+    }
+   ],
+   "lado_en_dias_fuertes": {
+    "n": 480,
+    "acierto_%": 48.3,
+    "siempre_on_%": 56.7,
+    "error_estandar_pts": 2.3
+   }
+  },
+  "v2.1 (U=1.04)": {
+   "n_train": 2245,
+   "n_test": 2722,
+   "reparto_test": {
+    "on": 8.4,
+    "lateral alcista": 26.6,
+    "plano": 35.8,
+    "lateral bajista": 22.4,
+    "off": 6.7
+   },
+   "rps": {
+    "modelo": 0.1439,
+    "frecuencia": 0.1437,
+    "repetir_vispera": 0.1768,
+    "mejora_modelo_%": -0.09,
+    "modelo_menos_frecuencia_IC90": [
+     0.0001,
+     -0.0003,
+     0.0006
+    ]
+   },
+   "brier": {
+    "modelo": 0.7405,
+    "frecuencia": 0.7409,
+    "repetir_vispera": 0.91,
+    "mejora_modelo_%": 0.05,
+    "modelo_menos_frecuencia_IC90": [
+     -0.0004,
+     -0.0019,
+     0.0012
+    ]
+   },
+   "calibracion_dia_fuerte": [
+    {
+     "prevista": 11.1,
+     "real": 11.6
+    },
+    {
+     "prevista": 13.7,
+     "real": 12.1
+    },
+    {
+     "prevista": 15.6,
+     "real": 13.8
+    },
+    {
+     "prevista": 18.2,
+     "real": 16.7
+    },
+    {
+     "prevista": 26.8,
+     "real": 21.6
+    }
+   ],
+   "lado_en_dias_fuertes": {
+    "n": 413,
+    "acierto_%": 45.8,
+    "siempre_on_%": 55.7,
+    "error_estandar_pts": 2.5
+   }
+  }
+ },
+ "v1_a_v21": {
+  "dias": 5176,
+  "iguales_3_clases": 4759
+ }
+}

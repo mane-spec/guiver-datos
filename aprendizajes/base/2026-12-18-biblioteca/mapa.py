@@ -5,6 +5,7 @@ No toca el motor. Uso:
   python3 mapa.py --puntuar                              (puntúa las fichas cuyo día ya tiene etiqueta)
 Ficha (campos que rellena Claude el domingo con el contexto real y el consenso buscado en la web):
   fecha, tipo, consenso, umbral, que_manda, descontado, geopolitica, macro_global, liquidez, riesgo_de_fondo, importancia,
+  p_caliente (lectura caso por caso: probabilidad de que salga por encima del consenso; se valida en vivo),
   si_caliente {lado, divisas}, si_frio {lado, divisas}, escrito_utc
 Tras el dato se añade: real, sorpresa, rama, lado_previsto; al puntuar: clase_dia, acierto."""
 import csv, json, os, sys, glob

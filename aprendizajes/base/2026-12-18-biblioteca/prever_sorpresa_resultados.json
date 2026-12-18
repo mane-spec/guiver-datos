@@ -1,0 +1,32 @@
+{
+ "cpi": {
+  "n_prueba": 57,
+  "sorpresa_acierto": "29/57",
+  "mayoritaria": "30/57",
+  "brier_modelo": 0.3652,
+  "brier_base": 0.2535,
+  "p_vs_mayoritaria": 0.655,
+  "dia_n": 35,
+  "dia_brier_combinado": 0.2243,
+  "dia_brier_base": 0.2181,
+  "dia_rango_p_alcista": [
+   0.55,
+   0.7
+  ]
+ },
+ "nfp": {
+  "n_prueba": 64,
+  "sorpresa_acierto": "25/64",
+  "mayoritaria": "43/64",
+  "brier_modelo": 0.3751,
+  "brier_base": 0.2673,
+  "p_vs_mayoritaria": 1.0,
+  "dia_n": 42,
+  "dia_brier_combinado": 0.2285,
+  "dia_brier_base": 0.245,
+  "dia_rango_p_alcista": [
+   0.3,
+   0.7
+  ]
+ }
+}

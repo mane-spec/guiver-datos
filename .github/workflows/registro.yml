@@ -1,0 +1,47 @@
+name: Registro en vivo del motor (previsión del domingo y cierre con el forex de FRED)
+
+on:
+  schedule:
+    - cron: "13 7 * * 0"    # domingo 07:13 UTC: previsión de la semana con datos hasta el viernes
+    - cron: "7 12 * * 2,3"  # martes y miércoles 12:07 UTC: cierre de los días que ya tienen forex H.10 en FRED
+  workflow_dispatch:
+    inputs:
+      accion:
+        description: "prever o cerrar"
+        required: true
+        default: "cerrar"
+
+permissions:
+  contents: write
+
+concurrency: registro
+
+jobs:
+  registro:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Descargar datos (FRED y Cboe)
+        working-directory: registro
+        run: python3 registro.py --descargar
+      - name: Prueba de equivalencia de la etiqueta
+        working-directory: registro
+        run: python3 registro.py --selftest
+      - name: Previsión (domingo)
+        if: github.event.schedule == '13 7 * * 0' || github.event.inputs.accion == 'prever'
+        working-directory: registro
+        run: python3 registro.py --prever
+      - name: Cierre (martes y miércoles)
+        if: github.event.schedule == '7 12 * * 2,3' || github.event.inputs.accion == 'cerrar'
+        working-directory: registro
+        run: python3 registro.py --cerrar
+      - name: Guardar
+        run: |
+          git config user.name "guiver-datos-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add registro/prevision registro/cierre.csv registro/evaluacion.json 2>/dev/null || true
+          git commit -m "Registro en vivo: ${{ github.event.inputs.accion || github.event.schedule }}" || echo "sin cambios"
+          git pull --rebase -q && git push

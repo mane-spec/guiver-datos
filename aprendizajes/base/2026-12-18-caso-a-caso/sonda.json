@@ -1,0 +1,99 @@
+{
+ "fredgraph_vintage": {
+  "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=PAYEMS&vintage_date=2018-03-01",
+  "status": 200,
+  "bytes": 18441,
+  "inicio": "observation_date,PAYEMS\n1939-01-01,29923\n1939-02-01,30100\n1939-03-01,30280\n1939-04-01,30094\n1939-05-01,30299\n1939-06-01,30502\n1939-07-01,30419\n1939-08-01,30663\n1939-09-01,31031\n1939-10-01,31411\n1939-11-01,31470\n1939-12-01,31542\n1940-01-01,31603\n1940-02-01,31715\n1940-03-01,31825\n1940-04-01,31701\n1940-05-01,31879\n1940-06-01,31977\n1940-07-01,31942\n1940-08-01,32352\n1940-09-01,32810\n1940-10-01,33267\n19",
+  "enlaces_datos": []
+ },
+ "alfredgraph_vintage": {
+  "url": "https://alfred.stlouisfed.org/graph/alfredgraph.csv?id=PAYEMS&vintage_date=2018-03-01",
+  "status": 200,
+  "bytes": 16542,
+  "inicio": "observation_date,PAYEMS_20180301\n1939-01-01,29923\n1939-02-01,30101\n1939-03-01,30280\n1939-04-01,30094\n1939-05-01,30300\n1939-06-01,30502\n1939-07-01,30419\n1939-08-01,30663\n1939-09-01,31032\n1939-10-01,31408\n1939-11-01,31469\n1939-12-01,31539\n1940-01-01,31603\n1940-02-01,31715\n1940-03-01,31826\n1940-04-01,31700\n1940-05-01,31880\n1940-06-01,31978\n1940-07-01,31942\n1940-08-01,32352\n1940-09-01,32810\n1940-10-01",
+  "enlaces_datos": []
+ },
+ "alfred_series_page": {
+  "url": "https://alfred.stlouisfed.org/series?seid=PAYEMS",
+  "status": 200,
+  "bytes": 73461,
+  "inicio": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n    <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">\n    <meta charset=\"utf-8\">\n    <title>\n        All Employees, Total Nonfarm | ALFRED | St. Louis Fed\n    </title>\n            <meta name=\"description\" content=\"Graph and download revisions to economic data for  from Jan 1939 to Nov 2026 about headline figure, payrolls, establishment survey, nonfarm, e",
+  "enlaces_datos": []
+ },
+ "philly_employ_page": {
+  "url": "https://www.philadelphiafed.org/surveys-and-data/real-time-data-research/employ",
+  "status": 200,
+  "bytes": 26023,
+  "inicio": "\r\n<!DOCTYPE html>\r\n\r\n<html lang=\"en\">\r\n<head>\r\n    \r\n\r\n<title>Data Files - Real-Time Data Set (EMPLOY)</title>\r\n<link rel=\"icon\" type=\"image/png\" href=\"/-/media/Project/FRBP/FRBP-Portal/Settings/favicon-196x196.png\" sizes=\"196x196\"/>\r\n<link rel=\"icon\" type=\"image/png\" href=\"/-/media/Project/FRBP/FRBP-Portal/Settings/favicon-128x128.png\" sizes=\"128x128\"/>\r\n<link rel=\"icon\" type=\"image/png\" href=\"/-",
+  "enlaces_datos": [
+   "/-/media/FRBP/Assets/Surveys-And-Data/real-time-data/data-files/documentation/Release_-Dates-Employment_Situation-BLS.xls?sc_lang=en&amp;hash=17AFD71F659BEA793E9D95F0796C44C5",
+   "/-/media/FRBP/Assets/Surveys-And-Data/real-time-data/data-files/xlsx/employMvMd.xlsx?sc_lang=en&amp;hash=A6D136FEA6973CAB4E1B80A58725AFC1",
+   "/-/media/FRBP/Assets/Surveys-And-Data/real-time-data/data-files/xlsx/employ_level_first_second_third.xlsx?sc_lang=en&amp;hash=038598EEF20022DF3CAE6801113BDF87",
+   "/-/media/FRBP/Assets/Surveys-And-Data/real-time-data/data-files/xlsx/employ_pct_chg_first_second_third.xlsx?sc_lang=en&amp;hash=EB7FCC0FAE5F6F94C98C01B40385CBAF"
+  ]
+ },
+ "philly_cpi_page": {
+  "url": "https://www.philadelphiafed.org/surveys-and-data/real-time-data-research/cpi",
+  "status": 200,
+  "bytes": 23850,
+  "inicio": "\r\n<!DOCTYPE html>\r\n\r\n<html lang=\"en\">\r\n<head>\r\n    \r\n\r\n<title>Data Files - Real-Time Data Set (CPI)</title>\r\n<link rel=\"icon\" type=\"image/png\" href=\"/-/media/Project/FRBP/FRBP-Portal/Settings/favicon-196x196.png\" sizes=\"196x196\"/>\r\n<link rel=\"icon\" type=\"image/png\" href=\"/-/media/Project/FRBP/FRBP-Portal/Settings/favicon-128x128.png\" sizes=\"128x128\"/>\r\n<link rel=\"icon\" type=\"image/png\" href=\"/-/me",
+  "enlaces_datos": [
+   "/-/media/FRBP/Assets/Surveys-And-Data/real-time-data/data-files/xlsx/cpiQvMd.xlsx?sc_lang=en&amp;hash=9659566E92130D1A394C7FEDB6EC4115"
+  ]
+ },
+ "philly_rtdsm_page": {
+  "url": "https://www.philadelphiafed.org/surveys-and-data/real-time-data-research/real-time-data-set-for-macroeconomists",
+  "status": 200,
+  "bytes": 35921,
+  "inicio": "\r\n<!DOCTYPE html>\r\n\r\n<html lang=\"en\">\r\n<head>\r\n    \r\n\r\n<meta content=\"The real-time data set consists of vintages, or snapshots, of time series of major macroeconomic variables. The data set may be used by macroeconomic researchers to verify empirical results, to analyze policy, or to forecast. New vintages are added monthly.\" name=\"description\" /><title>Real-Time Data Set for Macroeconomists</tit",
+  "enlaces_datos": []
+ },
+ "gpr_daily": {
+  "url": "https://www.matteoiacoviello.com/gpr_files/data_gpr_daily_recent.xls",
+  "status": 200,
+  "bytes": 3284992,
+  "inicio": "��\u0011ࡱ\u001a�\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000>\u0000\u0003\u0000��\t\u0000\u0006\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u00004\u0000\u0000\u0000\u000e\u0019\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0010\u0000\u0000����\u0000\u0000\u0000\u0000����\u0000\u0000\u0000\u0000�\u0018\u0000\u0000�\u0018\u0000\u0000�\u0018\u0000\u0000�\u0018\u0000\u0000�\u0018\u0000\u0000�\u0018\u0000\u0000�\u0018\u0000\u0000�\u0018\u0000\u0000�\u0018\u0000\u0000�\u0018\u0000\u0000�\u0018\u0000\u0000�\u0018\u0000\u0000�\u0018\u0000\u0000�\u0018\u0000\u0000�\u0018\u0000\u0000�\u0018\u0000\u0000�\u0018\u0000\u0000�\u0018\u0000\u0000�\u0018\u0000\u0000�\u0018\u0000\u0000�\u0018\u0000\u0000�\u0018\u0000\u0000�\u0018\u0000\u0000�\u0018\u0000\u0000�\u0018\u0000\u0000�\u0018\u0000\u0000�\u0018\u0000\u0000�\u0018\u0000\u0000�\u0018\u0000\u0000�\u0018\u0000\u0000�\u0018\u0000\u0000�\u0018\u0000\u0000�\u0018\u0000\u0000�\u0018\u0000\u0000�\u0018\u0000\u0000�\u0018\u0000\u0000�\u0018\u0000\u0000�\u0018\u0000\u0000\u0000\u0019\u0000\u0000\u0001\u0019\u0000\u0000\u0002\u0019\u0000\u0000\u0003\u0019\u0000\u0000\u0004\u0019\u0000\u0000\u0005\u0019\u0000\u0000\u0006\u0019\u0000\u0000\u0007\u0019\u0000\u0000\b\u0019\u0000\u0000\t\u0019\u0000\u0000\n\u0019\u0000\u0000\u000b\u0019\u0000\u0000\f\u0019\u0000\u0000\r\u0019\u0000\u0000��������������������������������������������������������������������������������������������������������������������",
+  "enlaces_datos": []
+ },
+ "gpr_page": {
+  "url": "https://www.matteoiacoviello.com/gpr.htm",
+  "status": 200,
+  "bytes": 11898770,
+  "inicio": "<!DOCTYPE html>\r\n\r\n<html>\r\n\r\n<head>\r\n\r\n<meta charset=\"utf-8\" />\r\n<meta name=\"generator\" content=\"pandoc\" />\r\n<meta http-equiv=\"X-UA-Compatible\" content=\"IE=EDGE\" />\r\n\r\n\r\n\r\n\r\n<title>Geopolitical Risk (GPR) Index</title>\r\n\r\n<script>// Pandoc 2.9 adds attributes on both header and div. We remove the former (to\r\n// be compatible with the behavior of Pandoc < 2.8).\r\ndocument.addEventListener('DOMConten",
+  "enlaces_datos": [
+   "/gpr_files/data_gpr_daily_recent.xls",
+   "/gpr_files/data_gpr_export.xls",
+   "https://github.com/iacoviel/iacoviel.github.io/blob/master/gpr_files/log.txt"
+  ]
+ },
+ "cleveland_nowcast": {
+  "url": "https://www.clevelandfed.org/indicators-and-data/inflation-nowcasting",
+  "status": 200,
+  "bytes": 198191,
+  "inicio": "\n\n<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n\n    <base href=\"https://www.clevelandfed.org/\" />\n<link href=\"/-/media/project/clevelandfedtenant/clevelandfedsite/cfedbootstrap-4/cfedbootstrap-4/styles/bootstrap-grid.css\" rel=\"stylesheet\">            <meta name=\"X-Akamai-Edgescape\" content=\"georegion=285,country_code=US,region_code=TX,city=SANANTONIO,dma=641,msa=7240,areacode=210+830,county=BEXAR+COMAL",
+  "enlaces_datos": [
+   "/assets/dist/cfed/favicon/webmanifest.json"
+  ]
+ },
+ "fred_epu": {
+  "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=USEPUINDXD&cosd=2024-01-01",
+  "status": 200,
+  "bytes": 19322,
+  "inicio": "observation_date,USEPUINDXD\n2024-01-01,110.48\n2024-01-02,138.57\n2024-01-03,162.46\n2024-01-04,118.85\n2024-01-05,106.49\n2024-01-06,145.36\n2024-01-07,10.92\n2024-01-08,153.56\n2024-01-09,1026.38\n2024-01-10,73.60\n2024-01-11,57.00\n2024-01-12,76.85\n2024-01-13,92.97\n2024-01-14,126.89\n2024-01-15,80.09\n2024-01-16,248.39\n2024-01-17,69.96\n2024-01-18,121.41\n2024-01-19,147.36\n2024-01-20,57.76\n2024-01-21,142.04\n2",
+  "enlaces_datos": []
+ },
+ "fred_philly_pmi": {
+  "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=GACDFSA066MSFRBPHI&cosd=2024-01-01",
+  "status": 200,
+  "bytes": 606,
+  "inicio": "observation_date,GACDFSA066MSFRBPHI\n2024-01-01,-14.7\n2024-02-01,-1.0\n2024-03-01,1.8\n2024-04-01,17.6\n2024-05-01,7.5\n2024-06-01,2.9\n2024-07-01,9.9\n2024-08-01,-3.0\n2024-09-01,-1.6\n2024-10-01,7.6\n2024-11-01,-1.5\n2024-12-01,-9.6\n2025-01-01,32.9\n2025-02-01,13.4\n2025-03-01,10.2\n2025-04-01,-12.9\n2025-05-01,-0.7\n2025-06-01,-1.4\n2025-07-01,11.4\n2025-08-01,0.7\n2025-09-01,19.5\n2025-10-01,-10.1\n2025-11-01,0.6\n",
+  "enlaces_datos": []
+ },
+ "fred_empire": {
+  "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=GACDISA066MSFRBNY&cosd=2024-01-01",
+  "status": 200,
+  "bytes": 605,
+  "inicio": "observation_date,GACDISA066MSFRBNY\n2024-01-01,-29.7\n2024-02-01,-7.2\n2024-03-01,-4.7\n2024-04-01,-19.7\n2024-05-01,-7.0\n2024-06-01,-6.5\n2024-07-01,-16.7\n2024-08-01,0.1\n2024-09-01,3.8\n2024-10-01,-14.0\n2024-11-01,16.8\n2024-12-01,2.2\n2025-01-01,-7.4\n2025-02-01,4.3\n2025-03-01,-15.7\n2025-04-01,-8.6\n2025-05-01,-6.9\n2025-06-01,-14.9\n2025-07-01,3.1\n2025-08-01,9.1\n2025-09-01,-7.0\n2025-10-01,7.8\n2025-11-01,13.",
+  "enlaces_datos": []
+ }
+}

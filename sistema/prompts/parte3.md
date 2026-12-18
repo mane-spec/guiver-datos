@@ -370,6 +370,8 @@ Reglas:
 
 9. PROBABILIDADES DIARIAS DE OBJ (método v6, calculadas por motor.py)
 
+Motor 7 (revisión del 18-dic-2026, aprobada por el usuario): desde el corte del 27-dic-2026, `motor.py prob` publica en datos3.resultado las probabilidades del motor 7: P(día fuerte) con el VIX del viernes (nivel, percentil de 1 año, VIX/VIX3M del paquete W/datos_api/series.csv) y el calendario del día (FOMC, CPI, empleo, subasta de 10Y/20Y/30Y —tomada de la dispersión sub_10y_30y / sub_20y—, lunes, viernes, inicio y fin de mes). El lado no tiene señal demostrada desde el domingo: on y off se reparten con la frecuencia histórica. Los pasos 1–4 de abajo se siguen rellenando igual: alimentan el motor v6.9, que queda como contraste en dias[].prob_v69, y la narrativa; no cambian las probabilidades publicadas. En el informe no escribas una dirección como si fuera una previsión. Si el motor avisa "motor 7 no aplicado", se publica v6.9 y se dice.
+
 9.0 Evaluación de la semana anterior
 **Datos.** Para cada día de REV recoge en datos3.json → evaluacion_rev.dias:
 - la cesta de cinco canales (P-026), cambios diarios de cierre a cierre:
@@ -382,7 +384,7 @@ Reglas:
 - el dato que no haya salido por retraso va como null; no lo estimes.
 - causa (P-025, interna): para cada día que el motor clasifique on/off, evaluacion_rev.dias[].causa ∈ liquidez / sector / politico_macro / desconocida, con causa_motivo en una línea. Decide con la amplitud (¿cae solo un sector o un canal?) y con el funding de ese día (¿apretó o se relajó?). No se escribe en el informe final ni en la web.
 
-**Rezagados.** Si la evaluación de la semana anterior (en {HISTORIAL}, semanas[-1].pistas_rev) dejó días "nc" por retraso, búscalos ahora y escríbelos en evaluacion_rev.rezagados = [{fecha, rut_pct|ndx_pct|audjpy_pct}]. El orquestador los completa en el historial.
+**Rezagados.** Si la evaluación de la semana anterior (en {HISTORIAL}, semanas[-1].pistas_rev) dejó días "nc" por retraso, búscalos ahora y escríbelos en evaluacion_rev.rezagados = [{fecha, rut_pct|ndx_pct|audjpy_pct}]. Si la clasificación principal dejó un día "nc" por falta de crédito (semanas[-1].nc_pendientes; suele ser el viernes, porque FRED publica HY y CCC un día después), escribe también {fecha, hy_pb, ccc_pb} con el cambio diario del HY y del CCC OAS de ese día (paquete: BAMLH0A0HYM2 y BAMLH0A3HYC). El orquestador los completa en el historial y el motor cierra ese día con su resultado definitivo.
 
 **Cálculo.** Ejecuta: python3 {MOTOR} evaluar {CARPETA}datos3.json {DATOS3_ANTERIOR}
 - Si no hay DATOS3_ANTERIOR pero sí PUENTE3_ANTERIOR, crea {CARPETA}datos3_anterior_min.json con resultado.dias = [{fecha, prob:{on,neu,off}}] y resultado.base, copiados de las líneas del puente, y úsalo.

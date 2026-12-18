@@ -13,6 +13,7 @@ def corre(nombre, args, debe):
     print(f"[{nombre}]", (r.stdout.strip().splitlines() or [""])[-1])
     if r.returncode != 0 or debe not in r.stdout: fallos.append(f"{nombre}: {r.stdout[-400:]}{r.stderr[-400:]}")
 corre("motor", ["sistema/motor/motor.py", "selftest"], "selftest OK")
+corre("motor7", ["sistema/motor/motor7.py", "selftest"], "motor7 selftest OK")
 pl = open("sistema/simulador/plantilla.html", encoding="utf-8").read()   # fase 4: un solo motor (motor.py)
 if "MOTOR-INICIO" in pl or "function prob(" in pl: fallos.append("la plantilla vuelve a llevar una réplica del motor: las probabilidades solo las calcula motor.py")
 else: print("[un solo motor] la web no calcula probabilidades: OK")

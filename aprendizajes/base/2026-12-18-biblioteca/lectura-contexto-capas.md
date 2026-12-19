@@ -85,7 +85,7 @@ Fuentes: búsqueda web del 19-dic, en parte agregadores secundarios. Hay que com
 **Capa 2. Día a día**
 | Día | Catalizador | Si sale caliente / fuerte | Si sale frío / débil | Confianza |
 |---|---|---|---|---|
-| Lun 4 | ISM manufacturero (16:00 Madrid) | sin histórico en la biblioteca: lectura cualitativa | sin histórico | baja; día de intensidad baja |
+| Lun 4 | ISM manufacturero (16:00 Madrid) | algo on: 50–66 % alcista (8 análogos; base 69 %) | sin lado: ~50 % | baja |
 | Mar 5 | JOLTS | sin histórico | sin histórico | baja |
 | Mié 6 | ADP e ISM servicios | sin histórico; ojo con los precios del ISM (inflación al mando) | sin histórico | baja |
 | Jue 7 | Peticiones de paro | sin histórico | sin histórico | baja |
@@ -115,6 +115,6 @@ Celdas sueltas que contradicen, para no esconderlas:
 - Ataques a la Fed.
 - Liquidez baja la primera semana del año.
 
-**Días previos al dato (estudio del 19-dic):** antes del IPC o del empleo, la semana no tira hacia off en general (29,5 % de días bajistas frente a 30,6 % normal), tampoco con la inflación al mando. **Con miedo de fondo sí:** los 3 días previos salen bajistas el 42 % y alcistas el 28 %, frente a un 35 % bajista en días normales de ese mismo periodo. Se mantiene en 2007–16 y en 2017–26. Si el domingo 3-ene el riesgo de fondo es «miedo» (VIX alto, IA, Irán), del lunes 4 al jueves 7 hay que inclinarse a off.
+**Días previos al dato (19-dic, corregido):** con la etiqueta «miedo» de la biblioteca salía que los días previos tiraban a off (42 % frente a 35 %). Con medidas objetivas conocidas la víspera (VIX ≥ 20, percentil 70, curva VIX/VIX3M) **desaparece**. **Descartado: no se inclina a off antes del dato.**
 
 **Resumen:** el día clave es el **viernes 8**. Antes del dato no se toma lado. Si el empleo sale frío, probable off (~60 %): JPY y CHF frente a AUD y NZD. Si sale caliente, probable on (~70 %). Esta rama da menos, porque refuerza a una Fed que sube.

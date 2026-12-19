@@ -1,0 +1,111 @@
+{
+ "T_tesoro": {
+  "semanas": 774,
+  "hasta": "2026-10-24/2026-10-30",
+  "principal_quintil_y_rrp_bajo": {
+   "n_señal": 92,
+   "on_señal": 0.663,
+   "n_resto": 682,
+   "on_resto": 0.587,
+   "p": 0.921
+  },
+  "secundario_quintil": {
+   "n_señal": 139,
+   "on_señal": 0.612,
+   "n_resto": 635,
+   "on_resto": 0.592,
+   "p": 0.666
+  },
+  "secundario_dia_liquidacion_50mm": {
+   "n_señal": 189,
+   "on_señal": 0.608,
+   "n_resto": 3497,
+   "on_resto": 0.544,
+   "p": 0.965
+  }
+ },
+ "B_boj": {
+  "dias_boj_en_muestra": 143,
+  "principal_forex_dia": {
+   "n_señal": 143,
+   "on_señal": 0.49,
+   "n_resto": 3577,
+   "on_resto": 0.531,
+   "p": 0.31
+  },
+  "secundario_cesta_dia": {
+   "n_señal": 142,
+   "on_señal": 0.542,
+   "n_resto": 3572,
+   "on_resto": 0.547,
+   "p": 0.922
+  },
+  "secundario_forex_d1": {
+   "n_señal": 143,
+   "on_señal": 0.469,
+   "n_resto": 3577,
+   "on_resto": 0.532,
+   "p": 0.137
+  },
+  "secundario_cesta_d1": {
+   "n_señal": 143,
+   "on_señal": 0.566,
+   "n_resto": 3571,
+   "on_resto": 0.546,
+   "p": 0.651
+  },
+  "media_forex_dia_boj": -0.051,
+  "media_forex_resto": 0.025
+ },
+ "G1_gamma_reversion": {
+  "dias_gex_negativo": 315,
+  "dias_total": 3720,
+  "principal_cesta": {
+   "n_gex_neg": 151,
+   "revierte_gex_neg": 0.55,
+   "n_control": 1028,
+   "revierte_control": 0.476,
+   "p": 0.0355,
+   "on_tras_caida_gex_neg": [
+    0.573,
+    124
+   ],
+   "on_tras_subida_gex_neg": [
+    0.556,
+    27
+   ]
+  },
+  "secundario_bolsa": {
+   "n_gex_neg": 151,
+   "revierte_gex_neg": 0.556,
+   "n_control": 1028,
+   "revierte_control": 0.471,
+   "p": 0.0315,
+   "on_tras_caida_gex_neg": [
+    0.597,
+    124
+   ],
+   "on_tras_subida_gex_neg": [
+    0.63,
+    27
+   ]
+  }
+ },
+ "G2_cambio_gamma": {
+  "n": 3218,
+  "prueba_desde": 2014,
+  "mejora_brier": 0.0002,
+  "p": 0.19,
+  "mejora_hasta_2019": -2e-05,
+  "mejora_2020_26": 0.00039,
+  "on_si_sube_1s": [
+   0.602,
+   417
+  ],
+  "on_si_baja_1s": [
+   0.501,
+   451
+  ],
+  "on_resto": 0.539
+ }
+}

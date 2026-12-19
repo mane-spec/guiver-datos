@@ -69,3 +69,36 @@ Lo que sí funciona, sin modelo:
 ### Conclusión
 
 El modelo estadístico preregistrado no sirve tal cual. La base para el método nuevo es la regla mecánica más la persistencia, con una probabilidad ajustada al régimen reciente (no al nivel del RRP de toda la historia). La transmisión no se ve en el día de la tensión; la pista es la duración del episodio (del segundo día en adelante) y si la tensión estaba prevista o no. Ambas son pistas, no resultados.
+
+## Método con opciones (19-dic-2026, PREREGISTRO_metodo.md, metodo.py → resultados_metodo.json)
+
+Consejo (5 asesores, 5 revisores) sobre el diseño: 2023–oct-2026 ya está visto, así que es exploratorio y lo que decide es el registro en vivo; las referencias con la misma información que el método; un control B0 para que las opciones no ganen solo por recalibrar; dos variables de opciones con mecanismo escrito en vez de cinco; contraste por bloques. Todo incorporado antes de calcular.
+
+Método A: frecuencia del último año en la celda «regla de calendario y cupones sí/no × último día conocido tenso sí/no». Prueba 2023–oct-2026, 956 días, Brier:
+
+| Objetivo, información | A | Persistencia | Regla mecánica | Frecuencia 250 | Frecuencia |
+|---|---|---|---|---|---|
+| R1 domingo | 0,0690 | 0,0691 | 0,0784 | 0,0761 | 0,0797 |
+| R1 víspera | 0,0628 | 0,0618 | 0,0783 | 0,0758 | 0,0796 |
+| R2 domingo | 0,1139 | 0,1362 | 0,1235 | 0,1268 | 0,1377 |
+| R3 domingo | 0,0356 | 0,0353 | 0,0377 | 0,0389 | 0,0387 |
+
+- **H1 no se cumple**: en R1, A empata con la persistencia (p 0,49) y solo gana a la frecuencia móvil (p 0,001). Por año frente a la mejor referencia: 2025 −0,0020, 2026 +0,0029.
+- En R2 (P-065), A gana a todas las referencias (p ≤ 0,005; 2025 +0,039, 2026 −0,006). No era la decisoria y 2026 sale en contra.
+- Avisos de A con P ≥ 30 % el domingo: R1 51 avisos, precisión 35 %, cobertura 22 %; R2 72 avisos, precisión 64 %, cobertura 30 %. La víspera en R1: 81 avisos, 42 % y 42 %.
+- Corrección: la regla mecánica sola en R1 acierta el 19 % de sus 142 avisos en 2023–26 (cobertura 33 %). El «34 %» de la sección anterior contaba solo los años en que la regla ya había aprendido (2025–26). En R2 sí es 46,5 % y 43 %.
+
+Opciones (log VIX/VIX3M y cambio del VIX en 5 sesiones), B frente al control B0:
+
+| Objetivo, información | Días activos | B0 | B | Mejora | p (dos colas) |
+|---|---|---|---|---|---|
+| R1 domingo | 230 (desde dic-2025) | 0,1850 | 0,1978 | −0,0129 | 0,015 (empeora) |
+| R1 víspera | 230 | 0,1643 | 0,1677 | −0,0033 | 0,30 |
+| R2 domingo | 539 (desde sep-2024) | 0,1732 | 0,1738 | −0,0006 | 0,85 |
+| R2 víspera | 539 | 0,1718 | 0,1706 | +0,0011 | 0,40 |
+
+- **H2 no se cumple**: las opciones no mejoran la previsión de tensión; en R1 con la información del domingo la empeoran. Una a una (exploratorio, R1 domingo): VIX9D/VIX −0,0004 (p 0,85), VVIX −0,0063 (p 0,63), SKEW +0,0014 (p 0,74). El placebo (opciones de un año antes) da −0,0105 (p 0,30): del mismo orden que las reales.
+- Potencia baja: en R1 solo hay 230 días activos con 42 tensos. Es «no demostrado», no «demostrado que no».
+- La recalibración B0 también empeora a A (0,185 frente a 0,149 en esos días): ajustar con toda la historia vuelve a exagerar. A, que solo mira el último año, es lo más estable.
+
+Conclusión: el método que queda es A, que no gana a «el último día conocido fue tenso» en R1 y sí en R2. Las opciones no entran. Lo que decide es el registro en vivo desde el 20-dic-2026 (10 episodios nuevos).

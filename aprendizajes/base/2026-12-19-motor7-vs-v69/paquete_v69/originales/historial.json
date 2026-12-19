@@ -1,0 +1,4616 @@
+{
+ "version": 1,
+ "nota": "Registro acumulado del sistema. Lo actualiza el orquestador con motor.py registrar. No editar a mano salvo para corregir un error documentado.",
+ "semilla": [
+  {
+   "periodo": "2026-09-28..2026-10-22",
+   "on": 3,
+   "neu": 11,
+   "off": 5,
+   "nota": "19 sesiones clasificadas con la regla de 9.0; frecuencia 16/58/26 que fijó la base 20/50/30 del método v6 (recalibrar() la reproduce)."
+  }
+ ],
+ "base_vigente": [
+  20,
+  60,
+  20
+ ],
+ "fecha_recalibracion": "2026-12-13",
+ "ultima_recalibracion_semanas": 7,
+ "semanas": [
+  {
+   "obj": [
+    "2026-11-02",
+    "2026-11-06"
+   ],
+   "rev": [
+    "2026-10-26",
+    "2026-10-30"
+   ],
+   "corte": "2026-10-31",
+   "prompt": "P3 v6.3",
+   "base_usada": [
+    25,
+    50,
+    25
+   ],
+   "modo": "normal",
+   "regimen": "estrés incipiente",
+   "prob_emitidas": [
+    {
+     "fecha": "2026-11-02",
+     "on": 34,
+     "neu": 40,
+     "off": 26
+    },
+    {
+     "fecha": "2026-11-03",
+     "on": 28,
+     "neu": 40,
+     "off": 32
+    },
+    {
+     "fecha": "2026-11-04",
+     "on": 31,
+     "neu": 40,
+     "off": 29,
+     "ajuste_manual": "analista 1-nov; motor 32/40/28"
+    },
+    {
+     "fecha": "2026-11-05",
+     "on": 27,
+     "neu": 42,
+     "off": 31
+    },
+    {
+     "fecha": "2026-11-06",
+     "on": 29,
+     "neu": 40,
+     "off": 31,
+     "ajuste_manual": "analista 1-nov; motor 32/40/28"
+    }
+   ],
+   "evaluacion_rev": {
+    "recuento": {
+     "on": 2,
+     "neu": 2,
+     "off": 1,
+     "nc": 0
+    },
+    "brier_emitido": 0.782,
+    "brier_base": 0.7,
+    "brier_304030": 0.66,
+    "dias_puntuados": 5
+   },
+   "recuento": {
+    "on": 2,
+    "neu": 2,
+    "off": 1
+   },
+   "resultados_rev": [
+    {
+     "fecha": "2026-10-26",
+     "resultado": "on"
+    },
+    {
+     "fecha": "2026-10-27",
+     "resultado": "on"
+    },
+    {
+     "fecha": "2026-10-28",
+     "resultado": "neu"
+    },
+    {
+     "fecha": "2026-10-29",
+     "resultado": "neu"
+    },
+    {
+     "fecha": "2026-10-30",
+     "resultado": "off"
+    }
+   ],
+   "pistas_rev": {
+    "nasdaq100": {
+     "recuento": {
+      "on": 2,
+      "neu": 1,
+      "off": 2,
+      "nc": 0
+     },
+     "brier_emitido": 0.722,
+     "brier_base": 0.78,
+     "dias_puntuados": 5,
+     "dias": [
+      {
+       "fecha": "2026-10-26",
+       "valor": 1.09,
+       "resultado": "on"
+      },
+      {
+       "fecha": "2026-10-27",
+       "valor": 1.29,
+       "resultado": "on"
+      },
+      {
+       "fecha": "2026-10-28",
+       "valor": 0.55,
+       "resultado": "neu"
+      },
+      {
+       "fecha": "2026-10-29",
+       "valor": -1.38,
+       "resultado": "off"
+      },
+      {
+       "fecha": "2026-10-30",
+       "valor": -3.46,
+       "resultado": "off"
+      }
+     ]
+    },
+    "russell2000": {
+     "recuento": {
+      "on": 2,
+      "neu": 2,
+      "off": 1,
+      "nc": 0
+     },
+     "brier_emitido": 0.6983,
+     "brier_base": 0.7133,
+     "dias_puntuados": 3,
+     "dias": [
+      {
+       "fecha": "2026-10-26",
+       "valor": 0.38,
+       "resultado": "neu"
+      },
+      {
+       "fecha": "2026-10-27",
+       "valor": 1.16,
+       "resultado": "on"
+      },
+      {
+       "fecha": "2026-10-28",
+       "valor": 0.41,
+       "resultado": "neu"
+      },
+      {
+       "fecha": "2026-10-29",
+       "valor": 1.01,
+       "resultado": "on"
+      },
+      {
+       "fecha": "2026-10-30",
+       "valor": -1.66,
+       "resultado": "off"
+      }
+     ]
+    },
+    "audjpy": {
+     "recuento": {
+      "on": 2,
+      "neu": 2,
+      "off": 1,
+      "nc": 0
+     },
+     "brier_emitido": 0.782,
+     "brier_base": 0.7,
+     "dias_puntuados": 5,
+     "dias": [
+      {
+       "fecha": "2026-10-26",
+       "valor": 0.45,
+       "resultado": "on"
+      },
+      {
+       "fecha": "2026-10-27",
+       "valor": 0.34,
+       "resultado": "on"
+      },
+      {
+       "fecha": "2026-10-28",
+       "valor": 0.1,
+       "resultado": "neu"
+      },
+      {
+       "fecha": "2026-10-29",
+       "valor": -0.04,
+       "resultado": "neu"
+      },
+      {
+       "fecha": "2026-10-30",
+       "valor": -0.53,
+       "resultado": "off"
+      }
+     ]
+    }
+   },
+   "retrasos_fuentes": {
+    "NY Fed API rates search.json": 1,
+    "FRED IORB.txt": 17,
+    "Fed nota de implementación 28-oct-2026": 0,
+    "NY Fed API rp lastTwoWeeks.json": 4,
+    "FRED RRPONTSYD (ON RRP)": 0,
+    "FRED RPONTTLD (SRF overnight)": 1,
+    "CME XEURBI CSV": 0,
+    "FRED WRESBAL.txt": 2,
+    "SIFMA holiday schedule": 0,
+    "fiscaldata auctions_query": 6,
+    "fiscaldata upcoming_auctions": 10,
+    "fiscaldata DTS operating_cash_balance": 3,
+    "fiscaldata buybacks_operations": 3,
+    "Tentative Buyback Schedule Q3 2026": 37,
+    "Treasury QRA ago-2026 (sb0590, sb0584, sb0607)": 62,
+    "InvestingLive / espejo (A-Q5)": 1,
+    "Newsquawk (titulares de anuncio y resultado)": 3,
+    "SafeRate / The Vault Report / helious / rallies.ai": 1,
+    "PrimeRates (importes cupones)": 5,
+    "TFTC treasury-bills": 1,
+    "Investing MOVE (?end_date=2026-10-31)": 0,
+    "OFR FR 2004 fails (4 series)": 7,
+    "FRED OAS IG/HY/B/CCC": 1,
+    "Investing Fed Rate Monitor": 0,
+    "Trading Economics calendario EE. UU.": 0,
+    "BLS/BEA/Census/ISM/Fed/SIFMA/home.treasury.gov": 0,
+    "FRED WALCL/WTREGEN/WLRRAOL": 2,
+    "FRED ECBASSETSW": 5,
+    "Frankfurter EUR y AUD": 0,
+    "Investing S&P 500": 4,
+    "FRED NASDAQ100": 1,
+    "Investing Russell 2000": 5
+   },
+   "nota_reemision": "Reemitida el 2026-11-01 con el método v6.3 (P-012 a P-014); la emisión v6.2 del 31-oct fue 25/35/40 · 20/30/50 · 25/30/45 · 20/35/45 · 25/30/45.",
+   "factores_dias": [
+    {
+     "fecha": "2026-11-02",
+     "prob": {
+      "on": 34,
+      "neu": 40,
+      "off": 26
+     },
+     "base": [
+      25,
+      50,
+      25
+     ],
+     "modo": "normal",
+     "confianza": "alta",
+     "fondo": [
+      "sofr_ge_iorb",
+      "gc_ge_iorb",
+      "fedwatch_dovish_credito_estable",
+      "hy_le_m10"
+     ],
+     "dispersion": [
+      "macro2",
+      "settle_cupones_nnc10"
+     ],
+     "direccion": [
+      "settle_neto_inyeccion20"
+     ],
+     "componentes": {
+      "fondo_off": 1.0,
+      "fondo_on": 2.0,
+      "disp": 1.5,
+      "dir_off": 0.0,
+      "dir_on": 1.0
+     },
+     "nota": "rellenado el 2026-11-07 desde semanas/2026-11-02/datos3.json (P-020)"
+    },
+    {
+     "fecha": "2026-11-03",
+     "prob": {
+      "on": 28,
+      "neu": 40,
+      "off": 32
+     },
+     "base": [
+      25,
+      50,
+      25
+     ],
+     "modo": "normal",
+     "confianza": "alta",
+     "fondo": [
+      "sofr_ge_iorb",
+      "gc_ge_iorb",
+      "fedwatch_dovish_credito_estable",
+      "hy_le_m10"
+     ],
+     "dispersion": [
+      "macro2"
+     ],
+     "direccion": [
+      "settle_neto_absorcion20"
+     ],
+     "componentes": {
+      "fondo_off": 1.0,
+      "fondo_on": 2.0,
+      "disp": 1.0,
+      "dir_off": 2.0,
+      "dir_on": 0.0
+     },
+     "nota": "rellenado el 2026-11-07 desde semanas/2026-11-02/datos3.json (P-020)"
+    },
+    {
+     "fecha": "2026-11-04",
+     "prob": {
+      "on": 31,
+      "neu": 40,
+      "off": 29
+     },
+     "base": [
+      25,
+      50,
+      25
+     ],
+     "modo": "normal",
+     "confianza": "alta",
+     "fondo": [
+      "sofr_ge_iorb",
+      "gc_ge_iorb",
+      "fedwatch_dovish_credito_estable",
+      "hy_le_m10"
+     ],
+     "dispersion": [
+      "macro2",
+      "qra"
+     ],
+     "direccion": [],
+     "componentes": {
+      "fondo_off": 1.0,
+      "fondo_on": 2.0,
+      "disp": 2.0,
+      "dir_off": 0.0,
+      "dir_on": 0.0
+     },
+     "nota": "rellenado el 2026-11-07 desde semanas/2026-11-02/datos3.json (P-020)",
+     "motor": [
+      32,
+      40,
+      28
+     ]
+    },
+    {
+     "fecha": "2026-11-05",
+     "prob": {
+      "on": 27,
+      "neu": 42,
+      "off": 31
+     },
+     "base": [
+      25,
+      50,
+      25
+     ],
+     "modo": "normal",
+     "confianza": "alta",
+     "fondo": [
+      "sofr_ge_iorb",
+      "gc_ge_iorb",
+      "fedwatch_dovish_credito_estable",
+      "hy_le_m10"
+     ],
+     "dispersion": [],
+     "direccion": [
+      "settle_neto_absorcion20"
+     ],
+     "componentes": {
+      "fondo_off": 1.0,
+      "fondo_on": 2.0,
+      "disp": 0.0,
+      "dir_off": 2.0,
+      "dir_on": 0.0
+     },
+     "nota": "rellenado el 2026-11-07 desde semanas/2026-11-02/datos3.json (P-020)"
+    },
+    {
+     "fecha": "2026-11-06",
+     "prob": {
+      "on": 29,
+      "neu": 40,
+      "off": 31
+     },
+     "base": [
+      25,
+      50,
+      25
+     ],
+     "modo": "normal",
+     "confianza": "alta",
+     "fondo": [
+      "sofr_ge_iorb",
+      "gc_ge_iorb",
+      "fedwatch_dovish_credito_estable",
+      "hy_le_m10"
+     ],
+     "dispersion": [
+      "macro1"
+     ],
+     "direccion": [],
+     "componentes": {
+      "fondo_off": 1.0,
+      "fondo_on": 2.0,
+      "disp": 2.0,
+      "dir_off": 0.0,
+      "dir_on": 0.0
+     },
+     "nota": "rellenado el 2026-11-07 desde semanas/2026-11-02/datos3.json (P-020)",
+     "motor": [
+      32,
+      40,
+      28
+     ]
+    }
+   ],
+   "direccion_rev": {
+    "dias": [
+     {
+      "fecha": "2026-10-26",
+      "prob": {
+       "on": 20,
+       "neu": 45,
+       "off": 35
+      },
+      "dijimos": "off",
+      "margen_pts": 15,
+      "resultado": "on",
+      "veredicto": "al_reves"
+     },
+     {
+      "fecha": "2026-10-27",
+      "prob": {
+       "on": 20,
+       "neu": 45,
+       "off": 35
+      },
+      "dijimos": "off",
+      "margen_pts": 15,
+      "resultado": "on",
+      "veredicto": "al_reves"
+     },
+     {
+      "fecha": "2026-10-28",
+      "prob": {
+       "on": 20,
+       "neu": 40,
+       "off": 40
+      },
+      "dijimos": "off",
+      "margen_pts": 20,
+      "resultado": "neu",
+      "veredicto": "neutral"
+     },
+     {
+      "fecha": "2026-10-29",
+      "prob": {
+       "on": 25,
+       "neu": 30,
+       "off": 45
+      },
+      "dijimos": "off",
+      "margen_pts": 20,
+      "resultado": "neu",
+      "veredicto": "neutral"
+     },
+     {
+      "fecha": "2026-10-30",
+      "prob": {
+       "on": 20,
+       "neu": 45,
+       "off": 35
+      },
+      "dijimos": "off",
+      "margen_pts": 15,
+      "resultado": "off",
+      "veredicto": "acierto"
+     }
+    ],
+    "recuento": {
+     "acierto": 1,
+     "al_reves": 2,
+     "neutral": 2,
+     "nc": 0,
+     "sin_direccion": 0
+    },
+    "dias_con_movimiento": 3,
+    "tasa_acierto": 0.333,
+    "nota": "Dirección = el lado (on u off) con más probabilidad emitida. Los días neutrales y no clasificables no cuentan como acierto ni fallo.",
+    "nota_origen": "semana de prueba (emisión v6.1, OBJ 2026-10-26); rellenado el 2026-11-07 desde semanas/2026-11-02/evaluacion.json"
+   }
+  },
+  {
+   "obj": [
+    "2026-11-09",
+    "2026-11-13"
+   ],
+   "rev": [
+    "2026-11-02",
+    "2026-11-06"
+   ],
+   "corte": "2026-11-07",
+   "prompt": "P3 v6.3",
+   "base_usada": [
+    25,
+    50,
+    25
+   ],
+   "modo": "tensión",
+   "regimen": "estrés incipiente",
+   "prob_emitidas": [
+    {
+     "fecha": "2026-11-09",
+     "on": 24,
+     "neu": 44,
+     "off": 32
+    },
+    {
+     "fecha": "2026-11-10",
+     "on": 19,
+     "neu": 26,
+     "off": 55
+    },
+    {
+     "fecha": "2026-11-11",
+     "on": 25,
+     "neu": 50,
+     "off": 25
+    },
+    {
+     "fecha": "2026-11-12",
+     "on": 18,
+     "neu": 30,
+     "off": 52
+    },
+    {
+     "fecha": "2026-11-13",
+     "on": 24,
+     "neu": 43,
+     "off": 33
+    }
+   ],
+   "evaluacion_rev": {
+    "recuento": {
+     "on": 1,
+     "neu": 2,
+     "off": 1,
+     "nc": 1
+    },
+    "brier_emitido": 0.6324,
+    "brier_base": 0.625,
+    "brier_304030": 0.64,
+    "dias_puntuados": 4
+   },
+   "recuento": {
+    "on": 1,
+    "neu": 2,
+    "off": 1
+   },
+   "resultados_rev": [
+    {
+     "fecha": "2026-11-02",
+     "resultado": "neu"
+    },
+    {
+     "fecha": "2026-11-03",
+     "resultado": "neu"
+    },
+    {
+     "fecha": "2026-11-04",
+     "resultado": "on"
+    },
+    {
+     "fecha": "2026-11-05",
+     "resultado": "off"
+    },
+    {
+     "fecha": "2026-11-06",
+     "resultado": "nc"
+    }
+   ],
+   "pistas_rev": {
+    "nasdaq100": {
+     "recuento": {
+      "on": 2,
+      "neu": 1,
+      "off": 2,
+      "nc": 0
+     },
+     "brier_emitido": 0.714,
+     "brier_base": 0.775,
+     "dias_puntuados": 5,
+     "dias": [
+      {
+       "fecha": "2026-11-02",
+       "valor": -1.39,
+       "resultado": "off"
+      },
+      {
+       "fecha": "2026-11-03",
+       "valor": 0.68,
+       "resultado": "neu"
+      },
+      {
+       "fecha": "2026-11-04",
+       "valor": 0.91,
+       "resultado": "on"
+      },
+      {
+       "fecha": "2026-11-05",
+       "valor": -6.36,
+       "resultado": "off"
+      },
+      {
+       "fecha": "2026-11-06",
+       "valor": 1.35,
+       "resultado": "on"
+      }
+     ]
+    },
+    "russell2000": {
+     "recuento": {
+      "on": 2,
+      "neu": 2,
+      "off": 1,
+      "nc": 0
+     },
+     "brier_emitido": 0.658,
+     "brier_base": 0.675,
+     "dias_puntuados": 5,
+     "dias": [
+      {
+       "fecha": "2026-11-02",
+       "valor": -0.21,
+       "resultado": "neu"
+      },
+      {
+       "fecha": "2026-11-03",
+       "valor": 0.23,
+       "resultado": "neu"
+      },
+      {
+       "fecha": "2026-11-04",
+       "valor": 1.58,
+       "resultado": "on"
+      },
+      {
+       "fecha": "2026-11-05",
+       "valor": -4.45,
+       "resultado": "off"
+      },
+      {
+       "fecha": "2026-11-06",
+       "valor": 0.89,
+       "resultado": "on"
+      }
+     ]
+    },
+    "audjpy": {
+     "recuento": {
+      "on": 1,
+      "neu": 3,
+      "off": 1,
+      "nc": 0
+     },
+     "brier_emitido": 0.606,
+     "brier_base": 0.575,
+     "dias_puntuados": 5,
+     "dias": [
+      {
+       "fecha": "2026-11-02",
+       "valor": 0.18,
+       "resultado": "neu"
+      },
+      {
+       "fecha": "2026-11-03",
+       "valor": -0.1,
+       "resultado": "neu"
+      },
+      {
+       "fecha": "2026-11-04",
+       "valor": 0.42,
+       "resultado": "on"
+      },
+      {
+       "fecha": "2026-11-05",
+       "valor": -0.07,
+       "resultado": "neu"
+      },
+      {
+       "fecha": "2026-11-06",
+       "valor": -1.94,
+       "resultado": "off"
+      }
+     ]
+    }
+   },
+   "direccion_rev": {
+    "dias": [
+     {
+      "fecha": "2026-11-02",
+      "prob": {
+       "on": 34,
+       "neu": 40,
+       "off": 26
+      },
+      "dijimos": "on",
+      "margen_pts": 8,
+      "resultado": "neu",
+      "veredicto": "neutral",
+      "tramo": "lateral"
+     },
+     {
+      "fecha": "2026-11-03",
+      "prob": {
+       "on": 28,
+       "neu": 40,
+       "off": 32
+      },
+      "dijimos": "off",
+      "margen_pts": 4,
+      "resultado": "neu",
+      "veredicto": "neutral",
+      "tramo": "lateral"
+     },
+     {
+      "fecha": "2026-11-04",
+      "prob": {
+       "on": 31,
+       "neu": 40,
+       "off": 29
+      },
+      "dijimos": "on",
+      "margen_pts": 2,
+      "resultado": "on",
+      "veredicto": "acierto",
+      "manual": {
+       "motor": {
+        "on": 32,
+        "neu": 40,
+        "off": 28
+       },
+       "dijo_motor": "on",
+       "brier_motor": 0.7008,
+       "brier_publicado": 0.7202
+      },
+      "causa": "politico_macro",
+      "con_causa": false
+     },
+     {
+      "fecha": "2026-11-05",
+      "prob": {
+       "on": 27,
+       "neu": 42,
+       "off": 31
+      },
+      "dijimos": "off",
+      "margen_pts": 4,
+      "resultado": "off",
+      "veredicto": "acierto",
+      "causa": "sector",
+      "con_causa": false
+     },
+     {
+      "fecha": "2026-11-06",
+      "prob": {
+       "on": 29,
+       "neu": 40,
+       "off": 31
+      },
+      "dijimos": "off",
+      "margen_pts": 2,
+      "resultado": "nc",
+      "veredicto": "nc",
+      "manual": {
+       "motor": {
+        "on": 32,
+        "neu": 40,
+        "off": 28
+       },
+       "dijo_motor": "on"
+      }
+     }
+    ],
+    "recuento": {
+     "acierto": 2,
+     "al_reves": 0,
+     "neutral": 2,
+     "nc": 1,
+     "sin_direccion": 0
+    },
+    "dias_con_movimiento": 2,
+    "resumen": {
+     "fuertes": {
+      "acertados": 2,
+      "total": 2
+     },
+     "laterales": {
+      "acertados": 0,
+      "total": 0,
+      "planos": 2
+     },
+     "aciertos_sin_causa": 2
+    },
+    "tasa_acierto": 1.0,
+    "nota": "Dirección = el lado (on u off) con más probabilidad emitida. Los días laterales (neutrales) y no clasificables no cuentan como acierto ni fallo; el lateral se etiqueta alcista o bajista si el S&P 500 se movió ≥ 0,25 % y se indica si se inclinó a favor o en contra de lo que dijimos."
+   },
+   "factores_dias": [
+    {
+     "fecha": "2026-11-09",
+     "prob": {
+      "on": 24,
+      "neu": 44,
+      "off": 32
+     },
+     "base": [
+      25,
+      50,
+      25
+     ],
+     "modo": "tensión",
+     "confianza": "media",
+     "fondo": [
+      "sofr_ge_iorb",
+      "gc_ge_iorb",
+      "hy_ge_15",
+      "fedwatch_hawkish"
+     ],
+     "dispersion": [
+      "sub_2y_3y"
+     ],
+     "direccion": [],
+     "componentes": {
+      "fondo_off": 2.0,
+      "fondo_on": 0.0,
+      "disp": 0.5,
+      "dir_off": 0.0,
+      "dir_on": 0.0
+     }
+    },
+    {
+     "fecha": "2026-11-10",
+     "prob": {
+      "on": 19,
+      "neu": 26,
+      "off": 55
+     },
+     "base": [
+      25,
+      50,
+      25
+     ],
+     "modo": "tensión",
+     "confianza": "media",
+     "fondo": [
+      "sofr_ge_iorb",
+      "gc_ge_iorb",
+      "hy_ge_15",
+      "fedwatch_hawkish"
+     ],
+     "dispersion": [
+      "sub_10y_30y",
+      "macro1"
+     ],
+     "direccion": [
+      "settle_neto_absorcion20"
+     ],
+     "componentes": {
+      "fondo_off": 5.0,
+      "fondo_on": 0.0,
+      "disp": 4.0,
+      "dir_off": 2.0,
+      "dir_on": 0.0
+     }
+    },
+    {
+     "fecha": "2026-11-11",
+     "prob": {
+      "on": 25,
+      "neu": 50,
+      "off": 25
+     },
+     "base": [
+      25,
+      50,
+      25
+     ],
+     "modo": "tensión",
+     "confianza": "media",
+     "fondo": [
+      "sofr_ge_iorb",
+      "gc_ge_iorb",
+      "hy_ge_15",
+      "fedwatch_hawkish"
+     ],
+     "dispersion": [],
+     "direccion": [],
+     "componentes": {
+      "fondo_off": 0.0,
+      "fondo_on": 0.0,
+      "disp": 0.0,
+      "dir_off": 0.0,
+      "dir_on": 0.0
+     }
+    },
+    {
+     "fecha": "2026-11-12",
+     "prob": {
+      "on": 18,
+      "neu": 30,
+      "off": 52
+     },
+     "base": [
+      25,
+      50,
+      25
+     ],
+     "modo": "tensión",
+     "confianza": "media",
+     "fondo": [
+      "sofr_ge_iorb",
+      "gc_ge_iorb",
+      "hy_ge_15",
+      "fedwatch_hawkish"
+     ],
+     "dispersion": [
+      "sub_10y_30y"
+     ],
+     "direccion": [
+      "settle_neto_absorcion20"
+     ],
+     "componentes": {
+      "fondo_off": 5.0,
+      "fondo_on": 0.0,
+      "disp": 2.0,
+      "dir_off": 2.0,
+      "dir_on": 0.0
+     }
+    },
+    {
+     "fecha": "2026-11-13",
+     "prob": {
+      "on": 24,
+      "neu": 43,
+      "off": 33
+     },
+     "base": [
+      25,
+      50,
+      25
+     ],
+     "modo": "tensión",
+     "confianza": "media",
+     "fondo": [
+      "sofr_ge_iorb",
+      "gc_ge_iorb",
+      "hy_ge_15",
+      "fedwatch_hawkish"
+     ],
+     "dispersion": [
+      "macro2"
+     ],
+     "direccion": [],
+     "componentes": {
+      "fondo_off": 2.0,
+      "fondo_on": 0.0,
+      "disp": 1.0,
+      "dir_off": 0.0,
+      "dir_on": 0.0
+     }
+    }
+   ],
+   "retrasos_fuentes": {
+    "NY Fed API rates/all/search.json (SOFR, EFFR, TGCR, BGCR, OBFR)": 1,
+    "FRED IORB.txt": 26,
+    "Fed nota de implementación 28-oct-2026 + página FRED IORB (alternativa IORB)": 0,
+    "NY Fed api/rp lastTwoWeeks.json (ON RRP/SRF)": 9,
+    "NY Fed api/rp lastTwoWeeks.csv (alternativa misma fuente) + FRED RRPONTSYD/RPONTTLD (contraste)": 0,
+    "FRED WRESBAL.txt": 2,
+    "CME cme-xccy-basis-historical-data.csv (XEURBI)": 10,
+    "Fed FOMC calendar / NY Fed operational details / SIFMA": 0,
+    "fiscaldata auctions_query": 11,
+    "fiscaldata auctions_query (vencimientos, Ruta 3b)": 0,
+    "DTS operating_cash_balance (TGA)": 1,
+    "fiscaldata buybacks_operations": 1,
+    "Tentative Buyback Schedule Q4 2026": 2,
+    "Treasury QRA 04-nov-2026 (sb0678)": 2,
+    "Newsquawk (anuncios bills)": 3,
+    "SafeRate / Brinker Advisor (bills OBJ)": 0,
+    "TFTC (resultados bills y cupones)": 1,
+    "YieldDocket": 3,
+    "InvestingLive (WI 10Y/30Y)": 20,
+    "Investing MOVE": 0,
+    "OFR fails (4 series)": 7,
+    "FRED OAS IG/HY/CCC (TXT)": 1,
+    "FRED OAS Single-B (página; TXT hasta 04-nov)": 1,
+    "Investing Fed Rate Monitor": 8,
+    "Trading Economics calendario / indicadores": 0,
+    "CME XEURBI CSV (reabierto en Parte 3)": 0,
+    "FRED H.8 depósitos DPSACBW027SBOG": 7,
+    "BLS/Census/BEA/ISM/Fed/SIFMA calendarios": 0,
+    "FRED WALCL/WTREGEN/ECBASSETSW/JPNASSETS + Frankfurter": 2,
+    "FRED WLRRAOL": 7,
+    "Investing S&P 500 / Russell 2000": 0,
+    "FRED NASDAQ100 (página)": 1,
+    "Frankfurter AUD/JPY": 0
+   }
+  },
+  {
+   "obj": [
+    "2026-11-16",
+    "2026-11-20"
+   ],
+   "rev": [
+    "2026-11-09",
+    "2026-11-13"
+   ],
+   "corte": "2026-11-14",
+   "prompt": "P3 v6.3",
+   "base_usada": [
+    25,
+    50,
+    25
+   ],
+   "modo": "normal",
+   "regimen": "estrés incipiente",
+   "prob_emitidas": [
+    {
+     "fecha": "2026-11-16",
+     "on": 22,
+     "neu": 41,
+     "off": 37
+    },
+    {
+     "fecha": "2026-11-17",
+     "on": 22,
+     "neu": 41,
+     "off": 37
+    },
+    {
+     "fecha": "2026-11-18",
+     "on": 27,
+     "neu": 37,
+     "off": 36
+    },
+    {
+     "fecha": "2026-11-19",
+     "on": 26,
+     "neu": 45,
+     "off": 29
+    },
+    {
+     "fecha": "2026-11-20",
+     "on": 24,
+     "neu": 49,
+     "off": 27
+    }
+   ],
+   "evaluacion_rev": {
+    "recuento": {
+     "on": 1,
+     "neu": 2,
+     "off": 0,
+     "nc": 2
+    },
+    "brier_emitido": 0.8509,
+    "brier_base": 0.5417,
+    "brier_304030": 0.6067,
+    "dias_puntuados": 3
+   },
+   "recuento": {
+    "on": 1,
+    "neu": 2,
+    "off": 0
+   },
+   "resultados_rev": [
+    {
+     "fecha": "2026-11-09",
+     "resultado": "on"
+    },
+    {
+     "fecha": "2026-11-10",
+     "resultado": "neu"
+    },
+    {
+     "fecha": "2026-11-11",
+     "resultado": "nc"
+    },
+    {
+     "fecha": "2026-11-12",
+     "resultado": "neu"
+    },
+    {
+     "fecha": "2026-11-13",
+     "resultado": "nc"
+    }
+   ],
+   "pistas_rev": {
+    "nasdaq100": {
+     "recuento": {
+      "on": 2,
+      "neu": 2,
+      "off": 1,
+      "nc": 0
+     },
+     "brier_emitido": 0.8238,
+     "brier_base": 0.675,
+     "dias_puntuados": 5,
+     "dias": [
+      {
+       "fecha": "2026-11-09",
+       "valor": 3.4,
+       "resultado": "on"
+      },
+      {
+       "fecha": "2026-11-10",
+       "valor": -0.6,
+       "resultado": "neu"
+      },
+      {
+       "fecha": "2026-11-11",
+       "valor": 2.28,
+       "resultado": "on"
+      },
+      {
+       "fecha": "2026-11-12",
+       "valor": -0.3,
+       "resultado": "neu"
+      },
+      {
+       "fecha": "2026-11-13",
+       "valor": -1.22,
+       "resultado": "off"
+      }
+     ]
+    },
+    "russell2000": {
+     "recuento": {
+      "on": 2,
+      "neu": 2,
+      "off": 1,
+      "nc": 0
+     },
+     "brier_emitido": 0.6958,
+     "brier_base": 0.675,
+     "dias_puntuados": 5,
+     "dias": [
+      {
+       "fecha": "2026-11-09",
+       "valor": 3.15,
+       "resultado": "on"
+      },
+      {
+       "fecha": "2026-11-10",
+       "valor": -0.68,
+       "resultado": "neu"
+      },
+      {
+       "fecha": "2026-11-11",
+       "valor": 0.88,
+       "resultado": "on"
+      },
+      {
+       "fecha": "2026-11-12",
+       "valor": -1.66,
+       "resultado": "off"
+      },
+      {
+       "fecha": "2026-11-13",
+       "valor": -0.31,
+       "resultado": "neu"
+      }
+     ]
+    },
+    "audjpy": {
+     "recuento": {
+      "on": 2,
+      "neu": 0,
+      "off": 3,
+      "nc": 0
+     },
+     "brier_emitido": 0.6198,
+     "brier_base": 0.875,
+     "dias_puntuados": 5,
+     "dias": [
+      {
+       "fecha": "2026-11-09",
+       "valor": 0.52,
+       "resultado": "on"
+      },
+      {
+       "fecha": "2026-11-10",
+       "valor": -0.35,
+       "resultado": "off"
+      },
+      {
+       "fecha": "2026-11-11",
+       "valor": 0.37,
+       "resultado": "on"
+      },
+      {
+       "fecha": "2026-11-12",
+       "valor": -0.5,
+       "resultado": "off"
+      },
+      {
+       "fecha": "2026-11-13",
+       "valor": -0.65,
+       "resultado": "off"
+      }
+     ]
+    }
+   },
+   "direccion_rev": {
+    "dias": [
+     {
+      "fecha": "2026-11-09",
+      "prob": {
+       "on": 24,
+       "neu": 44,
+       "off": 32
+      },
+      "dijimos": "off",
+      "margen_pts": 8,
+      "resultado": "on",
+      "veredicto": "al_reves",
+      "causa": "desconocida"
+     },
+     {
+      "fecha": "2026-11-10",
+      "prob": {
+       "on": 19,
+       "neu": 26,
+       "off": 55
+      },
+      "dijimos": "off",
+      "margen_pts": 36,
+      "resultado": "neu",
+      "veredicto": "neutral",
+      "tramo": "lateral bajista",
+      "inclinacion": "a favor"
+     },
+     {
+      "fecha": "2026-11-11",
+      "prob": {
+       "on": 25,
+       "neu": 50,
+       "off": 25
+      },
+      "dijimos": "eq",
+      "margen_pts": 0,
+      "resultado": "nc",
+      "veredicto": "nc"
+     },
+     {
+      "fecha": "2026-11-12",
+      "prob": {
+       "on": 18,
+       "neu": 30,
+       "off": 52
+      },
+      "dijimos": "off",
+      "margen_pts": 34,
+      "resultado": "neu",
+      "veredicto": "neutral",
+      "tramo": "lateral bajista",
+      "inclinacion": "a favor"
+     },
+     {
+      "fecha": "2026-11-13",
+      "prob": {
+       "on": 24,
+       "neu": 43,
+       "off": 33
+      },
+      "dijimos": "off",
+      "margen_pts": 9,
+      "resultado": "nc",
+      "veredicto": "nc"
+     }
+    ],
+    "recuento": {
+     "acierto": 0,
+     "al_reves": 1,
+     "neutral": 2,
+     "nc": 2,
+     "sin_direccion": 0
+    },
+    "dias_con_movimiento": 1,
+    "resumen": {
+     "fuertes": {
+      "acertados": 0,
+      "total": 1
+     },
+     "laterales": {
+      "acertados": 2,
+      "total": 2,
+      "planos": 0
+     },
+     "aciertos_sin_causa": 0
+    },
+    "tasa_acierto": 0.0,
+    "nota": "Dirección = el lado (on u off) con más probabilidad emitida. Los días laterales (neutrales) y no clasificables no cuentan como acierto ni fallo; el lateral se etiqueta alcista o bajista si el S&P 500 se movió ≥ 0,25 % y se indica si se inclinó a favor o en contra de lo que dijimos."
+   },
+   "factores_dias": [
+    {
+     "fecha": "2026-11-16",
+     "prob": {
+      "on": 22,
+      "neu": 41,
+      "off": 37
+     },
+     "base": [
+      25,
+      50,
+      25
+     ],
+     "modo": "normal",
+     "confianza": "alta",
+     "fondo": [
+      "sofr_ge_iorb",
+      "fedwatch_hawkish",
+      "hy_le_m10"
+     ],
+     "dispersion": [
+      "settle_cupones_nnc10"
+     ],
+     "direccion": [
+      "settle_neto_absorcion20"
+     ],
+     "componentes": {
+      "fondo_off": 2.0,
+      "fondo_on": 0.0,
+      "disp": 0.5,
+      "dir_off": 2.0,
+      "dir_on": 0.0
+     },
+     "fondo_sin_puntos": [
+      "hy_le_m10"
+     ]
+    },
+    {
+     "fecha": "2026-11-17",
+     "prob": {
+      "on": 22,
+      "neu": 41,
+      "off": 37
+     },
+     "base": [
+      25,
+      50,
+      25
+     ],
+     "modo": "normal",
+     "confianza": "alta",
+     "fondo": [
+      "sofr_ge_iorb",
+      "fedwatch_hawkish",
+      "hy_le_m10"
+     ],
+     "dispersion": [
+      "macro2"
+     ],
+     "direccion": [
+      "settle_neto_absorcion20"
+     ],
+     "componentes": {
+      "fondo_off": 2.0,
+      "fondo_on": 0.0,
+      "disp": 1.0,
+      "dir_off": 2.0,
+      "dir_on": 0.0
+     },
+     "fondo_sin_puntos": [
+      "hy_le_m10"
+     ]
+    },
+    {
+     "fecha": "2026-11-18",
+     "prob": {
+      "on": 27,
+      "neu": 37,
+      "off": 36
+     },
+     "base": [
+      25,
+      50,
+      25
+     ],
+     "modo": "normal",
+     "confianza": "alta",
+     "fondo": [
+      "sofr_ge_iorb",
+      "fedwatch_hawkish",
+      "hy_le_m10"
+     ],
+     "dispersion": [
+      "sub_20y",
+      "macro2",
+      "megacaps"
+     ],
+     "direccion": [
+      "actas_repricing_hawkish"
+     ],
+     "componentes": {
+      "fondo_off": 1.0,
+      "fondo_on": 0.0,
+      "disp": 3.5,
+      "dir_off": 1.0,
+      "dir_on": 0.0
+     },
+     "fondo_sin_puntos": [
+      "hy_le_m10"
+     ]
+    },
+    {
+     "fecha": "2026-11-19",
+     "prob": {
+      "on": 26,
+      "neu": 45,
+      "off": 29
+     },
+     "base": [
+      25,
+      50,
+      25
+     ],
+     "modo": "normal",
+     "confianza": "baja",
+     "fondo": [
+      "sofr_ge_iorb",
+      "fedwatch_hawkish",
+      "hy_le_m10"
+     ],
+     "dispersion": [
+      "tips_10y_mas",
+      "oferta_acciones"
+     ],
+     "direccion": [],
+     "componentes": {
+      "fondo_off": 1.0,
+      "fondo_on": 0.0,
+      "disp": 2.0,
+      "dir_off": 0.0,
+      "dir_on": 0.0
+     },
+     "fondo_sin_puntos": [
+      "hy_le_m10"
+     ]
+    },
+    {
+     "fecha": "2026-11-20",
+     "prob": {
+      "on": 24,
+      "neu": 49,
+      "off": 27
+     },
+     "base": [
+      25,
+      50,
+      25
+     ],
+     "modo": "normal",
+     "confianza": "alta",
+     "fondo": [
+      "sofr_ge_iorb",
+      "fedwatch_hawkish",
+      "hy_le_m10"
+     ],
+     "dispersion": [],
+     "direccion": [],
+     "componentes": {
+      "fondo_off": 1.0,
+      "fondo_on": 0.0,
+      "disp": 0.0,
+      "dir_off": 0.0,
+      "dir_on": 0.0
+     },
+     "fondo_sin_puntos": [
+      "hy_le_m10"
+     ]
+    }
+   ],
+   "retrasos_fuentes": {
+    "NY Fed rates API (search.json 2026-11-02..14): SOFR/EFFR/TGCR/BGCR/OBFR": 1,
+    "FRED IORB.txt": 0,
+    "NY Fed rp lastTwoWeeks.json (ON RRP y SRF)": 0,
+    "CME cme-xccy-basis-historical-data.csv (XEURBI)": 0,
+    "FRED WRESBAL.txt": 2,
+    "fiscaldata auctions_query": 15,
+    "fiscaldata upcoming_auctions": 19,
+    "fiscaldata auctions_query maturity (Ruta 3b)": 0,
+    "fiscaldata DTS operating_cash_balance": 1,
+    "fiscaldata buybacks_operations": 1,
+    "Tentative Buyback Schedule Q4 2026": 7,
+    "QRA 04-nov-2026 (sb0678) y Financing Estimates (sb0675)": 7,
+    "Newsquawk (anuncios bills/cupones)": 2,
+    "SafeRate treasury auctions": 1,
+    "Finwire/InvestingLive (3Y, 10Y)": 2,
+    "Helious / SeekingAlpha-TradingView (30Y)": 1,
+    "Newsquawk 20Y 21-oct / TIPSWatch 17-sep": 16,
+    "SIFMA holiday schedule": 0,
+    "Investing ice-bofaml-move-historical-data?end_date=2026-11-14 (MOVE)": 0,
+    "OFR FR 2004 fails (4 series)": 6,
+    "FRED BAML OAS IG/HY/B/CCC (TXT)": 1,
+    "Investing Fed Rate Monitor": 0,
+    "Tradingeconomics (páginas de indicador; calendario general no cargó)": 0,
+    "BLS / Census / BEA / Fed calendario nov-2026 / SIFMA": 0,
+    "Fed H.8 (release 13-nov)": 6,
+    "FRED WALCL/WTREGEN/WLRRAOL (GLI proxy)": 2,
+    "FRED ECBASSETSW": 4,
+    "Frankfurter EUR/USD, EUR/JPY": 0,
+    "Investing S&P 500, Russell 2000, RSP, DXY, AUD/JPY, USD/JPY, oro, cobre (?end_date)": 0,
+    "FRED NASDAQ100 y VIXCLS (página)": 1
+   },
+   "nota_reemision": "Reemitida el 2026-11-15 (v6.7): miércoles 18-nov de 31/38/31 a 30/36/34 por P-035; resto sin cambios. Jueves 19-nov (v6.8, P-036): IPO de Anthropic como dispersión +1, SECONDARY → confianza baja; probabilidad sin cambios (28/44/28). Reemitida otra vez el 2026-11-15 (v6.9, P-037): hy_le_m10 sin puntos por estrechamiento malo (OAS −12, rentabilidad HY +16 pb); cambian los cinco días."
+  },
+  {
+   "obj": [
+    "2026-11-23",
+    "2026-11-27"
+   ],
+   "rev": [
+    "2026-11-16",
+    "2026-11-20"
+   ],
+   "corte": "2026-11-22",
+   "prompt": "P3 v6.3",
+   "base_usada": [
+    25,
+    50,
+    25
+   ],
+   "modo": "normal",
+   "regimen": "estrés incipiente",
+   "prob_emitidas": [
+    {
+     "fecha": "2026-11-23",
+     "on": 24,
+     "neu": 45,
+     "off": 31
+    },
+    {
+     "fecha": "2026-11-24",
+     "on": 22,
+     "neu": 41,
+     "off": 37
+    },
+    {
+     "fecha": "2026-11-25",
+     "on": 26,
+     "neu": 35,
+     "off": 39
+    },
+    {
+     "fecha": "2026-11-26",
+     "on": 25,
+     "neu": 50,
+     "off": 25
+    },
+    {
+     "fecha": "2026-11-27",
+     "on": 22,
+     "neu": 41,
+     "off": 37
+    }
+   ],
+   "evaluacion_rev": {
+    "recuento": {
+     "on": 0,
+     "neu": 4,
+     "off": 0,
+     "nc": 1
+    },
+    "brier_emitido": 0.5301,
+    "brier_base": 0.375,
+    "brier_304030": 0.54,
+    "dias_puntuados": 4
+   },
+   "recuento": {
+    "on": 0,
+    "neu": 4,
+    "off": 0
+   },
+   "resultados_rev": [
+    {
+     "fecha": "2026-11-16",
+     "resultado": "neu"
+    },
+    {
+     "fecha": "2026-11-17",
+     "resultado": "neu"
+    },
+    {
+     "fecha": "2026-11-18",
+     "resultado": "neu"
+    },
+    {
+     "fecha": "2026-11-19",
+     "resultado": "neu"
+    },
+    {
+     "fecha": "2026-11-20",
+     "resultado": "nc"
+    }
+   ],
+   "pistas_rev": {
+    "nasdaq100": {
+     "recuento": {
+      "on": 0,
+      "neu": 1,
+      "off": 4,
+      "nc": 0
+     },
+     "brier_emitido": 0.6862,
+     "brier_base": 0.775,
+     "dias_puntuados": 5,
+     "dias": [
+      {
+       "fecha": "2026-11-16",
+       "valor": -2.67,
+       "resultado": "off"
+      },
+      {
+       "fecha": "2026-11-17",
+       "valor": -0.72,
+       "resultado": "off"
+      },
+      {
+       "fecha": "2026-11-18",
+       "valor": 0.42,
+       "resultado": "neu"
+      },
+      {
+       "fecha": "2026-11-19",
+       "valor": -2.21,
+       "resultado": "off"
+      },
+      {
+       "fecha": "2026-11-20",
+       "valor": -5.61,
+       "resultado": "off"
+      }
+     ]
+    },
+    "russell2000": {
+     "recuento": {
+      "on": 0,
+      "neu": 1,
+      "off": 4,
+      "nc": 0
+     },
+     "brier_emitido": 0.6862,
+     "brier_base": 0.775,
+     "dias_puntuados": 5,
+     "dias": [
+      {
+       "fecha": "2026-11-16",
+       "valor": -1.7,
+       "resultado": "off"
+      },
+      {
+       "fecha": "2026-11-17",
+       "valor": -1.5,
+       "resultado": "off"
+      },
+      {
+       "fecha": "2026-11-18",
+       "valor": 0.46,
+       "resultado": "neu"
+      },
+      {
+       "fecha": "2026-11-19",
+       "valor": -2.18,
+       "resultado": "off"
+      },
+      {
+       "fecha": "2026-11-20",
+       "valor": -2.76,
+       "resultado": "off"
+      }
+     ]
+    },
+    "audjpy": {
+     "recuento": {
+      "on": 0,
+      "neu": 2,
+      "off": 3,
+      "nc": 0
+     },
+     "brier_emitido": 0.6702,
+     "brier_base": 0.675,
+     "dias_puntuados": 5,
+     "dias": [
+      {
+       "fecha": "2026-11-16",
+       "valor": -0.68,
+       "resultado": "off"
+      },
+      {
+       "fecha": "2026-11-17",
+       "valor": -0.06,
+       "resultado": "neu"
+      },
+      {
+       "fecha": "2026-11-18",
+       "valor": -0.26,
+       "resultado": "neu"
+      },
+      {
+       "fecha": "2026-11-19",
+       "valor": -0.67,
+       "resultado": "off"
+      },
+      {
+       "fecha": "2026-11-20",
+       "valor": -1.35,
+       "resultado": "off"
+      }
+     ]
+    }
+   },
+   "direccion_rev": {
+    "dias": [
+     {
+      "fecha": "2026-11-16",
+      "prob": {
+       "on": 22,
+       "neu": 41,
+       "off": 37
+      },
+      "dijimos": "off",
+      "margen_pts": 15,
+      "resultado": "neu",
+      "veredicto": "neutral",
+      "tramo": "lateral bajista",
+      "inclinacion": "a favor"
+     },
+     {
+      "fecha": "2026-11-17",
+      "prob": {
+       "on": 22,
+       "neu": 41,
+       "off": 37
+      },
+      "dijimos": "off",
+      "margen_pts": 15,
+      "resultado": "neu",
+      "veredicto": "neutral",
+      "tramo": "lateral bajista",
+      "inclinacion": "a favor"
+     },
+     {
+      "fecha": "2026-11-18",
+      "prob": {
+       "on": 27,
+       "neu": 37,
+       "off": 36
+      },
+      "dijimos": "off",
+      "margen_pts": 9,
+      "resultado": "neu",
+      "veredicto": "neutral",
+      "tramo": "lateral bajista",
+      "inclinacion": "a favor"
+     },
+     {
+      "fecha": "2026-11-19",
+      "prob": {
+       "on": 26,
+       "neu": 45,
+       "off": 29
+      },
+      "dijimos": "off",
+      "margen_pts": 3,
+      "resultado": "neu",
+      "veredicto": "neutral",
+      "tramo": "lateral bajista",
+      "inclinacion": "a favor"
+     },
+     {
+      "fecha": "2026-11-20",
+      "prob": {
+       "on": 24,
+       "neu": 49,
+       "off": 27
+      },
+      "dijimos": "off",
+      "margen_pts": 3,
+      "resultado": "nc",
+      "veredicto": "nc",
+      "provisional": {
+       "resultado": "off",
+       "veredicto": "acierto",
+       "nota": -1.345,
+       "faltan": [
+        "credito"
+       ]
+      }
+     }
+    ],
+    "recuento": {
+     "acierto": 0,
+     "al_reves": 0,
+     "neutral": 4,
+     "nc": 1,
+     "sin_direccion": 0
+    },
+    "dias_con_movimiento": 0,
+    "resumen": {
+     "fuertes": {
+      "acertados": 0,
+      "total": 0
+     },
+     "laterales": {
+      "acertados": 4,
+      "total": 4,
+      "planos": 0
+     },
+     "aciertos_sin_causa": 0
+    },
+    "tasa_acierto": null,
+    "nota": "Dirección = el lado (on u off) con más probabilidad emitida. Los días laterales (neutrales) y no clasificables no cuentan como acierto ni fallo; el lateral se etiqueta alcista o bajista si el S&P 500 se movió ≥ 0,25 % y se indica si se inclinó a favor o en contra de lo que dijimos."
+   },
+   "factores_dias": [
+    {
+     "fecha": "2026-11-23",
+     "prob": {
+      "on": 24,
+      "neu": 45,
+      "off": 31
+     },
+     "base": [
+      25,
+      50,
+      25
+     ],
+     "modo": "normal",
+     "confianza": "alta",
+     "fondo": [
+      "sofr_ge_iorb",
+      "fedwatch_dovish_credito_ampliando",
+      "hy_ge_15",
+      "ccc_ge_40"
+     ],
+     "dispersion": [
+      "sub_2y_3y"
+     ],
+     "direccion": [],
+     "componentes": {
+      "fondo_off": 2.0,
+      "fondo_on": 0.0,
+      "disp": 0.5,
+      "dir_off": 0.0,
+      "dir_on": 0.0
+     }
+    },
+    {
+     "fecha": "2026-11-24",
+     "prob": {
+      "on": 22,
+      "neu": 41,
+      "off": 37
+     },
+     "base": [
+      25,
+      50,
+      25
+     ],
+     "modo": "normal",
+     "confianza": "alta",
+     "fondo": [
+      "sofr_ge_iorb",
+      "fedwatch_dovish_credito_ampliando",
+      "hy_ge_15",
+      "ccc_ge_40"
+     ],
+     "dispersion": [
+      "sub_5y_7y"
+     ],
+     "direccion": [
+      "settle_neto_absorcion20"
+     ],
+     "componentes": {
+      "fondo_off": 2.0,
+      "fondo_on": 0.0,
+      "disp": 1.0,
+      "dir_off": 2.0,
+      "dir_on": 0.0
+     }
+    },
+    {
+     "fecha": "2026-11-25",
+     "prob": {
+      "on": 26,
+      "neu": 35,
+      "off": 39
+     },
+     "base": [
+      25,
+      50,
+      25
+     ],
+     "modo": "normal",
+     "confianza": "alta",
+     "fondo": [
+      "sofr_ge_iorb",
+      "fedwatch_dovish_credito_ampliando",
+      "hy_ge_15",
+      "ccc_ge_40"
+     ],
+     "dispersion": [
+      "sub_5y_7y",
+      "macro1",
+      "macro2"
+     ],
+     "direccion": [
+      "subasta_cupon_condiciones_2de3"
+     ],
+     "componentes": {
+      "fondo_off": 2.0,
+      "fondo_on": 0.0,
+      "disp": 4.0,
+      "dir_off": 1.0,
+      "dir_on": 0.0
+     }
+    },
+    {
+     "fecha": "2026-11-26",
+     "prob": {
+      "on": 25,
+      "neu": 50,
+      "off": 25
+     },
+     "base": [
+      25,
+      50,
+      25
+     ],
+     "modo": "normal",
+     "confianza": "alta",
+     "fondo": [
+      "sofr_ge_iorb",
+      "fedwatch_dovish_credito_ampliando",
+      "hy_ge_15",
+      "ccc_ge_40"
+     ],
+     "dispersion": [],
+     "direccion": [],
+     "componentes": {
+      "fondo_off": 0.0,
+      "fondo_on": 0.0,
+      "disp": 0.0,
+      "dir_off": 0.0,
+      "dir_on": 0.0
+     }
+    },
+    {
+     "fecha": "2026-11-27",
+     "prob": {
+      "on": 22,
+      "neu": 41,
+      "off": 37
+     },
+     "base": [
+      25,
+      50,
+      25
+     ],
+     "modo": "normal",
+     "confianza": "alta",
+     "fondo": [
+      "sofr_ge_iorb",
+      "fedwatch_dovish_credito_ampliando",
+      "hy_ge_15",
+      "ccc_ge_40"
+     ],
+     "dispersion": [
+      "settle_cupones_nnc10"
+     ],
+     "direccion": [
+      "settle_neto_absorcion20"
+     ],
+     "componentes": {
+      "fondo_off": 2.0,
+      "fondo_on": 0.0,
+      "disp": 0.5,
+      "dir_off": 2.0,
+      "dir_on": 0.0
+     }
+    }
+   ],
+   "retrasos_fuentes": {
+    "paquete API: NY Fed rates (SOFR/EFFR/TGCR/BGCR/OBFR), contrastado con WebFetch markets.newyorkfed.org/api/rates/all/search.json": 1,
+    "Fed Implementation Note 28-oct-2026 (IORB 3,90 desde 29-oct)": 0,
+    "paquete API: FRED IORB (solo contraste)": 0,
+    "paquete API: NY Fed rp (ON RRP y SRF), contrastado con WebFetch lastTwoWeeks.json": 0,
+    "paquete API: FRED WRESBAL": 2,
+    "CME cme-xccy-basis-historical-data.csv?refresh=1 (WebFetch)": 0,
+    "paquete API: SIFMA holiday schedule": 0,
+    "NY Fed Treasury Securities Operational Details (WebFetch)": 0,
+    "paquete API: TreasuryDirect subastas_td (resultados)": 1,
+    "paquete API: TreasuryDirect anunciadas_td / proximas_td": 1,
+    "paquete API: fiscaldata auctions_query": 20,
+    "paquete API: fiscaldata upcoming_auctions": 15,
+    "paquete API: fiscaldata DTS operating_cash_balance (TGA)": 1,
+    "paquete API: fiscaldata buybacks_operations": 1,
+    "paquete API: calendario tentativo de subastas (Tesoro)": 0,
+    "paquete API: SIFMA festivos": 0,
+    "home.treasury.gov QRA Policy Statement sb0678 / Financing Estimates sb0675": 11,
+    "home.treasury.gov Tentative Buyback Schedule Q4-2026": 11,
+    "InvestingLive (WI/tail)": 2,
+    "Newsquawk (WI/tail, medias)": 1,
+    "TIPSWatch": 1,
+    "Investing ice-bofaml-move-historical-data?end_date=2026-11-22 (MOVE)": 0,
+    "paquete API: OFR FR 2004 fails (4 series)": 7,
+    "paquete API: FRED ICE BofA OAS IG/HY/B/CCC y rentabilidades": 1,
+    "Investing Fed Rate Monitor ?refresh=1": 0,
+    "Trading Economics calendario / Week Ahead 20-nov": 0,
+    "BEA / BLS / Census / ISM / Fed / SIFMA (paquete y web)": 0,
+    "CME XEURBI (vía datos1)": 0,
+    "FRED WALCL/WTREGEN/WLRRAOL/ECBASSETSW/JPNASSETS + Frankfurter (GLI proxy G3)": 2,
+    "Investing S&P/RSP/NDX/RUT/DXY/AUDJPY/USDJPY/VIX/oro/cobre + paquete FRED": 0
+   }
+  },
+  {
+   "obj": [
+    "2026-11-30",
+    "2026-12-04"
+   ],
+   "rev": [
+    "2026-11-23",
+    "2026-11-27"
+   ],
+   "corte": "2026-11-29",
+   "prompt": "P3 v6.3",
+   "base_usada": [
+    20,
+    60,
+    20
+   ],
+   "modo": "tensión",
+   "regimen": "estrés incipiente",
+   "prob_emitidas": [
+    {
+     "fecha": "2026-11-30",
+     "on": 12,
+     "neu": 34,
+     "off": 54
+    },
+    {
+     "fecha": "2026-12-01",
+     "on": 19,
+     "neu": 41,
+     "off": 40
+    },
+    {
+     "fecha": "2026-12-02",
+     "on": 16,
+     "neu": 50,
+     "off": 34
+    },
+    {
+     "fecha": "2026-12-03",
+     "on": 18,
+     "neu": 49,
+     "off": 33
+    },
+    {
+     "fecha": "2026-12-04",
+     "on": 19,
+     "neu": 41,
+     "off": 40
+    }
+   ],
+   "evaluacion_rev": {
+    "recuento": {
+     "on": 1,
+     "neu": 2,
+     "off": 0,
+     "nc": 1
+    },
+    "brier_emitido": 0.6839,
+    "brier_base": 0.5417,
+    "brier_304030": 0.6067,
+    "dias_puntuados": 3
+   },
+   "recuento": {
+    "on": 1,
+    "neu": 2,
+    "off": 0
+   },
+   "resultados_rev": [
+    {
+     "fecha": "2026-11-23",
+     "resultado": "on"
+    },
+    {
+     "fecha": "2026-11-24",
+     "resultado": "neu"
+    },
+    {
+     "fecha": "2026-11-25",
+     "resultado": "neu"
+    },
+    {
+     "fecha": "2026-11-27",
+     "resultado": "nc"
+    }
+   ],
+   "pistas_rev": {
+    "nasdaq100": {
+     "recuento": {
+      "on": 2,
+      "neu": 1,
+      "off": 1,
+      "nc": 0
+     },
+     "brier_emitido": 0.7613,
+     "brier_base": 0.75,
+     "dias_puntuados": 4,
+     "dias": [
+      {
+       "fecha": "2026-11-23",
+       "valor": 6.86,
+       "resultado": "on"
+      },
+      {
+       "fecha": "2026-11-24",
+       "valor": -1.99,
+       "resultado": "off"
+      },
+      {
+       "fecha": "2026-11-25",
+       "valor": -0.64,
+       "resultado": "neu"
+      },
+      {
+       "fecha": "2026-11-27",
+       "valor": 2.61,
+       "resultado": "on"
+      }
+     ]
+    },
+    "russell2000": {
+     "recuento": {
+      "on": 2,
+      "neu": 2,
+      "off": 0,
+      "nc": 0
+     },
+     "brier_emitido": 0.7413,
+     "brier_base": 0.625,
+     "dias_puntuados": 4,
+     "dias": [
+      {
+       "fecha": "2026-11-23",
+       "valor": 3.4,
+       "resultado": "on"
+      },
+      {
+       "fecha": "2026-11-24",
+       "valor": 0.57,
+       "resultado": "neu"
+      },
+      {
+       "fecha": "2026-11-25",
+       "valor": 0.71,
+       "resultado": "neu"
+      },
+      {
+       "fecha": "2026-11-27",
+       "valor": 1.71,
+       "resultado": "on"
+      }
+     ]
+    },
+    "audjpy": {
+     "recuento": {
+      "on": 3,
+      "neu": 1,
+      "off": 0,
+      "nc": 0
+     },
+     "brier_emitido": 0.8363,
+     "brier_base": 0.75,
+     "dias_puntuados": 4,
+     "dias": [
+      {
+       "fecha": "2026-11-23",
+       "valor": 0.46,
+       "resultado": "on"
+      },
+      {
+       "fecha": "2026-11-24",
+       "valor": 0.35,
+       "resultado": "on"
+      },
+      {
+       "fecha": "2026-11-25",
+       "valor": -0.25,
+       "resultado": "neu"
+      },
+      {
+       "fecha": "2026-11-27",
+       "valor": 0.56,
+       "resultado": "on"
+      }
+     ]
+    }
+   },
+   "direccion_rev": {
+    "dias": [
+     {
+      "fecha": "2026-11-23",
+      "prob": {
+       "on": 24,
+       "neu": 45,
+       "off": 31
+      },
+      "dijimos": "off",
+      "margen_pts": 7,
+      "resultado": "on",
+      "veredicto": "al_reves",
+      "causa": "desconocida"
+     },
+     {
+      "fecha": "2026-11-24",
+      "prob": {
+       "on": 22,
+       "neu": 41,
+       "off": 37
+      },
+      "dijimos": "off",
+      "margen_pts": 15,
+      "resultado": "neu",
+      "veredicto": "neutral",
+      "tramo": "lateral"
+     },
+     {
+      "fecha": "2026-11-25",
+      "prob": {
+       "on": 26,
+       "neu": 35,
+       "off": 39
+      },
+      "dijimos": "off",
+      "margen_pts": 13,
+      "resultado": "neu",
+      "veredicto": "neutral",
+      "tramo": "lateral bajista",
+      "inclinacion": "a favor"
+     },
+     {
+      "fecha": "2026-11-27",
+      "prob": {
+       "on": 22,
+       "neu": 41,
+       "off": 37
+      },
+      "dijimos": "off",
+      "margen_pts": 15,
+      "resultado": "nc",
+      "veredicto": "nc",
+      "provisional": {
+       "resultado": "on",
+       "veredicto": "al_reves",
+       "nota": 0.813,
+       "faltan": [
+        "credito",
+        "refugio"
+       ]
+      }
+     }
+    ],
+    "recuento": {
+     "acierto": 0,
+     "al_reves": 1,
+     "neutral": 2,
+     "nc": 1,
+     "sin_direccion": 0
+    },
+    "dias_con_movimiento": 1,
+    "resumen": {
+     "fuertes": {
+      "acertados": 0,
+      "total": 1
+     },
+     "laterales": {
+      "acertados": 1,
+      "total": 1,
+      "planos": 1
+     },
+     "aciertos_sin_causa": 0
+    },
+    "tasa_acierto": 0.0,
+    "nota": "Dirección = el lado (on u off) con más probabilidad emitida. Los días laterales (neutrales) y no clasificables no cuentan como acierto ni fallo; el lateral se etiqueta alcista o bajista si el S&P 500 se movió ≥ 0,25 % y se indica si se inclinó a favor o en contra de lo que dijimos."
+   },
+   "factores_dias": [
+    {
+     "fecha": "2026-11-30",
+     "prob": {
+      "on": 12,
+      "neu": 34,
+      "off": 54
+     },
+     "base": [
+      20,
+      60,
+      20
+     ],
+     "modo": "tensión",
+     "confianza": "alta",
+     "fondo": [
+      "sofr_ge_iorb",
+      "gc_ge_iorb",
+      "srf_material",
+      "fedwatch_hawkish",
+      "hy_ge_15",
+      "ccc_ge_40"
+     ],
+     "dispersion": [
+      "settle_cupones_nnc10"
+     ],
+     "direccion": [
+      "settle_neto_absorcion20",
+      "fin_mes"
+     ],
+     "componentes": {
+      "fondo_off": 6.0,
+      "fondo_on": 0.0,
+      "disp": 0.5,
+      "dir_off": 3.0,
+      "dir_on": 0.0
+     }
+    },
+    {
+     "fecha": "2026-12-01",
+     "prob": {
+      "on": 19,
+      "neu": 41,
+      "off": 40
+     },
+     "base": [
+      20,
+      60,
+      20
+     ],
+     "modo": "tensión",
+     "confianza": "alta",
+     "fondo": [
+      "sofr_ge_iorb",
+      "gc_ge_iorb",
+      "srf_material",
+      "fedwatch_hawkish",
+      "hy_ge_15",
+      "ccc_ge_40"
+     ],
+     "dispersion": [
+      "macro2",
+      "macro2"
+     ],
+     "direccion": [],
+     "componentes": {
+      "fondo_off": 4.5,
+      "fondo_on": 0.0,
+      "disp": 2.0,
+      "dir_off": 0.0,
+      "dir_on": 0.0
+     }
+    },
+    {
+     "fecha": "2026-12-02",
+     "prob": {
+      "on": 16,
+      "neu": 50,
+      "off": 34
+     },
+     "base": [
+      20,
+      60,
+      20
+     ],
+     "modo": "tensión",
+     "confianza": "alta",
+     "fondo": [
+      "sofr_ge_iorb",
+      "gc_ge_iorb",
+      "srf_material",
+      "fedwatch_hawkish",
+      "hy_ge_15",
+      "ccc_ge_40"
+     ],
+     "dispersion": [],
+     "direccion": [],
+     "componentes": {
+      "fondo_off": 4.5,
+      "fondo_on": 0.0,
+      "disp": 0.0,
+      "dir_off": 0.0,
+      "dir_on": 0.0
+     }
+    },
+    {
+     "fecha": "2026-12-03",
+     "prob": {
+      "on": 18,
+      "neu": 49,
+      "off": 33
+     },
+     "base": [
+      20,
+      60,
+      20
+     ],
+     "modo": "tensión",
+     "confianza": "baja",
+     "fondo": [
+      "sofr_ge_iorb",
+      "gc_ge_iorb",
+      "srf_material",
+      "fedwatch_hawkish",
+      "hy_ge_15",
+      "ccc_ge_40"
+     ],
+     "dispersion": [
+      "macro2"
+     ],
+     "direccion": [],
+     "componentes": {
+      "fondo_off": 4.5,
+      "fondo_on": 0.0,
+      "disp": 1.0,
+      "dir_off": 0.0,
+      "dir_on": 0.0
+     }
+    },
+    {
+     "fecha": "2026-12-04",
+     "prob": {
+      "on": 19,
+      "neu": 41,
+      "off": 40
+     },
+     "base": [
+      20,
+      60,
+      20
+     ],
+     "modo": "tensión",
+     "confianza": "alta",
+     "fondo": [
+      "sofr_ge_iorb",
+      "gc_ge_iorb",
+      "srf_material",
+      "fedwatch_hawkish",
+      "hy_ge_15",
+      "ccc_ge_40"
+     ],
+     "dispersion": [
+      "macro1"
+     ],
+     "direccion": [],
+     "componentes": {
+      "fondo_off": 4.5,
+      "fondo_on": 0.0,
+      "disp": 2.0,
+      "dir_off": 0.0,
+      "dir_on": 0.0
+     }
+    }
+   ],
+   "retrasos_fuentes": {
+    "paquete API: NY Fed rates (search.json) — SOFR/EFFR/TGCR/BGCR/OBFR": 1,
+    "WebFetch NY Fed rates search.json 23–29 nov (contraste)": 1,
+    "NY Fed rates/all/latest.json": 23,
+    "Fed Implementation Note 28-oct-2026 (IORB)": 0,
+    "paquete API: FRED IORB (contraste)": 0,
+    "paquete API: NY Fed rp (rp/results/search) — ON RRP y SRF": 0,
+    "WebFetch NY Fed rp lastTwoWeeks.json (contraste y detalle por operación)": 0,
+    "WebFetch CSV CME cme-xccy-basis-historical-data.csv (XEURBI)": 0,
+    "paquete API: FRED WRESBAL": 1,
+    "paquete API: SIFMA festivos": 0,
+    "paquete API: TreasuryDirect subastas_td (issueDate, solo contexto)": 0,
+    "NY Fed Treasury Securities Operational Details (calendario del Desk)": 9,
+    "paquete API: TreasuryDirect subastas_td (resultados)": 1,
+    "paquete API: TreasuryDirect anunciadas_td / proximas_td": 0,
+    "fiscaldata auctions_query (paquete + WebFetch S-Q3)": 25,
+    "fiscaldata upcoming_auctions (paquete)": 20,
+    "fiscaldata DTS operating_cash_balance (paquete)": 1,
+    "fiscaldata buybacks_operations (paquete + WebFetch)": 0,
+    "Tentative Auction Schedule (paquete)": 0,
+    "Tentative Buyback Schedule Q4 2026": 0,
+    "QRA Statement 2026-11-04 + Borrowing Estimates 2026-11-02": 0,
+    "SIFMA holiday schedule (paquete)": 0,
+    "Newsquawk / InvestingLive (WI, A-Q5)": 0,
+    "Investing MOVE (st_date/end_date)": 0,
+    "paquete API: OFR fails (4 series)": 11,
+    "paquete API: NY Fed fails (contraste)": 6,
+    "paquete API: FRED OAS y rentabilidades": 1,
+    "Investing Fed Rate Monitor ?refresh=1": 0,
+    "CME XEURBI (datos1)": 0,
+    "FRED/Frankfurter GLI proxy G3": 0,
+    "FRED VIXCLS": 1
+   }
+  },
+  {
+   "obj": [
+    "2026-12-07",
+    "2026-12-11"
+   ],
+   "rev": [
+    "2026-11-30",
+    "2026-12-04"
+   ],
+   "corte": "2026-12-06",
+   "prompt": "P3 v6.3",
+   "base_usada": [
+    25,
+    55,
+    20
+   ],
+   "modo": "tensión",
+   "regimen": "estrés incipiente",
+   "prob_emitidas": [
+    {
+     "fecha": "2026-12-07",
+     "on": 27,
+     "neu": 47,
+     "off": 26
+    },
+    {
+     "fecha": "2026-12-08",
+     "on": 30,
+     "neu": 41,
+     "off": 29
+    },
+    {
+     "fecha": "2026-12-09",
+     "on": 30,
+     "neu": 34,
+     "off": 36,
+     "ajuste_manual": "analista 6-dic (estudio FOMC en ciclo de subidas, serie continua); motor 30/41/29"
+    },
+    {
+     "fecha": "2026-12-10",
+     "on": 33,
+     "neu": 41,
+     "off": 26,
+     "ajuste_manual": "analista 6-dic; motor 35/31/34"
+    },
+    {
+     "fecha": "2026-12-11",
+     "on": 26,
+     "neu": 49,
+     "off": 25
+    }
+   ],
+   "evaluacion_rev": {
+    "recuento": {
+     "on": 1,
+     "neu": 3,
+     "off": 0,
+     "nc": 1
+    },
+    "brier_emitido": 0.6296,
+    "brier_base": 0.44,
+    "brier_304030": 0.59,
+    "dias_puntuados": 4
+   },
+   "recuento": {
+    "on": 1,
+    "neu": 3,
+    "off": 0
+   },
+   "resultados_rev": [
+    {
+     "fecha": "2026-11-30",
+     "resultado": "neu"
+    },
+    {
+     "fecha": "2026-12-01",
+     "resultado": "on"
+    },
+    {
+     "fecha": "2026-12-02",
+     "resultado": "neu"
+    },
+    {
+     "fecha": "2026-12-03",
+     "resultado": "neu"
+    },
+    {
+     "fecha": "2026-12-04",
+     "resultado": "nc"
+    }
+   ],
+   "pistas_rev": {
+    "nasdaq100": {
+     "recuento": {
+      "on": 3,
+      "neu": 1,
+      "off": 1,
+      "nc": 0
+     },
+     "brier_emitido": 0.8285,
+     "brier_base": 0.88,
+     "dias_puntuados": 5,
+     "dias": [
+      {
+       "fecha": "2026-11-30",
+       "valor": 1.27,
+       "resultado": "on"
+      },
+      {
+       "fecha": "2026-12-01",
+       "valor": 1.69,
+       "resultado": "on"
+      },
+      {
+       "fecha": "2026-12-02",
+       "valor": -0.57,
+       "resultado": "neu"
+      },
+      {
+       "fecha": "2026-12-03",
+       "valor": 0.89,
+       "resultado": "on"
+      },
+      {
+       "fecha": "2026-12-04",
+       "valor": -2.59,
+       "resultado": "off"
+      }
+     ]
+    },
+    "russell2000": {
+     "recuento": {
+      "on": 0,
+      "neu": 5,
+      "off": 0,
+      "nc": 0
+     },
+     "brier_emitido": 0.5245,
+     "brier_base": 0.24,
+     "dias_puntuados": 5,
+     "dias": [
+      {
+       "fecha": "2026-11-30",
+       "valor": 0.03,
+       "resultado": "neu"
+      },
+      {
+       "fecha": "2026-12-01",
+       "valor": 0.54,
+       "resultado": "neu"
+      },
+      {
+       "fecha": "2026-12-02",
+       "valor": 0.55,
+       "resultado": "neu"
+      },
+      {
+       "fecha": "2026-12-03",
+       "valor": -0.09,
+       "resultado": "neu"
+      },
+      {
+       "fecha": "2026-12-04",
+       "valor": -0.21,
+       "resultado": "neu"
+      }
+     ]
+    },
+    "audjpy": {
+     "recuento": {
+      "on": 1,
+      "neu": 2,
+      "off": 2,
+      "nc": 0
+     },
+     "brier_emitido": 0.5365,
+     "brier_base": 0.72,
+     "dias_puntuados": 5,
+     "dias": [
+      {
+       "fecha": "2026-11-30",
+       "valor": -0.49,
+       "resultado": "off"
+      },
+      {
+       "fecha": "2026-12-01",
+       "valor": 0.91,
+       "resultado": "on"
+      },
+      {
+       "fecha": "2026-12-02",
+       "valor": 0.27,
+       "resultado": "neu"
+      },
+      {
+       "fecha": "2026-12-03",
+       "valor": -0.22,
+       "resultado": "neu"
+      },
+      {
+       "fecha": "2026-12-04",
+       "valor": -0.74,
+       "resultado": "off"
+      }
+     ]
+    }
+   },
+   "direccion_rev": {
+    "dias": [
+     {
+      "fecha": "2026-11-30",
+      "prob": {
+       "on": 12,
+       "neu": 34,
+       "off": 54
+      },
+      "dijimos": "off",
+      "margen_pts": 42,
+      "resultado": "neu",
+      "veredicto": "neutral",
+      "tramo": "lateral alcista",
+      "inclinacion": "en contra"
+     },
+     {
+      "fecha": "2026-12-01",
+      "prob": {
+       "on": 19,
+       "neu": 41,
+       "off": 40
+      },
+      "dijimos": "off",
+      "margen_pts": 21,
+      "resultado": "on",
+      "veredicto": "al_reves",
+      "causa": "liquidez"
+     },
+     {
+      "fecha": "2026-12-02",
+      "prob": {
+       "on": 16,
+       "neu": 50,
+       "off": 34
+      },
+      "dijimos": "off",
+      "margen_pts": 18,
+      "resultado": "neu",
+      "veredicto": "neutral",
+      "tramo": "lateral alcista",
+      "inclinacion": "en contra"
+     },
+     {
+      "fecha": "2026-12-03",
+      "prob": {
+       "on": 18,
+       "neu": 49,
+       "off": 33
+      },
+      "dijimos": "off",
+      "margen_pts": 15,
+      "resultado": "neu",
+      "veredicto": "neutral",
+      "tramo": "lateral"
+     },
+     {
+      "fecha": "2026-12-04",
+      "prob": {
+       "on": 19,
+       "neu": 41,
+       "off": 40
+      },
+      "dijimos": "off",
+      "margen_pts": 21,
+      "resultado": "nc",
+      "veredicto": "nc",
+      "provisional": {
+       "resultado": "neu",
+       "veredicto": "neutral",
+       "nota": -0.108,
+       "faltan": [
+        "credito",
+        "refugio"
+       ],
+       "tramo": "lateral"
+      }
+     }
+    ],
+    "recuento": {
+     "acierto": 0,
+     "al_reves": 1,
+     "neutral": 3,
+     "nc": 1,
+     "sin_direccion": 0
+    },
+    "dias_con_movimiento": 1,
+    "resumen": {
+     "fuertes": {
+      "acertados": 0,
+      "total": 1
+     },
+     "laterales": {
+      "acertados": 0,
+      "total": 2,
+      "planos": 1
+     },
+     "aciertos_sin_causa": 0
+    },
+    "tasa_acierto": 0.0,
+    "nota": "Dirección = el lado (on u off) con más probabilidad emitida. Los días laterales (neutrales) y no clasificables no cuentan como acierto ni fallo; el lateral se etiqueta alcista o bajista si el S&P 500 se movió ≥ 0,25 % y se indica si se inclinó a favor o en contra de lo que dijimos."
+   },
+   "factores_dias": [
+    {
+     "fecha": "2026-12-07",
+     "prob": {
+      "on": 27,
+      "neu": 47,
+      "off": 26
+     },
+     "base": [
+      25,
+      55,
+      20
+     ],
+     "modo": "tensión",
+     "confianza": "alta",
+     "fondo": [
+      "sofr_ge_iorb",
+      "gc_ge_iorb",
+      "hy_le_m10",
+      "srf_material"
+     ],
+     "dispersion": [
+      "sub_2y_3y"
+     ],
+     "direccion": [],
+     "componentes": {
+      "fondo_off": 2.0,
+      "fondo_on": 1.0,
+      "disp": 0.5,
+      "dir_off": 0.0,
+      "dir_on": 0.0
+     }
+    },
+    {
+     "fecha": "2026-12-08",
+     "prob": {
+      "on": 30,
+      "neu": 41,
+      "off": 29
+     },
+     "base": [
+      25,
+      55,
+      20
+     ],
+     "modo": "tensión",
+     "confianza": "alta",
+     "fondo": [
+      "sofr_ge_iorb",
+      "gc_ge_iorb",
+      "hy_le_m10",
+      "srf_material"
+     ],
+     "dispersion": [
+      "sub_10y_30y"
+     ],
+     "direccion": [],
+     "componentes": {
+      "fondo_off": 2.0,
+      "fondo_on": 1.0,
+      "disp": 2.0,
+      "dir_off": 0.0,
+      "dir_on": 0.0
+     }
+    },
+    {
+     "fecha": "2026-12-09",
+     "prob": {
+      "on": 30,
+      "neu": 34,
+      "off": 36
+     },
+     "base": [
+      25,
+      55,
+      20
+     ],
+     "modo": "tensión",
+     "confianza": "alta",
+     "fondo": [
+      "sofr_ge_iorb",
+      "gc_ge_iorb",
+      "hy_le_m10",
+      "srf_material"
+     ],
+     "dispersion": [
+      "macro1"
+     ],
+     "direccion": [],
+     "componentes": {
+      "fondo_off": 2.0,
+      "fondo_on": 1.0,
+      "disp": 2.0,
+      "dir_off": 0.0,
+      "dir_on": 0.0
+     },
+     "motor": [
+      30,
+      41,
+      29
+     ]
+    },
+    {
+     "fecha": "2026-12-10",
+     "prob": {
+      "on": 33,
+      "neu": 41,
+      "off": 26
+     },
+     "base": [
+      25,
+      55,
+      20
+     ],
+     "modo": "tensión",
+     "confianza": "alta",
+     "fondo": [
+      "sofr_ge_iorb",
+      "gc_ge_iorb",
+      "hy_le_m10",
+      "srf_material"
+     ],
+     "dispersion": [
+      "macro1",
+      "megacaps",
+      "sub_10y_30y"
+     ],
+     "direccion": [],
+     "componentes": {
+      "fondo_off": 2.0,
+      "fondo_on": 1.0,
+      "disp": 5.0,
+      "dir_off": 0.0,
+      "dir_on": 0.0
+     },
+     "motor": [
+      35,
+      31,
+      34
+     ]
+    },
+    {
+     "fecha": "2026-12-11",
+     "prob": {
+      "on": 26,
+      "neu": 49,
+      "off": 25
+     },
+     "base": [
+      25,
+      55,
+      20
+     ],
+     "modo": "tensión",
+     "confianza": "alta",
+     "fondo": [
+      "sofr_ge_iorb",
+      "gc_ge_iorb",
+      "hy_le_m10",
+      "srf_material"
+     ],
+     "dispersion": [],
+     "direccion": [],
+     "componentes": {
+      "fondo_off": 2.0,
+      "fondo_on": 1.0,
+      "disp": 0.0,
+      "dir_off": 0.0,
+      "dir_on": 0.0
+     }
+    }
+   ],
+   "retrasos_fuentes": {
+    "paquete API: NY Fed API (tipos de referencia)": 1,
+    "Fed Implementation Note 28-oct-2026 (IORB)": 0,
+    "paquete API: FRED IORB (contraste)": 0,
+    "paquete API: NY Fed RP API (ON RRP/SRF) + lastTwoWeeks.json (WebFetch, cotejo)": 0,
+    "paquete API: FRED WRESBAL": 2,
+    "CME cme-xccy-basis-historical-data.csv (WebFetch)": 0,
+    "paquete API: SIFMA holiday schedule": 0,
+    "paquete API: federalreserve.gov FOMC calendars": 0,
+    "paquete API: TreasuryDirect securities/auctioned (subastas_td)": 1,
+    "paquete API: TreasuryDirect announced/upcoming": 0,
+    "paquete API: fiscaldata auctions_query": 29,
+    "paquete API: fiscaldata upcoming_auctions": 24,
+    "paquete API: fiscaldata DTS operating_cash_balance": 1,
+    "paquete API: fiscaldata buybacks_operations": 1,
+    "Tentative Auction Schedule (paquete, PDF del Tesoro)": 0,
+    "Tentative Buyback Schedule QRA nov-2026 (home.treasury.gov)": 0,
+    "QRA nov-2026 Financing Estimates / Policy Statement (home.treasury.gov)": 0,
+    "SIFMA holiday schedule (paquete)": 0,
+    "Newsquawk / InvestingLive (WI y tail, A-Q5)": 0,
+    "fiscaldata auctions_query S-Q3 (vencimientos, Ruta 3b)": 29,
+    "Investing MOVE (?refresh) — P3-A": 0,
+    "paquete API: OFR fails": 6,
+    "paquete API: FRED OAS y rentabilidades ICE": 1,
+    "Investing Fed Rate Monitor ?refresh=1": 0,
+    "Trading Economics (consenso CPI y Fed)": 0,
+    "CME XEURBI (vía datos1)": 0,
+    "FRED WALCL/WTREGEN/WLRRAOL": 2,
+    "FRED ECBASSETSW": 5,
+    "Fed H.8": 6,
+    "paquete API: FRED SP500 / NASDAQ100": 1,
+    "Investing Russell 2000": 0,
+    "Investing AUD/JPY, USD/JPY, DXY (cierre NY)": 0,
+    "FRED VIXCLS": 1
+   },
+   "funding_rev": {
+    "dias": [
+     {
+      "fecha": "2026-11-30",
+      "tension_prevista": true,
+      "motivo": "settle_neto_absorcion20, fin_mes",
+      "veredicto": "acierto",
+      "activos": "neu",
+      "sofr_iorb_pb": 13,
+      "delta_pb": 5,
+      "tenso": true
+     },
+     {
+      "fecha": "2026-12-01",
+      "tension_prevista": true,
+      "motivo": "ventana de presión de funding",
+      "veredicto": "acierto",
+      "activos": "on",
+      "sofr_iorb_pb": 12,
+      "delta_pb": -1,
+      "tenso": true
+     },
+     {
+      "fecha": "2026-12-02",
+      "tension_prevista": true,
+      "motivo": "ventana de presión de funding",
+      "veredicto": "acierto",
+      "activos": "neu",
+      "sofr_iorb_pb": 9,
+      "delta_pb": -3,
+      "tenso": true
+     },
+     {
+      "fecha": "2026-12-03",
+      "tension_prevista": false,
+      "motivo": "sin catalizador",
+      "veredicto": "calma",
+      "activos": "neu",
+      "sofr_iorb_pb": 3,
+      "delta_pb": -6,
+      "tenso": false
+     },
+     {
+      "fecha": "2026-12-04",
+      "tension_prevista": false,
+      "motivo": "sin catalizador",
+      "veredicto": "pendiente",
+      "activos": "nc"
+     }
+    ],
+    "recuento": {
+     "acierto": 3,
+     "fallo": 0,
+     "sorpresa": 0,
+     "calma": 1,
+     "pendiente": 1
+    },
+    "funding": {
+     "acertados": 3,
+     "previstos": 3,
+     "tasa": 1.0,
+     "sorpresas": 0
+    },
+    "transmision": {
+     "dias_tensos": 3,
+     "off": 0,
+     "neu": 2,
+     "on": 1
+    },
+    "nota": "Funding tenso = SOFR − IORB ≥ +5 pb o subida ≥ +2 pb en el día. Tensión prevista = día con catalizador de caja (absorción neta ≥ 20 bn o fin de mes) o dentro de la ventana de presión de funding confirmada. Transmisión = de los días con funding tenso, cuántos acabaron risk-off en los activos (P-065)."
+   }
+  },
+  {
+   "obj": [
+    "2026-12-14",
+    "2026-12-18"
+   ],
+   "rev": [
+    "2026-12-07",
+    "2026-12-11"
+   ],
+   "corte": "2026-12-13",
+   "prompt": "P3 v6.3",
+   "base_usada": [
+    25,
+    55,
+    20
+   ],
+   "modo": "normal",
+   "regimen": "estrés incipiente",
+   "prob_emitidas": [
+    {
+     "fecha": "2026-12-14",
+     "on": 23,
+     "neu": 52,
+     "off": 25
+    },
+    {
+     "fecha": "2026-12-15",
+     "on": 24,
+     "neu": 44,
+     "off": 32
+    },
+    {
+     "fecha": "2026-12-16",
+     "on": 25,
+     "neu": 49,
+     "off": 26
+    },
+    {
+     "fecha": "2026-12-17",
+     "on": 23,
+     "neu": 52,
+     "off": 25
+    },
+    {
+     "fecha": "2026-12-18",
+     "on": 23,
+     "neu": 52,
+     "off": 25
+    }
+   ],
+   "evaluacion_rev": {
+    "recuento": {
+     "on": 0,
+     "neu": 2,
+     "off": 2,
+     "nc": 1
+    },
+    "brier_emitido": 0.6683,
+    "brier_base": 0.655,
+    "brier_304030": 0.64,
+    "dias_puntuados": 4
+   },
+   "recuento": {
+    "on": 0,
+    "neu": 2,
+    "off": 2
+   },
+   "resultados_rev": [
+    {
+     "fecha": "2026-12-07",
+     "resultado": "off"
+    },
+    {
+     "fecha": "2026-12-08",
+     "resultado": "neu"
+    },
+    {
+     "fecha": "2026-12-09",
+     "resultado": "neu"
+    },
+    {
+     "fecha": "2026-12-10",
+     "resultado": "off"
+    },
+    {
+     "fecha": "2026-12-11",
+     "resultado": "nc"
+    }
+   ],
+   "pistas_rev": {
+    "nasdaq100": {
+     "recuento": {
+      "on": 2,
+      "neu": 1,
+      "off": 2,
+      "nc": 0
+     },
+     "brier_emitido": 0.7486,
+     "brier_base": 0.825,
+     "dias_puntuados": 5,
+     "dias": [
+      {
+       "fecha": "2026-12-07",
+       "valor": -1.64,
+       "resultado": "off"
+      },
+      {
+       "fecha": "2026-12-08",
+       "valor": 0.9,
+       "resultado": "on"
+      },
+      {
+       "fecha": "2026-12-09",
+       "valor": 0.6,
+       "resultado": "neu"
+      },
+      {
+       "fecha": "2026-12-10",
+       "valor": -3.25,
+       "resultado": "off"
+      },
+      {
+       "fecha": "2026-12-11",
+       "valor": 1.28,
+       "resultado": "on"
+      }
+     ]
+    },
+    "russell2000": {
+     "recuento": {
+      "on": 0,
+      "neu": 3,
+      "off": 2,
+      "nc": 0
+     },
+     "brier_emitido": 0.6126,
+     "brier_base": 0.585,
+     "dias_puntuados": 5,
+     "dias": [
+      {
+       "fecha": "2026-12-07",
+       "valor": -1.72,
+       "resultado": "off"
+      },
+      {
+       "fecha": "2026-12-08",
+       "valor": -0.32,
+       "resultado": "neu"
+      },
+      {
+       "fecha": "2026-12-09",
+       "valor": 0.68,
+       "resultado": "neu"
+      },
+      {
+       "fecha": "2026-12-10",
+       "valor": -2.99,
+       "resultado": "off"
+      },
+      {
+       "fecha": "2026-12-11",
+       "valor": -0.26,
+       "resultado": "neu"
+      }
+     ]
+    },
+    "audjpy": {
+     "recuento": {
+      "on": 1,
+      "neu": 3,
+      "off": 1,
+      "nc": 0
+     },
+     "brier_emitido": 0.5446,
+     "brier_base": 0.565,
+     "dias_puntuados": 5,
+     "dias": [
+      {
+       "fecha": "2026-12-07",
+       "valor": -0.22,
+       "resultado": "neu"
+      },
+      {
+       "fecha": "2026-12-08",
+       "valor": 0.18,
+       "resultado": "neu"
+      },
+      {
+       "fecha": "2026-12-09",
+       "valor": 0.54,
+       "resultado": "on"
+      },
+      {
+       "fecha": "2026-12-10",
+       "valor": -1.13,
+       "resultado": "off"
+      },
+      {
+       "fecha": "2026-12-11",
+       "valor": 0.15,
+       "resultado": "neu"
+      }
+     ]
+    }
+   },
+   "direccion_rev": {
+    "dias": [
+     {
+      "fecha": "2026-12-07",
+      "prob": {
+       "on": 27,
+       "neu": 47,
+       "off": 26
+      },
+      "dijimos": "on",
+      "margen_pts": 1,
+      "resultado": "off",
+      "veredicto": "al_reves",
+      "causa": "sector"
+     },
+     {
+      "fecha": "2026-12-08",
+      "prob": {
+       "on": 30,
+       "neu": 41,
+       "off": 29
+      },
+      "dijimos": "on",
+      "margen_pts": 1,
+      "resultado": "neu",
+      "veredicto": "neutral",
+      "tramo": "lateral alcista",
+      "inclinacion": "a favor"
+     },
+     {
+      "fecha": "2026-12-09",
+      "prob": {
+       "on": 30,
+       "neu": 34,
+       "off": 36
+      },
+      "dijimos": "off",
+      "margen_pts": 6,
+      "resultado": "neu",
+      "veredicto": "neutral",
+      "manual": {
+       "motor": {
+        "on": 30,
+        "neu": 41,
+        "off": 29
+       },
+       "dijo_motor": "on",
+       "brier_motor": 0.5222,
+       "brier_publicado": 0.6552
+      },
+      "tramo": "lateral alcista",
+      "inclinacion": "en contra"
+     },
+     {
+      "fecha": "2026-12-10",
+      "prob": {
+       "on": 35,
+       "neu": 31,
+       "off": 34
+      },
+      "dijimos": "on",
+      "margen_pts": 1,
+      "resultado": "off",
+      "veredicto": "al_reves",
+      "causa": "politico_macro"
+     },
+     {
+      "fecha": "2026-12-11",
+      "prob": {
+       "on": 26,
+       "neu": 49,
+       "off": 25
+      },
+      "dijimos": "on",
+      "margen_pts": 1,
+      "resultado": "nc",
+      "veredicto": "nc",
+      "provisional": {
+       "resultado": "neu",
+       "veredicto": "neutral",
+       "nota": -0.04,
+       "faltan": [
+        "credito"
+       ],
+       "tramo": "lateral"
+      }
+     }
+    ],
+    "recuento": {
+     "acierto": 0,
+     "al_reves": 2,
+     "neutral": 2,
+     "nc": 1,
+     "sin_direccion": 0
+    },
+    "dias_con_movimiento": 2,
+    "resumen": {
+     "fuertes": {
+      "acertados": 0,
+      "total": 2
+     },
+     "laterales": {
+      "acertados": 1,
+      "total": 2,
+      "planos": 0
+     },
+     "aciertos_sin_causa": 0
+    },
+    "tasa_acierto": 0.0,
+    "nota": "Dirección = el lado (on u off) con más probabilidad emitida. Los días laterales (neutrales) y no clasificables no cuentan como acierto ni fallo; el lateral se etiqueta alcista o bajista si el S&P 500 se movió ≥ 0,25 % y se indica si se inclinó a favor o en contra de lo que dijimos."
+   },
+   "factores_dias": [
+    {
+     "fecha": "2026-12-14",
+     "prob": {
+      "on": 23,
+      "neu": 52,
+      "off": 25
+     },
+     "base": [
+      25,
+      55,
+      20
+     ],
+     "modo": "normal",
+     "confianza": "alta",
+     "fondo": [
+      "sofr_ge_iorb",
+      "fails_subiendo_sobre_media",
+      "fedwatch_hawkish",
+      "hy_ge_15"
+     ],
+     "dispersion": [],
+     "direccion": [],
+     "componentes": {
+      "fondo_off": 2.0,
+      "fondo_on": 0.0,
+      "disp": 0.0,
+      "dir_off": 0.0,
+      "dir_on": 0.0
+     }
+    },
+    {
+     "fecha": "2026-12-15",
+     "prob": {
+      "on": 24,
+      "neu": 44,
+      "off": 32
+     },
+     "base": [
+      25,
+      55,
+      20
+     ],
+     "modo": "normal",
+     "confianza": "alta",
+     "fondo": [
+      "sofr_ge_iorb",
+      "fails_subiendo_sobre_media",
+      "fedwatch_hawkish",
+      "hy_ge_15"
+     ],
+     "dispersion": [
+      "settle_cupones_nnc10",
+      "macro2"
+     ],
+     "direccion": [
+      "settle_neto_absorcion20"
+     ],
+     "componentes": {
+      "fondo_off": 2.0,
+      "fondo_on": 0.0,
+      "disp": 1.5,
+      "dir_off": 2.0,
+      "dir_on": 0.0
+     }
+    },
+    {
+     "fecha": "2026-12-16",
+     "prob": {
+      "on": 25,
+      "neu": 49,
+      "off": 26
+     },
+     "base": [
+      25,
+      55,
+      20
+     ],
+     "modo": "normal",
+     "confianza": "alta",
+     "fondo": [
+      "sofr_ge_iorb",
+      "fails_subiendo_sobre_media",
+      "fedwatch_hawkish",
+      "hy_ge_15"
+     ],
+     "dispersion": [
+      "macro2"
+     ],
+     "direccion": [],
+     "componentes": {
+      "fondo_off": 2.0,
+      "fondo_on": 0.0,
+      "disp": 1.0,
+      "dir_off": 0.0,
+      "dir_on": 0.0
+     }
+    },
+    {
+     "fecha": "2026-12-17",
+     "prob": {
+      "on": 23,
+      "neu": 52,
+      "off": 25
+     },
+     "base": [
+      25,
+      55,
+      20
+     ],
+     "modo": "normal",
+     "confianza": "alta",
+     "fondo": [
+      "sofr_ge_iorb",
+      "fails_subiendo_sobre_media",
+      "fedwatch_hawkish",
+      "hy_ge_15"
+     ],
+     "dispersion": [],
+     "direccion": [],
+     "componentes": {
+      "fondo_off": 2.0,
+      "fondo_on": 0.0,
+      "disp": 0.0,
+      "dir_off": 0.0,
+      "dir_on": 0.0
+     }
+    },
+    {
+     "fecha": "2026-12-18",
+     "prob": {
+      "on": 23,
+      "neu": 52,
+      "off": 25
+     },
+     "base": [
+      25,
+      55,
+      20
+     ],
+     "modo": "normal",
+     "confianza": "alta",
+     "fondo": [
+      "sofr_ge_iorb",
+      "fails_subiendo_sobre_media",
+      "fedwatch_hawkish",
+      "hy_ge_15"
+     ],
+     "dispersion": [],
+     "direccion": [],
+     "componentes": {
+      "fondo_off": 2.0,
+      "fondo_on": 0.0,
+      "disp": 0.0,
+      "dir_off": 0.0,
+      "dir_on": 0.0
+     }
+    }
+   ],
+   "retrasos_fuentes": {
+    "paquete API: NY Fed API (rates: SOFR, EFFR, TGCR, BGCR, OBFR)": 1,
+    "Fed Implementation Note 9-dic-2026 (IORB)": 0,
+    "paquete API: FRED IORB (contraste)": 0,
+    "paquete API: NY Fed API rp (ON RRP, SRF)": 0,
+    "paquete API: FRED WRESBAL": 2,
+    "CME cme-xccy-basis-historical-data.csv (XEURBI)": 0,
+    "paquete API: SIFMA festivos": 0,
+    "paquete API: TreasuryDirect (subastas_td / anunciadas_td / proximas_td)": 1,
+    "fiscaldata auctions_query (paquete subastas.csv + S-Q1/S-Q3 WebFetch)": 34,
+    "fiscaldata upcoming_auctions (paquete subastas_proximas.csv)": 29,
+    "fiscaldata DTS operating_cash_balance (paquete tga)": 1,
+    "fiscaldata DTS public_debt_transactions (WebFetch)": 1,
+    "fiscaldata buybacks_operations (paquete buybacks.csv)": 3,
+    "Tentative Auction Schedule (paquete calendario_tentativo.txt)": 0,
+    "SIFMA (paquete sifma_festivos.txt)": 0,
+    "InvestingLive (WI/tail 3Y, 10Y, 30Y, 5Y, 7Y, 20Y)": 1,
+    "Dow Jones/Morningstar (WI 10Y)": 3,
+    "TFTC/CryptoBriefing, aktiencheck (tail 30Y)": 1,
+    "Investing MOVE (URL con parámetros de fecha)": 0,
+    "paquete API: OFR fails (4 series)": 7,
+    "paquete API: FRED OAS y rentabilidades ICE BofA": 1,
+    "Investing Fed Rate Monitor ?refresh=1": 0,
+    "CME XEURBI (datos1)": 0,
+    "Fed H.8": 7,
+    "FRED WALCL/WTREGEN/WLRRAOL/ECBASSETSW/JPNASSETS + Frankfurter (GLI proxy)": 2,
+    "BLS / Census / Fed G.17 / BEA / SIFMA (calendario OBJ)": 0,
+    "paquete API: FRED SP500 / NASDAQ100": 0,
+    "Investing RUT, RSP, DXY, AUD/JPY, USD/JPY, VIX, oro, cobre (?refresh)": 0
+   },
+   "funding_rev": {
+    "dias": [
+     {
+      "fecha": "2026-12-07",
+      "tension_prevista": false,
+      "motivo": "sin catalizador de caja",
+      "veredicto": "calma",
+      "activos": "off",
+      "sofr_iorb_pb": 1,
+      "delta_pb": 0,
+      "tenso": false
+     },
+     {
+      "fecha": "2026-12-08",
+      "tension_prevista": false,
+      "motivo": "sin catalizador de caja",
+      "veredicto": "calma",
+      "activos": "neu",
+      "sofr_iorb_pb": 1,
+      "delta_pb": 0,
+      "tenso": false
+     },
+     {
+      "fecha": "2026-12-09",
+      "tension_prevista": false,
+      "motivo": "sin catalizador de caja",
+      "veredicto": "calma",
+      "activos": "neu",
+      "sofr_iorb_pb": 1,
+      "delta_pb": 0,
+      "tenso": false
+     },
+     {
+      "fecha": "2026-12-10",
+      "tension_prevista": false,
+      "motivo": "sin catalizador de caja",
+      "veredicto": "calma",
+      "activos": "off",
+      "sofr_iorb_pb": 0,
+      "delta_pb": -1,
+      "tenso": false
+     },
+     {
+      "fecha": "2026-12-11",
+      "tension_prevista": false,
+      "motivo": "sin catalizador de caja",
+      "veredicto": "pendiente",
+      "activos": "nc"
+     }
+    ],
+    "recuento": {
+     "acierto": 0,
+     "fallo": 0,
+     "sorpresa": 0,
+     "calma": 4,
+     "pendiente": 1
+    },
+    "funding": {
+     "acertados": 0,
+     "previstos": 0,
+     "sorpresas": 0,
+     "calma_acertada": 4
+    },
+    "transmision": {
+     "dias_tensos": 0,
+     "off": 0
+    },
+    "dias_off": [
+     "2026-12-07",
+     "2026-12-10"
+    ],
+    "canales_en_los_dias_off": {
+     "renta_variable": [
+      "2026-12-07",
+      "2026-12-10"
+     ],
+     "credito": [
+      "2026-12-07",
+      "2026-12-10"
+     ],
+     "tipos_colateral": [
+      "2026-12-07"
+     ],
+     "refugio": [
+      "2026-12-07",
+      "2026-12-10"
+     ],
+     "dolar_carry": [
+      "2026-12-10"
+     ]
+    }
+   },
+   "capas_rev": {
+    "capas": [
+     {
+      "capa": "Funding",
+      "dijimos": "estrés",
+      "paso": "mixta",
+      "veredicto": "a medias"
+     },
+     {
+      "capa": "Auctions/duration",
+      "dijimos": "mixta",
+      "paso": "sin estrés",
+      "veredicto": "a medias"
+     },
+     {
+      "capa": "Cash/settlements",
+      "dijimos": "estrés",
+      "paso": "mixta",
+      "veredicto": "a medias"
+     },
+     {
+      "capa": "MOVE",
+      "dijimos": "sin estrés",
+      "paso": "sin estrés",
+      "veredicto": "acierto"
+     },
+     {
+      "capa": "Fails",
+      "dijimos": "sin estrés",
+      "paso": "estrés",
+      "veredicto": "fallo"
+     },
+     {
+      "capa": "Crédito",
+      "dijimos": "sin estrés",
+      "paso": "estrés",
+      "veredicto": "fallo"
+     },
+     {
+      "capa": "Banca",
+      "dijimos": "sin estrés",
+      "paso": "sin estrés",
+      "veredicto": "acierto"
+     },
+     {
+      "capa": "FedWatch",
+      "dijimos": "mixta",
+      "paso": "estrés",
+      "veredicto": "a medias"
+     },
+     {
+      "capa": "XEURBI",
+      "dijimos": "sin estrés",
+      "paso": "sin estrés",
+      "veredicto": "acierto"
+     }
+    ],
+    "recuento": {
+     "acierto": 3,
+     "a medias": 4,
+     "fallo": 2
+    }
+   }
+  }
+ ],
+ "funding_dias": [
+  {
+   "fecha": "2026-10-19",
+   "sofr": 3.87,
+   "iorb": 3.9,
+   "tgcr": 3.85,
+   "bgcr": 3.85,
+   "sofr_p99": 3.95,
+   "sofr_vol_bn": 2888.0,
+   "srf_bn": 0.011,
+   "onrrp_bn": 0.33,
+   "tga_cierre_bn": 965.045,
+   "fin_mes": false,
+   "inicio_mes": false,
+   "fin_trimestre": false,
+   "mediados_mes": false,
+   "tax_date": false
+  },
+  {
+   "fecha": "2026-10-20",
+   "sofr": 3.88,
+   "iorb": 3.9,
+   "tgcr": 3.86,
+   "bgcr": 3.86,
+   "sofr_p99": 3.96,
+   "sofr_vol_bn": 2925.0,
+   "srf_bn": 0.0,
+   "onrrp_bn": 0.227,
+   "tga_cierre_bn": 973.653,
+   "fin_mes": false,
+   "inicio_mes": false,
+   "fin_trimestre": false,
+   "mediados_mes": false,
+   "tax_date": false
+  },
+  {
+   "fecha": "2026-10-21",
+   "sofr": 3.88,
+   "iorb": 3.9,
+   "tgcr": 3.86,
+   "bgcr": 3.86,
+   "sofr_p99": 3.96,
+   "sofr_vol_bn": 2942.0,
+   "srf_bn": 0.0,
+   "onrrp_bn": 0.237,
+   "tga_cierre_bn": 945.153,
+   "fin_mes": false,
+   "inicio_mes": false,
+   "fin_trimestre": false,
+   "mediados_mes": false,
+   "tax_date": false
+  },
+  {
+   "fecha": "2026-10-22",
+   "sofr": 3.9,
+   "iorb": 3.9,
+   "tgcr": 3.88,
+   "bgcr": 3.88,
+   "sofr_p99": 3.98,
+   "sofr_vol_bn": 2945.0,
+   "srf_bn": 0.001,
+   "onrrp_bn": 0.351,
+   "tga_cierre_bn": 961.759,
+   "fin_mes": false,
+   "inicio_mes": false,
+   "fin_trimestre": false,
+   "mediados_mes": false,
+   "tax_date": false
+  },
+  {
+   "fecha": "2026-10-23",
+   "sofr": 3.92,
+   "iorb": 3.9,
+   "tgcr": 3.9,
+   "bgcr": 3.9,
+   "sofr_p99": 4.0,
+   "sofr_vol_bn": 3065.0,
+   "srf_bn": 0.0,
+   "onrrp_bn": 0.2,
+   "tga_cierre_bn": 982.489,
+   "fin_mes": false,
+   "inicio_mes": false,
+   "fin_trimestre": false,
+   "mediados_mes": false,
+   "tax_date": false
+  },
+  {
+   "fecha": "2026-10-26",
+   "sofr": 3.93,
+   "iorb": 3.9,
+   "tgcr": 3.91,
+   "bgcr": 3.91,
+   "sofr_p99": 4.01,
+   "sofr_vol_bn": 3086.0,
+   "ledger_ok": true,
+   "srf_bn": 0.005,
+   "onrrp_bn": 0.2,
+   "tga_cierre_bn": 1020.7,
+   "fin_mes": false,
+   "inicio_mes": false,
+   "fin_trimestre": false,
+   "mediados_mes": false,
+   "tax_date": false,
+   "semana_rev": true,
+   "nnc_neto_bn": 0.0,
+   "nota_correccion": "2026-11-15 (P-010): retirados bills_nnc_bn/bills_gross_bn = 25,0 heredados de la prueba del 29-oct; semanas/2026-11-02/datos2.json no tiene settlements el 26-oct (neto 0,0)."
+  },
+  {
+   "fecha": "2026-10-27",
+   "sofr": 3.95,
+   "iorb": 3.9,
+   "tgcr": 3.94,
+   "bgcr": 3.94,
+   "sofr_p99": 4.04,
+   "sofr_vol_bn": 3147.0,
+   "ledger_ok": true,
+   "srf_bn": 0.004,
+   "onrrp_bn": 0.226,
+   "tga_cierre_bn": 1052.53,
+   "bills_nnc_bn": 40.998,
+   "bills_gross_bn": 290.0,
+   "fin_mes": false,
+   "inicio_mes": false,
+   "fin_trimestre": false,
+   "mediados_mes": false,
+   "tax_date": false,
+   "semana_rev": true,
+   "nnc_neto_bn": 40.998
+  },
+  {
+   "fecha": "2026-10-28",
+   "sofr": 3.94,
+   "iorb": 3.9,
+   "tgcr": 3.92,
+   "bgcr": 3.92,
+   "sofr_p99": 4.02,
+   "sofr_vol_bn": 3074.0,
+   "ledger_ok": true,
+   "srf_bn": 0.006,
+   "onrrp_bn": 0.176,
+   "fin_mes": false,
+   "inicio_mes": false,
+   "fin_trimestre": false,
+   "mediados_mes": false,
+   "tax_date": false,
+   "semana_rev": true,
+   "buyback_bn": 6.0,
+   "nnc_neto_bn": -6.0,
+   "tga_cierre_bn": 1015.632
+  },
+  {
+   "fecha": "2026-10-29",
+   "ledger_ok": true,
+   "srf_bn": 0.031,
+   "onrrp_bn": 0.353,
+   "bills_nnc_bn": 31.997,
+   "bills_gross_bn": 326.0,
+   "fin_mes": false,
+   "inicio_mes": false,
+   "fin_trimestre": false,
+   "mediados_mes": false,
+   "tax_date": false,
+   "semana_rev": true,
+   "sofr": 3.94,
+   "iorb": 3.9,
+   "tgcr": 3.92,
+   "bgcr": 3.92,
+   "sofr_p99": 4.02,
+   "sofr_vol_bn": 3145.0,
+   "nnc_neto_bn": 31.997,
+   "tga_cierre_bn": 1040.236
+  },
+  {
+   "fecha": "2026-10-30",
+   "ledger_ok": true,
+   "srf_bn": 0.0,
+   "onrrp_bn": 4.375,
+   "cupones_nnc_bn": 26.0,
+   "cupones_gross_bn": 26.0,
+   "gross_10y_mas_bn": 0,
+   "tenores": [
+    "TIPS:5Y TIPS"
+   ],
+   "fin_mes": true,
+   "inicio_mes": false,
+   "fin_trimestre": false,
+   "mediados_mes": false,
+   "tax_date": false,
+   "semana_rev": true,
+   "nnc_neto_bn": 26.0,
+   "sofr": 3.95,
+   "iorb": 3.9,
+   "tgcr": 3.93,
+   "bgcr": 3.93,
+   "sofr_p99": 4.03,
+   "sofr_vol_bn": 3175.0,
+   "tga_cierre_bn": 951.593
+  },
+  {
+   "fecha": "2026-11-02",
+   "sofr": 3.95,
+   "iorb": 3.9,
+   "tgcr": 3.92,
+   "bgcr": 3.92,
+   "sofr_p99": 4.03,
+   "sofr_vol_bn": 3268.0,
+   "ledger_ok": true,
+   "srf_bn": 0.002,
+   "onrrp_bn": 5.087,
+   "tga_cierre_bn": 930.757,
+   "cupones_nnc_bn": -35.0,
+   "cupones_gross_bn": 213.0,
+   "gross_10y_mas_bn": 0,
+   "tenores": [
+    "2Y",
+    "5Y",
+    "7Y",
+    "FRN:2Y FRN"
+   ],
+   "fin_mes": false,
+   "inicio_mes": true,
+   "fin_trimestre": false,
+   "mediados_mes": false,
+   "tax_date": false,
+   "semana_rev": true,
+   "nnc_neto_bn": -35.0
+  },
+  {
+   "fecha": "2026-11-03",
+   "sofr": 3.97,
+   "iorb": 3.9,
+   "tgcr": 3.95,
+   "bgcr": 3.95,
+   "sofr_p99": 4.05,
+   "sofr_vol_bn": 3260.0,
+   "ledger_ok": true,
+   "srf_bn": 0.005,
+   "onrrp_bn": 0.427,
+   "tga_cierre_bn": 938.208,
+   "bills_nnc_bn": 42.998,
+   "bills_gross_bn": 300.0,
+   "fin_mes": false,
+   "inicio_mes": false,
+   "fin_trimestre": false,
+   "mediados_mes": false,
+   "tax_date": false,
+   "semana_rev": true,
+   "nnc_neto_bn": 42.998
+  },
+  {
+   "fecha": "2026-11-04",
+   "sofr": 3.94,
+   "iorb": 3.9,
+   "tgcr": 3.93,
+   "bgcr": 3.93,
+   "sofr_p99": 4.02,
+   "sofr_vol_bn": 3207.0,
+   "ledger_ok": true,
+   "srf_bn": 0.0,
+   "onrrp_bn": 0.225,
+   "tga_cierre_bn": 936.248,
+   "fin_mes": false,
+   "inicio_mes": false,
+   "fin_trimestre": false,
+   "mediados_mes": false,
+   "tax_date": false,
+   "semana_rev": true,
+   "nnc_neto_bn": 0
+  },
+  {
+   "fecha": "2026-11-05",
+   "sofr": 3.92,
+   "iorb": 3.9,
+   "tgcr": 3.9,
+   "bgcr": 3.9,
+   "sofr_p99": 4.0,
+   "sofr_vol_bn": 3256.0,
+   "ledger_ok": true,
+   "srf_bn": 0.0,
+   "onrrp_bn": 0.125,
+   "tga_cierre_bn": 922.752,
+   "bills_nnc_bn": 32.999,
+   "bills_gross_bn": 277.0,
+   "buyback_bn": 6.0,
+   "fin_mes": false,
+   "inicio_mes": false,
+   "fin_trimestre": false,
+   "mediados_mes": false,
+   "tax_date": false,
+   "semana_rev": true,
+   "nnc_neto_bn": 26.999
+  },
+  {
+   "fecha": "2026-11-06",
+   "ledger_ok": true,
+   "srf_bn": 0.0,
+   "onrrp_bn": 0.15,
+   "buyback_bn": 4.0,
+   "fin_mes": false,
+   "inicio_mes": false,
+   "fin_trimestre": false,
+   "mediados_mes": false,
+   "tax_date": false,
+   "semana_rev": true,
+   "nnc_neto_bn": -4.0,
+   "sofr": 3.89,
+   "iorb": 3.9,
+   "tgcr": 3.86,
+   "bgcr": 3.87,
+   "sofr_p99": 3.97,
+   "sofr_vol_bn": 3174.0,
+   "tga_cierre_bn": 910.313
+  },
+  {
+   "fecha": "2026-11-09",
+   "sofr": 3.88,
+   "iorb": 3.9,
+   "tgcr": 3.86,
+   "bgcr": 3.86,
+   "sofr_p99": 3.96,
+   "sofr_vol_bn": 3100.0,
+   "ledger_ok": true,
+   "srf_bn": 0.005,
+   "onrrp_bn": 0.252,
+   "tga_cierre_bn": 922.633,
+   "fin_mes": false,
+   "inicio_mes": false,
+   "fin_trimestre": false,
+   "mediados_mes": false,
+   "tax_date": false,
+   "semana_rev": true,
+   "nnc_neto_bn": 0
+  },
+  {
+   "fecha": "2026-11-10",
+   "sofr": 3.89,
+   "iorb": 3.9,
+   "tgcr": 3.87,
+   "bgcr": 3.87,
+   "sofr_p99": 3.97,
+   "sofr_vol_bn": 3159.0,
+   "ledger_ok": true,
+   "srf_bn": 0.005,
+   "onrrp_bn": 0.152,
+   "tga_cierre_bn": 912.134,
+   "bills_nnc_bn": 32.997,
+   "bills_gross_bn": 300.0,
+   "fin_mes": false,
+   "inicio_mes": false,
+   "fin_trimestre": false,
+   "mediados_mes": false,
+   "tax_date": false,
+   "semana_rev": true,
+   "nnc_neto_bn": 32.997
+  },
+  {
+   "fecha": "2026-11-12",
+   "sofr": 3.9,
+   "iorb": 3.9,
+   "tgcr": 3.87,
+   "bgcr": 3.87,
+   "sofr_p99": 3.98,
+   "sofr_vol_bn": 3138.0,
+   "ledger_ok": true,
+   "srf_bn": 0.001,
+   "onrrp_bn": 0.25,
+   "tga_cierre_bn": 933.127,
+   "bills_nnc_bn": 22.998,
+   "bills_gross_bn": 277.0,
+   "fin_mes": false,
+   "inicio_mes": false,
+   "fin_trimestre": false,
+   "mediados_mes": false,
+   "tax_date": false,
+   "semana_rev": true,
+   "nnc_neto_bn": 22.998
+  },
+  {
+   "fecha": "2026-11-13",
+   "ledger_ok": true,
+   "srf_bn": 0.0,
+   "onrrp_bn": 0.325,
+   "buyback_bn": 0.556,
+   "fin_mes": false,
+   "inicio_mes": false,
+   "fin_trimestre": false,
+   "mediados_mes": false,
+   "tax_date": false,
+   "semana_rev": true,
+   "nnc_neto_bn": -0.556,
+   "sofr": 3.9,
+   "iorb": 3.9,
+   "tgcr": 3.87,
+   "bgcr": 3.87,
+   "sofr_p99": 3.97,
+   "sofr_vol_bn": 3092.0,
+   "tga_cierre_bn": 924.618
+  },
+  {
+   "fecha": "2026-11-16",
+   "sofr": 3.93,
+   "iorb": 3.9,
+   "tgcr": 3.9,
+   "bgcr": 3.9,
+   "sofr_p99": 4.0,
+   "sofr_vol_bn": 3170.0,
+   "ledger_ok": true,
+   "srf_bn": 0.002,
+   "onrrp_bn": 0.182,
+   "tga_cierre_bn": 895.774,
+   "cupones_nnc_bn": 27.971,
+   "cupones_gross_bn": 125.0,
+   "gross_10y_mas_bn": 67.0,
+   "tenores": [
+    "10Y",
+    "30Y",
+    "3Y"
+   ],
+   "fin_mes": false,
+   "inicio_mes": false,
+   "fin_trimestre": false,
+   "mediados_mes": true,
+   "tax_date": false,
+   "semana_rev": true,
+   "nnc_neto_bn": 27.971
+  },
+  {
+   "fecha": "2026-11-17",
+   "sofr": 3.92,
+   "iorb": 3.9,
+   "tgcr": 3.9,
+   "bgcr": 3.9,
+   "sofr_p99": 3.99,
+   "sofr_vol_bn": 3173.0,
+   "ledger_ok": true,
+   "srf_bn": 0.104,
+   "onrrp_bn": 0.351,
+   "tga_cierre_bn": 921.222,
+   "bills_nnc_bn": 34.19,
+   "bills_gross_bn": 300.0,
+   "fin_mes": false,
+   "inicio_mes": false,
+   "fin_trimestre": false,
+   "mediados_mes": false,
+   "tax_date": false,
+   "semana_rev": true,
+   "nnc_neto_bn": 34.19
+  },
+  {
+   "fecha": "2026-11-18",
+   "sofr": 3.9,
+   "iorb": 3.9,
+   "tgcr": 3.88,
+   "bgcr": 3.88,
+   "sofr_p99": 3.98,
+   "sofr_vol_bn": 3134.0,
+   "ledger_ok": true,
+   "srf_bn": 0.0,
+   "onrrp_bn": 0.331,
+   "tga_cierre_bn": 892.31,
+   "buyback_bn": 1.183,
+   "fin_mes": false,
+   "inicio_mes": false,
+   "fin_trimestre": false,
+   "mediados_mes": false,
+   "tax_date": false,
+   "semana_rev": true,
+   "nnc_neto_bn": -1.183
+  },
+  {
+   "fecha": "2026-11-19",
+   "sofr": 3.91,
+   "iorb": 3.9,
+   "tgcr": 3.88,
+   "bgcr": 3.88,
+   "sofr_p99": 3.98,
+   "sofr_vol_bn": 3161.0,
+   "ledger_ok": true,
+   "srf_bn": 0.003,
+   "onrrp_bn": 0.405,
+   "tga_cierre_bn": 891.223,
+   "bills_nnc_bn": 14.235,
+   "bills_gross_bn": 277.0,
+   "fin_mes": false,
+   "inicio_mes": false,
+   "fin_trimestre": false,
+   "mediados_mes": false,
+   "tax_date": false,
+   "semana_rev": true,
+   "nnc_neto_bn": 14.235
+  },
+  {
+   "fecha": "2026-11-20",
+   "ledger_ok": true,
+   "srf_bn": 0.001,
+   "onrrp_bn": 0.401,
+   "buyback_bn": 0.254,
+   "fin_mes": false,
+   "inicio_mes": false,
+   "fin_trimestre": false,
+   "mediados_mes": false,
+   "tax_date": false,
+   "semana_rev": true,
+   "nnc_neto_bn": -0.254,
+   "sofr": 3.92,
+   "iorb": 3.9,
+   "tgcr": 3.89,
+   "bgcr": 3.89,
+   "sofr_p99": 4.0,
+   "sofr_vol_bn": 3141.0,
+   "tga_cierre_bn": 880.764
+  },
+  {
+   "fecha": "2026-11-23",
+   "sofr": 3.92,
+   "iorb": 3.9,
+   "tgcr": 3.9,
+   "bgcr": 3.9,
+   "sofr_p99": 3.99,
+   "sofr_vol_bn": 3173.0,
+   "ledger_ok": true,
+   "srf_bn": 0.0,
+   "onrrp_bn": 0.35,
+   "tga_cierre_bn": 898.796,
+   "fin_mes": false,
+   "inicio_mes": false,
+   "fin_trimestre": false,
+   "mediados_mes": false,
+   "tax_date": false,
+   "semana_rev": true,
+   "nnc_neto_bn": 0
+  },
+  {
+   "fecha": "2026-11-24",
+   "sofr": 3.94,
+   "iorb": 3.9,
+   "tgcr": 3.92,
+   "bgcr": 3.92,
+   "sofr_p99": 4.02,
+   "sofr_vol_bn": 3158.0,
+   "ledger_ok": true,
+   "srf_bn": 0.002,
+   "onrrp_bn": 0.301,
+   "tga_cierre_bn": 958.39,
+   "bills_nnc_bn": 51.281,
+   "bills_gross_bn": 315.0,
+   "fin_mes": false,
+   "inicio_mes": false,
+   "fin_trimestre": false,
+   "mediados_mes": false,
+   "tax_date": false,
+   "semana_rev": true,
+   "nnc_neto_bn": 51.281
+  },
+  {
+   "fecha": "2026-11-25",
+   "sofr": 3.95,
+   "iorb": 3.9,
+   "tgcr": 3.93,
+   "bgcr": 3.93,
+   "sofr_p99": 4.03,
+   "sofr_vol_bn": 3145.0,
+   "ledger_ok": true,
+   "srf_bn": 0.0,
+   "onrrp_bn": 0.3,
+   "tga_cierre_bn": 923.563,
+   "fin_mes": false,
+   "inicio_mes": false,
+   "fin_trimestre": false,
+   "mediados_mes": false,
+   "tax_date": false,
+   "semana_rev": true,
+   "nnc_neto_bn": 0
+  },
+  {
+   "fecha": "2026-11-27",
+   "ledger_ok": true,
+   "srf_bn": 23.15,
+   "onrrp_bn": 0.35,
+   "tga_cierre_bn": 965.602,
+   "bills_nnc_bn": 16.626,
+   "bills_gross_bn": 321.0,
+   "cupones_nnc_bn": 28.0,
+   "cupones_gross_bn": 28.0,
+   "gross_10y_mas_bn": 0,
+   "tenores": [
+    "FRN:2Y FRN"
+   ],
+   "fin_mes": false,
+   "inicio_mes": false,
+   "fin_trimestre": false,
+   "mediados_mes": false,
+   "tax_date": false,
+   "semana_rev": true,
+   "nnc_neto_bn": 44.626,
+   "sofr": 3.98,
+   "iorb": 3.9,
+   "tgcr": 3.95,
+   "bgcr": 3.95,
+   "sofr_p99": 4.08,
+   "sofr_vol_bn": 3110.0
+  },
+  {
+   "fecha": "2026-11-30",
+   "sofr": 4.03,
+   "iorb": 3.9,
+   "tgcr": 3.99,
+   "bgcr": 3.99,
+   "sofr_p99": 4.1,
+   "sofr_vol_bn": 3445.0,
+   "ledger_ok": true,
+   "srf_bn": 41.668,
+   "onrrp_bn": 0.242,
+   "tga_cierre_bn": 1031.763,
+   "cupones_nnc_bn": 81.507,
+   "cupones_gross_bn": 218.0,
+   "gross_10y_mas_bn": 35.0,
+   "tenores": [
+    "10Y TIPS (9Y8M R)",
+    "20Y",
+    "2Y",
+    "5Y",
+    "7Y"
+   ],
+   "fin_mes": true,
+   "inicio_mes": false,
+   "fin_trimestre": false,
+   "mediados_mes": false,
+   "tax_date": false,
+   "semana_rev": true,
+   "nnc_neto_bn": 81.507
+  },
+  {
+   "fecha": "2026-12-01",
+   "sofr": 4.02,
+   "iorb": 3.9,
+   "tgcr": 4.0,
+   "bgcr": 4.0,
+   "sofr_p99": 4.09,
+   "sofr_vol_bn": 3332.0,
+   "ledger_ok": true,
+   "srf_bn": 34.01,
+   "onrrp_bn": 0.57,
+   "tga_cierre_bn": 942.107,
+   "bills_nnc_bn": 4.989,
+   "bills_gross_bn": 280.0,
+   "fin_mes": false,
+   "inicio_mes": true,
+   "fin_trimestre": false,
+   "mediados_mes": false,
+   "tax_date": false,
+   "semana_rev": true,
+   "nnc_neto_bn": 4.989
+  },
+  {
+   "fecha": "2026-12-02",
+   "sofr": 3.99,
+   "iorb": 3.9,
+   "tgcr": 3.97,
+   "bgcr": 3.97,
+   "sofr_p99": 4.07,
+   "sofr_vol_bn": 3310.0,
+   "ledger_ok": true,
+   "srf_bn": 2.604,
+   "onrrp_bn": 0.876,
+   "tga_cierre_bn": 944.665,
+   "fin_mes": false,
+   "inicio_mes": false,
+   "fin_trimestre": false,
+   "mediados_mes": false,
+   "tax_date": false,
+   "semana_rev": true,
+   "nnc_neto_bn": 0
+  },
+  {
+   "fecha": "2026-12-03",
+   "sofr": 3.93,
+   "iorb": 3.9,
+   "tgcr": 3.91,
+   "bgcr": 3.91,
+   "sofr_p99": 4.02,
+   "sofr_vol_bn": 3298.0,
+   "ledger_ok": true,
+   "srf_bn": 1.01,
+   "onrrp_bn": 0.94,
+   "tga_cierre_bn": 888.126,
+   "bills_nnc_bn": -11.996,
+   "bills_gross_bn": 267.0,
+   "buyback_bn": 6.0,
+   "fin_mes": false,
+   "inicio_mes": false,
+   "fin_trimestre": false,
+   "mediados_mes": false,
+   "tax_date": false,
+   "semana_rev": true,
+   "nnc_neto_bn": -17.996
+  },
+  {
+   "fecha": "2026-12-04",
+   "ledger_ok": true,
+   "srf_bn": 0.001,
+   "onrrp_bn": 0.504,
+   "tga_cierre_bn": 871.712,
+   "buyback_bn": 12.5,
+   "fin_mes": false,
+   "inicio_mes": false,
+   "fin_trimestre": false,
+   "mediados_mes": false,
+   "tax_date": false,
+   "semana_rev": true,
+   "nnc_neto_bn": -12.5,
+   "sofr": 3.91,
+   "iorb": 3.9,
+   "tgcr": 3.88,
+   "bgcr": 3.88,
+   "sofr_p99": 3.98,
+   "sofr_vol_bn": 3243.0
+  },
+  {
+   "fecha": "2026-12-07",
+   "sofr": 3.91,
+   "iorb": 3.9,
+   "tgcr": 3.89,
+   "bgcr": 3.89,
+   "sofr_p99": 3.99,
+   "sofr_vol_bn": 3204.0,
+   "ledger_ok": true,
+   "srf_bn": 0.008,
+   "onrrp_bn": 0.686,
+   "tga_cierre_bn": 885.747,
+   "fin_mes": false,
+   "inicio_mes": false,
+   "fin_trimestre": false,
+   "mediados_mes": false,
+   "tax_date": false,
+   "semana_rev": true,
+   "nnc_neto_bn": 0
+  },
+  {
+   "fecha": "2026-12-08",
+   "sofr": 3.91,
+   "iorb": 3.9,
+   "tgcr": 3.89,
+   "bgcr": 3.89,
+   "sofr_p99": 3.99,
+   "sofr_vol_bn": 3221.0,
+   "ledger_ok": true,
+   "srf_bn": 0.106,
+   "onrrp_bn": 0.481,
+   "tga_cierre_bn": 860.601,
+   "bills_nnc_bn": -14.841,
+   "bills_gross_bn": 270.0,
+   "fin_mes": false,
+   "inicio_mes": false,
+   "fin_trimestre": false,
+   "mediados_mes": false,
+   "tax_date": false,
+   "semana_rev": true,
+   "nnc_neto_bn": -14.841
+  },
+  {
+   "fecha": "2026-12-09",
+   "sofr": 3.91,
+   "iorb": 3.9,
+   "tgcr": 3.89,
+   "bgcr": 3.89,
+   "sofr_p99": 3.99,
+   "sofr_vol_bn": 3255.0,
+   "ledger_ok": true,
+   "srf_bn": 0.009,
+   "onrrp_bn": 0.281,
+   "tga_cierre_bn": 823.025,
+   "buyback_bn": 0.91,
+   "fin_mes": false,
+   "inicio_mes": false,
+   "fin_trimestre": false,
+   "mediados_mes": false,
+   "tax_date": false,
+   "semana_rev": true,
+   "nnc_neto_bn": -0.91
+  },
+  {
+   "fecha": "2026-12-10",
+   "sofr": 4.15,
+   "iorb": 4.15,
+   "tgcr": 4.13,
+   "bgcr": 4.13,
+   "sofr_p99": 4.23,
+   "sofr_vol_bn": 3303.0,
+   "ledger_ok": true,
+   "srf_bn": 0.003,
+   "onrrp_bn": 2.645,
+   "tga_cierre_bn": 805.541,
+   "bills_nnc_bn": 3.001,
+   "bills_gross_bn": 267.0,
+   "fin_mes": false,
+   "inicio_mes": false,
+   "fin_trimestre": false,
+   "mediados_mes": false,
+   "tax_date": false,
+   "semana_rev": true,
+   "nnc_neto_bn": 3.001
+  },
+  {
+   "fecha": "2026-12-11",
+   "ledger_ok": true,
+   "srf_bn": 0.001,
+   "onrrp_bn": 0.376,
+   "fin_mes": false,
+   "inicio_mes": false,
+   "fin_trimestre": false,
+   "mediados_mes": false,
+   "tax_date": false,
+   "semana_rev": true,
+   "nnc_neto_bn": 0
+  }
+ ],
+ "artifact_simulador": "https://claude.ai/artifact/VjS62b2z8CpfSEN6xFo1HH",
+ "versiones_vigentes": {
+  "contrato": "C5",
+  "parte1": "P1 v2",
+  "parte2": "P2 v5.1",
+  "parte3": "P3 v6.3",
+  "metodo": "v6.9",
+  "investigadores": "I3",
+  "orquestador": "O7",
+  "final": "Final v1.1",
+  "aprendizaje": "A1 (P-020, 2026-11-07)"
+ },
+ "nota_metodo": "v6.4 desde 2026-11-07: P-021 (la presión de funding solo inclina los días con catalizador de caja) y P-022 (festivo de bonos = base). La semana OBJ 2026-11-09 se reemitió con v6.4. v6.5 desde 2026-11-15: P-030 (condiciones de subasta en el motor; MOVE 100/110 según el nivel de cinco sesiones antes). v6.6 desde 2026-11-15: P-008 (eventos solo SECONDARY → confianza baja) y P-017 (escenario del neto en el borde); contrato C4. v6.7 desde 2026-11-15: P-035 (actas con repricing del 2Y). v6.8 desde 2026-11-15: P-036 (oferta de acciones ≥ 10 bn como dispersión el día de debut, sin dirección). v6.9 desde 2026-11-15: P-037 (crédito por rentabilidad total: hy_le_m10 solo puntúa si la rentabilidad del HY no sube) y P-038 (día sin crédito con lectura provisional, fuera del marcador). 2026-11-18: orquestador O7 (P-039, paquete de datos de GitHub; informe el domingo 01:31), contrato C5 e investigadores I3 (consenso de Investing); el método no cambia. Versiones y nota corregidas a mano el 2026-11-18 a petición del usuario («corrige todo»); los datos de las semanas no se tocaron."
+}

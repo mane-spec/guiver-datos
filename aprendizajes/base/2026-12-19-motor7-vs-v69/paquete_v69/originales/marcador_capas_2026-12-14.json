@@ -1,0 +1,174 @@
+{
+ "capas": [
+  {
+   "capa": "Funding",
+   "dijimos": "estrés",
+   "dijimos_dato": "SOFR−IORB +3 pb, TGCR/BGCR−IORB +1 pb (03-dic); 8 sesiones ≥ IORB; pico +13 pb el 30-nov; SRF 41,668/34,010 bn 30-nov/01-dic, 0,001 bn el 04-dic; EFFR −1 pb",
+   "paso": "mixta",
+   "paso_dato": "SOFR−IORB 0 pb (4,15 = 4,15), TGCR/BGCR −2 pb, EFFR −1 pb, p99 +8 pb; SRF 0,127 bn en REV; ON RRP 0,376 bn; presión no confirmada",
+   "veredicto": "a medias"
+  },
+  {
+   "capa": "Auctions/duration",
+   "dijimos": "mixta",
+   "dijimos_dato": "sin subastas de cupón en REV; últimas: 5Y normal (24-nov), 7Y floja (25-nov), 10Y/20Y/30Y flojas por D5 (10–18-nov); tails ≤ 1,0 pb",
+   "paso": "sin estrés",
+   "paso_dato": "3Y (−0,8 pb), 10Y R (−0,9/−0,5 pb) y 30Y R (tail no confirmado) sólidas; dealers 7,9/4,0/8,1 %",
+   "veredicto": "a medias"
+  },
+  {
+   "capa": "Cash/settlements",
+   "dijimos": "estrés",
+   "dijimos_dato": "absorción neta +81,507 bn el 30-nov con SOFR−IORB +5 y TGCR−IORB +4 pb (motor)",
+   "paso": "mixta",
+   "paso_dato": "motor: sin flujo neto ≥ 20 bn ni subidas ≥ 2 pb en REV (neto −14,8/−0,9/+3,0 bn); señal MIXTA por defecto",
+   "veredicto": "a medias"
+  },
+  {
+   "capa": "MOVE",
+   "dijimos": "sin estrés",
+   "dijimos_dato": "90,43 (04-dic), −5,11 % vs 27-nov; rango de cierre REV 89,43–94,37; zona vigilancia",
+   "paso": "sin estrés",
+   "paso_dato": "87,59 (11-dic), −3,14 % vs 04-dic; rango REV 86,09–94,25; zona vigilancia",
+   "veredicto": "acierto"
+  },
+  {
+   "capa": "Fails",
+   "dijimos": "sin estrés",
+   "dijimos_dato": "OFR 25-nov: D-T 79.092 / R-T 96.384 M USD, bajan −21,0 % / −18,5 % y bajo media 8 s (102.283 / 119.601)",
+   "paso": "estrés",
+   "paso_dato": "OFR 02-dic: D-T 98.932 (+25,1 %) / R-T 131.154 (+36,1 %) M USD, sobre media 8 s (+0,5 % / +11,8 %); fricción leve, rebote tras Thanksgiving",
+   "veredicto": "fallo"
+  },
+  {
+   "capa": "Crédito",
+   "dijimos": "sin estrés",
+   "dijimos_dato": "IG 93 (−6) · HY 348 (−29) · B 381 (−32) · CCC 1350 (−67) pb vs 25-nov; rentabilidad HY 8,42 % (−3 pb) con UST5 +27 pb",
+   "paso": "estrés",
+   "paso_dato": "IG 97 (+4) · HY 376 (+28) · B 417 (+36) · CCC 1381 (+31) pb vs 03-dic; rentabilidad HY 8,55 % (+13 pb) con UST5 −14 pb",
+   "veredicto": "fallo"
+  },
+  {
+   "capa": "Banca",
+   "dijimos": "sin estrés",
+   "dijimos_dato": "H.8 semana al 25-nov (publ. 04-dic): depósitos 19.899,7 bn (−19,5 s/s; +35,7 en 3 s), borrowings −12,8 bn, préstamos +21,6 bn; sin earnings; private credit vulnerabilidad estructural",
+   "paso": "sin estrés",
+   "paso_dato": "H.8 semana 02-dic: depósitos 19.929,2 bn (+27,0), borrowings +75,5 bn, CRE +3,6, NDFI +6,1; guías GS conf. (SECONDARY) sin deterioro",
+   "veredicto": "acierto"
+  },
+  {
+   "capa": "FedWatch",
+   "dijimos": "mixta",
+   "dijimos_dato": "estable por la regla (+4,2/+1,3/+0,5 pp de subida), con inclinación hawkish: tipos implícitos +1,5/+2,0/+2,5 pb; 3+ subidas a marzo 48,3 % (40,7 %)",
+   "paso": "estrés",
+   "paso_dato": "hawkish: subida en enero 83,5 % (+13,8 pp), marzo 93,8 % (+3,3), abril 96,0 % (+2,3); post-FOMC",
+   "veredicto": "a medias"
+  },
+  {
+   "capa": "XEURBI",
+   "dijimos": "sin estrés",
+   "dijimos_dato": "−1,59 pb (04-dic); rango REV −2,15 a −1,59 (03-dic +0,28 posible anomalía, no se usa)",
+   "paso": "sin estrés",
+   "paso_dato": "−0,64 pb (11-dic); rango REV −0,66 a +1,66",
+   "veredicto": "acierto"
+  }
+ ],
+ "recuento_capas": {
+  "acierto": 3,
+  "a medias": 4,
+  "fallo": 2
+ },
+ "funding": {
+  "dias": [
+   {
+    "fecha": "2026-12-07",
+    "tension_prevista": false,
+    "motivo": "sin catalizador de caja",
+    "veredicto": "calma",
+    "activos": "off",
+    "sofr_iorb_pb": 1,
+    "delta_pb": 0,
+    "tenso": false
+   },
+   {
+    "fecha": "2026-12-08",
+    "tension_prevista": false,
+    "motivo": "sin catalizador de caja",
+    "veredicto": "calma",
+    "activos": "neu",
+    "sofr_iorb_pb": 1,
+    "delta_pb": 0,
+    "tenso": false
+   },
+   {
+    "fecha": "2026-12-09",
+    "tension_prevista": false,
+    "motivo": "sin catalizador de caja",
+    "veredicto": "calma",
+    "activos": "neu",
+    "sofr_iorb_pb": 1,
+    "delta_pb": 0,
+    "tenso": false
+   },
+   {
+    "fecha": "2026-12-10",
+    "tension_prevista": false,
+    "motivo": "sin catalizador de caja",
+    "veredicto": "calma",
+    "activos": "off",
+    "sofr_iorb_pb": 0,
+    "delta_pb": -1,
+    "tenso": false
+   },
+   {
+    "fecha": "2026-12-11",
+    "tension_prevista": false,
+    "motivo": "sin catalizador de caja",
+    "veredicto": "pendiente",
+    "activos": "nc"
+   }
+  ],
+  "recuento": {
+   "acierto": 0,
+   "fallo": 0,
+   "sorpresa": 0,
+   "calma": 4,
+   "pendiente": 1
+  },
+  "funding": {
+   "acertados": 0,
+   "previstos": 0,
+   "sorpresas": 0,
+   "calma_acertada": 4
+  },
+  "transmision": {
+   "dias_tensos": 0,
+   "off": 0
+  },
+  "dias_off": [
+   "2026-12-07",
+   "2026-12-10"
+  ],
+  "canales_en_los_dias_off": {
+   "renta_variable": [
+    "2026-12-07",
+    "2026-12-10"
+   ],
+   "credito": [
+    "2026-12-07",
+    "2026-12-10"
+   ],
+   "tipos_colateral": [
+    "2026-12-07"
+   ],
+   "refugio": [
+    "2026-12-07",
+    "2026-12-10"
+   ],
+   "dolar_carry": [
+    "2026-12-10"
+   ]
+  }
+ },
+ "nota": "Capa: señal que dimos la semana pasada (datos3 anterior) frente a la medida sobre REV. Acierto = misma lectura; a medias = una de las dos es MIXTA; fallo = lecturas opuestas. Funding diario y transmisión según P-065 (tenso = SOFR − IORB ≥ +5 pb o subida ≥ +2 pb). No cambia probabilidades ni Brier."
+}

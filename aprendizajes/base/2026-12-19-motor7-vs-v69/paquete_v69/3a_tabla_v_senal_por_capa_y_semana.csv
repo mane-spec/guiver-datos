@@ -1,0 +1,41 @@
+corte,capa,senal,dato_actual,cuenta_para_probabilidades,fuente
+2026-11-22,Funding,MIXTA,sí,"sí (sofr_ge_iorb, solo días con catalizador)",semanas/2026-11-23/parte3.md §10 Tabla V
+2026-11-22,Auctions/duration,MIXTA,sí,sí (condiciones de subasta en el día),semanas/2026-11-23/parte3.md §10 Tabla V
+2026-11-22,Cash/settlements,CONFIRMA ESTRÉS (motor),sí,sí (settle_neto_absorcion20 habilitado),semanas/2026-11-23/parte3.md §10 Tabla V
+2026-11-22,MOVE,MIXTA,sí,sí (solo condición de subasta),semanas/2026-11-23/parte3.md §10 Tabla V
+2026-11-22,Fails,CONTRADICE ESTRÉS,sí,no (no cumple factor),semanas/2026-11-23/parte3.md §10 Tabla V
+2026-11-22,Crédito,CONFIRMA ESTRÉS,sí,"sí (hy_ge_15, ccc_ge_40)",semanas/2026-11-23/parte3.md §10 Tabla V
+2026-11-22,Banca,NO CONFIRMADA,no,no,semanas/2026-11-23/parte3.md §10 Tabla V
+2026-11-22,FedWatch,MIXTA,sí,sí (fedwatch_dovish_credito_ampliando),semanas/2026-11-23/parte3.md §10 Tabla V
+2026-11-22,XEURBI,CONTRADICE ESTRÉS,sí,no,semanas/2026-11-23/parte3.md §10 Tabla V
+2026-11-22,GLI,sin señal (sin captura),—,no,semanas/2026-11-23/parte3.md §10 Tabla V
+2026-11-29,Funding,CONFIRMA ESTRÉS,sí,"sí (sofr_ge_iorb, gc_ge_iorb, srf_material)",semanas/2026-11-30/parte3.md §10 Tabla V
+2026-11-29,Auctions/duration,MIXTA,sí,no (no hay subastas de cupón en OBJ),semanas/2026-11-30/parte3.md §10 Tabla V
+2026-11-29,Cash/settlements,CONFIRMA ESTRÉS (motor),sí,sí (settle_neto_absorcion20 el 30-nov),semanas/2026-11-30/parte3.md §10 Tabla V
+2026-11-29,MOVE,CONTRADICE ESTRÉS,sí,no (no cumple ningún factor),semanas/2026-11-30/parte3.md §10 Tabla V
+2026-11-29,Fails,MIXTA,sí,no,semanas/2026-11-30/parte3.md §10 Tabla V
+2026-11-29,Crédito,CONFIRMA ESTRÉS,sí,"sí (hy_ge_15, ccc_ge_40)",semanas/2026-11-30/parte3.md §10 Tabla V
+2026-11-29,Banca,CONTRADICE ESTRÉS,sí,no,semanas/2026-11-30/parte3.md §10 Tabla V
+2026-11-29,FedWatch,MIXTA (hawkish),sí,sí (fedwatch_hawkish),semanas/2026-11-30/parte3.md §10 Tabla V
+2026-11-29,XEURBI,CONTRADICE ESTRÉS,sí,no,semanas/2026-11-30/parte3.md §10 Tabla V
+2026-11-29,GLI,sin señal (sin captura),—,no,semanas/2026-11-30/parte3.md §10 Tabla V
+2026-12-06,Funding,CONFIRMA ESTRÉS,sí,"sí (sofr_ge_iorb, gc_ge_iorb sin catalizador en OBJ no inclinan, P-021; srf_material off 2 en modo tensión cada día)",semanas/2026-12-07/parte3.md §10 Tabla V
+2026-12-06,Auctions/duration,MIXTA,sí (último resultado por tenor),"sí (subasta_cupon_condiciones_2de3, a 0)",semanas/2026-12-07/parte3.md §10 Tabla V
+2026-12-06,Cash/settlements,CONFIRMA ESTRÉS (motor),sí,sí (sensibilidad activa; sin día ≥ 20 bn en OBJ),semanas/2026-12-07/parte3.md §10 Tabla V
+2026-12-06,MOVE,CONTRADICE ESTRÉS,sí,sí (ningún factor activo),semanas/2026-12-07/parte3.md §10 Tabla V
+2026-12-06,Fails,CONTRADICE ESTRÉS,sí,sí (ningún factor activo),semanas/2026-12-07/parte3.md §10 Tabla V
+2026-12-06,Crédito,CONTRADICE ESTRÉS,sí,"sí (hy_le_m10, on +1)",semanas/2026-12-07/parte3.md §10 Tabla V
+2026-12-06,Banca,CONTRADICE ESTRÉS,sí,no (sin tensión bancaria),semanas/2026-12-07/parte3.md §10 Tabla V
+2026-12-06,FedWatch,MIXTA,sí,no (estable),semanas/2026-12-07/parte3.md §10 Tabla V
+2026-12-06,XEURBI,CONTRADICE ESTRÉS,sí,no,semanas/2026-12-07/parte3.md §10 Tabla V
+2026-12-06,GLI,sin señal,—,no,semanas/2026-12-07/parte3.md §10 Tabla V
+2026-12-13,Funding,MIXTA,sí (10-dic),"sí (sofr_ge_iorb, solo con catalizador de caja)",semanas/2026-12-14/parte3.md §10 Tabla V (texto idéntico en simulador.html)
+2026-12-13,Auctions/duration,CONTRADICE ESTRÉS,sí (10-dic),no (sin subastas 5Y+ en OBJ),semanas/2026-12-14/parte3.md §10 Tabla V (texto idéntico en simulador.html)
+2026-12-13,Cash/settlements,MIXTA (motor),sí (10-dic),sí (sensibilidad activa → absorción del 15-dic),semanas/2026-12-14/parte3.md §10 Tabla V (texto idéntico en simulador.html)
+2026-12-13,MOVE,CONTRADICE ESTRÉS,sí (11-dic),no (ningún factor aplica),semanas/2026-12-14/parte3.md §10 Tabla V (texto idéntico en simulador.html)
+2026-12-13,Fails,CONFIRMA ESTRÉS (leve),sí (02-dic),sí (fails_subiendo_sobre_media),semanas/2026-12-14/parte3.md §10 Tabla V (texto idéntico en simulador.html)
+2026-12-13,Crédito,CONFIRMA ESTRÉS,sí (10-dic),sí (hy_ge_15),semanas/2026-12-14/parte3.md §10 Tabla V (texto idéntico en simulador.html)
+2026-12-13,Banca,CONTRADICE ESTRÉS,sí (02-dic),no,semanas/2026-12-14/parte3.md §10 Tabla V (texto idéntico en simulador.html)
+2026-12-13,FedWatch,CONFIRMA ESTRÉS,sí (11-dic),sí (fedwatch_hawkish),semanas/2026-12-14/parte3.md §10 Tabla V (texto idéntico en simulador.html)
+2026-12-13,XEURBI,CONTRADICE ESTRÉS,sí (11-dic),no,semanas/2026-12-14/parte3.md §10 Tabla V (texto idéntico en simulador.html)
+2026-12-13,GLI,sin señal,—,no,semanas/2026-12-14/parte3.md §10 Tabla V (texto idéntico en simulador.html)

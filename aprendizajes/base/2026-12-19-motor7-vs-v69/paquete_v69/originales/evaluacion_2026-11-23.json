@@ -1,0 +1,580 @@
+{
+  "dias": [
+    {
+      "fecha": "2026-11-16",
+      "spx_pct": -1.92,
+      "rsp_pct": -1.01,
+      "ndx_pct": -2.67,
+      "rut_pct": -1.7,
+      "hy_pb": 11.0,
+      "ccc_pb": -6.0,
+      "move_pct": 2.52,
+      "dxy_pct": 0.14,
+      "audjpy_pct": -0.68,
+      "usdjpy_pct": -0.16,
+      "vix_pct": 18.7,
+      "oro_cobre_pct": 0.51,
+      "resultado": "neu",
+      "cesta": {
+        "resultado": "neu",
+        "nota": -0.64,
+        "canales": {
+          "renta_variable": -0.95,
+          "credito": -0.411,
+          "tipos_colateral": -0.508,
+          "dolar_carry": -0.693,
+          "refugio": -0.639
+        },
+        "canales_on": 0,
+        "canales_off": 5,
+        "tramo": "lateral bajista",
+        "activos": {
+          "renta_variable": [
+            "rut_pct",
+            "rsp_pct",
+            "ndx_pct"
+          ],
+          "credito": [
+            "hy_pb",
+            "ccc_pb"
+          ],
+          "tipos_colateral": [
+            "move_pct"
+          ],
+          "dolar_carry": [
+            "dxy_pct",
+            "audjpy_pct",
+            "usdjpy_pct"
+          ],
+          "refugio": [
+            "vix_pct",
+            "oro_cobre_pct"
+          ]
+        },
+        "faltan": []
+      },
+      "clasif_anterior": "off",
+      "prob_emitida": {
+        "on": 22,
+        "neu": 41,
+        "off": 37
+      },
+      "brier": 0.5334
+    },
+    {
+      "fecha": "2026-11-17",
+      "spx_pct": -1.03,
+      "rsp_pct": -1.45,
+      "ndx_pct": -0.72,
+      "rut_pct": -1.5,
+      "hy_pb": 9.0,
+      "ccc_pb": 19.0,
+      "move_pct": 0.59,
+      "dxy_pct": -0.06,
+      "audjpy_pct": -0.06,
+      "usdjpy_pct": -0.04,
+      "vix_pct": 11.13,
+      "oro_cobre_pct": 0.65,
+      "resultado": "neu",
+      "cesta": {
+        "resultado": "neu",
+        "nota": -0.49,
+        "canales": {
+          "renta_variable": -0.764,
+          "credito": -1.064,
+          "tipos_colateral": -0.119,
+          "dolar_carry": -0.013,
+          "refugio": -0.49
+        },
+        "canales_on": 0,
+        "canales_off": 3,
+        "tramo": "lateral bajista",
+        "activos": {
+          "renta_variable": [
+            "rut_pct",
+            "rsp_pct",
+            "ndx_pct"
+          ],
+          "credito": [
+            "hy_pb",
+            "ccc_pb"
+          ],
+          "tipos_colateral": [
+            "move_pct"
+          ],
+          "dolar_carry": [
+            "dxy_pct",
+            "audjpy_pct",
+            "usdjpy_pct"
+          ],
+          "refugio": [
+            "vix_pct",
+            "oro_cobre_pct"
+          ]
+        },
+        "faltan": []
+      },
+      "clasif_anterior": "off",
+      "prob_emitida": {
+        "on": 22,
+        "neu": 41,
+        "off": 37
+      },
+      "brier": 0.5334
+    },
+    {
+      "fecha": "2026-11-18",
+      "spx_pct": -0.23,
+      "rsp_pct": -0.15,
+      "ndx_pct": 0.42,
+      "rut_pct": 0.46,
+      "hy_pb": 4.0,
+      "ccc_pb": 24.0,
+      "move_pct": -3.66,
+      "dxy_pct": 0.36,
+      "audjpy_pct": -0.26,
+      "usdjpy_pct": -0.01,
+      "vix_pct": -3.53,
+      "oro_cobre_pct": 2.26,
+      "resultado": "neu",
+      "cesta": {
+        "resultado": "neu",
+        "nota": -0.251,
+        "canales": {
+          "renta_variable": 0.105,
+          "credito": -0.947,
+          "tipos_colateral": 0.738,
+          "dolar_carry": -0.523,
+          "refugio": -0.628
+        },
+        "canales_on": 1,
+        "canales_off": 3,
+        "tramo": "lateral bajista",
+        "activos": {
+          "renta_variable": [
+            "rut_pct",
+            "rsp_pct",
+            "ndx_pct"
+          ],
+          "credito": [
+            "hy_pb",
+            "ccc_pb"
+          ],
+          "tipos_colateral": [
+            "move_pct"
+          ],
+          "dolar_carry": [
+            "dxy_pct",
+            "audjpy_pct",
+            "usdjpy_pct"
+          ],
+          "refugio": [
+            "vix_pct",
+            "oro_cobre_pct"
+          ]
+        },
+        "faltan": []
+      },
+      "clasif_anterior": "neu",
+      "prob_emitida": {
+        "on": 27,
+        "neu": 37,
+        "off": 36
+      },
+      "brier": 0.5994
+    },
+    {
+      "fecha": "2026-11-19",
+      "spx_pct": -2.02,
+      "rsp_pct": -1.76,
+      "ndx_pct": -2.21,
+      "rut_pct": -2.18,
+      "hy_pb": 5.0,
+      "ccc_pb": 8.0,
+      "move_pct": -2.15,
+      "dxy_pct": 0.03,
+      "audjpy_pct": -0.67,
+      "usdjpy_pct": 0.22,
+      "vix_pct": 15.8,
+      "oro_cobre_pct": -0.9,
+      "resultado": "neu",
+      "cesta": {
+        "resultado": "neu",
+        "nota": -0.32,
+        "canales": {
+          "renta_variable": -1.176,
+          "credito": -0.513,
+          "tipos_colateral": 0.433,
+          "dolar_carry": -0.225,
+          "refugio": -0.117
+        },
+        "canales_on": 1,
+        "canales_off": 2,
+        "tramo": "lateral bajista",
+        "activos": {
+          "renta_variable": [
+            "rut_pct",
+            "rsp_pct",
+            "ndx_pct"
+          ],
+          "credito": [
+            "hy_pb",
+            "ccc_pb"
+          ],
+          "tipos_colateral": [
+            "move_pct"
+          ],
+          "dolar_carry": [
+            "dxy_pct",
+            "audjpy_pct",
+            "usdjpy_pct"
+          ],
+          "refugio": [
+            "vix_pct",
+            "oro_cobre_pct"
+          ]
+        },
+        "faltan": []
+      },
+      "clasif_anterior": "off",
+      "prob_emitida": {
+        "on": 26,
+        "neu": 45,
+        "off": 29
+      },
+      "brier": 0.4542
+    },
+    {
+      "fecha": "2026-11-20",
+      "spx_pct": -3.7,
+      "rsp_pct": -1.98,
+      "ndx_pct": -5.61,
+      "rut_pct": -2.76,
+      "hy_pb": null,
+      "ccc_pb": null,
+      "move_pct": 10.69,
+      "dxy_pct": -0.08,
+      "audjpy_pct": -1.35,
+      "usdjpy_pct": -0.73,
+      "vix_pct": 26.2,
+      "oro_cobre_pct": -2.03,
+      "nota": "hy_pb/ccc_pb PENDING (FRED T+1, sin publicar al corte): rezagado para la semana próxima; ndx_pct de Investing (SECONDARY)",
+      "resultado": "nc",
+      "cesta": {
+        "resultado": "nc",
+        "nota": null,
+        "canales": {
+          "renta_variable": -1.804,
+          "tipos_colateral": -2.154,
+          "dolar_carry": -1.402,
+          "refugio": -0.022
+        },
+        "activos": {
+          "renta_variable": [
+            "rut_pct",
+            "rsp_pct",
+            "ndx_pct"
+          ],
+          "tipos_colateral": [
+            "move_pct"
+          ],
+          "dolar_carry": [
+            "dxy_pct",
+            "audjpy_pct",
+            "usdjpy_pct"
+          ],
+          "refugio": [
+            "vix_pct",
+            "oro_cobre_pct"
+          ]
+        },
+        "motivo": "falta el canal de crédito (HY/CCC)",
+        "provisional": {
+          "resultado": "off",
+          "nota": -1.345,
+          "canales": {
+            "renta_variable": -1.804,
+            "tipos_colateral": -2.154,
+            "dolar_carry": -1.402,
+            "refugio": -0.022
+          },
+          "canales_on": 0,
+          "canales_off": 3,
+          "tramo": null,
+          "activos": {
+            "renta_variable": [
+              "rut_pct",
+              "rsp_pct",
+              "ndx_pct"
+            ],
+            "tipos_colateral": [
+              "move_pct"
+            ],
+            "dolar_carry": [
+              "dxy_pct",
+              "audjpy_pct",
+              "usdjpy_pct"
+            ],
+            "refugio": [
+              "vix_pct",
+              "oro_cobre_pct"
+            ]
+          },
+          "faltan": [
+            "credito"
+          ]
+        }
+      },
+      "clasif_anterior": "off"
+    }
+  ],
+  "recuento": {
+    "on": 0,
+    "neu": 4,
+    "off": 0,
+    "nc": 1
+  },
+  "brier_emitido": 0.5301,
+  "brier_base": 0.375,
+  "brier_304030": 0.54,
+  "dias_puntuados": 4,
+  "pistas": {
+    "nasdaq100": {
+      "nombre": "Nasdaq 100",
+      "umbral_pct": 0.7,
+      "recuento": {
+        "on": 0,
+        "neu": 1,
+        "off": 4,
+        "nc": 0
+      },
+      "brier_emitido": 0.6862,
+      "brier_base": 0.775,
+      "dias_puntuados": 5,
+      "dias": [
+        {
+          "fecha": "2026-11-16",
+          "valor": -2.67,
+          "resultado": "off",
+          "brier": 0.6134
+        },
+        {
+          "fecha": "2026-11-17",
+          "valor": -0.72,
+          "resultado": "off",
+          "brier": 0.6134
+        },
+        {
+          "fecha": "2026-11-18",
+          "valor": 0.42,
+          "resultado": "neu",
+          "brier": 0.5994
+        },
+        {
+          "fecha": "2026-11-19",
+          "valor": -2.21,
+          "resultado": "off",
+          "brier": 0.7742
+        },
+        {
+          "fecha": "2026-11-20",
+          "valor": -5.61,
+          "resultado": "off",
+          "brier": 0.8306
+        }
+      ]
+    },
+    "russell2000": {
+      "nombre": "Russell 2000",
+      "umbral_pct": 0.8,
+      "recuento": {
+        "on": 0,
+        "neu": 1,
+        "off": 4,
+        "nc": 0
+      },
+      "brier_emitido": 0.6862,
+      "brier_base": 0.775,
+      "dias_puntuados": 5,
+      "dias": [
+        {
+          "fecha": "2026-11-16",
+          "valor": -1.7,
+          "resultado": "off",
+          "brier": 0.6134
+        },
+        {
+          "fecha": "2026-11-17",
+          "valor": -1.5,
+          "resultado": "off",
+          "brier": 0.6134
+        },
+        {
+          "fecha": "2026-11-18",
+          "valor": 0.46,
+          "resultado": "neu",
+          "brier": 0.5994
+        },
+        {
+          "fecha": "2026-11-19",
+          "valor": -2.18,
+          "resultado": "off",
+          "brier": 0.7742
+        },
+        {
+          "fecha": "2026-11-20",
+          "valor": -2.76,
+          "resultado": "off",
+          "brier": 0.8306
+        }
+      ]
+    },
+    "audjpy": {
+      "nombre": "AUD/JPY",
+      "umbral_pct": 0.3,
+      "recuento": {
+        "on": 0,
+        "neu": 2,
+        "off": 3,
+        "nc": 0
+      },
+      "brier_emitido": 0.6702,
+      "brier_base": 0.675,
+      "dias_puntuados": 5,
+      "dias": [
+        {
+          "fecha": "2026-11-16",
+          "valor": -0.68,
+          "resultado": "off",
+          "brier": 0.6134
+        },
+        {
+          "fecha": "2026-11-17",
+          "valor": -0.06,
+          "resultado": "neu",
+          "brier": 0.5334
+        },
+        {
+          "fecha": "2026-11-18",
+          "valor": -0.26,
+          "resultado": "neu",
+          "brier": 0.5994
+        },
+        {
+          "fecha": "2026-11-19",
+          "valor": -0.67,
+          "resultado": "off",
+          "brier": 0.7742
+        },
+        {
+          "fecha": "2026-11-20",
+          "valor": -1.35,
+          "resultado": "off",
+          "brier": 0.8306
+        }
+      ]
+    }
+  },
+  "direccion": {
+    "dias": [
+      {
+        "fecha": "2026-11-16",
+        "prob": {
+          "on": 22,
+          "neu": 41,
+          "off": 37
+        },
+        "dijimos": "off",
+        "margen_pts": 15,
+        "resultado": "neu",
+        "veredicto": "neutral",
+        "tramo": "lateral bajista",
+        "inclinacion": "a favor"
+      },
+      {
+        "fecha": "2026-11-17",
+        "prob": {
+          "on": 22,
+          "neu": 41,
+          "off": 37
+        },
+        "dijimos": "off",
+        "margen_pts": 15,
+        "resultado": "neu",
+        "veredicto": "neutral",
+        "tramo": "lateral bajista",
+        "inclinacion": "a favor"
+      },
+      {
+        "fecha": "2026-11-18",
+        "prob": {
+          "on": 27,
+          "neu": 37,
+          "off": 36
+        },
+        "dijimos": "off",
+        "margen_pts": 9,
+        "resultado": "neu",
+        "veredicto": "neutral",
+        "tramo": "lateral bajista",
+        "inclinacion": "a favor"
+      },
+      {
+        "fecha": "2026-11-19",
+        "prob": {
+          "on": 26,
+          "neu": 45,
+          "off": 29
+        },
+        "dijimos": "off",
+        "margen_pts": 3,
+        "resultado": "neu",
+        "veredicto": "neutral",
+        "tramo": "lateral bajista",
+        "inclinacion": "a favor"
+      },
+      {
+        "fecha": "2026-11-20",
+        "prob": {
+          "on": 24,
+          "neu": 49,
+          "off": 27
+        },
+        "dijimos": "off",
+        "margen_pts": 3,
+        "resultado": "nc",
+        "veredicto": "nc",
+        "provisional": {
+          "resultado": "off",
+          "veredicto": "acierto",
+          "nota": -1.345,
+          "faltan": [
+            "credito"
+          ]
+        }
+      }
+    ],
+    "recuento": {
+      "acierto": 0,
+      "al_reves": 0,
+      "neutral": 4,
+      "nc": 1,
+      "sin_direccion": 0
+    },
+    "dias_con_movimiento": 0,
+    "resumen": {
+      "fuertes": {
+        "acertados": 0,
+        "total": 0
+      },
+      "laterales": {
+        "acertados": 4,
+        "total": 4,
+        "planos": 0
+      },
+      "aciertos_sin_causa": 0
+    },
+    "tasa_acierto": null,
+    "nota": "Dirección = el lado (on u off) con más probabilidad emitida. Los días laterales (neutrales) y no clasificables no cuentan como acierto ni fallo; el lateral se etiqueta alcista o bajista si el S&P 500 se movió ≥ 0,25 % y se indica si se inclinó a favor o en contra de lo que dijimos."
+  }
+}

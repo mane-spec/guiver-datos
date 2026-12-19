@@ -73,3 +73,18 @@ Archivos de Mario: `funding_prevista_por_dia.csv` y `capas_por_semana.csv`. Sust
 - Transmisión 0 de 8 clasificables: en los 9 días tensos la cesta dio 7 neutrales, 1 on y 1 nc. Días con tensión prevista: 1 off de 10 clasificables. Días sin ella: 2 off de 12. La tensión de funding no adelantó los off en estas 6 semanas.
 - Marcador de capas (9 capas × 3 semanas = 27): acierto 9, a medias 7, fallo 3, sin dato 8. Mejores: Cash/settlements (2 aciertos, 1 a medias) y FedWatch (2 y 1). Peor: Crédito (1 acierto, 2 fallos) y Fails (2 a medias, 1 fallo). Auctions, MOVE, Banca y XEURBI solo tienen 1 semana con dato.
 - Nada de esto cambia la comparación de probabilidades: ni v6.9 ni el motor 7 ganan por usar o no el funding.
+
+## Con el paquete completo de v6.9 de Mario (19-dic, 11:45) — `paquete_v69/`
+- Los resultados oficiales coinciden con los del historial: mi Brier por día reproduce el oficial exactamente (diferencia máxima 0,0000 en 18 días; 72 filas de pistas, también 0,0000).
+- Cesta REV (22 días): v6.9 publicado 0,664, v6.9 con lo usado en la evaluación (10-dic 35/31/34) 0,657; motor 7 0,494; base 0,529; 30/40/30 0,604. No cambia la conclusión.
+- Pistas oficiales (29 días, cierres del informe, con Russell):
+  | | Nasdaq | Russell | AUD/JPY |
+  |---|---|---|---|
+  | v6.9 | 0,760 | 0,650 | **0,629** |
+  | Motor 7 | 1,121 | 0,747 | 0,931 |
+  | Base | 0,781 | **0,595** | 0,691 |
+  | 30/40/30 | **0,692** | 0,637 | 0,664 |
+  Con el AUD/JPY oficial (cierre, no el fixing BCE), v6.9 sí gana a las dos referencias en AUD/JPY.
+- Transmisión, también por canales: en los 9 días tensos, todos los canales fueron de media más risk-on que en el resto (crédito +0,11 frente a −0,17 σ; refugio +0,40 frente a +0,09; dólar/carry +0,06 frente a −0,20). Al día siguiente: 2 on, 0 off. No hay transmisión parcial ni con retraso.
+- La hipótesis de Mario (la tensión se cancela porque alguien habla y el mercado sube) no se puede medir con el registro: la causa solo se anota en días fuertes (solo el 1-dic entre los tensos: «rebote con el funding relajándose tras fin de mes»).
+- Semana de prueba 26–30 oct (v6.1) fuera: no es v6.9 y no tiene corte ni base.

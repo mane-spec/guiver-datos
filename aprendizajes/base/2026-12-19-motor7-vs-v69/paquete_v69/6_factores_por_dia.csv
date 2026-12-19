@@ -1,0 +1,36 @@
+corte,dia,prob,motor_antes_ajuste,base,modo,confianza,fondo,fondo_sin_puntos,dispersion,direccion,fondo_off,fondo_on,disp,dir_off,dir_on,nota
+2026-10-31,2026-11-02,34/40/26,,25/50/25,normal,alta,sofr_ge_iorb|gc_ge_iorb|fedwatch_dovish_credito_estable|hy_le_m10,,macro2|settle_cupones_nnc10,settle_neto_inyeccion20,1.0,2.0,1.5,0.0,1.0,rellenado el 2026-11-07 desde semanas/2026-11-02/datos3.json (P-020)
+2026-10-31,2026-11-03,28/40/32,,25/50/25,normal,alta,sofr_ge_iorb|gc_ge_iorb|fedwatch_dovish_credito_estable|hy_le_m10,,macro2,settle_neto_absorcion20,1.0,2.0,1.0,2.0,0.0,rellenado el 2026-11-07 desde semanas/2026-11-02/datos3.json (P-020)
+2026-10-31,2026-11-04,31/40/29,32/40/28,25/50/25,normal,alta,sofr_ge_iorb|gc_ge_iorb|fedwatch_dovish_credito_estable|hy_le_m10,,macro2|qra,,1.0,2.0,2.0,0.0,0.0,rellenado el 2026-11-07 desde semanas/2026-11-02/datos3.json (P-020)
+2026-10-31,2026-11-05,27/42/31,,25/50/25,normal,alta,sofr_ge_iorb|gc_ge_iorb|fedwatch_dovish_credito_estable|hy_le_m10,,,settle_neto_absorcion20,1.0,2.0,0.0,2.0,0.0,rellenado el 2026-11-07 desde semanas/2026-11-02/datos3.json (P-020)
+2026-10-31,2026-11-06,29/40/31,32/40/28,25/50/25,normal,alta,sofr_ge_iorb|gc_ge_iorb|fedwatch_dovish_credito_estable|hy_le_m10,,macro1,,1.0,2.0,2.0,0.0,0.0,rellenado el 2026-11-07 desde semanas/2026-11-02/datos3.json (P-020)
+2026-11-07,2026-11-09,24/44/32,,25/50/25,tensión,media,sofr_ge_iorb|gc_ge_iorb|hy_ge_15|fedwatch_hawkish,,sub_2y_3y,,2.0,0.0,0.5,0.0,0.0,
+2026-11-07,2026-11-10,19/26/55,,25/50/25,tensión,media,sofr_ge_iorb|gc_ge_iorb|hy_ge_15|fedwatch_hawkish,,sub_10y_30y|macro1,settle_neto_absorcion20,5.0,0.0,4.0,2.0,0.0,
+2026-11-07,2026-11-11,25/50/25,,25/50/25,tensión,media,sofr_ge_iorb|gc_ge_iorb|hy_ge_15|fedwatch_hawkish,,,,0.0,0.0,0.0,0.0,0.0,
+2026-11-07,2026-11-12,18/30/52,,25/50/25,tensión,media,sofr_ge_iorb|gc_ge_iorb|hy_ge_15|fedwatch_hawkish,,sub_10y_30y,settle_neto_absorcion20,5.0,0.0,2.0,2.0,0.0,
+2026-11-07,2026-11-13,24/43/33,,25/50/25,tensión,media,sofr_ge_iorb|gc_ge_iorb|hy_ge_15|fedwatch_hawkish,,macro2,,2.0,0.0,1.0,0.0,0.0,
+2026-11-14,2026-11-16,22/41/37,,25/50/25,normal,alta,sofr_ge_iorb|fedwatch_hawkish|hy_le_m10,hy_le_m10,settle_cupones_nnc10,settle_neto_absorcion20,2.0,0.0,0.5,2.0,0.0,
+2026-11-14,2026-11-17,22/41/37,,25/50/25,normal,alta,sofr_ge_iorb|fedwatch_hawkish|hy_le_m10,hy_le_m10,macro2,settle_neto_absorcion20,2.0,0.0,1.0,2.0,0.0,
+2026-11-14,2026-11-18,27/37/36,,25/50/25,normal,alta,sofr_ge_iorb|fedwatch_hawkish|hy_le_m10,hy_le_m10,sub_20y|macro2|megacaps,actas_repricing_hawkish,1.0,0.0,3.5,1.0,0.0,
+2026-11-14,2026-11-19,26/45/29,,25/50/25,normal,baja,sofr_ge_iorb|fedwatch_hawkish|hy_le_m10,hy_le_m10,tips_10y_mas|oferta_acciones,,1.0,0.0,2.0,0.0,0.0,
+2026-11-14,2026-11-20,24/49/27,,25/50/25,normal,alta,sofr_ge_iorb|fedwatch_hawkish|hy_le_m10,hy_le_m10,,,1.0,0.0,0.0,0.0,0.0,
+2026-11-22,2026-11-23,24/45/31,,25/50/25,normal,alta,sofr_ge_iorb|fedwatch_dovish_credito_ampliando|hy_ge_15|ccc_ge_40,,sub_2y_3y,,2.0,0.0,0.5,0.0,0.0,
+2026-11-22,2026-11-24,22/41/37,,25/50/25,normal,alta,sofr_ge_iorb|fedwatch_dovish_credito_ampliando|hy_ge_15|ccc_ge_40,,sub_5y_7y,settle_neto_absorcion20,2.0,0.0,1.0,2.0,0.0,
+2026-11-22,2026-11-25,26/35/39,,25/50/25,normal,alta,sofr_ge_iorb|fedwatch_dovish_credito_ampliando|hy_ge_15|ccc_ge_40,,sub_5y_7y|macro1|macro2,subasta_cupon_condiciones_2de3,2.0,0.0,4.0,1.0,0.0,
+2026-11-22,2026-11-26,25/50/25,,25/50/25,normal,alta,sofr_ge_iorb|fedwatch_dovish_credito_ampliando|hy_ge_15|ccc_ge_40,,,,0.0,0.0,0.0,0.0,0.0,
+2026-11-22,2026-11-27,22/41/37,,25/50/25,normal,alta,sofr_ge_iorb|fedwatch_dovish_credito_ampliando|hy_ge_15|ccc_ge_40,,settle_cupones_nnc10,settle_neto_absorcion20,2.0,0.0,0.5,2.0,0.0,
+2026-11-29,2026-11-30,12/34/54,,20/60/20,tensión,alta,sofr_ge_iorb|gc_ge_iorb|srf_material|fedwatch_hawkish|hy_ge_15|ccc_ge_40,,settle_cupones_nnc10,settle_neto_absorcion20|fin_mes,6.0,0.0,0.5,3.0,0.0,
+2026-11-29,2026-12-01,19/41/40,,20/60/20,tensión,alta,sofr_ge_iorb|gc_ge_iorb|srf_material|fedwatch_hawkish|hy_ge_15|ccc_ge_40,,macro2|macro2,,4.5,0.0,2.0,0.0,0.0,
+2026-11-29,2026-12-02,16/50/34,,20/60/20,tensión,alta,sofr_ge_iorb|gc_ge_iorb|srf_material|fedwatch_hawkish|hy_ge_15|ccc_ge_40,,,,4.5,0.0,0.0,0.0,0.0,
+2026-11-29,2026-12-03,18/49/33,,20/60/20,tensión,baja,sofr_ge_iorb|gc_ge_iorb|srf_material|fedwatch_hawkish|hy_ge_15|ccc_ge_40,,macro2,,4.5,0.0,1.0,0.0,0.0,
+2026-11-29,2026-12-04,19/41/40,,20/60/20,tensión,alta,sofr_ge_iorb|gc_ge_iorb|srf_material|fedwatch_hawkish|hy_ge_15|ccc_ge_40,,macro1,,4.5,0.0,2.0,0.0,0.0,
+2026-12-06,2026-12-07,27/47/26,,25/55/20,tensión,alta,sofr_ge_iorb|gc_ge_iorb|hy_le_m10|srf_material,,sub_2y_3y,,2.0,1.0,0.5,0.0,0.0,
+2026-12-06,2026-12-08,30/41/29,,25/55/20,tensión,alta,sofr_ge_iorb|gc_ge_iorb|hy_le_m10|srf_material,,sub_10y_30y,,2.0,1.0,2.0,0.0,0.0,
+2026-12-06,2026-12-09,30/34/36,30/41/29,25/55/20,tensión,alta,sofr_ge_iorb|gc_ge_iorb|hy_le_m10|srf_material,,macro1,,2.0,1.0,2.0,0.0,0.0,
+2026-12-06,2026-12-10,33/41/26,35/31/34,25/55/20,tensión,alta,sofr_ge_iorb|gc_ge_iorb|hy_le_m10|srf_material,,macro1|megacaps|sub_10y_30y,,2.0,1.0,5.0,0.0,0.0,
+2026-12-06,2026-12-11,26/49/25,,25/55/20,tensión,alta,sofr_ge_iorb|gc_ge_iorb|hy_le_m10|srf_material,,,,2.0,1.0,0.0,0.0,0.0,
+2026-12-13,2026-12-14,23/52/25,,25/55/20,normal,alta,sofr_ge_iorb|fails_subiendo_sobre_media|fedwatch_hawkish|hy_ge_15,,,,2.0,0.0,0.0,0.0,0.0,
+2026-12-13,2026-12-15,24/44/32,,25/55/20,normal,alta,sofr_ge_iorb|fails_subiendo_sobre_media|fedwatch_hawkish|hy_ge_15,,settle_cupones_nnc10|macro2,settle_neto_absorcion20,2.0,0.0,1.5,2.0,0.0,
+2026-12-13,2026-12-16,25/49/26,,25/55/20,normal,alta,sofr_ge_iorb|fails_subiendo_sobre_media|fedwatch_hawkish|hy_ge_15,,macro2,,2.0,0.0,1.0,0.0,0.0,
+2026-12-13,2026-12-17,23/52/25,,25/55/20,normal,alta,sofr_ge_iorb|fails_subiendo_sobre_media|fedwatch_hawkish|hy_ge_15,,,,2.0,0.0,0.0,0.0,0.0,
+2026-12-13,2026-12-18,23/52/25,,25/55/20,normal,alta,sofr_ge_iorb|fails_subiendo_sobre_media|fedwatch_hawkish|hy_ge_15,,,,2.0,0.0,0.0,0.0,0.0,

@@ -1,0 +1,769 @@
+{
+ "dias": [
+  {
+   "fecha": "2026-12-07",
+   "spx_pct": -1.02,
+   "rsp_pct": -0.91,
+   "ndx_pct": -1.64,
+   "rut_pct": -1.72,
+   "hy_pb": 8.0,
+   "ccc_pb": 6.0,
+   "move_pct": 4.22,
+   "dxy_pct": -0.25,
+   "audjpy_pct": -0.22,
+   "usdjpy_pct": -0.21,
+   "vix_pct": 7.34,
+   "oro_cobre_pct": 2.01,
+   "causa": "sector",
+   "causa_motivo": "caída liderada por IA/megacaps (retraso del 10-Q de Nvidia, Tesla −10 %), crédito +8 pb; funding plano (SOFR−IORB +1, sin cambio): no es liquidez",
+   "resultado": "off",
+   "cesta": {
+    "resultado": "off",
+    "nota": -0.904,
+    "canales": {
+     "renta_variable": -0.955,
+     "credito": -0.607,
+     "tipos_colateral": -1.471,
+     "dolar_carry": -0.036,
+     "refugio": -1.449
+    },
+    "canales_on": 0,
+    "canales_off": 4,
+    "tramo": null,
+    "activos": {
+     "renta_variable": [
+      "rut_pct",
+      "rsp_pct",
+      "ndx_pct"
+     ],
+     "credito": [
+      "hy_pb",
+      "ccc_pb"
+     ],
+     "tipos_colateral": [
+      "move_pct"
+     ],
+     "dolar_carry": [
+      "dxy_pct",
+      "audjpy_pct",
+      "usdjpy_pct"
+     ],
+     "refugio": [
+      "vix_pct",
+      "oro_cobre_pct"
+     ]
+    },
+    "faltan": []
+   },
+   "clasif_anterior": "off",
+   "causa_fuente": "analista",
+   "funding_delta_pb": 0,
+   "causa_auto": "otra",
+   "prob_emitida": {
+    "on": 27,
+    "neu": 47,
+    "off": 26
+   },
+   "brier": 0.8414
+  },
+  {
+   "fecha": "2026-12-08",
+   "spx_pct": 0.48,
+   "rsp_pct": 0.0,
+   "ndx_pct": 0.9,
+   "rut_pct": -0.32,
+   "hy_pb": -3.0,
+   "ccc_pb": -5.0,
+   "move_pct": -0.79,
+   "dxy_pct": 0.1,
+   "audjpy_pct": 0.18,
+   "usdjpy_pct": 0.25,
+   "vix_pct": -6.15,
+   "oro_cobre_pct": -0.29,
+   "resultado": "neu",
+   "cesta": {
+    "resultado": "neu",
+    "nota": 0.284,
+    "canales": {
+     "renta_variable": 0.038,
+     "credito": 0.306,
+     "tipos_colateral": 0.275,
+     "dolar_carry": 0.169,
+     "refugio": 0.633
+    },
+    "canales_on": 3,
+    "canales_off": 0,
+    "tramo": "lateral alcista",
+    "activos": {
+     "renta_variable": [
+      "rut_pct",
+      "rsp_pct",
+      "ndx_pct"
+     ],
+     "credito": [
+      "hy_pb",
+      "ccc_pb"
+     ],
+     "tipos_colateral": [
+      "move_pct"
+     ],
+     "dolar_carry": [
+      "dxy_pct",
+      "audjpy_pct",
+      "usdjpy_pct"
+     ],
+     "refugio": [
+      "vix_pct",
+      "oro_cobre_pct"
+     ]
+    },
+    "faltan": []
+   },
+   "clasif_anterior": "neu",
+   "prob_emitida": {
+    "on": 30,
+    "neu": 41,
+    "off": 29
+   },
+   "brier": 0.5222
+  },
+  {
+   "fecha": "2026-12-09",
+   "spx_pct": 0.01,
+   "rsp_pct": 0.22,
+   "ndx_pct": 0.6,
+   "rut_pct": 0.68,
+   "hy_pb": 5.0,
+   "ccc_pb": 10.0,
+   "move_pct": -5.1,
+   "dxy_pct": -0.09,
+   "audjpy_pct": 0.54,
+   "usdjpy_pct": 0.17,
+   "vix_pct": -5.04,
+   "oro_cobre_pct": -1.24,
+   "resultado": "neu",
+   "cesta": {
+    "resultado": "neu",
+    "nota": 0.585,
+    "canales": {
+     "renta_variable": 0.32,
+     "credito": -0.557,
+     "tipos_colateral": 1.778,
+     "dolar_carry": 0.445,
+     "refugio": 0.937
+    },
+    "canales_on": 4,
+    "canales_off": 1,
+    "tramo": "lateral alcista",
+    "activos": {
+     "renta_variable": [
+      "rut_pct",
+      "rsp_pct",
+      "ndx_pct"
+     ],
+     "credito": [
+      "hy_pb",
+      "ccc_pb"
+     ],
+     "tipos_colateral": [
+      "move_pct"
+     ],
+     "dolar_carry": [
+      "dxy_pct",
+      "audjpy_pct",
+      "usdjpy_pct"
+     ],
+     "refugio": [
+      "vix_pct",
+      "oro_cobre_pct"
+     ]
+    },
+    "faltan": []
+   },
+   "clasif_anterior": "neu",
+   "prob_emitida": {
+    "on": 30,
+    "neu": 34,
+    "off": 36
+   },
+   "brier": 0.6552
+  },
+  {
+   "fecha": "2026-12-10",
+   "spx_pct": -2.91,
+   "rsp_pct": -2.75,
+   "ndx_pct": -3.25,
+   "rut_pct": -2.99,
+   "hy_pb": 11.0,
+   "ccc_pb": 12.0,
+   "move_pct": -2.99,
+   "dxy_pct": 0.97,
+   "audjpy_pct": -1.13,
+   "usdjpy_pct": 0.37,
+   "vix_pct": 26.53,
+   "oro_cobre_pct": 0.4,
+   "causa": "politico_macro",
+   "causa_motivo": "venta amplia (≈95 % del S&P, RSP −2,75 %) por dudas de financiación de la IA y miedo a más subidas tras FOMC/SEP y CPI; funding sin tensión (SOFR = IORB nuevo, GC −2): no es liquidez de caja",
+   "resultado": "off",
+   "cesta": {
+    "resultado": "off",
+    "nota": -0.958,
+    "canales": {
+     "renta_variable": -2.126,
+     "credito": -0.941,
+     "tipos_colateral": 1.042,
+     "dolar_carry": -1.1,
+     "refugio": -1.667
+    },
+    "canales_on": 1,
+    "canales_off": 4,
+    "tramo": null,
+    "activos": {
+     "renta_variable": [
+      "rut_pct",
+      "rsp_pct",
+      "ndx_pct"
+     ],
+     "credito": [
+      "hy_pb",
+      "ccc_pb"
+     ],
+     "tipos_colateral": [
+      "move_pct"
+     ],
+     "dolar_carry": [
+      "dxy_pct",
+      "audjpy_pct",
+      "usdjpy_pct"
+     ],
+     "refugio": [
+      "vix_pct",
+      "oro_cobre_pct"
+     ]
+    },
+    "faltan": []
+   },
+   "clasif_anterior": "off",
+   "causa_fuente": "analista",
+   "funding_delta_pb": -1,
+   "causa_auto": "otra",
+   "prob_emitida": {
+    "on": 35,
+    "neu": 31,
+    "off": 34
+   },
+   "brier": 0.6542
+  },
+  {
+   "fecha": "2026-12-11",
+   "spx_pct": 0.28,
+   "rsp_pct": -0.16,
+   "ndx_pct": 1.28,
+   "rut_pct": -0.26,
+   "hy_pb": null,
+   "ccc_pb": null,
+   "move_pct": 1.74,
+   "dxy_pct": -0.15,
+   "audjpy_pct": 0.15,
+   "usdjpy_pct": -0.14,
+   "vix_pct": -11.36,
+   "oro_cobre_pct": 1.55,
+   "resultado": "nc",
+   "cesta": {
+    "resultado": "nc",
+    "nota": null,
+    "canales": {
+     "renta_variable": 0.042,
+     "tipos_colateral": -0.606,
+     "dolar_carry": 0.103,
+     "refugio": 0.301
+    },
+    "activos": {
+     "renta_variable": [
+      "rut_pct",
+      "rsp_pct",
+      "ndx_pct"
+     ],
+     "tipos_colateral": [
+      "move_pct"
+     ],
+     "dolar_carry": [
+      "dxy_pct",
+      "audjpy_pct",
+      "usdjpy_pct"
+     ],
+     "refugio": [
+      "vix_pct",
+      "oro_cobre_pct"
+     ]
+    },
+    "motivo": "falta el canal de crédito (HY/CCC)",
+    "provisional": {
+     "resultado": "neu",
+     "nota": -0.04,
+     "canales": {
+      "renta_variable": 0.042,
+      "tipos_colateral": -0.606,
+      "dolar_carry": 0.103,
+      "refugio": 0.301
+     },
+     "canales_on": 1,
+     "canales_off": 1,
+     "tramo": "lateral",
+     "activos": {
+      "renta_variable": [
+       "rut_pct",
+       "rsp_pct",
+       "ndx_pct"
+      ],
+      "tipos_colateral": [
+       "move_pct"
+      ],
+      "dolar_carry": [
+       "dxy_pct",
+       "audjpy_pct",
+       "usdjpy_pct"
+      ],
+      "refugio": [
+       "vix_pct",
+       "oro_cobre_pct"
+      ]
+     },
+     "faltan": [
+      "credito"
+     ]
+    }
+   },
+   "clasif_anterior": "nc"
+  }
+ ],
+ "recuento": {
+  "on": 0,
+  "neu": 2,
+  "off": 2,
+  "nc": 1
+ },
+ "brier_emitido": 0.6683,
+ "brier_base": 0.655,
+ "brier_304030": 0.64,
+ "dias_puntuados": 4,
+ "pistas": {
+  "nasdaq100": {
+   "nombre": "Nasdaq 100",
+   "umbral_pct": 0.7,
+   "recuento": {
+    "on": 2,
+    "neu": 1,
+    "off": 2,
+    "nc": 0
+   },
+   "brier_emitido": 0.7486,
+   "brier_base": 0.825,
+   "dias_puntuados": 5,
+   "dias": [
+    {
+     "fecha": "2026-12-07",
+     "valor": -1.64,
+     "resultado": "off",
+     "brier": 0.8414
+    },
+    {
+     "fecha": "2026-12-08",
+     "valor": 0.9,
+     "resultado": "on",
+     "brier": 0.7422
+    },
+    {
+     "fecha": "2026-12-09",
+     "valor": 0.6,
+     "resultado": "neu",
+     "brier": 0.6552
+    },
+    {
+     "fecha": "2026-12-10",
+     "valor": -3.25,
+     "resultado": "off",
+     "brier": 0.6542
+    },
+    {
+     "fecha": "2026-12-11",
+     "valor": 1.28,
+     "resultado": "on",
+     "brier": 0.8502
+    }
+   ]
+  },
+  "russell2000": {
+   "nombre": "Russell 2000",
+   "umbral_pct": 0.8,
+   "recuento": {
+    "on": 0,
+    "neu": 3,
+    "off": 2,
+    "nc": 0
+   },
+   "brier_emitido": 0.6126,
+   "brier_base": 0.585,
+   "dias_puntuados": 5,
+   "dias": [
+    {
+     "fecha": "2026-12-07",
+     "valor": -1.72,
+     "resultado": "off",
+     "brier": 0.8414
+    },
+    {
+     "fecha": "2026-12-08",
+     "valor": -0.32,
+     "resultado": "neu",
+     "brier": 0.5222
+    },
+    {
+     "fecha": "2026-12-09",
+     "valor": 0.68,
+     "resultado": "neu",
+     "brier": 0.6552
+    },
+    {
+     "fecha": "2026-12-10",
+     "valor": -2.99,
+     "resultado": "off",
+     "brier": 0.6542
+    },
+    {
+     "fecha": "2026-12-11",
+     "valor": -0.26,
+     "resultado": "neu",
+     "brier": 0.3902
+    }
+   ]
+  },
+  "audjpy": {
+   "nombre": "AUD/JPY",
+   "umbral_pct": 0.3,
+   "recuento": {
+    "on": 1,
+    "neu": 3,
+    "off": 1,
+    "nc": 0
+   },
+   "brier_emitido": 0.5446,
+   "brier_base": 0.565,
+   "dias_puntuados": 5,
+   "dias": [
+    {
+     "fecha": "2026-12-07",
+     "valor": -0.22,
+     "resultado": "neu",
+     "brier": 0.4214
+    },
+    {
+     "fecha": "2026-12-08",
+     "valor": 0.18,
+     "resultado": "neu",
+     "brier": 0.5222
+    },
+    {
+     "fecha": "2026-12-09",
+     "valor": 0.54,
+     "resultado": "on",
+     "brier": 0.7352
+    },
+    {
+     "fecha": "2026-12-10",
+     "valor": -1.13,
+     "resultado": "off",
+     "brier": 0.6542
+    },
+    {
+     "fecha": "2026-12-11",
+     "valor": 0.15,
+     "resultado": "neu",
+     "brier": 0.3902
+    }
+   ]
+  }
+ },
+ "direccion": {
+  "dias": [
+   {
+    "fecha": "2026-12-07",
+    "prob": {
+     "on": 27,
+     "neu": 47,
+     "off": 26
+    },
+    "dijimos": "on",
+    "margen_pts": 1,
+    "resultado": "off",
+    "veredicto": "al_reves",
+    "causa": "sector"
+   },
+   {
+    "fecha": "2026-12-08",
+    "prob": {
+     "on": 30,
+     "neu": 41,
+     "off": 29
+    },
+    "dijimos": "on",
+    "margen_pts": 1,
+    "resultado": "neu",
+    "veredicto": "neutral",
+    "tramo": "lateral alcista",
+    "inclinacion": "a favor"
+   },
+   {
+    "fecha": "2026-12-09",
+    "prob": {
+     "on": 30,
+     "neu": 34,
+     "off": 36
+    },
+    "dijimos": "off",
+    "margen_pts": 6,
+    "resultado": "neu",
+    "veredicto": "neutral",
+    "manual": {
+     "motor": {
+      "on": 30,
+      "neu": 41,
+      "off": 29
+     },
+     "dijo_motor": "on",
+     "brier_motor": 0.5222,
+     "brier_publicado": 0.6552
+    },
+    "tramo": "lateral alcista",
+    "inclinacion": "en contra"
+   },
+   {
+    "fecha": "2026-12-10",
+    "prob": {
+     "on": 35,
+     "neu": 31,
+     "off": 34
+    },
+    "dijimos": "on",
+    "margen_pts": 1,
+    "resultado": "off",
+    "veredicto": "al_reves",
+    "causa": "politico_macro"
+   },
+   {
+    "fecha": "2026-12-11",
+    "prob": {
+     "on": 26,
+     "neu": 49,
+     "off": 25
+    },
+    "dijimos": "on",
+    "margen_pts": 1,
+    "resultado": "nc",
+    "veredicto": "nc",
+    "provisional": {
+     "resultado": "neu",
+     "veredicto": "neutral",
+     "nota": -0.04,
+     "faltan": [
+      "credito"
+     ],
+     "tramo": "lateral"
+    }
+   }
+  ],
+  "recuento": {
+   "acierto": 0,
+   "al_reves": 2,
+   "neutral": 2,
+   "nc": 1,
+   "sin_direccion": 0
+  },
+  "dias_con_movimiento": 2,
+  "resumen": {
+   "fuertes": {
+    "acertados": 0,
+    "total": 2
+   },
+   "laterales": {
+    "acertados": 1,
+    "total": 2,
+    "planos": 0
+   },
+   "aciertos_sin_causa": 0
+  },
+  "tasa_acierto": 0.0,
+  "nota": "Dirección = el lado (on u off) con más probabilidad emitida. Los días laterales (neutrales) y no clasificables no cuentan como acierto ni fallo; el lateral se etiqueta alcista o bajista si el S&P 500 se movió ≥ 0,25 % y se indica si se inclinó a favor o en contra de lo que dijimos."
+ },
+ "capas": [
+  {
+   "capa": "Funding",
+   "dijimos": "estrés",
+   "dijimos_dato": "SOFR−IORB +3 pb, TGCR/BGCR−IORB +1 pb (03-dic); 8 sesiones ≥ IORB; pico +13 pb el 30-nov; SRF 41,668/34,010 bn 30-nov/01-dic, 0,001 bn el 04-dic; EFFR −1 pb",
+   "paso": "mixta",
+   "paso_dato": "SOFR−IORB 0 pb (4,15 = 4,15), TGCR/BGCR −2 pb, EFFR −1 pb, p99 +8 pb; SRF 0,127 bn en REV; ON RRP 0,376 bn; presión no confirmada",
+   "veredicto": "a medias"
+  },
+  {
+   "capa": "Auctions/duration",
+   "dijimos": "mixta",
+   "dijimos_dato": "sin subastas de cupón en REV; últimas: 5Y normal (24-nov), 7Y floja (25-nov), 10Y/20Y/30Y flojas por D5 (10–18-nov); tails ≤ 1,0 pb",
+   "paso": "sin estrés",
+   "paso_dato": "3Y (−0,8 pb), 10Y R (−0,9/−0,5 pb) y 30Y R (tail no confirmado) sólidas; dealers 7,9/4,0/8,1 %",
+   "veredicto": "a medias"
+  },
+  {
+   "capa": "Cash/settlements",
+   "dijimos": "estrés",
+   "dijimos_dato": "absorción neta +81,507 bn el 30-nov con SOFR−IORB +5 y TGCR−IORB +4 pb (motor)",
+   "paso": "mixta",
+   "paso_dato": "motor: sin flujo neto ≥ 20 bn ni subidas ≥ 2 pb en REV (neto −14,8/−0,9/+3,0 bn); señal MIXTA por defecto",
+   "veredicto": "a medias"
+  },
+  {
+   "capa": "MOVE",
+   "dijimos": "sin estrés",
+   "dijimos_dato": "90,43 (04-dic), −5,11 % vs 27-nov; rango de cierre REV 89,43–94,37; zona vigilancia",
+   "paso": "sin estrés",
+   "paso_dato": "87,59 (11-dic), −3,14 % vs 04-dic; rango REV 86,09–94,25; zona vigilancia",
+   "veredicto": "acierto"
+  },
+  {
+   "capa": "Fails",
+   "dijimos": "sin estrés",
+   "dijimos_dato": "OFR 25-nov: D-T 79.092 / R-T 96.384 M USD, bajan −21,0 % / −18,5 % y bajo media 8 s (102.283 / 119.601)",
+   "paso": "estrés",
+   "paso_dato": "OFR 02-dic: D-T 98.932 (+25,1 %) / R-T 131.154 (+36,1 %) M USD, sobre media 8 s (+0,5 % / +11,8 %); fricción leve, rebote tras Thanksgiving",
+   "veredicto": "fallo"
+  },
+  {
+   "capa": "Crédito",
+   "dijimos": "sin estrés",
+   "dijimos_dato": "IG 93 (−6) · HY 348 (−29) · B 381 (−32) · CCC 1350 (−67) pb vs 25-nov; rentabilidad HY 8,42 % (−3 pb) con UST5 +27 pb",
+   "paso": "estrés",
+   "paso_dato": "IG 97 (+4) · HY 376 (+28) · B 417 (+36) · CCC 1381 (+31) pb vs 03-dic; rentabilidad HY 8,55 % (+13 pb) con UST5 −14 pb",
+   "veredicto": "fallo"
+  },
+  {
+   "capa": "Banca",
+   "dijimos": "sin estrés",
+   "dijimos_dato": "H.8 semana al 25-nov (publ. 04-dic): depósitos 19.899,7 bn (−19,5 s/s; +35,7 en 3 s), borrowings −12,8 bn, préstamos +21,6 bn; sin earnings; private credit vulnerabilidad estructural",
+   "paso": "sin estrés",
+   "paso_dato": "H.8 semana 02-dic: depósitos 19.929,2 bn (+27,0), borrowings +75,5 bn, CRE +3,6, NDFI +6,1; guías GS conf. (SECONDARY) sin deterioro",
+   "veredicto": "acierto"
+  },
+  {
+   "capa": "FedWatch",
+   "dijimos": "mixta",
+   "dijimos_dato": "estable por la regla (+4,2/+1,3/+0,5 pp de subida), con inclinación hawkish: tipos implícitos +1,5/+2,0/+2,5 pb; 3+ subidas a marzo 48,3 % (40,7 %)",
+   "paso": "estrés",
+   "paso_dato": "hawkish: subida en enero 83,5 % (+13,8 pp), marzo 93,8 % (+3,3), abril 96,0 % (+2,3); post-FOMC",
+   "veredicto": "a medias"
+  },
+  {
+   "capa": "XEURBI",
+   "dijimos": "sin estrés",
+   "dijimos_dato": "−1,59 pb (04-dic); rango REV −2,15 a −1,59 (03-dic +0,28 posible anomalía, no se usa)",
+   "paso": "sin estrés",
+   "paso_dato": "−0,64 pb (11-dic); rango REV −0,66 a +1,66",
+   "veredicto": "acierto"
+  }
+ ],
+ "recuento_capas": {
+  "acierto": 3,
+  "a medias": 4,
+  "fallo": 2
+ },
+ "funding": {
+  "dias": [
+   {
+    "fecha": "2026-12-07",
+    "tension_prevista": false,
+    "motivo": "sin catalizador de caja",
+    "veredicto": "calma",
+    "activos": "off",
+    "sofr_iorb_pb": 1,
+    "delta_pb": 0,
+    "tenso": false
+   },
+   {
+    "fecha": "2026-12-08",
+    "tension_prevista": false,
+    "motivo": "sin catalizador de caja",
+    "veredicto": "calma",
+    "activos": "neu",
+    "sofr_iorb_pb": 1,
+    "delta_pb": 0,
+    "tenso": false
+   },
+   {
+    "fecha": "2026-12-09",
+    "tension_prevista": false,
+    "motivo": "sin catalizador de caja",
+    "veredicto": "calma",
+    "activos": "neu",
+    "sofr_iorb_pb": 1,
+    "delta_pb": 0,
+    "tenso": false
+   },
+   {
+    "fecha": "2026-12-10",
+    "tension_prevista": false,
+    "motivo": "sin catalizador de caja",
+    "veredicto": "calma",
+    "activos": "off",
+    "sofr_iorb_pb": 0,
+    "delta_pb": -1,
+    "tenso": false
+   },
+   {
+    "fecha": "2026-12-11",
+    "tension_prevista": false,
+    "motivo": "sin catalizador de caja",
+    "veredicto": "pendiente",
+    "activos": "nc"
+   }
+  ],
+  "recuento": {
+   "acierto": 0,
+   "fallo": 0,
+   "sorpresa": 0,
+   "calma": 4,
+   "pendiente": 1
+  },
+  "funding": {
+   "acertados": 0,
+   "previstos": 0,
+   "sorpresas": 0,
+   "calma_acertada": 4
+  },
+  "transmision": {
+   "dias_tensos": 0,
+   "off": 0
+  },
+  "dias_off": [
+   "2026-12-07",
+   "2026-12-10"
+  ],
+  "canales_en_los_dias_off": {
+   "renta_variable": [
+    "2026-12-07",
+    "2026-12-10"
+   ],
+   "credito": [
+    "2026-12-07",
+    "2026-12-10"
+   ],
+   "tipos_colateral": [
+    "2026-12-07"
+   ],
+   "refugio": [
+    "2026-12-07",
+    "2026-12-10"
+   ],
+   "dolar_carry": [
+    "2026-12-10"
+   ]
+  }
+ }
+}

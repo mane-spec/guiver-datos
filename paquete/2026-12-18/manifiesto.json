@@ -1,104 +1,129 @@
 {
  "corte": "2026-12-18",
  "desde": "2026-09-25",
- "generado_utc": "2026-12-19T03:33:53+00:00",
- "fuentes_ok": 23,
- "fuentes_total": 34,
+ "generado_utc": "2026-12-19T21:24:07+00:00",
+ "fuentes_ok": 35,
+ "fuentes_total": 36,
  "fuentes": {
   "IORB": {
    "ok": true,
    "parte": "P1-A",
    "filas": 82,
    "ultima": "2026-12-18",
-   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=IORB"
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=IORB",
+   "via": "FRED API"
   },
   "WRESBAL": {
-   "ok": false,
+   "ok": true,
    "parte": "P1-B",
-   "error": "HTTPError: HTTP Error 403: Forbidden",
-   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=WRESBAL"
+   "filas": 12,
+   "ultima": "2026-12-16",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=WRESBAL",
+   "via": "FRED API"
   },
   "BAMLC0A0CM": {
-   "ok": false,
+   "ok": true,
    "parte": "P3-B",
-   "error": "HTTPError: HTTP Error 403: Forbidden",
-   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=BAMLC0A0CM"
+   "filas": 57,
+   "ultima": "2026-12-17",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=BAMLC0A0CM",
+   "via": "FRED API"
   },
   "BAMLH0A0HYM2": {
    "ok": true,
    "parte": "P3-B",
    "filas": 57,
    "ultima": "2026-12-17",
-   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=BAMLH0A0HYM2"
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=BAMLH0A0HYM2",
+   "via": "FRED API"
   },
   "BAMLH0A2HYB": {
-   "ok": false,
+   "ok": true,
    "parte": "P3-B",
-   "error": "HTTPError: HTTP Error 403: Forbidden",
-   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=BAMLH0A2HYB"
+   "filas": 57,
+   "ultima": "2026-12-17",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=BAMLH0A2HYB",
+   "via": "FRED API"
   },
   "BAMLH0A3HYC": {
-   "ok": false,
+   "ok": true,
    "parte": "P3-B",
-   "error": "HTTPError: HTTP Error 403: Forbidden",
-   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=BAMLH0A3HYC"
+   "filas": 57,
+   "ultima": "2026-12-17",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=BAMLH0A3HYC",
+   "via": "FRED API"
   },
   "BAMLH0A0HYM2EY": {
-   "ok": false,
+   "ok": true,
    "parte": "P3-B",
-   "error": "HTTPError: HTTP Error 403: Forbidden",
-   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=BAMLH0A0HYM2EY"
+   "filas": 57,
+   "ultima": "2026-12-17",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=BAMLH0A0HYM2EY",
+   "via": "FRED API"
   },
   "BAMLH0A2HYBEY": {
-   "ok": false,
+   "ok": true,
    "parte": "P3-B",
-   "error": "HTTPError: HTTP Error 403: Forbidden",
-   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=BAMLH0A2HYBEY"
+   "filas": 57,
+   "ultima": "2026-12-17",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=BAMLH0A2HYBEY",
+   "via": "FRED API"
   },
   "BAMLH0A3HYCEY": {
-   "ok": false,
+   "ok": true,
    "parte": "P3-B",
-   "error": "HTTPError: HTTP Error 403: Forbidden",
-   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=BAMLH0A3HYCEY"
+   "filas": 57,
+   "ultima": "2026-12-17",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=BAMLH0A3HYCEY",
+   "via": "FRED API"
   },
   "DGS2": {
    "ok": true,
    "parte": "P3-B/P3-C",
    "filas": 57,
    "ultima": "2026-12-17",
-   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS2"
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS2",
+   "via": "FRED API"
   },
   "DGS5": {
-   "ok": false,
+   "ok": true,
    "parte": "P3-B",
-   "error": "HTTPError: HTTP Error 403: Forbidden",
-   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS5"
+   "filas": 57,
+   "ultima": "2026-12-17",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS5",
+   "via": "FRED API"
   },
   "SP500": {
-   "ok": false,
+   "ok": true,
    "parte": "P3-F",
-   "error": "HTTPError: HTTP Error 403: Forbidden",
-   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=SP500"
+   "filas": 60,
+   "ultima": "2026-12-17",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=SP500",
+   "via": "FRED API"
   },
   "NASDAQ100": {
    "ok": true,
    "parte": "P3-F",
-   "filas": 59,
-   "ultima": "2026-12-17",
-   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=NASDAQ100"
+   "filas": 60,
+   "ultima": "2026-12-18",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=NASDAQ100",
+   "via": "FRED API"
   },
   "VIXCLS": {
    "ok": true,
    "parte": "P3-motor7",
    "filas": 286,
    "ultima": "2026-12-17",
-   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=VIXCLS"
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=VIXCLS",
+   "via": "FRED API"
   },
   "VXVCLS": {
-   "ok": false,
+   "ok": true,
    "parte": "P3-motor7",
-   "error": "HTTPError: HTTP Error 403: Forbidden",
-   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=VXVCLS"
+   "filas": 59,
+   "ultima": "2026-12-17",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=VXVCLS",
+   "via": "FRED API"
   },
   "nyfed_tipos": {
    "ok": true,
@@ -166,7 +191,7 @@
   "anunciadas_td": {
    "ok": true,
    "parte": "P2-B/P2-E",
-   "filas": 40,
+   "filas": 39,
    "ultima": "2026-12-23",
    "url": "https://www.treasurydirect.gov/TA_WS/securities/announced?format=json&days=30",
    "intentos_fallidos": []
@@ -236,6 +261,20 @@
    "ultima": "2026-12-18",
    "url": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VIX9D_History.csv"
   },
+  "VIX_CBOE": {
+   "ok": true,
+   "parte": "P3-motor7",
+   "filas": 284,
+   "ultima": "2026-12-18",
+   "url": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VIX_History.csv"
+  },
+  "VIX3M_CBOE": {
+   "ok": true,
+   "parte": "P3-motor7",
+   "filas": 22,
+   "ultima": "2026-12-18",
+   "url": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VIX3M_History.csv"
+  },
   "xeurbi": {
    "ok": false,
    "parte": "P1-C",
@@ -244,18 +283,18 @@
   }
  },
  "archivos": {
-  "anunciadas_td.csv": "bef6004a217da108133ca6e2ffabcdaf3eac8c2f18a7604d024803d882f6e92e",
-  "bea_calendario.txt": "4649a30bd75990ffc7c82a64a94a6bb15c660cd29787ed8d71ee08cedcc34bd5",
+  "anunciadas_td.csv": "7f96b12f81d90676351cfdd78782fb20b94ea5d8cc785aba665a3f2b04ab6fc7",
+  "bea_calendario.txt": "32f63707a4124072d87e1088765325ef1afa8179d09eae8b58e2772b83aa3ee9",
   "buybacks.csv": "7740bcea195d1d240771ca78aa54926db943e302a0c5594af50450fa94df92ca",
   "calendario_tentativo.txt": "6a2fa98ab844368a0afb005849dd1d3c7a7c34b0f49b2441a2540275641ec700",
   "dts_saldo_bruto.csv": "c05bb66d7ead109b4b849275d0d2f38afa675d96554b5127f6c4c285778be065",
-  "fed_comunicados.txt": "3c9d71fd27ffa053d46649d4e0b48fe582b850a8d2a20c26c7ce307c1407efb8",
-  "fomc_calendario.txt": "e5b50e25a1eb8f4c10e706849f2a60120a4fbe95af2c9f23a658ffafebd62f74",
+  "fed_comunicados.txt": "fd4a65ea2e458794b3ca71e5e3daf50a86f562ed058184fda2381289c44fae16",
+  "fomc_calendario.txt": "be6db437515d2c68ce64cc86c953ebcff3d34521b7fc80357a0caae9fb427118",
   "nyfed_rp_bruto.json": "afe6176372229eb96bfb6653f19a326d625a7fd4ae0a59e0cce778108cffbcc3",
   "proximas_td.csv": "3b748cbd2b75268d6d84cc23b9286955d70469e0c9d773044d0a809db23eb06e",
-  "qra_pagina.txt": "83a72cc0789553f14cd9ba358a6543818a3f55509b5d44f4488b286d344f55ba",
-  "series.csv": "205d180ee3c2986246ec7bbe8976453b1a4fe890bb2411f16eb9b34d8ad9a3aa",
-  "sifma_festivos.txt": "d32e17ca16a9bef1fa994377e81049a1269510d136e7f32913d3fc2cc9a8bc39",
+  "qra_pagina.txt": "50ac82f41d03ac3813dba34a7cb9abaf4abc25cfc9a3ccd01d001fcfb3f96cdc",
+  "series.csv": "2b467fc4b80709de8670653df66fdaecf35ee3232ca7b736ac5ad562b15a25d7",
+  "sifma_festivos.txt": "cd155d6d83cc19d30f52b769edd5bc55d81145cdb5a8ca72fe61958557a970af",
   "subastas.csv": "f5bc814919852bf3e72b8a0e505204da1ec9c800165d5a0f8e09ec14eba2b6cf",
   "subastas_proximas.csv": "65748b2b95f4bc791a997a94164a10eb4b01f27d9e1d7e7bf12433784f1393ba",
   "subastas_td.csv": "61a404fcdae0c79ec91fa9e9a31ffdb783fc799c0d7a4f1a030639b4342b8d1d"

@@ -1,5 +1,5 @@
 Fuente: https://www.bea.gov/news/schedule
-Descargado: 2026-12-19 03:32 UTC
+Descargado: 2026-12-19 21:23 UTC
 
 Release Schedule | U.S. Bureau of Economic Analysis (BEA) Skip to main content 
 An official website of the United States government 
@@ -96,7 +96,7 @@ Thomas.Dail@bea.gov
 Additional Archives 
 Information on Previous Updates of the National and Regional Economic Accounts Federal Recovery Programs and BEA Statistics Data Archive Previously Published/Impacted Statistics 
 Download Acrobat Reader 
-Page last modified on 12/18/26 
+Page last modified on 12/19/26 
 Bureau of Economic Analysis 4600 Silver Hill Road • Suitland, MD 20746 
 Contact Us 
 Working at BEA 

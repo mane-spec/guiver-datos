@@ -1,0 +1,27 @@
+name: Estudio lado por variables (rama estudio-base)
+on:
+  push:
+    branches: [estudio-base]
+    paths: ["aprendizajes/base/2026-12-19-lado-variables/bajar_gpr.py", ".github/workflows/estudio-lado-variables.yml"]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  bajar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -q pandas xlrd
+      - name: Bajar GPR diario
+        working-directory: aprendizajes/base/2026-12-19-lado-variables
+        run: python3 bajar_gpr.py
+      - name: Guardar
+        run: |
+          git config user.name "guiver-datos-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add aprendizajes/base/2026-12-19-lado-variables/datos/
+          git commit -m "Lado por variables: índice GPR diario (Caldara-Iacoviello)" || echo "sin cambios"
+          git pull --rebase -q && git push

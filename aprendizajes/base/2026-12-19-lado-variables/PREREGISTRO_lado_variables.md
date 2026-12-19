@@ -1,0 +1,47 @@
+# Preregistro — ¿qué variables dan el lado on/off de cada día? (19-dic-2026, escrito ANTES de mirar resultados)
+
+Petición de Mario (19-dic): un motor que diga qué días serán on u off, con el lateral alcista contado como on y el
+lateral bajista como off («nunca son neutrales»). Antes de montar nada, probar qué variables tienen ventaja estadística.
+
+## Objetivo
+- Lado del día = signo de la nota de la cesta v2.1 (nota > 0 → on; < 0 → off; = 0 se quita). Todos los días cuentan.
+- Peso de cada día (el mismo del PR 9): fuerte (on/off) 2, lateral 1, plano 0,5.
+- Datos: registro/referencia_dias_v21.csv, 2007-01-01 a 2026-12-11.
+
+## Información permitida
+- Principal (la del informe): solo lo conocido al cierre del viernes anterior a la semana prevista. Series semanales
+  (NFCI, STLFSI, WALCL, TGA) con una semana de retraso para no usar nada publicado después.
+- Secundaria (solo informativa, no decide): lo conocido al cierre de la víspera (D-1).
+
+## Candidatas (fijadas aquí; no se añaden después sin decirlo)
+Contexto general: (1) cambio del 2 años en 3 meses (ciclo de tipos), (2) pendiente 10Y−2Y, (3) cambio del balance de
+la Fed en 4 semanas, (4) liquidez neta (WALCL − TGA − RRP) en 4 semanas [desde 2016], (5) NFCI y (6) STLFSI4 [desde 2016],
+(7) cambio del diferencial BAA−10Y en 20 días, (8) nivel del diferencial BAA−10Y (percentil 1 año),
+(9) dólar (media de EUR, JPY, GBP, CAD, CHF, AUD frente al USD) en 20 días, (10) petróleo WTI en 20 días [desde 2016],
+(11) percentil del VIX a 1 año, (12) VIX/VIX3M, (13) VIX9D/VIX [desde 2011],
+(14) Nasdaq a 20 días, (15) Nasdaq frente a su media de 200 días, (16) nota media de la semana anterior,
+(17) nota del viernes.
+Catalizadores del día: (18) empleo, (19) IPC, (20) FOMC, (21) fin de mes, (22) primer día del mes, (23) día de la semana.
+Contexto × catalizador (la idea de Mario de condicionar): (24) catalizador (empleo/IPC/FOMC) × ciclo de tipos,
+(25) catalizador × tendencia del Nasdaq, (26) catalizador × percentil del VIX.
+
+## Método
+- Logística (una variable continua estandarizada con el entrenamiento, o la dummy), hacia delante por años: para cada
+  año Y de prueba se entrena con todos los años anteriores desde 2007. Años de prueba 2012–2026 (las que empiezan en
+  2016 se prueban 2019–2026; VIX9D, 2014–2026).
+- Referencias: 50/50 y la constante (frecuencia ponderada de on en el entrenamiento, que es «siempre on» suave).
+- Métrica: Brier ponderado de P(on). Mejora = Brier de la mejor referencia − Brier del modelo.
+- Incertidumbre: bootstrap por semanas (los días de una semana comparten datos), 2000 réplicas.
+
+## Criterio de aprobado (individual)
+1. Mejora > 0 con p unilateral < 0,05 / 26 = 0,002 (corrección por 26 pruebas), y
+2. mejora > 0 en las dos mitades del periodo de prueba (hasta 2019 y desde 2020), y
+3. acierto ponderado por encima de la constante.
+
+## Combinación
+Solo con las que aprueben: logística conjunta con L2 (C = 0,1), mismo esquema hacia delante. Aprueba con p < 0,05 y
+las dos mitades. Por control se informa también la combinación con TODAS las candidatas (no decide).
+
+## Regla
+Si nada aprueba, no se monta el motor de lado: se dice así, y el lado se queda como escenario condicionado al dato
+(empleo frío 82 % off, caliente 70 % on), que no es previsión del domingo.

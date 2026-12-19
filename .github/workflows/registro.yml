@@ -45,6 +45,6 @@ jobs:
         run: |
           git config user.name "guiver-datos-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add registro/prevision registro/cierre.csv registro/evaluacion.json 2>/dev/null || true
+          for f in registro/prevision registro/cierre.csv registro/evaluacion.json registro/cierre_lado.csv registro/evaluacion_lado.json; do [ -e "$f" ] && git add "$f"; done; true
           git commit -m "Registro en vivo: ${{ github.event.inputs.accion || github.event.schedule }}" || echo "sin cambios"
           git pull --rebase -q && git push

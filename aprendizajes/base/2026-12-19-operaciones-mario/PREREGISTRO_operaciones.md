@@ -32,3 +32,15 @@ La suma cuadra con el beneficio de MT5 (1.922,60). Ideas = posiciones abiertas j
 - Ideas: 11 de 16 (69 %); esperanza 120 USD, IC 90 % [25; 219], p ≈ 0,02.
 - Lado: casi todo risk-off (8 cortos en US2000, corto US100, cortos en petróleo, largo USDCAD, largo GBPNZD) más EURGBP corto.
 - Falta la prueba que decide (entradas al azar), que necesita la hora de apertura (pestaña Transacciones).
+
+## Anexo (consejo 25, 19-dic, 13:05; antes de tener horas de apertura ni velas)
+- Referencia añadida: «siempre en el mismo sentido en ese símbolo» durante el mismo periodo y con la misma exposición
+  (corto todo el periodo en US2000, etc.), para separar su acierto de la tendencia de esas semanas.
+- Las réplicas al azar mantienen su duración, su tamaño y su salida (cierre a la misma distancia temporal); se sortea
+  solo la hora de entrada (a) o el sentido (b). Se añade (c): mismas entradas, salida al azar entre 1 h y el doble de
+  su duración, para ver si la ventaja está en la gestión de la salida.
+- Unidad de análisis: la idea (posiciones abiertas juntas), no la posición; episodios en el mismo símbolo y tramo se
+  agrupan para el bootstrap.
+- Se pedirán todas las cuentas (también la del 94 % y las cerradas), no solo esta.
+- Potencia baja (~16 ideas en un régimen): un «no pasa» no descarta la ventaja; desde ya, cada operación nueva con hora
+  cuenta como previsión registrada hacia delante.

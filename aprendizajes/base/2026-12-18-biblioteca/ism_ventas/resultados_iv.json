@@ -1,0 +1,92 @@
+{
+ "fechas_dudosas": [],
+ "n_total": 491,
+ "ism_2006_2019": {
+  "n_con_lado": 112,
+  "alcista_base": 61,
+  "alcista_si_caliente": [
+   48,
+   71
+  ],
+  "alcista_si_frio": [
+   40,
+   42
+  ],
+  "alcista_si_en_linea": [
+   24,
+   71
+  ],
+  "escenario_con_sorpresa": {
+   "n": 84,
+   "aciertos": 57,
+   "pct": 68,
+   "p": 0.001
+  }
+ },
+ "ism_2019_2027": {
+  "n_con_lado": 68,
+  "alcista_base": 57,
+  "alcista_si_caliente": [
+   24,
+   67
+  ],
+  "alcista_si_frio": [
+   27,
+   56
+  ],
+  "alcista_si_en_linea": [
+   15,
+   40
+  ],
+  "escenario_con_sorpresa": {
+   "n": 44,
+   "aciertos": 29,
+   "pct": 66,
+   "p": 0.049
+  }
+ },
+ "ventas_2006_2019": {
+  "n_con_lado": 98,
+  "alcista_base": 58,
+  "alcista_si_caliente": [
+   33,
+   58
+  ],
+  "alcista_si_frio": [
+   29,
+   59
+  ],
+  "alcista_si_en_linea": [
+   36,
+   58
+  ],
+  "escenario_con_sorpresa": {
+   "n": 58,
+   "aciertos": 28,
+   "pct": 48,
+   "p": 0.896
+  }
+ },
+ "ventas_2019_2027": {
+  "n_con_lado": 58,
+  "alcista_base": 45,
+  "alcista_si_caliente": [
+   15,
+   60
+  ],
+  "alcista_si_frio": [
+   22,
+   41
+  ],
+  "alcista_si_en_linea": [
+   19,
+   37
+  ],
+  "escenario_con_sorpresa": {
+   "n": 35,
+   "aciertos": 22,
+   "pct": 63,
+   "p": 0.175
+  }
+ }
+}

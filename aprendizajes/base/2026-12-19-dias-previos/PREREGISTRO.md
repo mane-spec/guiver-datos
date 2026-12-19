@@ -16,3 +16,21 @@ Esto es distinto de lo ya medido (si la semana anticipa la sorpresa o el lado de
   - Se mantiene en las dos mitades: 40,8 % en 2007–16 y 43,3 % en 2017–26.
 - **Pasa el criterio, pero solo en contexto de miedo.** El efecto propio de ser víspera es de unos +7 puntos sobre el periodo.
 - Ojo: la etiqueta «miedo» de la biblioteca se puso mirando atrás.
+
+## Preregistro 2: regla objetiva de «miedo» (19-dic, 01:20)
+Se prueban tres reglas, conocidas la víspera:
+- A: VIX de cierre de la víspera ≥ 20.
+- B: VIX ≥ su percentil 70 de los 250 días anteriores.
+- C: VIX/VIX3M ≥ 0,95 (curva plana o invertida).
+
+Para cada regla se comparan dos grupos de días con la regla activa:
+- días previos (D-1 a D-3 antes de un IPC o un empleo);
+- días normales (sin dato y que no son previos).
+
+Medida: % bajistas en cada grupo.
+
+Criterio: la diferencia es ≥ 5 puntos con p < 0,05, y en las dos mitades (2007–16 y 2017–26) va en el mismo sentido y es ≥ 3 puntos. Si pasa más de una regla, se queda la más simple (A).
+
+## Resultado del preregistro 2
+- Ninguna regla objetiva pasa. Con el VIX ≥ 20, la víspera del dato sale −2,3 puntos frente a los días normales. En 2017–26 incluso son más alcistas (25 % bajistas frente a 33 %). Con el percentil 70 da −1,1 y con la curva VIX/VIX3M −3,3.
+- Conclusión: el sesgo off con «miedo de fondo» del primer análisis venía de la etiqueta de la biblioteca, puesta MIRANDO ATRÁS: la IA probablemente llamó «miedo» a épocas en las que el mercado caía. Con una medida objetiva conocida la víspera, desaparece. **No se usa.**

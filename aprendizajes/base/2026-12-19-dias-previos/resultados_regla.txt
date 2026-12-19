@@ -1,0 +1,12 @@
+regla A 2007-2027: previos n= 494 bajistas 29.8 % alcistas 37.4 % | normales n=1048 bajistas 32.1 % | dif -2.3 p=0.363
+regla A 2007-2017: previos n= 282 bajistas 33.3 % alcistas 31.2 % | normales n= 571 bajistas 31.0 % | dif +2.3 p=0.491
+regla A 2017-2027: previos n= 212 bajistas 25.0 % alcistas 45.8 % | normales n= 477 bajistas 33.3 % | dif -8.3 p=0.029
+regla A INACTIVA, días previos: n=882 bajistas 28.3 %
+regla B 2007-2027: previos n= 399 bajistas 31.1 % alcistas 37.3 % | normales n= 880 bajistas 32.2 % | dif -1.1 p=0.700
+regla B 2007-2017: previos n= 214 bajistas 33.2 % alcistas 33.2 % | normales n= 437 bajistas 33.2 % | dif -0.0 p=0.999
+regla B 2017-2027: previos n= 185 bajistas 28.6 % alcistas 42.2 % | normales n= 443 bajistas 31.2 % | dif -2.5 p=0.534
+regla B INACTIVA, días previos: n=908 bajistas 28.7 %
+regla C 2007-2027: previos n= 226 bajistas 30.5 % alcistas 39.8 % | normales n= 505 bajistas 33.9 % | dif -3.3 p=0.376
+regla C 2007-2017: previos n=  90 bajistas 32.2 % alcistas 33.3 % | normales n= 184 bajistas 34.2 % | dif -2.0 p=0.740
+regla C 2017-2027: previos n= 136 bajistas 29.4 % alcistas 44.1 % | normales n= 321 bajistas 33.6 % | dif -4.2 p=0.377
+regla C INACTIVA, días previos: n=901 bajistas 28.5 %

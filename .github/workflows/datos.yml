@@ -16,6 +16,8 @@ permissions:
 jobs:
   datos:
     runs-on: ubuntu-latest
+    env:
+      FRED_API_KEY: ${{ secrets.FRED_API_KEY }}   # API oficial de FRED (fredgraph da 403 desde Actions, 19-dic-2026)
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4

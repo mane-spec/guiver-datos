@@ -19,6 +19,8 @@ concurrency: registro
 jobs:
   registro:
     runs-on: ubuntu-latest
+    env:
+      FRED_API_KEY: ${{ secrets.FRED_API_KEY }}   # API oficial de FRED (fredgraph da 403 desde Actions, 19-dic-2026)
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
@@ -28,6 +30,7 @@ jobs:
         working-directory: registro
         run: python3 registro.py --descargar
       - name: Prueba de equivalencia de la etiqueta
+        continue-on-error: true   # la previsión solo usa Cboe; si FRED falla, prever sigue y cerrar se para solo
         working-directory: registro
         run: python3 registro.py --selftest
       - name: Previsión (domingo)

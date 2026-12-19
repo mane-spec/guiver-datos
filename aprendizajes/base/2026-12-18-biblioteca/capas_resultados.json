@@ -1,0 +1,740 @@
+{
+ "cpi|caliente": [
+  {
+   "capa": "descontado",
+   "valor": "nada",
+   "n": 24,
+   "pct_alcista": 54,
+   "usd_medio": 0.03
+  },
+  {
+   "capa": "descontado",
+   "valor": "recortes",
+   "n": 6,
+   "pct_alcista": 33,
+   "usd_medio": 0.37
+  },
+  {
+   "capa": "descontado",
+   "valor": "subidas",
+   "n": 10,
+   "pct_alcista": 70,
+   "usd_medio": -0.04
+  },
+  {
+   "capa": "que_manda",
+   "valor": "crecimiento",
+   "n": 13,
+   "pct_alcista": 54,
+   "usd_medio": -0.06
+  },
+  {
+   "capa": "que_manda",
+   "valor": "inflacion",
+   "n": 17,
+   "pct_alcista": 53,
+   "usd_medio": 0.06
+  },
+  {
+   "capa": "que_manda",
+   "valor": "mixto",
+   "n": 7,
+   "pct_alcista": 57,
+   "usd_medio": 0.25
+  },
+  {
+   "capa": "liquidez",
+   "valor": "abundante",
+   "n": 25,
+   "pct_alcista": 56,
+   "usd_medio": 0.04
+  },
+  {
+   "capa": "liquidez",
+   "valor": "normal",
+   "n": 10,
+   "pct_alcista": 50,
+   "usd_medio": 0.03
+  },
+  {
+   "capa": "geopolitica",
+   "valor": "calma",
+   "n": 17,
+   "pct_alcista": 53,
+   "usd_medio": 0.07
+  },
+  {
+   "capa": "geopolitica",
+   "valor": "tension",
+   "n": 19,
+   "pct_alcista": 58,
+   "usd_medio": 0.1
+  },
+  {
+   "capa": "macro_global",
+   "valor": "desaceleracion",
+   "n": 16,
+   "pct_alcista": 50,
+   "usd_medio": 0.25
+  },
+  {
+   "capa": "macro_global",
+   "valor": "expansion",
+   "n": 12,
+   "pct_alcista": 58,
+   "usd_medio": -0.05
+  },
+  {
+   "capa": "macro_global",
+   "valor": "recuperacion",
+   "n": 10,
+   "pct_alcista": 60,
+   "usd_medio": -0.19
+  },
+  {
+   "capa": "riesgo_de_fondo",
+   "valor": "complacencia",
+   "n": 13,
+   "pct_alcista": 62,
+   "usd_medio": 0.07
+  },
+  {
+   "capa": "riesgo_de_fondo",
+   "valor": "miedo",
+   "n": 10,
+   "pct_alcista": 50,
+   "usd_medio": 0.08
+  },
+  {
+   "capa": "riesgo_de_fondo",
+   "valor": "normal",
+   "n": 17,
+   "pct_alcista": 53,
+   "usd_medio": 0.05
+  },
+  {
+   "capa": "usd_tendencia",
+   "valor": "USD_a_la_baja",
+   "n": 12,
+   "pct_alcista": 50,
+   "usd_medio": -0.04
+  },
+  {
+   "capa": "usd_tendencia",
+   "valor": "USD_al_alza",
+   "n": 7,
+   "pct_alcista": 57,
+   "usd_medio": 0.07
+  },
+  {
+   "capa": "usd_tendencia",
+   "valor": "USD_lateral",
+   "n": 21,
+   "pct_alcista": 57,
+   "usd_medio": 0.1
+  }
+ ],
+ "cpi|frio": [
+  {
+   "capa": "descontado",
+   "valor": "nada",
+   "n": 32,
+   "pct_alcista": 75,
+   "usd_medio": -0.17
+  },
+  {
+   "capa": "descontado",
+   "valor": "recortes",
+   "n": 9,
+   "pct_alcista": 67,
+   "usd_medio": -0.18
+  },
+  {
+   "capa": "descontado",
+   "valor": "subidas",
+   "n": 10,
+   "pct_alcista": 70,
+   "usd_medio": -0.53
+  },
+  {
+   "capa": "que_manda",
+   "valor": "crecimiento",
+   "n": 15,
+   "pct_alcista": 80,
+   "usd_medio": -0.14
+  },
+  {
+   "capa": "que_manda",
+   "valor": "estabilidad_financiera",
+   "n": 6,
+   "pct_alcista": 17,
+   "usd_medio": -0.07
+  },
+  {
+   "capa": "que_manda",
+   "valor": "inflacion",
+   "n": 18,
+   "pct_alcista": 83,
+   "usd_medio": -0.44
+  },
+  {
+   "capa": "que_manda",
+   "valor": "mixto",
+   "n": 12,
+   "pct_alcista": 75,
+   "usd_medio": -0.15
+  },
+  {
+   "capa": "liquidez",
+   "valor": "abundante",
+   "n": 28,
+   "pct_alcista": 71,
+   "usd_medio": -0.22
+  },
+  {
+   "capa": "liquidez",
+   "valor": "escasa",
+   "n": 8,
+   "pct_alcista": 62,
+   "usd_medio": -0.47
+  },
+  {
+   "capa": "liquidez",
+   "valor": "normal",
+   "n": 15,
+   "pct_alcista": 80,
+   "usd_medio": -0.19
+  },
+  {
+   "capa": "geopolitica",
+   "valor": "calma",
+   "n": 15,
+   "pct_alcista": 47,
+   "usd_medio": -0.16
+  },
+  {
+   "capa": "geopolitica",
+   "valor": "tension",
+   "n": 33,
+   "pct_alcista": 82,
+   "usd_medio": -0.27
+  },
+  {
+   "capa": "macro_global",
+   "valor": "desaceleracion",
+   "n": 27,
+   "pct_alcista": 74,
+   "usd_medio": -0.26
+  },
+  {
+   "capa": "macro_global",
+   "valor": "expansion",
+   "n": 8,
+   "pct_alcista": 75,
+   "usd_medio": -0.37
+  },
+  {
+   "capa": "macro_global",
+   "valor": "recuperacion",
+   "n": 11,
+   "pct_alcista": 64,
+   "usd_medio": 0.02
+  },
+  {
+   "capa": "riesgo_de_fondo",
+   "valor": "complacencia",
+   "n": 16,
+   "pct_alcista": 56,
+   "usd_medio": -0.3
+  },
+  {
+   "capa": "riesgo_de_fondo",
+   "valor": "miedo",
+   "n": 12,
+   "pct_alcista": 50,
+   "usd_medio": -0.23
+  },
+  {
+   "capa": "riesgo_de_fondo",
+   "valor": "normal",
+   "n": 23,
+   "pct_alcista": 96,
+   "usd_medio": -0.21
+  },
+  {
+   "capa": "usd_tendencia",
+   "valor": "USD_a_la_baja",
+   "n": 8,
+   "pct_alcista": 62,
+   "usd_medio": -0.21
+  },
+  {
+   "capa": "usd_tendencia",
+   "valor": "USD_al_alza",
+   "n": 14,
+   "pct_alcista": 71,
+   "usd_medio": -0.38
+  },
+  {
+   "capa": "usd_tendencia",
+   "valor": "USD_lateral",
+   "n": 28,
+   "pct_alcista": 79,
+   "usd_medio": -0.21
+  }
+ ],
+ "nfp|caliente": [
+  {
+   "capa": "descontado",
+   "valor": "nada",
+   "n": 44,
+   "pct_alcista": 77,
+   "usd_medio": 0.2
+  },
+  {
+   "capa": "descontado",
+   "valor": "recortes",
+   "n": 7,
+   "pct_alcista": 43,
+   "usd_medio": 0.2
+  },
+  {
+   "capa": "descontado",
+   "valor": "subidas",
+   "n": 11,
+   "pct_alcista": 73,
+   "usd_medio": 0.13
+  },
+  {
+   "capa": "que_manda",
+   "valor": "crecimiento",
+   "n": 39,
+   "pct_alcista": 79,
+   "usd_medio": 0.11
+  },
+  {
+   "capa": "que_manda",
+   "valor": "inflacion",
+   "n": 9,
+   "pct_alcista": 78,
+   "usd_medio": 0.17
+  },
+  {
+   "capa": "que_manda",
+   "valor": "mixto",
+   "n": 12,
+   "pct_alcista": 50,
+   "usd_medio": 0.47
+  },
+  {
+   "capa": "liquidez",
+   "valor": "abundante",
+   "n": 37,
+   "pct_alcista": 78,
+   "usd_medio": 0.28
+  },
+  {
+   "capa": "liquidez",
+   "valor": "normal",
+   "n": 20,
+   "pct_alcista": 65,
+   "usd_medio": 0.14
+  },
+  {
+   "capa": "geopolitica",
+   "valor": "calma",
+   "n": 19,
+   "pct_alcista": 95,
+   "usd_medio": 0.18
+  },
+  {
+   "capa": "geopolitica",
+   "valor": "tension",
+   "n": 40,
+   "pct_alcista": 68,
+   "usd_medio": 0.19
+  },
+  {
+   "capa": "macro_global",
+   "valor": "desaceleracion",
+   "n": 29,
+   "pct_alcista": 66,
+   "usd_medio": 0.2
+  },
+  {
+   "capa": "macro_global",
+   "valor": "expansion",
+   "n": 14,
+   "pct_alcista": 71,
+   "usd_medio": 0.28
+  },
+  {
+   "capa": "macro_global",
+   "valor": "recesion",
+   "n": 6,
+   "pct_alcista": 83,
+   "usd_medio": -0.5
+  },
+  {
+   "capa": "macro_global",
+   "valor": "recuperacion",
+   "n": 13,
+   "pct_alcista": 85,
+   "usd_medio": 0.32
+  },
+  {
+   "capa": "riesgo_de_fondo",
+   "valor": "complacencia",
+   "n": 27,
+   "pct_alcista": 74,
+   "usd_medio": 0.33
+  },
+  {
+   "capa": "riesgo_de_fondo",
+   "valor": "miedo",
+   "n": 16,
+   "pct_alcista": 50,
+   "usd_medio": -0.1
+  },
+  {
+   "capa": "riesgo_de_fondo",
+   "valor": "normal",
+   "n": 19,
+   "pct_alcista": 89,
+   "usd_medio": 0.21
+  },
+  {
+   "capa": "usd_tendencia",
+   "valor": "USD_a_la_baja",
+   "n": 13,
+   "pct_alcista": 85,
+   "usd_medio": 0.32
+  },
+  {
+   "capa": "usd_tendencia",
+   "valor": "USD_al_alza",
+   "n": 16,
+   "pct_alcista": 75,
+   "usd_medio": 0.03
+  },
+  {
+   "capa": "usd_tendencia",
+   "valor": "USD_lateral",
+   "n": 32,
+   "pct_alcista": 66,
+   "usd_medio": 0.18
+  }
+ ],
+ "nfp|frio": [
+  {
+   "capa": "descontado",
+   "valor": "nada",
+   "n": 29,
+   "pct_alcista": 48,
+   "usd_medio": -0.09
+  },
+  {
+   "capa": "descontado",
+   "valor": "recortes",
+   "n": 9,
+   "pct_alcista": 22,
+   "usd_medio": -0.12
+  },
+  {
+   "capa": "descontado",
+   "valor": "subidas",
+   "n": 12,
+   "pct_alcista": 33,
+   "usd_medio": -0.15
+  },
+  {
+   "capa": "que_manda",
+   "valor": "crecimiento",
+   "n": 29,
+   "pct_alcista": 38,
+   "usd_medio": -0.08
+  },
+  {
+   "capa": "que_manda",
+   "valor": "estabilidad_financiera",
+   "n": 6,
+   "pct_alcista": 17,
+   "usd_medio": 0.09
+  },
+  {
+   "capa": "que_manda",
+   "valor": "inflacion",
+   "n": 7,
+   "pct_alcista": 57,
+   "usd_medio": -0.25
+  },
+  {
+   "capa": "que_manda",
+   "valor": "mixto",
+   "n": 8,
+   "pct_alcista": 50,
+   "usd_medio": -0.26
+  },
+  {
+   "capa": "liquidez",
+   "valor": "abundante",
+   "n": 28,
+   "pct_alcista": 46,
+   "usd_medio": -0.14
+  },
+  {
+   "capa": "liquidez",
+   "valor": "escasa",
+   "n": 6,
+   "pct_alcista": 17,
+   "usd_medio": 0.04
+  },
+  {
+   "capa": "liquidez",
+   "valor": "normal",
+   "n": 16,
+   "pct_alcista": 38,
+   "usd_medio": -0.11
+  },
+  {
+   "capa": "geopolitica",
+   "valor": "calma",
+   "n": 17,
+   "pct_alcista": 53,
+   "usd_medio": -0.01
+  },
+  {
+   "capa": "geopolitica",
+   "valor": "tension",
+   "n": 31,
+   "pct_alcista": 29,
+   "usd_medio": -0.23
+  },
+  {
+   "capa": "macro_global",
+   "valor": "desaceleracion",
+   "n": 25,
+   "pct_alcista": 28,
+   "usd_medio": -0.19
+  },
+  {
+   "capa": "macro_global",
+   "valor": "expansion",
+   "n": 13,
+   "pct_alcista": 54,
+   "usd_medio": -0.19
+  },
+  {
+   "capa": "macro_global",
+   "valor": "recuperacion",
+   "n": 10,
+   "pct_alcista": 50,
+   "usd_medio": 0.06
+  },
+  {
+   "capa": "riesgo_de_fondo",
+   "valor": "complacencia",
+   "n": 12,
+   "pct_alcista": 75,
+   "usd_medio": -0.09
+  },
+  {
+   "capa": "riesgo_de_fondo",
+   "valor": "miedo",
+   "n": 16,
+   "pct_alcista": 19,
+   "usd_medio": 0.12
+  },
+  {
+   "capa": "riesgo_de_fondo",
+   "valor": "normal",
+   "n": 22,
+   "pct_alcista": 36,
+   "usd_medio": -0.28
+  },
+  {
+   "capa": "usd_tendencia",
+   "valor": "USD_a_la_baja",
+   "n": 10,
+   "pct_alcista": 30,
+   "usd_medio": -0.18
+  },
+  {
+   "capa": "usd_tendencia",
+   "valor": "USD_al_alza",
+   "n": 10,
+   "pct_alcista": 40,
+   "usd_medio": 0.24
+  },
+  {
+   "capa": "usd_tendencia",
+   "valor": "USD_lateral",
+   "n": 30,
+   "pct_alcista": 43,
+   "usd_medio": -0.2
+  }
+ ],
+ "fomc|en_linea": [
+  {
+   "capa": "descontado",
+   "valor": "nada",
+   "n": 61,
+   "pct_alcista": 70,
+   "usd_medio": 0.01
+  },
+  {
+   "capa": "descontado",
+   "valor": "recortes",
+   "n": 16,
+   "pct_alcista": 62,
+   "usd_medio": 0.09
+  },
+  {
+   "capa": "descontado",
+   "valor": "subidas",
+   "n": 21,
+   "pct_alcista": 62,
+   "usd_medio": 0.1
+  },
+  {
+   "capa": "que_manda",
+   "valor": "crecimiento",
+   "n": 29,
+   "pct_alcista": 69,
+   "usd_medio": -0.01
+  },
+  {
+   "capa": "que_manda",
+   "valor": "estabilidad_financiera",
+   "n": 13,
+   "pct_alcista": 54,
+   "usd_medio": -0.07
+  },
+  {
+   "capa": "que_manda",
+   "valor": "inflacion",
+   "n": 21,
+   "pct_alcista": 71,
+   "usd_medio": 0.15
+  },
+  {
+   "capa": "que_manda",
+   "valor": "mixto",
+   "n": 36,
+   "pct_alcista": 67,
+   "usd_medio": 0.06
+  },
+  {
+   "capa": "liquidez",
+   "valor": "abundante",
+   "n": 62,
+   "pct_alcista": 73,
+   "usd_medio": 0.01
+  },
+  {
+   "capa": "liquidez",
+   "valor": "escasa",
+   "n": 14,
+   "pct_alcista": 71,
+   "usd_medio": -0.16
+  },
+  {
+   "capa": "liquidez",
+   "valor": "normal",
+   "n": 23,
+   "pct_alcista": 48,
+   "usd_medio": 0.23
+  },
+  {
+   "capa": "geopolitica",
+   "valor": "calma",
+   "n": 31,
+   "pct_alcista": 65,
+   "usd_medio": -0.06
+  },
+  {
+   "capa": "geopolitica",
+   "valor": "shock",
+   "n": 7,
+   "pct_alcista": 86,
+   "usd_medio": -0.22
+  },
+  {
+   "capa": "geopolitica",
+   "valor": "tension",
+   "n": 60,
+   "pct_alcista": 67,
+   "usd_medio": 0.13
+  },
+  {
+   "capa": "macro_global",
+   "valor": "desaceleracion",
+   "n": 48,
+   "pct_alcista": 62,
+   "usd_medio": 0.02
+  },
+  {
+   "capa": "macro_global",
+   "valor": "expansion",
+   "n": 19,
+   "pct_alcista": 79,
+   "usd_medio": -0.02
+  },
+  {
+   "capa": "macro_global",
+   "valor": "recesion",
+   "n": 10,
+   "pct_alcista": 70,
+   "usd_medio": 0.13
+  },
+  {
+   "capa": "macro_global",
+   "valor": "recuperacion",
+   "n": 22,
+   "pct_alcista": 64,
+   "usd_medio": 0.11
+  },
+  {
+   "capa": "riesgo_de_fondo",
+   "valor": "complacencia",
+   "n": 33,
+   "pct_alcista": 67,
+   "usd_medio": 0.08
+  },
+  {
+   "capa": "riesgo_de_fondo",
+   "valor": "miedo",
+   "n": 27,
+   "pct_alcista": 59,
+   "usd_medio": 0.06
+  },
+  {
+   "capa": "riesgo_de_fondo",
+   "valor": "normal",
+   "n": 38,
+   "pct_alcista": 74,
+   "usd_medio": 0.01
+  },
+  {
+   "capa": "usd_tendencia",
+   "valor": "USD_a_la_baja",
+   "n": 19,
+   "pct_alcista": 63,
+   "usd_medio": -0.08
+  },
+  {
+   "capa": "usd_tendencia",
+   "valor": "USD_al_alza",
+   "n": 26,
+   "pct_alcista": 62,
+   "usd_medio": 0.15
+  },
+  {
+   "capa": "usd_tendencia",
+   "valor": "USD_lateral",
+   "n": 54,
+   "pct_alcista": 70,
+   "usd_medio": 0.03
+  }
+ ]
+}

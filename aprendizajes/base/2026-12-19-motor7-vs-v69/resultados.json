@@ -1,0 +1,18 @@
+{
+ "v69": {
+  "rps": 0.1399,
+  "brier_lat": 0.4528,
+  "brier_fuerte": 0.3163
+ },
+ "m7": {
+  "rps": 0.1623,
+  "brier_lat": 0.573,
+  "brier_fuerte": 0.2676
+ },
+ "base_frec": {
+  "rps": 0.1665,
+  "brier_lat": 0.5987,
+  "brier_fuerte": 0.2727
+ },
+ "n_dias": 14
+}

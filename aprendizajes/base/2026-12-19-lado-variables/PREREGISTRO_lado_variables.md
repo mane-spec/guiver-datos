@@ -55,3 +55,17 @@ variable por falta de histórico.
 - Candidatas nuevas: (27) riesgo geopolítico (índice diario de Caldara e Iacoviello, media de 7 días frente a su
   último año), (28) IA/tecnología (Nasdaq 100 frente al S&P 500, 20 días). Umbral: p < 0,05 / 28.
 - Lo demás igual (objetivo, pesos, referencias, bootstrap por semanas, combinación solo con las que aprueben).
+
+## Anexo 2 (19-dic-2026, 12:15 Madrid) — el dato depende del contexto (Mario), antes de mirar
+Mario: un IPC no es siempre malo; depende de si estamos en subidas o bajadas, de la actividad, de cómo lo lea la Fed y
+de cómo vino el otro dato (empleo flojo con inflación alta…), y puede ir distinto en la divisa que en la bolsa.
+Fuente del contexto: biblioteca histórica (aprendizajes/base/2026-12-18-biblioteca/biblioteca.csv: ciclo
+«descontado», «qué manda», macro global, liquidez, riesgo de fondo; sorpresa con ALFRED) e ISM de biblioteca_iv.csv.
+Aviso: esas capas las puso la IA de memoria; puede haber sesgo de conocer el resultado.
+- B1, antes del dato (domingo): en días de IPC y empleo, lado ~ tipo × (ciclo, qué manda, sorpresa del último dato
+  del otro tipo, sorpresa del último ISM). Logística L2 (C = 0,3), ventana móvil 6 años, prueba 2020–2026.
+- B2, con la sorpresa conocida (plan de reacción, no previsión): «sorpresa sola» (tipo × caliente/frío/en línea)
+  frente a «sorpresa × contexto» (+ ciclo, qué manda, otro dato, ISM). Mismo esquema. Se mide por separado en tres
+  objetivos: lado de la cesta, bolsa (componente rv) y dólar (fx_USD de la biblioteca, signo).
+- Aprueba si mejora a la referencia (B1: 50/50 y constante; B2: «sorpresa sola») con p < 0,05 por bootstrap y en las
+  dos mitades (2020–2022 y 2023–2026). Son pocos casos (~170 días de IPC y empleo): se espera poca potencia.

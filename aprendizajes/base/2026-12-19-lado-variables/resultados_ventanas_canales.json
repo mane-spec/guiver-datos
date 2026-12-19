@@ -1,0 +1,482 @@
+{
+ "C1_contexto": {
+  "forex_todo": {
+   "n": 216,
+   "años": "2020–2026",
+   "mejora": 0.0025,
+   "ic90": [
+    -0.0105,
+    0.0154
+   ],
+   "p": 0.4025,
+   "mejora_mitad_1": 0.0048,
+   "mejora_mitad_2": 0.0007,
+   "acierto_modelo": 0.556,
+   "acierto_ref": 0.551,
+   "aprueba": false
+  },
+  "forex_pre": {
+   "n": 216,
+   "años": "2020–2026",
+   "mejora": -0.0011,
+   "ic90": [
+    -0.0142,
+    0.0117
+   ],
+   "p": 0.553,
+   "mejora_mitad_1": 0.0081,
+   "mejora_mitad_2": -0.0079,
+   "acierto_modelo": 0.588,
+   "acierto_ref": 0.565,
+   "aprueba": false
+  },
+  "forex_post": {
+   "n": 216,
+   "años": "2020–2026",
+   "mejora": 0.0003,
+   "ic90": [
+    -0.0094,
+    0.0101
+   ],
+   "p": 0.47,
+   "mejora_mitad_1": -0.007,
+   "mejora_mitad_2": 0.0058,
+   "acierto_modelo": 0.546,
+   "acierto_ref": 0.519,
+   "aprueba": false
+  },
+  "rv_todo": {
+   "n": 216,
+   "años": "2020–2026",
+   "mejora": -0.0089,
+   "ic90": [
+    -0.0228,
+    0.0045
+   ],
+   "p": 0.855,
+   "mejora_mitad_1": 0.0034,
+   "mejora_mitad_2": -0.0181,
+   "acierto_modelo": 0.556,
+   "acierto_ref": 0.588,
+   "aprueba": false
+  },
+  "rv_pre": {
+   "n": 216,
+   "años": "2020–2026",
+   "mejora": -0.0091,
+   "ic90": [
+    -0.0198,
+    0.0015
+   ],
+   "p": 0.913,
+   "mejora_mitad_1": -0.0017,
+   "mejora_mitad_2": -0.0145,
+   "acierto_modelo": 0.579,
+   "acierto_ref": 0.556,
+   "aprueba": false
+  },
+  "rv_post": {
+   "n": 216,
+   "años": "2020–2026",
+   "mejora": -0.0154,
+   "ic90": [
+    -0.0291,
+    -0.0017
+   ],
+   "p": 0.9685,
+   "mejora_mitad_1": -0.0276,
+   "mejora_mitad_2": -0.0062,
+   "acierto_modelo": 0.481,
+   "acierto_ref": 0.454,
+   "aprueba": false
+  },
+  "credito_todo": {
+   "n": 216,
+   "años": "2020–2026",
+   "mejora": -0.0022,
+   "ic90": [
+    -0.0149,
+    0.0096
+   ],
+   "p": 0.6155,
+   "mejora_mitad_1": -0.0084,
+   "mejora_mitad_2": 0.0024,
+   "acierto_modelo": 0.542,
+   "acierto_ref": 0.472,
+   "aprueba": false
+  },
+  "credito_pre": {
+   "n": 204,
+   "años": "2020–2026",
+   "mejora": -0.0053,
+   "ic90": [
+    -0.0177,
+    0.0078
+   ],
+   "p": 0.7465,
+   "mejora_mitad_1": -0.014,
+   "mejora_mitad_2": 0.0013,
+   "acierto_modelo": 0.529,
+   "acierto_ref": 0.48,
+   "aprueba": false
+  },
+  "credito_post": {
+   "n": 215,
+   "años": "2020–2026",
+   "mejora": -0.0119,
+   "ic90": [
+    -0.0237,
+    -0.0007
+   ],
+   "p": 0.9585,
+   "mejora_mitad_1": -0.0193,
+   "mejora_mitad_2": -0.0063,
+   "acierto_modelo": 0.498,
+   "acierto_ref": 0.493,
+   "aprueba": false
+  },
+  "nasdaq_todo": {
+   "n": 216,
+   "años": "2020–2026",
+   "mejora": -0.0065,
+   "ic90": [
+    -0.0197,
+    0.0068
+   ],
+   "p": 0.799,
+   "mejora_mitad_1": 0.0086,
+   "mejora_mitad_2": -0.018,
+   "acierto_modelo": 0.565,
+   "acierto_ref": 0.579,
+   "aprueba": false
+  },
+  "nasdaq_pre": {
+   "n": 216,
+   "años": "2020–2026",
+   "mejora": -0.007,
+   "ic90": [
+    -0.017,
+    0.0036
+   ],
+   "p": 0.8705,
+   "mejora_mitad_1": 0.0001,
+   "mejora_mitad_2": -0.0122,
+   "acierto_modelo": 0.588,
+   "acierto_ref": 0.56,
+   "aprueba": false
+  },
+  "nasdaq_post": {
+   "n": 216,
+   "años": "2020–2026",
+   "mejora": -0.0062,
+   "ic90": [
+    -0.0185,
+    0.0059
+   ],
+   "p": 0.797,
+   "mejora_mitad_1": 0.0089,
+   "mejora_mitad_2": -0.0176,
+   "acierto_modelo": 0.537,
+   "acierto_ref": 0.569,
+   "aprueba": false
+  },
+  "funding_todo": {
+   "n": 54,
+   "años": "2025–2026",
+   "mejora": 0.0159,
+   "ic90": [
+    0.0019,
+    0.0312
+   ],
+   "p": 0.029,
+   "mejora_mitad_1": null,
+   "mejora_mitad_2": 0.0159,
+   "acierto_modelo": 0.648,
+   "acierto_ref": 0.611,
+   "aprueba": false
+  },
+  "funding_pre": {
+   "n": 53,
+   "años": "2025–2026",
+   "mejora": 0.017,
+   "ic90": [
+    -0.0061,
+    0.0389
+   ],
+   "p": 0.1065,
+   "mejora_mitad_1": null,
+   "mejora_mitad_2": 0.017,
+   "acierto_modelo": 0.585,
+   "acierto_ref": 0.472,
+   "aprueba": false
+  },
+  "funding_post": {
+   "n": 54,
+   "años": "2025–2026",
+   "mejora": 0.0135,
+   "ic90": [
+    -0.0109,
+    0.0384
+   ],
+   "p": 0.178,
+   "mejora_mitad_1": null,
+   "mejora_mitad_2": 0.0135,
+   "acierto_modelo": 0.574,
+   "acierto_ref": 0.593,
+   "aprueba": false
+  },
+  "cesta_todo": {
+   "n": 216,
+   "años": "2020–2026",
+   "mejora": -0.0069,
+   "ic90": [
+    -0.0166,
+    0.0023
+   ],
+   "p": 0.885,
+   "mejora_mitad_1": -0.0055,
+   "mejora_mitad_2": -0.008,
+   "acierto_modelo": 0.565,
+   "acierto_ref": 0.588,
+   "aprueba": false
+  },
+  "cesta_pre": {
+   "n": 216,
+   "años": "2020–2026",
+   "mejora": -0.0035,
+   "ic90": [
+    -0.0142,
+    0.0072
+   ],
+   "p": 0.7035,
+   "mejora_mitad_1": -0.0026,
+   "mejora_mitad_2": -0.0041,
+   "acierto_modelo": 0.625,
+   "acierto_ref": 0.602,
+   "aprueba": false
+  },
+  "cesta_post": {
+   "n": 216,
+   "años": "2020–2026",
+   "mejora": -0.0025,
+   "ic90": [
+    -0.0128,
+    0.0078
+   ],
+   "p": 0.6575,
+   "mejora_mitad_1": -0.0057,
+   "mejora_mitad_2": -0.0001,
+   "acierto_modelo": 0.509,
+   "acierto_ref": 0.458,
+   "aprueba": false
+  }
+ },
+ "C2_previa_a_posterior": {
+  "forex_post": {
+   "n": 215,
+   "años": "2020–2026",
+   "mejora": -0.0018,
+   "ic90": [
+    -0.0064,
+    0.0027
+   ],
+   "p": 0.7455,
+   "mejora_mitad_1": -0.0021,
+   "mejora_mitad_2": -0.0017,
+   "acierto_modelo": 0.502,
+   "acierto_ref": 0.516,
+   "aprueba": false
+  },
+  "forex_post (previa larga, secundaria)": {
+   "n": 216,
+   "años": "2020–2026",
+   "mejora": -0.0005,
+   "ic90": [
+    -0.0029,
+    0.0019
+   ],
+   "p": 0.6375,
+   "mejora_mitad_1": -0.0027,
+   "mejora_mitad_2": 0.0011,
+   "acierto_modelo": 0.477,
+   "acierto_ref": 0.519,
+   "aprueba": false
+  },
+  "rv_post": {
+   "n": 215,
+   "años": "2020–2026",
+   "mejora": -0.0075,
+   "ic90": [
+    -0.0201,
+    0.0037
+   ],
+   "p": 0.8705,
+   "mejora_mitad_1": -0.0362,
+   "mejora_mitad_2": 0.014,
+   "acierto_modelo": 0.549,
+   "acierto_ref": 0.456,
+   "aprueba": false
+  },
+  "rv_post (previa larga, secundaria)": {
+   "n": 216,
+   "años": "2020–2026",
+   "mejora": -0.0067,
+   "ic90": [
+    -0.0183,
+    0.0051
+   ],
+   "p": 0.8105,
+   "mejora_mitad_1": -0.0275,
+   "mejora_mitad_2": 0.009,
+   "acierto_modelo": 0.491,
+   "acierto_ref": 0.454,
+   "aprueba": false
+  },
+  "credito_post": {
+   "n": 214,
+   "años": "2020–2026",
+   "mejora": -0.0038,
+   "ic90": [
+    -0.0157,
+    0.0078
+   ],
+   "p": 0.7115,
+   "mejora_mitad_1": -0.0005,
+   "mejora_mitad_2": -0.0063,
+   "acierto_modelo": 0.519,
+   "acierto_ref": 0.495,
+   "aprueba": false
+  },
+  "credito_post (previa larga, secundaria)": {
+   "n": 215,
+   "años": "2020–2026",
+   "mejora": -0.0031,
+   "ic90": [
+    -0.0122,
+    0.0063
+   ],
+   "p": 0.709,
+   "mejora_mitad_1": -0.0043,
+   "mejora_mitad_2": -0.0022,
+   "acierto_modelo": 0.512,
+   "acierto_ref": 0.493,
+   "aprueba": false
+  },
+  "nasdaq_post": {
+   "n": 215,
+   "años": "2020–2026",
+   "mejora": 0.006,
+   "ic90": [
+    -0.0009,
+    0.0131
+   ],
+   "p": 0.0755,
+   "mejora_mitad_1": 0.0028,
+   "mejora_mitad_2": 0.0083,
+   "acierto_modelo": 0.563,
+   "acierto_ref": 0.567,
+   "aprueba": false
+  },
+  "nasdaq_post (previa larga, secundaria)": {
+   "n": 216,
+   "años": "2020–2026",
+   "mejora": 0.0007,
+   "ic90": [
+    -0.0052,
+    0.0065
+   ],
+   "p": 0.427,
+   "mejora_mitad_1": 0.001,
+   "mejora_mitad_2": 0.0005,
+   "acierto_modelo": 0.574,
+   "acierto_ref": 0.569,
+   "aprueba": false
+  },
+  "funding_post": {
+   "n": 54,
+   "años": "2025–2026",
+   "mejora": -0.0156,
+   "ic90": [
+    -0.0501,
+    0.0208
+   ],
+   "p": 0.7475,
+   "mejora_mitad_1": null,
+   "mejora_mitad_2": -0.0156,
+   "acierto_modelo": 0.611,
+   "acierto_ref": 0.593,
+   "aprueba": false
+  },
+  "funding_post (previa larga, secundaria)": {
+   "n": 54,
+   "años": "2025–2026",
+   "mejora": -0.011,
+   "ic90": [
+    -0.0631,
+    0.0366
+   ],
+   "p": 0.6345,
+   "mejora_mitad_1": null,
+   "mejora_mitad_2": -0.011,
+   "acierto_modelo": 0.611,
+   "acierto_ref": 0.593,
+   "aprueba": false
+  },
+  "cesta_post": {
+   "n": 215,
+   "años": "2020–2026",
+   "mejora": -0.0028,
+   "ic90": [
+    -0.0133,
+    0.007
+   ],
+   "p": 0.676,
+   "mejora_mitad_1": -0.0128,
+   "mejora_mitad_2": 0.0046,
+   "acierto_modelo": 0.53,
+   "acierto_ref": 0.456,
+   "aprueba": false
+  },
+  "cesta_post (previa larga, secundaria)": {
+   "n": 216,
+   "años": "2020–2026",
+   "mejora": -0.0024,
+   "ic90": [
+    -0.0116,
+    0.0069
+   ],
+   "p": 0.6595,
+   "mejora_mitad_1": -0.0087,
+   "mejora_mitad_2": 0.0024,
+   "acierto_modelo": 0.542,
+   "acierto_ref": 0.458,
+   "aprueba": false
+  }
+ },
+ "C3_acuerdo_previa_posterior": {
+  "forex": {
+   "n": 215,
+   "misma_direccion_%": 48.4
+  },
+  "rv": {
+   "n": 215,
+   "misma_direccion_%": 47.0
+  },
+  "credito": {
+   "n": 214,
+   "misma_direccion_%": 51.9
+  },
+  "nasdaq": {
+   "n": 215,
+   "misma_direccion_%": 48.4
+  },
+  "funding": {
+   "n": 116,
+   "misma_direccion_%": 50.9
+  },
+  "cesta": {
+   "n": 215,
+   "misma_direccion_%": 47.0
+  }
+ }
+}

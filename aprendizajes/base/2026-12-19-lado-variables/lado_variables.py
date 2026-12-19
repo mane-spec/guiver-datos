@@ -7,6 +7,7 @@ import numpy as np, pandas as pd
 from sklearn.linear_model import LogisticRegression
 D = sys.argv[1].rstrip('/') + '/'; SAL = sys.argv[2]; MODO = sys.argv[3] if len(sys.argv) > 3 else 'viernes'
 RECIENTE = len(sys.argv) > 4 and sys.argv[4] == 'reciente'
+SWING = len(sys.argv) > 5 and sys.argv[5] == 'swing'
 VENTANA = 6 if RECIENTE else 99; DESDE = 2020 if RECIENTE else 2012; CORTE_MITAD = 2022 if RECIENTE else 2019
 rng = np.random.default_rng(20261219)
 
@@ -84,9 +85,12 @@ for k, d in enumerate(dias):
     r['fin_mes'] = int(d in fin_mes); r['ini_mes'] = int(d in ini_mes); r['dow'] = d.weekday()
     filas.append(r)
 X = pd.DataFrame(filas).set_index('fecha')
+if SWING:  # anexo 3: signo de la suma de la nota D..D+2, peso 1
+    n3 = lab['nota'][::-1].rolling(3).sum()[::-1]
+    X['nota'] = n3.reindex(X.index); X = X.dropna(subset=['nota'])
 X = X[X['nota'] != 0]
 X['y'] = (X['nota'] > 0).astype(int)
-X['w'] = X['clase'].map({'on': 2, 'off': 2, 'lateral alcista': 1, 'lateral bajista': 1, 'plano': 0.5})
+X['w'] = 1.0 if SWING else X['clase'].map({'on': 2, 'off': 2, 'lateral alcista': 1, 'lateral bajista': 1, 'plano': 0.5})
 X['cat'] = ((X['nfp'] + X['cpi'] + X['fomc']) > 0).astype(int)
 X['sem'] = X.index.to_period('W-SUN').astype(str)
 X['anio'] = X.index.year
@@ -167,7 +171,7 @@ def evaluar(P):
             'p_rango_5_95': [round(float(P['p'].quantile(.05)), 3), round(float(P['p'].quantile(.95)), 3)]}
 
 UMBRAL = 0.05 / (28 if RECIENTE else 26)
-res = {'modo': MODO, 'reciente': RECIENTE, 'ventana_años': VENTANA, 'umbral_p': UMBRAL, 'frecuencia_on_ponderada_2007_2026': round(float(np.average(X['y'], weights=X['w'])), 4), 'individual': {}}
+res = {'swing_D_D2': SWING, 'modo': MODO, 'reciente': RECIENTE, 'ventana_años': VENTANA, 'umbral_p': UMBRAL, 'frecuencia_on_ponderada_2007_2026': round(float(np.average(X['y'], weights=X['w'])), 4), 'individual': {}}
 cand = CONT + DUM + ['dow'] + list(INTER)
 for v in cand:
     e = evaluar(adelante(v))

@@ -76,3 +76,20 @@ suma de la nota de la cesta del día y los 2 siguientes (D a D+2), peso 1. Se ap
 y a B1/B2. En B2, bolsa = suma del componente rv D..D+2 y dólar = suma de −forex de la cesta D..D+2 (forex de la
 cesta > 0 es risk-on, dólar débil frente a las de riesgo), además del fx_USD del día de la biblioteca.
 Mismo criterio de aprobado. Las ventanas D..D+2 se solapan: el bootstrap por semanas lo recoge.
+
+## Anexo 4 (19-dic-2026, 12:12 Madrid) — el dato se puede descontar antes y en otros canales, antes de mirarlo
+Mario: no es solo el día del dato; puede descontarse los días previos, y no solo en el mercado visible sino en
+funding, transmisión, forex y renta variable.
+Eventos IPC, empleo y FOMC, 2020–2026, ventana móvil de 6 años. Ventanas: previa D-3..D-1, día D, posterior D+1..D+2,
+y completa D-3..D+2. Canales (componentes de la cesta v2.1): forex, rv, crédito, Nasdaq, y funding = SOFR − IORB
+(cambio en la ventana; sube = tensión = off; disponible desde ago-2021).
+- C1 (domingo): ¿el contexto de la biblioteca (como B1) da el lado de cada canal en la ventana completa y en la previa?
+- C2 (víspera, D-1): ¿lo que hizo cada canal en la previa da el lado del canal en D..D+2 (continúa o se da la vuelta)?
+  Variables: movimiento previo del mismo canal y de la cesta.
+- C3 (descripción, no decide): ¿el movimiento previo de la cesta va en la dirección que luego tomó D..D+2? (acuerdo %).
+Aprueba con p < 0,05 / 5 canales = 0,01 y mejora en las dos mitades. Referencia: 50/50 o la constante.
+
+Corrección de Mario (12:11, antes de ver ningún resultado del anexo 4): la previa no es de 3 días, sino desde que se
+publica la previsión: del lunes de la semana del dato a la víspera (D-1). Si el dato cae en lunes no hay previa y el
+evento no entra en C2. Ventana completa = lunes..D+2. Como variante secundaria (a veces se descuenta semanas antes),
+previa larga = 10 sesiones antes del dato (D-10..D-1).

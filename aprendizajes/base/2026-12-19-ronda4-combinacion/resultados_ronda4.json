@@ -1,0 +1,218 @@
+{
+ "señales_disponibles_desde": {
+  "s1": "2008-02-29",
+  "s2": "2008-02-29",
+  "s3": "2008-05-23",
+  "s4": "2008-02-29",
+  "s5": "2008-04-04",
+  "s6": "2008-02-29",
+  "s7": "2008-02-29",
+  "s8": "2008-02-29",
+  "s9": "2010-04-09",
+  "s10": "2008-02-29"
+ },
+ "A": {
+  "A1_semana": {
+   "n": 780,
+   "brier_modelo": 0.2447,
+   "brier_constante": 0.24514,
+   "brier_moneda": 0.25,
+   "mejora_brier": 0.00045,
+   "p": 0.296,
+   "ic90": [
+    -0.0009,
+    0.00179
+   ],
+   "2012_19": {
+    "n": 417,
+    "mejora_brier": 0.00043,
+    "tamaño": -0.0007,
+    "on_real": 0.597
+   },
+   "2020_26": {
+    "n": 363,
+    "mejora_brier": 0.00046,
+    "tamaño": 0.0336,
+    "on_real": 0.592
+   },
+   "2018_26": {
+    "n": 467,
+    "mejora_brier": 0.00094,
+    "tamaño": 0.0239,
+    "on_real": 0.58
+   },
+   "pendiente_calibracion": -0.08,
+   "b_medio": 0.258,
+   "rango_p": [
+    0.436,
+    0.638
+   ],
+   "on_si_indice_alto": 0.613,
+   "on_si_indice_bajo": 0.57,
+   "n_alto": 450,
+   "n_bajo": 330,
+   "acierto": 0.568,
+   "siempre_on": 0.595,
+   "on_por_tercil_C": {
+    "bajo": 0.546,
+    "medio": 0.638,
+    "alto": 0.6
+   },
+   "aprueba": false
+  },
+  "A3_tres_semanas": {
+   "n": 778,
+   "brier_modelo": 0.23583,
+   "brier_constante": 0.23674,
+   "brier_moneda": 0.25,
+   "mejora_brier": 0.00091,
+   "p": 0.268,
+   "ic90": [
+    -0.0017,
+    0.0034
+   ],
+   "2012_19": {
+    "n": 417,
+    "mejora_brier": -0.00216,
+    "tamaño": -0.0044,
+    "on_real": 0.621
+   },
+   "2020_26": {
+    "n": 361,
+    "mejora_brier": 0.00446,
+    "tamaño": 0.1238,
+    "on_real": 0.626
+   },
+   "2018_26": {
+    "n": 465,
+    "mejora_brier": 0.00287,
+    "tamaño": 0.0825,
+    "on_real": 0.611
+   },
+   "pendiente_calibracion": 0.32,
+   "b_medio": 0.353,
+   "rango_p": [
+    0.494,
+    0.669
+   ],
+   "on_si_indice_alto": 0.647,
+   "on_si_indice_bajo": 0.59,
+   "n_alto": 456,
+   "n_bajo": 322,
+   "acierto": 0.621,
+   "siempre_on": 0.623,
+   "on_por_tercil_C": {
+    "bajo": 0.569,
+    "medio": 0.649,
+    "alto": 0.653
+   },
+   "aprueba": false
+  },
+  "A2_dia": {
+   "n": 3714,
+   "brier_modelo": 0.24792,
+   "brier_constante": 0.24801,
+   "brier_moneda": 0.25,
+   "mejora_brier": 9e-05,
+   "p": 0.409,
+   "ic90": [
+    -0.00052,
+    0.00066
+   ],
+   "2012_19": {
+    "n": 1986,
+    "mejora_brier": -0.00015,
+    "tamaño": 0.0004,
+    "on_real": 0.55
+   },
+   "2020_26": {
+    "n": 1728,
+    "mejora_brier": 0.00036,
+    "tamaño": 0.005,
+    "on_real": 0.548
+   },
+   "2018_26": {
+    "n": 2223,
+    "mejora_brier": 0.00021,
+    "tamaño": 0.0035,
+    "on_real": 0.544
+   },
+   "pendiente_calibracion": 0.3,
+   "b_medio": 0.213,
+   "rango_p": [
+    0.469,
+    0.596
+   ],
+   "on_si_indice_alto": 0.547,
+   "on_si_indice_bajo": 0.547,
+   "n_alto": 2140,
+   "n_bajo": 1574,
+   "acierto": 0.547,
+   "siempre_on": 0.549,
+   "on_por_tercil_C": {
+    "bajo": 0.533,
+    "medio": 0.561,
+    "alto": 0.546
+   },
+   "aprueba": false
+  },
+  "correlacion_señal_lado_semana_2012_26": {
+   "s1": -0.004,
+   "s2": -0.011,
+   "s3": -0.024,
+   "s4": 0.065,
+   "s5": 0.057,
+   "s6": 0.029,
+   "s7": -0.011,
+   "s8": 0.008,
+   "s9": 0.061,
+   "s10": 0.12
+  }
+ },
+ "B": {
+  "B1_vencimiento_1996_2011": {
+   "n_venc": 189,
+   "on_vencimiento": 0.54,
+   "on_resto": 0.535,
+   "p_una_cola": 0.5625
+  },
+  "B1_vencimiento_1986_1995": {
+   "n_venc": 118,
+   "on_vencimiento": 0.5,
+   "on_resto": 0.546,
+   "p_una_cola": 0.1795
+  },
+  "B1_original_v21_2012_26": {
+   "n_venc": 174,
+   "on_vencimiento": 0.466,
+   "on_resto": 0.551
+  },
+  "B2_tras_fomc_2007_2017": {
+   "n_fomc": 88,
+   "on_tras_fomc": 0.511,
+   "on_resto": 0.552,
+   "p_una_cola": 0.23
+  },
+  "B2_tras_fomc_2018_2026": {
+   "n_fomc": 71,
+   "on_tras_fomc": 0.408,
+   "on_resto": 0.556,
+   "p_una_cola": 0.006
+  }
+ },
+ "C": {
+  "dias": 28,
+  "on_real": 0.429,
+  "v69_tal_cual": 0.2542,
+  "v69_encogido_0.5": 0.2502,
+  "v69_encogido_0.25": 0.2532,
+  "constante_0.55": 0.2596,
+  "moneda": 0.25,
+  "motor7_tal_cual": 0.2695,
+  "acierto_lado_v69": 0.571,
+  "rango_p_v69": [
+   0.18,
+   0.57
+  ]
+ }
+}

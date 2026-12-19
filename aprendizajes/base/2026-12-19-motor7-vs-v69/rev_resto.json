@@ -1,0 +1,58 @@
+{
+ "pistas": {
+  "NASDAQ100": {
+   "n": 29,
+   "fuertes": 22,
+   "v69": 0.7662,
+   "m7": 1.1209,
+   "base": 0.781,
+   "fija": 0.6917,
+   "dir_v69": [
+    11,
+    22
+   ]
+  },
+  "AUDJPY_BCE": {
+   "n": 30,
+   "fuertes": 18,
+   "v69": 0.6705,
+   "m7": 0.9109,
+   "base": 0.7008,
+   "fija": 0.66,
+   "dir_v69": [
+    11,
+    18
+   ]
+  }
+ },
+ "funding": {
+  "dias": 28,
+  "veredictos": {
+   "acierto": 5,
+   "fallo": 2,
+   "sorpresa": 4,
+   "calma": 17
+  },
+  "tensos": 9,
+  "transmision_off": 0,
+  "cesta_en_tensos": {
+   "on": 1,
+   "neu": 7,
+   "off": 0,
+   "nc": 1
+  },
+  "off_sin_tension": [
+   "2026-11-05",
+   "2026-12-07",
+   "2026-12-10"
+  ],
+  "m7_pfuerte_tensos_vs_resto": [
+   0.201,
+   0.193
+  ],
+  "v69_off_tensos_vs_resto": [
+   0.373,
+   0.336
+  ]
+ }
+}

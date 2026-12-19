@@ -47,3 +47,22 @@ Mario pidió medir con la cesta del REV (resultado_real del historial: on/neu/of
 - Diferencia v6.9 − motor 7: +0,170, t = 1,42 (no significativo); el motor 7 gana 15 de 22 días.
 - v6.9 no gana a ninguna de las dos referencias en estas 6 semanas; el motor 7 gana a las dos.
 - Dirección en los 7 días fuertes: v6.9 «dijimos» 2 aciertos y 5 al revés; el motor 7 (siempre on > off) 4 y 3.
+
+## REV niveles 4 y 5 (pistas paralelas y funding), 19-dic, 11:05
+`rev_resto.py` con los paquetes del 11-dic y 18-dic (Nasdaq 100 de FRED, AUD/JPY fixing BCE, SOFR, IORB, TGA). Russell no está en el paquete. AUD/JPY es el fixing de las 14:15 CET, no el cierre de NY.
+
+Pistas paralelas (Brier 3 clases; umbrales del informe):
+| | Nasdaq ±0,7 % (29 días, 22 fuertes) | AUD/JPY ±0,3 % (30 días, 18 fuertes) |
+|---|---|---|
+| v6.9 | 0,766 | 0,671 |
+| Motor 7 | 1,121 | 0,911 |
+| Base del momento | 0,781 | 0,701 |
+| Fija 30/40/30 | **0,692** | **0,660** |
+- Dirección v6.9: Nasdaq 11/22, AUD/JPY 11/18.
+- El motor 7 pierde mucho aquí: está entrenado para la cesta (día fuerte ~15 %) y da ~80 % neutral; con estos umbrales y semanas tan movidas, 3 de cada 4 días son «fuertes». Ninguno gana al 30/40/30.
+
+Funding y transmisión (día tenso: SOFR − IORB ≥ 5 pb o el diferencial sube ≥ 2 pb; prevista aproximada: primer/último hábil del mes o TGA sube ≥ 20 bn; no es la previsión del informe):
+- 28 días: acierto 5, fallo 2, sorpresa 4, calma 17. 9 días tensos.
+- Transmisión 0 de 9: en los días tensos la cesta dio 1 on, 7 neutrales y 1 nc. Los 3 off (5-nov, 7-dic y 10-dic) llegaron sin tensión. Cuadra con los ejemplos de Mario (30-nov a 4-dic: 3/3 tensos, 0 transmisión; 7–11-dic sin tensión).
+- v6.9 subió algo el off en días tensos (37 % frente a 34 %) y no compensó; el motor 7 no usa funding (20 % frente a 19 % de día fuerte).
+Marcador de capas: no se puede medir sin las lecturas por capa de cada informe (evaluacion.json del proyecto REPORTES POR PARTES).

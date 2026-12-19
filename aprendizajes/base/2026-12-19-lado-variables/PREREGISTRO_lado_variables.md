@@ -45,3 +45,13 @@ las dos mitades. Por control se informa también la combinación con TODAS las c
 ## Regla
 Si nada aprueba, no se monta el motor de lado: se dice así, y el lado se queda como escenario condicionado al dato
 (empleo frío 82 % off, caliente 70 % on), que no es previsión del domingo.
+
+## Anexo 1 (19-dic-2026, 12:10 Madrid) — periodo reciente, a petición de Mario
+Escrito tras ver la prueba 2007–2026 (ninguna de las 26 aprueba; resultados_2007_2026_viernes.json) y ANTES de ver nada
+del periodo reciente. Mario: «lo que importa son los últimos 6, 7, 8 años como mucho»; que no se quede fuera ninguna
+variable por falta de histórico.
+- Prueba principal: años 2020–2026, cada año entrenado SOLO con los 6 años anteriores (ventana móvil; las series que
+  empiezan en 2016 entrenan con lo que haya). Mitades para la estabilidad: 2020–2022 y 2023–2026.
+- Candidatas nuevas: (27) riesgo geopolítico (índice diario de Caldara e Iacoviello, media de 7 días frente a su
+  último año), (28) IA/tecnología (Nasdaq 100 frente al S&P 500, 20 días). Umbral: p < 0,05 / 28.
+- Lo demás igual (objetivo, pesos, referencias, bootstrap por semanas, combinación solo con las que aprueben).

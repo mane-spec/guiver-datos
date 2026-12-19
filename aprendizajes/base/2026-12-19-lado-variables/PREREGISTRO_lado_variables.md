@@ -69,3 +69,10 @@ Aviso: esas capas las puso la IA de memoria; puede haber sesgo de conocer el res
   objetivos: lado de la cesta, bolsa (componente rv) y dólar (fx_USD de la biblioteca, signo).
 - Aprueba si mejora a la referencia (B1: 50/50 y constante; B2: «sorpresa sola») con p < 0,05 por bootstrap y en las
   dos mitades (2020–2022 y 2023–2026). Son pocos casos (~170 días de IPC y empleo): se espera poca potencia.
+
+## Anexo 3 (19-dic-2026, 12:10 Madrid) — swing, antes de mirarlo
+Mario opera swing: no se mide a una hora. Además del lado del día (cierre a cierre), se mide el lado swing = signo de la
+suma de la nota de la cesta del día y los 2 siguientes (D a D+2), peso 1. Se aplica a la prueba principal (reciente)
+y a B1/B2. En B2, bolsa = suma del componente rv D..D+2 y dólar = suma de −forex de la cesta D..D+2 (forex de la
+cesta > 0 es risk-on, dólar débil frente a las de riesgo), además del fx_USD del día de la biblioteca.
+Mismo criterio de aprobado. Las ventanas D..D+2 se solapan: el bootstrap por semanas lo recoge.

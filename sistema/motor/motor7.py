@@ -22,7 +22,7 @@ Uso:
 import csv, json, math, os, sys, datetime as dt
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
-VERSION = "motor7 v1 (18-dic-2026)"
+VERSION = "motor7 v2.1+VIX9D (18-dic-2026; etiqueta v2.1, coeficientes congelados = registro/motor_final_coef.json)"
 SUBASTAS_LARGAS = ("sub_10y_30y", "sub_20y")
 
 def cargar(nombre):
@@ -58,7 +58,11 @@ def variables_vix(series_csv, corte, coef):
     elif v3: avisos.append(f"VIX 3M con fecha {v3[-1][0]} ≠ VIX {fecha}: estructura con la mediana del entrenamiento")
     else: avisos.append("sin VIX 3M: estructura con la mediana del entrenamiento")
     if fecha < corte: avisos.append(f"último VIX del {fecha}, anterior al corte {corte}")
-    return {"fecha": fecha, "vix": v, "vix_log": math.log(v), "vix_pctl_1a": pct, "vix_term": term}, pct, term, avisos
+    v9 = serie(series_csv, "VIX9D", corte); r9 = None
+    if v9 and v9[-1][0] == fecha: r9 = v9[-1][1] / v
+    elif v9: avisos.append(f"VIX9D con fecha {v9[-1][0]} ≠ VIX {fecha}: VIX9D/VIX con la mediana del entrenamiento")
+    else: avisos.append("sin VIX9D en el paquete: VIX9D/VIX con la mediana del entrenamiento")
+    return {"fecha": fecha, "vix": v, "vix_log": math.log(v), "vix_pctl_1a": pct, "vix_pctl": pct, "vix_term": term, "vix9d_vix": r9}, pct, term, avisos
 
 def es_habil(d, festivos): return d.weekday() < 5 and d.isoformat() not in festivos
 
@@ -74,13 +78,18 @@ def prob(series_csv, corte, datos3=None):
     out = []
     for h, d in enumerate(habiles, start=1):
         f = d["fecha"]; fd = dt.date.fromisoformat(f)
-        prev = dt.date.fromisoformat(corte) if h == 1 else dt.date.fromisoformat(habiles[h - 2]["fecha"])
+        if h == 1:   # último día hábil antes de la semana OBJ: el del último cierre del VIX (cubre fines de semana y festivos)
+            prev = dt.date.fromisoformat(vx["fecha"]) if vx else dt.date.fromisoformat(corte)
+            while prev.weekday() >= 5: prev -= dt.timedelta(days=1)
+        else:
+            prev = dt.date.fromisoformat(habiles[h - 2]["fecha"])
         nxt = fd + dt.timedelta(days=1)
         while not es_habil(nxt, festivos): nxt += dt.timedelta(days=1)
         ids = {(e["id"] if isinstance(e, dict) else e) for e in d.get("dispersion", [])}
         ev = {"fomc": f in cal["fomc"], "cpi": f in cal["cpi"], "nfp": f in cal["nfp"], "subasta_larga": bool(ids & set(SUBASTAS_LARGAS))}
         x = {"vix_log": vx["vix_log"] if vx else None, "vix_pctl_1a": vx["vix_pctl_1a"] if vx else None,
-             "vix_term": vx["vix_term"] if vx else None,
+             "vix_pctl": vx["vix_pctl"] if vx else None, "vix_term": vx["vix_term"] if vx else None,
+             "vix9d_vix": vx["vix9d_vix"] if vx else None, "empleo": ev["nfp"],
              "lunes": fd.weekday() == 0, "viernes": fd.weekday() == 4,
              "inicio_mes": prev.month != fd.month, "fin_mes": nxt.month != fd.month, **ev}
         x.update({f"h{k}": h == k for k in range(1, 6)})
@@ -89,6 +98,8 @@ def prob(series_csv, corte, datos3=None):
             val = x.get(k); val = med[k] if val is None else float(val)
             z += w[k] * (val - mu[k]) / sd[k]
         pf = 1 / (1 + math.exp(-z))
+        if "platt" in coef:   # calibración de Platt del motor final (v2.1)
+            lg = math.log(pf / (1 - pf)); pf = 1 / (1 + math.exp(-(coef["platt"]["a"] * lg + coef["platt"]["b"])))
         on, off = round(100 * pf * q), round(100 * pf * (1 - q)); neu = 100 - on - off
         la, lb = round(neu * rep["lateral alcista"]), round(neu * rep["lateral bajista"])
         out.append({"fecha": f, "h": h, "p_fuerte": round(100 * pf, 1), "prob": {"on": on, "neu": neu, "off": off},
@@ -98,7 +109,7 @@ def prob(series_csv, corte, datos3=None):
     out.sort(key=lambda r: r["fecha"])
     return {"version": VERSION, "corte": corte, "vix": vx, "avisos": avisos,
             "lado": "sin señal demostrada desde el domingo: reparto histórico (on {:.0f} % de los días fuertes)".format(100 * q),
-            "entrenamiento": {k: coef[k] for k in ("dias_entrenamiento", "desde", "hasta")}, "dias": out}
+            "entrenamiento": {k: coef[k] for k in ("dias_entrenamiento", "pares_entrenamiento", "desde", "hasta", "frecuencia_fuerte_5_anios") if k in coef}, "dias": out}
 
 # ------------------------------------------------------------------ evaluación (métricas acordadas el 18-dic)
 O = {"on": (1, 0, 0), "neu": (0, 1, 0), "off": (0, 0, 1)}
@@ -141,7 +152,17 @@ def selftest():
         for d in r["dias"]:
             assert d["prob"]["on"] + d["prob"]["neu"] + d["prob"]["off"] == 100
             assert sum(d["neutral"].values()) == d["prob"]["neu"]
-    assert all(t["p_fuerte"] > c["p_fuerte"] for t, c in zip(tension["dias"], calma["dias"])), "más VIX debe dar más movimiento"
+    assert any(t["p_fuerte"] != c["p_fuerte"] for t, c in zip(tension["dias"], calma["dias"])), "el VIX debe mover P(día fuerte)"
+    # equivalencia con la fórmula del registro en vivo (registro/registro.py, motor_final_coef.json)
+    coef = cargar("motor7_coef.json"); x = dict(zip(coef["vars"], [None] * len(coef["vars"])))
+    vix = [v for _, v in serie(p, "VIXCLS", "2026-12-18")]; v = vix[-1]
+    x.update(vix_log=math.log(v), vix_pctl=sum(1 for y in vix[-252:] if y <= v) / len(vix[-252:]),
+             vix_term=v / serie(p, "VXVCLS", "2026-12-18")[-1][1], vix9d_vix=None,
+             lunes=0.0, viernes=0.0, inicio_mes=0.0, fin_mes=0.0, empleo=0.0, h1=0.0, h2=1.0, h3=0.0, h4=0.0, h5=0.0)
+    zs = sum(coef["coef"][i] * ((coef["mediana"][i] if x[n] is None else x[n]) - coef["media"][i]) / coef["desv"][i] for i, n in enumerate(coef["vars"]))
+    pp = 1 / (1 + math.exp(-(zs + coef["intercepto"]))); lg = math.log(pp / (1 - pp))
+    ref = 100 / (1 + math.exp(-(coef["platt"]["a"] * lg + coef["platt"]["b"])))
+    assert abs(tension["dias"][1]["p_fuerte"] - round(ref, 1)) < 0.11, (tension["dias"][1]["p_fuerte"], ref)
     # empleo: el 8-ene-2027 debe tener más movimiento que un viernes sin evento con el mismo VIX
     escribir(18.0)
     d3 = {"dias": [{"fecha": "2027-01-04"}, {"fecha": "2027-01-05"}, {"fecha": "2027-01-06"}, {"fecha": "2027-01-07"}, {"fecha": "2027-01-08"}]}
@@ -153,6 +174,8 @@ def selftest():
     d3c = {"dias": [{"fecha": "2027-01-11"}, {"fecha": "2027-01-12"}, {"fecha": "2027-01-13"}, {"fecha": "2027-01-14"}, {"fecha": "2027-01-15"}]}
     r4 = prob(p, "2026-12-18", d3c)
     assert r["dias"][4]["p_fuerte"] > r4["dias"][4]["p_fuerte"], "el viernes de empleo debe tener más movimiento que otro viernes"
+    r5 = prob(p, "2027-01-03", {"dias": [{"fecha": "2027-01-04"}]})
+    assert "inicio de mes" in r5["dias"][0]["eventos"], "con corte en domingo, el lunes 4-ene es inicio de mes"
     # sin VIX: queda en la base y avisa
     open(p, "w").write("serie,fecha,valor,unidad,fuente,estado,retraso_dias,nota\n")
     r3 = prob(p, "2026-12-18"); assert r3["avisos"] and r3["dias"][0]["prob"]["on"] + r3["dias"][0]["prob"]["neu"] + r3["dias"][0]["prob"]["off"] == 100

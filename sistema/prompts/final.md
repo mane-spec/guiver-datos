@@ -23,20 +23,20 @@ REGLAS
 ESTRUCTURA (exactamente estas secciones y en este orden)
 
 # Liquidez global · semana del {OBJ_LUNES} al {OBJ_VIERNES}
-Línea bajo el título: "Guiver Research · corte {CORTE} · método v6.3 · base on/neu/off __/__/__"
+Línea bajo el título: "Guiver Research · corte {CORTE} · motor de probabilidades: el de datos3.resultado.motor_publicado (v6.9; el motor 7 v2.1+VIX9D corre en sombra desde el corte del 1-ene-2027 y no se publica)"
 
 ## Conclusión
 Cinco líneas como máximo:
 - régimen y confianza;
-- modo de probabilidades (normal o tensión);
+- modo de probabilidades (normal o tensión); con el motor 7, di en su lugar el VIX del viernes y su percentil de 1 año (resultado.motor7.vix);
 - qué mueve la semana: funding, plumbing o expectativas de tipos;
-- el día más risk-off y el más risk-on, con su %;
+- con el motor 7: el día con más probabilidad de día fuerte (resultado.dia_mas_movimiento, con su p_fuerte) y la frase "El lado (on u off) no tiene señal demostrada desde el domingo: el reparto es el histórico"; con v6.9: el día más risk-off y el más risk-on, con su %;
 - la frase "No estamos en crisis de liquidez mientras ___, pero la tesis cambia si ___" de la Parte 3.
 
 ## Mapa de la semana
-Tabla: Día · Prob. on / neutral / off · Hacia dónde y por qué (el factor que inclina el día y si es propio del día o solo del fondo) · Evento dominante · Flujo neto del día (bn) · Dato de EE. UU. y consenso · Qué lo cambiaría (regla de actualización: subasta floja/sólida o dato hawkish/dovish, con el % resultante).
-Las probabilidades son exactas (puntos enteros) y nunca on = off salvo que el motor lo avise; en ese caso explica por qué el día no tiene dirección.
-Debajo, una línea: "Si se activara el modo tensión: …" con los cambios de resultado.si_modo_tension que muevan algún día 10 puntos o más.
+Tabla: Día · Prob. on / neutral / off · Con el motor 7: P(día fuerte) % y reparto de neutrales lateral alcista / plano / lateral bajista (dias[].p_fuerte y neutral_reparto), y qué lo mueve (VIX y eventos de dias[].eventos_motor7); con v6.9: hacia dónde y por qué (el factor que inclina el día y si es propio del día o solo del fondo) · Evento dominante · Flujo neto del día (bn) · Dato de EE. UU. y consenso · Qué lo cambiaría (regla de actualización: subasta floja/sólida o dato hawkish/dovish, con el % resultante).
+Las probabilidades son exactas (puntos enteros). Con v6.9, nunca on = off salvo que el motor lo avise; en ese caso explica por qué el día no tiene dirección. Con el motor 7, on y off salen del reparto histórico: no escribas una dirección como si fuera una previsión. Las probabilidades v6.9 (dias[].prob_v69) son solo contraste: como mucho, una línea bajo la tabla.
+Debajo, solo con v6.9, una línea: "Si se activara el modo tensión: …" con los cambios de resultado.si_modo_tension que muevan algún día 10 puntos o más.
 
 ## Funding: ¿hay liquidez para financiar posiciones?
 - SOFR − IORB, TGCR/BGCR, SRF, ON RRP y reservas, con fecha.
@@ -71,7 +71,8 @@ Tres viñetas, cada una con un umbral concreto y la capa que vigila: "Si ___ (um
 Solo contexto: no cambian ninguna probabilidad. Para cada día de OBJ con algo en precedentes.json → dias: el día, el estudio (título), por qué coincide, el hallazgo en una frase y una o dos cifras de "cifras", con su fiabilidad. Si el estudio tiene condición, di si se cumple esta semana ("se_cumple"); si no se cumple, dilo y no lo uses. Si "en_motor" es true, añade "ya está en las probabilidades". Si precedentes.json no existe o está vacío, una línea: "Sin precedentes en el catálogo para los eventos de esta semana."
 
 ## Evaluación de la semana anterior
-- Brier emitido frente a base y frente a 30/40/30, con el recuento on/neu/off.
+- Brier emitido frente a base y frente a 30/40/30, con el recuento on/neu/off; y, si evaluacion.json los trae, RPS y Brier con laterales emitidos frente a la base (rps_emitido / rps_base, brier_lat_emitido / brier_lat_base: más bajo = mejor).
+- Si el registro cerró un día sin crédito de la semana anterior (rezagados_completados con "principal …"), dilo en una línea con su resultado definitivo.
 - Pistas: Nasdaq 100, Russell 2000 y AUD/JPY, con su Brier, su base y los días pendientes.
 - Tabla de aciertos de dirección (evaluacion.json → direccion): Día · Emitido on / neu / off · Lo que dijimos · Lo que pasó · Veredicto (acierto / al revés / lateral alcista, lateral bajista o lateral, según direccion.dias[].tramo, con "se inclinó a favor / en contra" si trae inclinacion / pendiente). Nunca se escribe "normal" ni "neutral" para un día lateral. Encima de la tabla, el marcador de direccion.resumen: "Días fuertes acertados a/b · Días laterales acertados c/d" (lateral acertado = se inclinó a favor; los laterales sin inclinación no cuentan). La causa de cada día (P-025: con_causa, causa) es interna: no se escribe en el informe ni en la web; solo se usa en la auditoría y en el aprendizaje, con la tasa de acierto y, si hubo ajuste del analista, el Brier del motor frente al publicado.
 - Aprendizaje acumulado ({CARPETA}aprendizaje.json, P-020): tasa de dirección acumulada, calibración (probabilidad media frente a frecuencia observada), las señales de cambio que haya y lo que falta de muestra para cada juicio.
@@ -86,7 +87,7 @@ Si no hay evaluación: "Primera semana con el sistema: sin evaluación".
 ## Fuentes
 Lista breve de las fuentes primarias usadas, con su último dato y su retraso (de los bloques "fuentes" de datos1–3).
 
-Pie: "Probabilidades calculadas solo para OBJ con el método v6.3 (motor.py) y la información disponible al corte. No es una recomendación de inversión."
+Pie: "Probabilidades calculadas solo para OBJ con <resultado.motor_publicado> y la información disponible al corte. No es una recomendación de inversión."
 
 SALIDA
 Escribe {CARPETA}informe_final.md. Comprueba con código que cada fila del Mapa de la semana lleva la fecha (AAAA-MM-DD) y las tres probabilidades "on / neu / off" idénticas a datos3.resultado. Responde solo: archivo escrito · palabras · comprobación OK/KO.

@@ -3,17 +3,18 @@
   "vigente": {
     "orquestador": "O7",
     "arranque": "A2 (copia según copiar_a_T)",
-    "metodo": "v6.9",
+    "metodo": "v6.9 publicado; motor 7 v2.1+VIX9D en sombra (prob_m7) desde el corte del 1-ene-2027; con 40 días puntuados gana el de menor RPS (decisión del usuario, 19-dic-2026)",
     "contrato": "C5",
     "investigadores": "I3",
     "aprendizaje": "A1",
     "prompt_parte1": "P1 v2",
     "prompt_parte2": "P2 v5.1",
-    "prompt_parte3": "P3 v6.3",
-    "prompt_final": "v1.2 (sección Precedentes)",
+    "prompt_parte3": "P3 v6.4 (motor 7 + rezagados de crédito)",
+    "prompt_final": "v1.3 (motor 7: P(día fuerte), reparto histórico, RPS y Brier con laterales)",
     "plantilla_web": "v6 (sin réplica del motor)",
     "lote_correcciones": "P-046/P-047/P-048/P-031/P-049 (29-nov-2026)",
-    "aprendizajes": "fase 7: catálogo aprendizajes/indice.json + precedentes.py (solo contexto)"
+    "aprendizajes": "fase 7: catálogo aprendizajes/indice.json + precedentes.py (solo contexto)",
+    "motor7": "v1 (18-dic-2026): coeficientes en sistema/motor/motor7_coef.json; calendario en calendario_eventos.json"
   },
   "copiar_a_T": {
     "sistema/manifiesto.json": "manifiesto.json",
@@ -27,7 +28,10 @@
     "sistema/prompts/final.md": "final.md",
     "sistema/simulador/plantilla.html": "plantilla.html",
     "sistema/simulador/build.py": "build.py",
-    "sistema/precedentes.py": "precedentes.py"
+    "sistema/precedentes.py": "precedentes.py",
+    "sistema/motor/motor7.py": "motor7.py",
+    "sistema/motor/motor7_coef.json": "motor7_coef.json",
+    "sistema/motor/calendario_eventos.json": "calendario_eventos.json"
   },
   "nombres_antiguos": {
     "parte1.md": "parte1-v2.md",
@@ -59,6 +63,10 @@
     {
       "fecha": "2026-12-01",
       "cambio": "fase 7: base de eventos especiales (aprendizajes/) y precedentes.py; el informe final añade la sección «Precedentes». No cambia probabilidades"
+    },
+    {
+      "fecha": "2026-12-18",
+      "cambio": "revisión del método (aprobada por el usuario): motor 7 v2.1+VIX9D EN SOMBRA desde el corte del 1-ene-2027, v6.9 sigue publicado (P(día fuerte) con VIX, VIX/VIX3M, VIX9D/VIX y calendario, calibrado con Platt, etiqueta v2.1; lado por climatología, sin señal demostrada); evaluar añade RPS y Brier con laterales; registrar guarda los días sin crédito y los cierra la semana siguiente con el HY/CCC publicado; paquete con VIXCLS, VXVCLS y VIX9D (Cboe). Estudio y validación en la rama estudio-base (aprendizajes/base/2026-12-18-base-historica/)."
     }
   ]
 }

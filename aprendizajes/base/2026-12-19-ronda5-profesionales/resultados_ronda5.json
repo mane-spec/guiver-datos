@@ -1,0 +1,174 @@
+{
+ "H1_umbral": {
+  "principal_cesta_t1_t3": {
+   "n": 3718,
+   "brier_constante": 0.24566,
+   "mejora_brier": -2e-05,
+   "p": 0.7225,
+   "mejora_2012_19": 0.0,
+   "mejora_2020_26": -4e-05,
+   "mejora_2018_26": -3e-05,
+   "on_por_tramo": {
+    "baja": [
+     0.565,
+     382
+    ],
+    "media": [
+     0.575,
+     2934
+    ],
+    "alta": [
+     0.525,
+     402
+    ]
+   },
+   "aprueba": false
+  },
+  "secundario_cesta_t1": {
+   "n": 3714,
+   "brier_constante": 0.24793,
+   "mejora_brier": 0.0,
+   "p": 1.0,
+   "mejora_2012_19": 0.0,
+   "mejora_2020_26": 0.0,
+   "mejora_2018_26": 0.0,
+   "on_por_tramo": {
+    "baja": [
+     0.53,
+     383
+    ],
+    "media": [
+     0.551,
+     2930
+    ],
+    "alta": [
+     0.553,
+     401
+    ]
+   },
+   "aprueba": false
+  },
+  "secundario_bolsa_t1_t3": {
+   "n": 3718,
+   "brier_constante": 0.24169,
+   "mejora_brier": -7e-05,
+   "p": 0.7855,
+   "mejora_2012_19": -0.00011,
+   "mejora_2020_26": -2e-05,
+   "mejora_2018_26": -9e-05,
+   "on_por_tramo": {
+    "baja": [
+     0.579,
+     382
+    ],
+    "media": [
+     0.6,
+     2934
+    ],
+    "alta": [
+     0.577,
+     402
+    ]
+   },
+   "aprueba": false
+  },
+  "secundario_bolsa_t1": {
+   "n": 3720,
+   "brier_constante": 0.2473,
+   "mejora_brier": -3e-05,
+   "p": 0.655,
+   "mejora_2012_19": 2e-05,
+   "mejora_2020_26": -8e-05,
+   "mejora_2018_26": -5e-05,
+   "on_por_tramo": {
+    "baja": [
+     0.561,
+     383
+    ],
+    "media": [
+     0.554,
+     2935
+    ],
+    "alta": [
+     0.542,
+     402
+    ]
+   },
+   "aprueba": false
+  }
+ },
+ "H2_fin_de_mes": {
+  "principal_cesta_dia": {
+   "n": 718,
+   "brier_constante": 0.2485,
+   "mejora_brier": 0.00034,
+   "p": 0.3855,
+   "mejora_2012_19": 0.00135,
+   "mejora_2020_26": -0.00082,
+   "mejora_2018_26": -0.00031,
+   "on_por_tramo": {
+    "baja": [
+     0.562,
+     137
+    ],
+    "media": [
+     0.57,
+     293
+    ],
+    "alta": [
+     0.507,
+     288
+    ]
+   },
+   "aprueba": false
+  },
+  "secundario_bolsa_dia": {
+   "n": 720,
+   "brier_constante": 0.24974,
+   "mejora_brier": 0.00056,
+   "p": 0.3485,
+   "mejora_2012_19": 0.00346,
+   "mejora_2020_26": -0.00276,
+   "mejora_2018_26": -0.00161,
+   "on_por_tramo": {
+    "baja": [
+     0.577,
+     137
+    ],
+    "media": [
+     0.537,
+     294
+    ],
+    "alta": [
+     0.505,
+     289
+    ]
+   },
+   "aprueba": false
+  },
+  "control_resto_de_dias_cesta": {
+   "n": 2996,
+   "brier_constante": 0.24794,
+   "mejora_brier": 0.0,
+   "p": 1.0,
+   "mejora_2012_19": 0.0,
+   "mejora_2020_26": 0.0,
+   "mejora_2018_26": 0.0,
+   "on_por_tramo": {
+    "baja": [
+     0.511,
+     368
+    ],
+    "media": [
+     0.555,
+     1899
+    ],
+    "alta": [
+     0.547,
+     729
+    ]
+   },
+   "aprueba": false
+  }
+ }
+}

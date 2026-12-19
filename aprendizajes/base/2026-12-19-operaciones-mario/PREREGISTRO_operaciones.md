@@ -33,7 +33,7 @@ La suma cuadra con el beneficio de MT5 (1.922,60). Ideas = posiciones abiertas j
 - Lado: casi todo risk-off (8 cortos en US2000, corto US100, cortos en petróleo, largo USDCAD, largo GBPNZD) más EURGBP corto.
 - Falta la prueba que decide (entradas al azar), que necesita la hora de apertura (pestaña Transacciones).
 
-## Anexo (consejo 25, 19-dic, 13:05; antes de tener horas de apertura ni velas)
+## Anexo (consejo 26, 19-dic, 13:05; antes de tener horas de apertura ni velas)
 - Referencia añadida: «siempre en el mismo sentido en ese símbolo» durante el mismo periodo y con la misma exposición
   (corto todo el periodo en US2000, etc.), para separar su acierto de la tendencia de esas semanas.
 - Las réplicas al azar mantienen su duración, su tamaño y su salida (cierre a la misma distancia temporal); se sortea

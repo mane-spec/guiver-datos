@@ -71,6 +71,10 @@
     {
       "fecha": "2026-12-19",
       "cambio": "criterio de la sombra (aprobado por el usuario tras el consejo 23): evaluar puntúa intensidad (Brier binario de P(on)+P(off)) y lado (Brier de on/(on+off) en todos los días clasificados, pesos fuerte 2 / lateral 1 / plano 0,5) frente a base, 30/40/30, 50/50 y 58/42; sustituye al RPS como regla de los 40 días. No cambia las probabilidades publicadas."
+    },
+    {
+      "fecha": "2026-12-19",
+      "cambio": "lado recalibrado en sombra (ronda 4 del lado, consejo 29): evaluar añade evaluacion.lado.emitido_recal, el lado de v6.9 con el mismo on+off y el reparto encogido hacia el 55 % on (lam 0,25). En 20 días: 0,2547 frente a 0,2754 del emitido y 0,250 de la moneda. No cambia las probabilidades publicadas."
     }
   ]
 }

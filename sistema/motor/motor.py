@@ -541,7 +541,7 @@ def evaluar(d3, d3_prev):
     prev_m7 = {d["fecha"]: d["prob_m7"] for d in d3_prev.get("resultado", {}).get("dias", []) if d.get("prob_m7")}
     r_m7, bl_m7 = [], []
     ints = {k: [] for k in ("emitido", "motor7", "base", "304030")}            # 19-dic-2026: intensidad + lado
-    lad = {k: [] for k in ("emitido", "motor7", "50_50", "58_42")}; pesos_lado = {k: [] for k in lad}
+    lad = {k: [] for k in ("emitido", "emitido_recal", "motor7", "50_50", "58_42")}; pesos_lado = {k: [] for k in lad}
     base_prev = d3_prev.get("resultado", {}).get("base", list(BASE_INICIAL))
     filas, b_emit, b_base, b_prior = [], [], [], []
     r_emit, r_base, bl_emit, bl_base = [], [], [], []
@@ -578,7 +578,7 @@ def evaluar(d3, d3_prev):
                 if pp and (k != "motor7" or q): ints[k].append(brier_intensidad(pp, o))
             if lr:
                 fila["lado_real"], fila["peso_lado"] = lr
-                for k, pp in {"emitido": p, "motor7": q, **{r: {"on": 100 * v, "neu": 0, "off": 100 * (1 - v)} for r, v in LADO_REFERENCIAS.items()}}.items():
+                for k, pp in {"emitido": p, "emitido_recal": recalibrar_lado(p), "motor7": q, **{r: {"on": 100 * v, "neu": 0, "off": 100 * (1 - v)} for r, v in LADO_REFERENCIAS.items()}}.items():
                     if pp: lad[k].append(lr[1] * brier_lado(pp, lr[0])); pesos_lado[k].append(lr[1])
             b_emit.append(fila["brier"])
             b_base.append(brier(dict(zip(("on", "neu", "off"), base_prev)), o))
@@ -679,6 +679,16 @@ def brier_intensidad(p, o):
 def brier_lado(p, lado):
     q = p["on"] / (p["on"] + p["off"]) if (p["on"] + p["off"]) > 0 else 0.5
     return (q - (1.0 if lado == "on" else 0.0)) ** 2
+# 19-dic-2026 (ronda 4 del lado, consejo 29; elegido por Mario): el lado emitido por v6.9 va demasiado confiado (P(on | lado) entre
+# 18 % y 57 %; Brier 0,275 frente a 0,250 de la moneda en 20 días). Lado recalibrado EN SOMBRA: se conserva on+off (la intensidad) y
+# el reparto se encoge hacia la frecuencia histórica de on. No cambia lo publicado; solo se puntúa al lado del emitido.
+LADO_RECAL = {"base_on": 0.55, "lam": 0.25}
+def recalibrar_lado(p, base_on=LADO_RECAL["base_on"], lam=LADO_RECAL["lam"]):
+    """Mismas on+off y neu; reparto on/off encogido: q' = base_on + lam·(q − base_on). Sin redondear a pasos."""
+    tot = p["on"] + p["off"]
+    if tot <= 0: return dict(p)
+    q = base_on + lam * (p["on"] / tot - base_on)
+    return {"on": round(tot * q, 1), "neu": p["neu"], "off": round(tot * (1 - q), 1)}
 
 # ---------------------------------------------------------------- aprendizaje (P-020)
 # Mide si "lo que dijimos" coincidió con lo que pasó y aprende de ello. Nunca cambia nada solo:
@@ -1065,6 +1075,9 @@ def selftest():
     # regla de grupo: dos factores de funding 1 + 0.5 -> 1 (tope 1) en normal; 2+1=2.5 en tensión
     f = puntos_fondo([{"id": "sofr_ge_iorb"}, {"id": "fails_subiendo_sobre_media"}], False, False)
     assert f["off"] == 1.0, f
+    rc = recalibrar_lado({"on": 12, "neu": 34, "off": 54})   # lado recalibrado en sombra: conserva on+off y acerca el reparto a la base
+    assert abs(rc["on"] + rc["off"] - 66) < 0.11 and rc["neu"] == 34 and 29 < rc["on"] < 31, rc
+    assert brier_lado(rc, "on") < brier_lado({"on": 12, "neu": 34, "off": 54}, "on")
     f = puntos_fondo([{"id": "sofr_ge_iorb"}, {"id": "gc_ge_iorb"}, {"id": "srf_material"}], True, False)
     assert f["off"] == 4.0, f            # 2 + 1 + 1 = 4 (tope de grupo 4)
     f = puntos_fondo([{"id": "move_110_135"}, {"id": "hy_ge_15"}, {"id": "gli_contraccion_acelerada"}], False, False)

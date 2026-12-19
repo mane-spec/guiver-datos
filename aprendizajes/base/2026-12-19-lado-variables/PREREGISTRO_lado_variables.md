@@ -115,3 +115,14 @@ horizonte en el que él opera: el lado de la semana siguiente y el de las 2 y 3 
 ## Anexo 7 (19-dic-2026, 13:00 Madrid) — día completo con lo sabido en la víspera, antes de mirarlo
 Mario: «el día completo». Mismo diseño que el anexo 1 (2020–2026, ventana de 6 años, 28 variables + catalizadores +
 cruces, mismo criterio), pero con la información al cierre de D-1 (modo «vispera» del script) en vez del viernes.
+
+## Anexo 8 (19-dic-2026, 13:27 Madrid) — idea de Mario: tendencia mensual + días intensos a favor, antes de mirarlo
+Mario: medir si la tendencia es risk-on u off a nivel mensual y que los días intensos vayan en esa dirección, con el contexto.
+- T1 (persistencia): lado del mes siguiente (signo de la suma de la nota v2.1 de los próximos 21 días hábiles, una
+  observación por mes) frente al signo de los 21 días anteriores. Referencias: 50/50 y la frecuencia de on.
+- T2 (días intensos a favor): en los días fuertes (on/off), ¿el lado coincide con la tendencia de los 20 días hábiles
+  anteriores (signo de la suma de la nota hasta D-1)? Se compara el acierto con «siempre on» en esos días. También en
+  todos los días con lado (pesos 2/1/0,5).
+- T3 (con contexto): T2 separando por el ciclo de tipos (2Y a 3 meses: sube > 25 pb / estable / baja > 25 pb).
+Periodos 2007–2026 y 2020–2026. Aprueba T1 o T2 si mejora a la mejor referencia con p < 0,05 (bootstrap por meses) y en
+las dos mitades. T3 es descriptivo.

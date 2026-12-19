@@ -1,0 +1,92 @@
+{
+ "T1_2007-2026": {
+  "meses": 239,
+  "acierto_persistencia_%": 50.2,
+  "siempre_on_%": 59.4,
+  "p": 0.993,
+  "mitad1": -12.6,
+  "mitad2": -5.8
+ },
+ "T2_fuertes_2007-2026": {
+  "dias": 876,
+  "acierto_tendencia_%": 51.9,
+  "siempre_on_%": 53.3,
+  "p": 0.737,
+  "mitad1": 1.5,
+  "mitad2": -4.7
+ },
+ "T3_2007-2026_2Y_sube": {
+  "dias_fuertes": 164,
+  "acierto_tendencia_%": 54.9,
+  "on_%": 53.7,
+  "tend_on→on_%": 59.0,
+  "tend_off→off_%": 51.2
+ },
+ "T3_2007-2026_2Y_estable": {
+  "dias_fuertes": 539,
+  "acierto_tendencia_%": 49.4,
+  "on_%": 53.2,
+  "tend_on→on_%": 52.3,
+  "tend_off→off_%": 45.6
+ },
+ "T3_2007-2026_2Y_baja": {
+  "dias_fuertes": 173,
+  "acierto_tendencia_%": 57.2,
+  "on_%": 53.2,
+  "tend_on→on_%": 65.5,
+  "tend_off→off_%": 53.0
+ },
+ "T2_todos_2007-2026": {
+  "dias": 4963,
+  "acierto_tendencia_%": 51.3,
+  "siempre_on_%": 54.1,
+  "p": 0.9965,
+  "mitad1": -2.0,
+  "mitad2": -3.7
+ },
+ "T1_2020-2026": {
+  "meses": 83,
+  "acierto_persistencia_%": 59.0,
+  "siempre_on_%": 60.2,
+  "p": 0.5945,
+  "mitad1": -12.2,
+  "mitad2": 9.5
+ },
+ "T2_fuertes_2020-2026": {
+  "dias": 263,
+  "acierto_tendencia_%": 53.2,
+  "siempre_on_%": 57.0,
+  "p": 0.8245,
+  "mitad1": -2.2,
+  "mitad2": -5.6
+ },
+ "T3_2020-2026_2Y_sube": {
+  "dias_fuertes": 88,
+  "acierto_tendencia_%": 55.7,
+  "on_%": 53.4,
+  "tend_on→on_%": 63.3,
+  "tend_off→off_%": 51.7
+ },
+ "T3_2020-2026_2Y_estable": {
+  "dias_fuertes": 118,
+  "acierto_tendencia_%": 44.9,
+  "on_%": 57.6,
+  "tend_on→on_%": 52.1,
+  "tend_off→off_%": 33.3
+ },
+ "T3_2020-2026_2Y_baja": {
+  "dias_fuertes": 57,
+  "acierto_tendencia_%": 66.7,
+  "on_%": 61.4,
+  "tend_on→on_%": 76.7,
+  "tend_off→off_%": 55.6
+ },
+ "T2_todos_2020-2026": {
+  "dias": 1726,
+  "acierto_tendencia_%": 51.6,
+  "siempre_on_%": 54.8,
+  "p": 0.981,
+  "mitad1": -1.8,
+  "mitad2": -4.6
+ }
+}

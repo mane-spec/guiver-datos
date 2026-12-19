@@ -593,6 +593,7 @@ def aplicar_motor7(d3, res, ruta_datos3=None):
     climatología). Lo calculado con v6.9 queda en cada día como prob_v69 (contraste). Sin paquete o sin motor7.py,
     deja v6.9 y lo avisa."""
     import os, importlib.util
+    res.setdefault("motor_publicado", METODO)   # final.md lo lee; en sombra o antes de FECHA_MOTOR7 es v6.9
     if str(d3.get("corte", "")) < FECHA_MOTOR7:
         return res
     aqui = os.path.dirname(os.path.abspath(__file__))

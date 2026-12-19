@@ -3,7 +3,7 @@
  "sha256": {
   "sistema/contrato.md": "389a4b6706270c91684e229d4edc76b672b8554a58fd9efdfa4148c48ea42573",
   "sistema/investigadores.md": "bf6379f91a01553ef2d10dd539a2f6f4dd7525f337b70ca5b60a741c2959fc0e",
-  "sistema/motor/motor.py": "2af6497eb955d0734fff38e6e2218b9e1db51a5a3a5f9780197423a6a2d53fb2",
+  "sistema/motor/motor.py": "4b5535d5318b11bffeb7cec14e7fe3cd4f5e1d5b6c5cc88832b832c8d379aade",
   "sistema/prompts/parte1.md": "506c3e26e5f6a5945e873738502e8f41c7fa53b9edee289ab714b25f59d68a21",
   "sistema/prompts/parte2.md": "4f369bd9e9278c162707535d43473ddde8417fe3db8168365e0c8c7ae7d86d3f",
   "sistema/prompts/parte3.md": "6fec9c2cd4fb0e5e548de969f5551391024cb7fb9fde1d367d371792b22adb7f",

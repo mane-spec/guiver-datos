@@ -12,3 +12,10 @@ Juez final del motor (motor 7 v2.1 + VIX9D/VIX), aprobado por el consejo el 18-d
 - `informe.py` corre después de `--prever` y escribe `prevision/<lunes>_informe.md` y `_informe.json` (la base del HTML).
 - Contenido: por día, los catalizadores, la intensidad del motor 7 (P de día fuerte frente a la base de 5 años) y el plan de reacción por dato (`escenarios_dato.json`).
 - El lado antes del dato sale como «sin lado demostrado». No calcula probabilidades nuevas.
+
+## Liquidez (GLI) y pistas en sombra (19-dic-2026)
+`liquidez.py` añade al informe una línea de contexto: GLI de sustitución (Fed neta + BCE + BoJ en USD), su fase
+(expansión/contracción, acelerando/frenando) y si «acompaña al on». No es señal demostrada (estudio-base,
+2026-12-19-gli-ciclo: nada aprueba; giro al alza a 2 meses p 0,07). Además escribe una vez por semana
+`prevision/<lunes>_pistas.json` con lo que dirían las pistas que no aprobaron (GLI, 2Y con bolsa, días tras FOMC,
+viernes de vencimiento), antes de la semana, para validarlas con datos nuevos.

@@ -9,6 +9,8 @@ ninguna prueba preregistrada lo ha dado (estudio-base, 2026-12-19-lado-variables
   python3 informe.py [AAAA-MM-DD del lunes]     por defecto, la última previsión escrita
 """
 import json, os, sys, datetime as dt
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import liquidez
 AQUI = os.path.dirname(os.path.abspath(__file__))
 CAL = os.path.join(AQUI, "..", "sistema", "motor", "calendario_eventos.json")
 DIAS = ["lunes", "martes", "miércoles", "jueves", "viernes"]
@@ -39,10 +41,18 @@ def construir(lunes):
     out = {"lunes": lunes, "corte_viernes": reg["corte_viernes"], "motor": reg["motor"],
            "aviso": "La intensidad (P de día fuerte) es lo único que gana a la base. El lado antes del dato no tiene señal demostrada; los escenarios son un plan de reacción con la sorpresa ya conocida.",
            "dias": filas}
+    liq = liquidez.contexto(reg["corte_viernes"]); out["liquidez"] = liq
+    pp = os.path.join(AQUI, "prevision", f"{lunes}_pistas.json")
+    if not os.path.exists(pp):   # se escribe una vez, antes de la semana, para validarlas en vivo
+        pis = liquidez.pistas(reg["corte_viernes"], [d["fecha"] for d in reg["dias"]], [d["fecha"] for d in reg["dias"] if d["fecha"] in cal.get("fomc", [])])
+        json.dump({"lunes": lunes, "corte_viernes": reg["corte_viernes"], "escrito_utc": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+                   "aviso": "Pistas sin aprobar, apuntadas antes de la semana para validarlas con datos nuevos. No son previsión.", "pistas": pis},
+                  open(pp, "w"), indent=1, ensure_ascii=False)
     lr = reg.get("lado_regimen_sombra")
     if lr: out["sombra"] = {"lado_regimen_2_semanas": lr.get("p_on_2_semanas"), "aviso": lr.get("aviso")}
     json.dump(out, open(os.path.join(AQUI, "prevision", f"{lunes}_informe.json"), "w"), indent=1, ensure_ascii=False)
     md = [f"# Semana del {lunes} (datos hasta el viernes {reg['corte_viernes']})", "", out["aviso"], "",
+          (liq["texto"] + ". " + liq["historico"]) if liq.get("ok") else "Liquidez: " + liq.get("error", "sin datos"), "",
           "| Día | Qué hay | Movimiento (P día fuerte) | Antes del dato | Si sale el dato |", "|---|---|---|---|---|"]
     for r in filas:
         md.append(f"| {r['dia']} {r['fecha'][8:]}/{r['fecha'][5:7]} | {', '.join(r['que_hay'])} | {round(100*r['p_dia_fuerte'])} % ({r['intensidad']}; base {round(100*base)} %) | sin lado demostrado | {' / '.join(r['si_sale_el_dato']) or '—'} |")

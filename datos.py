@@ -89,7 +89,7 @@ SIFMA_HASTA = dt.date(2027, 1, 1)
 SERIES_BONOS_DIARIAS = {"IORB", "DGS2", "DGS5", "BAMLC0A0CM", "BAMLH0A0HYM2", "BAMLH0A2HYB",
                         "BAMLH0A3HYC", "BAMLH0A0HYM2EY", "BAMLH0A2HYBEY", "BAMLH0A3HYCEY"}
 # Series con otro calendario (bolsa, fixing del BCE): retraso en lun–vie, como antes.
-CALENDARIO_PROPIO = ("SP500", "NASDAQ100", "AUDJPY", "VIXCLS", "VXVCLS", "VIX9D")
+CALENDARIO_PROPIO = ("SP500", "NASDAQ100", "AUDJPY", "VIXCLS", "VXVCLS", "VIX9D", "VIX_CBOE", "VIX3M_CBOE")
 
 
 def calendario_bonos(filas):
@@ -530,26 +530,34 @@ def parse_cboe(texto):
     return out
 
 
-def f_cboe_vix9d(corte, filas, man):
-    """VIX a 9 días de Cboe (motor 7 v2.1: variable VIX9D/VIX). Cboe autorizado el 18-dic-2026."""
-    d0 = (corte - dt.timedelta(days=30)).isoformat()
-    err = None
-    for url in ("https://cdn.cboe.com/api/global/us_indices/daily_prices/VIX9D_History.csv",
-                "https://cdn-api.cboe.com/api/global/us_indices/daily_prices/VIX9D_History.csv"):
-        try:
-            obs = [o for o in parse_cboe(get(url)) if d0 <= o[0] <= corte.isoformat()]
-            if not obs:
-                raise RuntimeError("CSV de Cboe sin filas en la ventana")
-            for fecha, v in obs:
-                filas.append(fila("VIX9D", fecha, v, "índice", "Cboe", corte,
-                                  "VIX a 9 días al cierre (VIX9D/VIX, motor 7 v2.1)",
-                                  estado=None if v is not None else "PENDING"))
-            man["VIX9D"] = {"ok": True, "parte": "P3-motor7", "filas": len(obs),
-                            "ultima": max((o[0] for o in obs if o[1] is not None), default=None), "url": url}
-            return
-        except Exception as e:  # noqa: BLE001
-            err = f"{url}: {e}"
-    man["VIX9D"] = {"ok": False, "parte": "P3-motor7", "error": err}
+CBOE = {  # nombre de serie en el paquete: (índice en Cboe, días de historia, nota)
+    "VIX9D": ("VIX9D", 30, "VIX a 9 días al cierre (VIX9D/VIX, motor 7 v2.1)"),
+    "VIX_CBOE": ("VIX", 400, "VIX al cierre de Cboe; respaldo de VIXCLS si FRED falla (motor 7)"),
+    "VIX3M_CBOE": ("VIX3M", 30, "VIX a 3 meses de Cboe; respaldo de VXVCLS si FRED falla (motor 7)"),
+}
+
+
+def f_cboe(corte, filas, man):
+    """Índices de volatilidad de Cboe (autorizado el 18-dic-2026). VIX y VIX3M van como respaldo de FRED."""
+    for nombre, (indice, dias, nota) in CBOE.items():
+        d0 = (corte - dt.timedelta(days=dias)).isoformat()
+        err = None
+        for url in (f"https://cdn.cboe.com/api/global/us_indices/daily_prices/{indice}_History.csv",
+                    f"https://cdn-api.cboe.com/api/global/us_indices/daily_prices/{indice}_History.csv"):
+            try:
+                obs = [o for o in parse_cboe(get(url)) if d0 <= o[0] <= corte.isoformat()]
+                if not obs:
+                    raise RuntimeError("CSV de Cboe sin filas en la ventana")
+                for fecha, v in obs:
+                    filas.append(fila(nombre, fecha, v, "índice", "Cboe", corte, nota,
+                                      estado=None if v is not None else "PENDING"))
+                man[nombre] = {"ok": True, "parte": "P3-motor7", "filas": len(obs),
+                               "ultima": max((o[0] for o in obs if o[1] is not None), default=None), "url": url}
+                break
+            except Exception as e:  # noqa: BLE001
+                err = f"{url}: {e}"
+        else:
+            man[nombre] = {"ok": False, "parte": "P3-motor7", "error": err}
 
 
 def f_xeurbi(corte, man, carpeta):
@@ -578,7 +586,7 @@ def construir(corte, base="paquete"):
     f_fails(corte, filas, man, carpeta)
     f_calendarios(corte, man, carpeta)
     f_audjpy(corte, desde, filas, man)
-    f_cboe_vix9d(corte, filas, man)
+    f_cboe(corte, filas, man)
     f_xeurbi(corte, man, carpeta)
 
     try:  # P-055: si falla, el paquete sale como antes (lun–vie, sin quitar filas)

@@ -15,7 +15,7 @@
   "sistema/arranque.md": "3db4e6e2c1a2e467be5628dbca6d4635ad44e88958dfaebd8ca74d69b31aa9b3",
   "sistema/comprobar.py": "a98fa28abba179131fdb1eee3dd616955b081434fbc33c1fbcf092447a16f211",
   "sistema/precedentes.py": "de4f3749e8cb9be7ef736dd5e4c4cdd9cf09b492d6dba41066ebdef64b6bd8f8",
-  "sistema/motor/motor7.py": "4f87dca5aad152c8e76146a0bd17c7d31a48d439b4e9ac3624f171d09a8c3797",
+  "sistema/motor/motor7.py": "488ab2ef4ca8d1447fca1140f24f842e3f8b390c85f97b905022b0ce7d7881ab",
   "sistema/motor/motor7_coef.json": "0bd49dbc6dfce15eb86e737901ae0d2460b0956bdff4ddfb752874494fa0d4cd",
   "sistema/motor/calendario_eventos.json": "8883d7c4017a539407621d7d10c455a410e3165aea4c5e2d70a5527e24f773b6"
  }

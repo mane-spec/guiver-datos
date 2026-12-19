@@ -27,7 +27,7 @@ AQUI = os.path.dirname(os.path.abspath(__file__))
 CACHE = os.path.join(AQUI, "cache")
 UA = "GuiverResearch-datos/1.0 (+github actions; registro en vivo del motor)"
 FRED = ["DEXUSAL", "DEXUSNZ", "DEXJPUS", "DEXSZUS", "DEXUSEU", "DEXCAUS", "NASDAQCOM", "SP500", "BAA10Y", "VIXCLS", "VXVCLS"]
-CBOE = {"VIX9D": "VIX9D", "VIX": "VIX"}
+CBOE = {"VIX9D": "VIX9D", "VIX": "VIX", "VIX3M": "VIX3M"}
 CBOE_URLS = ["https://cdn.cboe.com/api/global/us_indices/daily_prices/{s}_History.csv",
              "https://cdn-api.cboe.com/api/global/us_indices/daily_prices/{s}_History.csv"]
 CLASES = ["on", "lateral alcista", "plano", "lateral bajista", "off"]
@@ -44,7 +44,7 @@ def _get(url):
 def descargar(hasta):
     os.makedirs(CACHE, exist_ok=True)
     for s in FRED:
-        url = f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={s}&cosd=2006-01-01&coed={hasta}"
+        url = f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={s}"  # con cosd/coed FRED da 403 (19-dic-2026)
         for i in range(3):
             try: open(os.path.join(CACHE, f"{s}.csv"), "w").write(_get(url)); break
             except Exception as e: print("reintento", s, e); time.sleep(5 * (i + 1))
@@ -144,7 +144,7 @@ def _asof(serie, fecha, max_dias=7):
 
 def prever(viernes):
     coef = json.load(open(os.path.join(AQUI, "motor_final_coef.json")))
-    vix = leer_cboe("VIX") or leer_fred("VIXCLS"); v3 = leer_fred("VXVCLS"); v9 = leer_cboe("VIX9D")
+    vix = leer_cboe("VIX") or leer_fred("VIXCLS"); v3 = leer_fred("VXVCLS") or leer_cboe("VIX3M"); v9 = leer_cboe("VIX9D")
     v, fv = _asof(vix, viernes); t3, f3 = _asof(v3, viernes); n9, f9 = _asof(v9, viernes)
     fv_all = sorted(f for f in vix if f <= viernes); ventana = [vix[f] for f in fv_all[-252:]]
     base = {"vix_log": math.log(v) if v else None, "vix_pctl": (sum(x <= v for x in ventana) / len(ventana)) if v else None,

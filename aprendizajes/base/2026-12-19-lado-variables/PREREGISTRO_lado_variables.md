@@ -111,3 +111,7 @@ horizonte en el que él opera: el lado de la semana siguiente y el de las 2 y 3 
 - Para H=2 y H=3 las semanas se solapan: bootstrap por bloques de 4 semanas.
 - Aprueba con p < 0,05 / 28 (individual) o p < 0,05 (combinación), mejora en 2020–22 y en 2023–26, y acierto por
   encima de la constante.
+
+## Anexo 7 (19-dic-2026, 13:00 Madrid) — día completo con lo sabido en la víspera, antes de mirarlo
+Mario: «el día completo». Mismo diseño que el anexo 1 (2020–2026, ventana de 6 años, 28 variables + catalizadores +
+cruces, mismo criterio), pero con la información al cierre de D-1 (modo «vispera» del script) en vez del viernes.

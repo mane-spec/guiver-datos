@@ -19,3 +19,4 @@ estudio-lado-variables.yml). Los scripts esperan todo en una carpeta plana (ver 
 
 Consejo 24 (19-dic): no construir el motor de lado; la pista del funding (p = 0,029, 54 casos 2025-26) se queda como
 hipótesis congelada a validar con datos nuevos, controlando el fin de mes. Siguiente paso: medir las operaciones reales.
+| Lado de 1, 2 y 3 semanas (anexo 6) | r6_sem*.json | ninguna aprueba. Pista: ciclo de tipos (2Y a 3 meses) a 2 y 3 semanas, mejora +0,007/+0,011, p 0,013/0,015 (umbral 0,0018), positiva en las dos mitades; en 2012–26 se diluye (p 0,2/0,03). Descriptivo 2020–26: 2Y subiendo > 25 pb → 51–52 % on en las 2–3 semanas siguientes; bajando > 25 pb → 73–78 % on; en 2014–19 no se ve |

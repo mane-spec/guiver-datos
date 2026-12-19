@@ -8,6 +8,7 @@ from sklearn.linear_model import LogisticRegression
 D = sys.argv[1].rstrip('/') + '/'; SAL = sys.argv[2]; MODO = sys.argv[3] if len(sys.argv) > 3 else 'viernes'
 RECIENTE = len(sys.argv) > 4 and sys.argv[4] == 'reciente'
 SWING = len(sys.argv) > 5 and sys.argv[5] == 'swing'
+HSEM = int(sys.argv[5][3:]) if len(sys.argv) > 5 and sys.argv[5].startswith('sem') else 0  # anexo 6
 VENTANA = 6 if RECIENTE else 99; DESDE = 2020 if RECIENTE else 2012; CORTE_MITAD = 2022 if RECIENTE else 2019
 rng = np.random.default_rng(20261219)
 
@@ -85,14 +86,23 @@ for k, d in enumerate(dias):
     r['fin_mes'] = int(d in fin_mes); r['ini_mes'] = int(d in ini_mes); r['dow'] = d.weekday()
     filas.append(r)
 X = pd.DataFrame(filas).set_index('fecha')
+if HSEM:  # anexo 6: una fila por semana (features del viernes), objetivo = suma de la nota de H semanas
+    X['semana'] = X.index.to_period('W-SUN')
+    notas = X.groupby('semana')['nota'].sum()
+    tot = notas[::-1].rolling(HSEM).sum()[::-1]
+    W = X.groupby('semana').head(1).copy()
+    W['nota'] = W['semana'].map(tot); W['clase'] = 'semana'
+    W = W.dropna(subset=['nota'])
+    W['bloque'] = (W['semana'].map(lambda p: p.ordinal) // 4).astype(str)
+    X = W
 if SWING:  # anexo 3: signo de la suma de la nota D..D+2, peso 1
     n3 = lab['nota'][::-1].rolling(3).sum()[::-1]
     X['nota'] = n3.reindex(X.index); X = X.dropna(subset=['nota'])
 X = X[X['nota'] != 0]
 X['y'] = (X['nota'] > 0).astype(int)
-X['w'] = 1.0 if SWING else X['clase'].map({'on': 2, 'off': 2, 'lateral alcista': 1, 'lateral bajista': 1, 'plano': 0.5})
+X['w'] = 1.0 if (SWING or HSEM) else X['clase'].map({'on': 2, 'off': 2, 'lateral alcista': 1, 'lateral bajista': 1, 'plano': 0.5})
 X['cat'] = ((X['nfp'] + X['cpi'] + X['fomc']) > 0).astype(int)
-X['sem'] = X.index.to_period('W-SUN').astype(str)
+X['sem'] = X['bloque'] if HSEM else X.index.to_period('W-SUN').astype(str)
 X['anio'] = X.index.year
 
 CONT = ['tipos_3m', 'curva', 'fed_4s', 'liqneta_4s', 'nfci', 'stlfsi', 'credito_20d', 'credito_pctl', 'dolar_20d',
@@ -130,7 +140,7 @@ def adelante(var, C=1e4, desde=None):
     pred = []
     for Y in range(ini, 2027):
         tr = df[(df['anio'] < Y) & (df['anio'] >= Y - VENTANA)]; te = df[df['anio'] == Y]
-        if len(te) == 0 or len(tr) < 400: continue
+        if len(te) == 0 or len(tr) < (60 if HSEM else 400): continue
         ztr, mu, sd = diseño(tr, var); zte, _, _ = diseño(te, var, mu, sd)
         m = LogisticRegression(C=C, max_iter=2000).fit(ztr, tr['y'], sample_weight=tr['w'])
         p = m.predict_proba(zte)[:, 1]
@@ -182,8 +192,8 @@ def evaluar(P):
             'p_rango_5_95': [round(float(P['p'].quantile(.05)), 3), round(float(P['p'].quantile(.95)), 3)]}
 
 UMBRAL = 0.05 / (28 if RECIENTE else 26)
-res = {'swing_D_D2': SWING, 'modo': MODO, 'reciente': RECIENTE, 'ventana_años': VENTANA, 'umbral_p': UMBRAL, 'frecuencia_on_ponderada_2007_2026': round(float(np.average(X['y'], weights=X['w'])), 4), 'individual': {}}
-cand = CONT + DUM + ['dow'] + list(INTER)
+res = {'horizonte_semanas': HSEM, 'swing_D_D2': SWING, 'modo': MODO, 'reciente': RECIENTE, 'ventana_años': VENTANA, 'umbral_p': UMBRAL, 'frecuencia_on_ponderada_2007_2026': round(float(np.average(X['y'], weights=X['w'])), 4), 'individual': {}}
+cand = CONT if HSEM else CONT + DUM + ['dow'] + list(INTER)
 for v in cand:
     e = evaluar(adelante(v))
     e = {k.replace('hasta_2019', 'mitad_1').replace('desde_2020', 'mitad_2'): x for k, x in e.items()}
@@ -194,8 +204,9 @@ ok = [v for v, e in res['individual'].items() if e['aprueba']]
 res['aprobadas'] = ok
 # control: todas las continuas de historia larga juntas (L2 C=0,1) + catalizadores
 larga = [v for v in CONT if v not in ('liqneta_4s', 'nfci', 'stlfsi', 'petroleo_20d', 'vix9d_vix', 'vix_term', 'gpr_pctl', 'ia_nq_sp_20d')]
-res['control_todas_largas'] = evaluar(adelante(larga + DUM, C=0.1)); res['control_todas_largas']['variables'] = larga + DUM
-corta = CONT + DUM
+DUMc = [] if HSEM else DUM
+res['control_todas_largas'] = evaluar(adelante(larga + DUMc, C=0.1)); res['control_todas_largas']['variables'] = larga + DUMc
+corta = CONT + DUMc
 res['control_todas_desde_2016'] = evaluar(adelante(corta, C=0.1)); res['control_todas_desde_2016']['variables'] = corta
 if ok:
     cols = [c for v in ok for c in columnas(v) if c not in ('dow',)]

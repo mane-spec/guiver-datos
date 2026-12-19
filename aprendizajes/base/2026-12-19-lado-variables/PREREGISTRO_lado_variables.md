@@ -99,3 +99,15 @@ En vez de forzar un lado cada día, el modelo solo «habla» cuando se separa de
 Modelos: las dos combinaciones de control (todas las largas; todas desde 2016) y cada variable individual, periodo
 2020–2026 con ventana de 6 años, lado del día y swing. Aprueba si cubre ≥ 10 % de los días y su acierto en esos días
 supera al de la constante en esos mismos días con p < 0,05 / (número de modelos), bootstrap por semanas.
+
+## Anexo 6 (19-dic-2026, 12:40 Madrid) — el lado del régimen, no del día, antes de mirarlo
+Mario: «he tradeado pro risk-off según mi análisis y me ha funcionado». Sus operaciones (posiciones.csv en
+2026-12-19-operaciones-mario) tienen esperanza positiva y casi todas son risk-off. Lo que falta por probar es el
+horizonte en el que él opera: el lado de la semana siguiente y el de las 2 y 3 semanas siguientes.
+- Objetivo: signo de la suma de la nota de la cesta v2.1 de lunes a viernes de la semana siguiente (H=1), y de las
+  2 y 3 semanas siguientes (H=2, H=3). Una observación por semana, con lo conocido el viernes.
+- Mismas 28 variables (sin las del día: catalizadores y día de la semana) más la combinación de todas (L2, C=0,1).
+- Periodo principal 2020–2026, ventana de 6 años; secundario 2012–2026.
+- Para H=2 y H=3 las semanas se solapan: bootstrap por bloques de 4 semanas.
+- Aprueba con p < 0,05 / 28 (individual) o p < 0,05 (combinación), mejora en 2020–22 y en 2023–26, y acierto por
+  encima de la constante.

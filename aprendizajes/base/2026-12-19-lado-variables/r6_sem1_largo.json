@@ -1,0 +1,584 @@
+{
+ "horizonte_semanas": 1,
+ "swing_D_D2": false,
+ "modo": "viernes",
+ "reciente": false,
+ "ventana_años": 99,
+ "umbral_p": 0.0019230769230769232,
+ "frecuencia_on_ponderada_2007_2026": 0.5706,
+ "individual": {
+  "tipos_3m": {
+   "alta_conviccion": null,
+   "dias": 780,
+   "años": "2012–2026",
+   "brier_modelo": 0.24453,
+   "brier_constante": 0.24427,
+   "brier_50_50": 0.25,
+   "referencia": "constante",
+   "mejora": -0.00026,
+   "ic90": [
+    -0.00072,
+    0.00019
+   ],
+   "p_unilateral": 0.818,
+   "mejora_mitad_1": -0.00037,
+   "mejora_mitad_2": -0.00013,
+   "acierto_modelo": 0.5679,
+   "acierto_constante": 0.5679,
+   "acierto_dias_fuertes": null,
+   "p_media": 0.552,
+   "p_rango_5_95": [
+    0.496,
+    0.58
+   ],
+   "aprueba": false
+  },
+  "curva": {
+   "alta_conviccion": {
+    "cobertura": 0.024,
+    "dias": 19,
+    "acierto_modelo": 0.368,
+    "acierto_constante": 0.368,
+    "p": 1.0
+   },
+   "dias": 780,
+   "años": "2012–2026",
+   "brier_modelo": 0.24436,
+   "brier_constante": 0.24427,
+   "brier_50_50": 0.25,
+   "referencia": "constante",
+   "mejora": -9e-05,
+   "ic90": [
+    -0.00188,
+    0.00169
+   ],
+   "p_unilateral": 0.5385,
+   "mejora_mitad_1": -0.00067,
+   "mejora_mitad_2": 0.00059,
+   "acierto_modelo": 0.5897,
+   "acierto_constante": 0.5679,
+   "acierto_dias_fuertes": null,
+   "p_media": 0.574,
+   "p_rango_5_95": [
+    0.506,
+    0.63
+   ],
+   "aprueba": false
+  },
+  "fed_4s": {
+   "alta_conviccion": null,
+   "dias": 780,
+   "años": "2012–2026",
+   "brier_modelo": 0.24418,
+   "brier_constante": 0.24427,
+   "brier_50_50": 0.25,
+   "referencia": "constante",
+   "mejora": 9e-05,
+   "ic90": [
+    -9e-05,
+    0.00026
+   ],
+   "p_unilateral": 0.212,
+   "mejora_mitad_1": -2e-05,
+   "mejora_mitad_2": 0.00021,
+   "acierto_modelo": 0.5795,
+   "acierto_constante": 0.5679,
+   "acierto_dias_fuertes": null,
+   "p_media": 0.551,
+   "p_rango_5_95": [
+    0.501,
+    0.57
+   ],
+   "aprueba": false
+  },
+  "liqneta_4s": {
+   "alta_conviccion": {
+    "cobertura": 0.014,
+    "dias": 6,
+    "acierto_modelo": 0.5,
+    "acierto_constante": 0.5,
+    "p": 1.0
+   },
+   "dias": 414,
+   "años": "2019–2026",
+   "brier_modelo": 0.24319,
+   "brier_constante": 0.24108,
+   "brier_50_50": 0.25,
+   "referencia": "constante",
+   "mejora": -0.00212,
+   "ic90": [
+    -0.00402,
+    -0.00052
+   ],
+   "p_unilateral": 0.9935,
+   "mejora_mitad_1": -0.00215,
+   "mejora_mitad_2": -0.00211,
+   "acierto_modelo": 0.5966,
+   "acierto_constante": 0.5966,
+   "acierto_dias_fuertes": null,
+   "p_media": 0.593,
+   "p_rango_5_95": [
+    0.571,
+    0.622
+   ],
+   "aprueba": false
+  },
+  "nfci": {
+   "alta_conviccion": null,
+   "dias": 414,
+   "años": "2019–2026",
+   "brier_modelo": 0.24165,
+   "brier_constante": 0.24108,
+   "brier_50_50": 0.25,
+   "referencia": "constante",
+   "mejora": -0.00057,
+   "ic90": [
+    -0.0012,
+    -2e-05
+   ],
+   "p_unilateral": 0.955,
+   "mejora_mitad_1": -0.00035,
+   "mejora_mitad_2": -0.0006,
+   "acierto_modelo": 0.5966,
+   "acierto_constante": 0.5966,
+   "acierto_dias_fuertes": null,
+   "p_media": 0.59,
+   "p_rango_5_95": [
+    0.564,
+    0.606
+   ],
+   "aprueba": false
+  },
+  "stlfsi": {
+   "alta_conviccion": {
+    "cobertura": 0.017,
+    "dias": 7,
+    "acierto_modelo": 0.571,
+    "acierto_constante": 0.571,
+    "p": 1.0
+   },
+   "dias": 414,
+   "años": "2019–2026",
+   "brier_modelo": 0.24287,
+   "brier_constante": 0.24108,
+   "brier_50_50": 0.25,
+   "referencia": "constante",
+   "mejora": -0.00179,
+   "ic90": [
+    -0.00384,
+    -0.00013
+   ],
+   "p_unilateral": 0.9675,
+   "mejora_mitad_1": -0.00261,
+   "mejora_mitad_2": -0.00167,
+   "acierto_modelo": 0.5966,
+   "acierto_constante": 0.5966,
+   "acierto_dias_fuertes": null,
+   "p_media": 0.59,
+   "p_rango_5_95": [
+    0.564,
+    0.611
+   ],
+   "aprueba": false
+  },
+  "credito_20d": {
+   "alta_conviccion": null,
+   "dias": 780,
+   "años": "2012–2026",
+   "brier_modelo": 0.24456,
+   "brier_constante": 0.24427,
+   "brier_50_50": 0.25,
+   "referencia": "constante",
+   "mejora": -0.00029,
+   "ic90": [
+    -0.00055,
+    -3e-05
+   ],
+   "p_unilateral": 0.9695,
+   "mejora_mitad_1": -0.00036,
+   "mejora_mitad_2": -0.00022,
+   "acierto_modelo": 0.5744,
+   "acierto_constante": 0.5679,
+   "acierto_dias_fuertes": null,
+   "p_media": 0.549,
+   "p_rango_5_95": [
+    0.5,
+    0.569
+   ],
+   "aprueba": false
+  },
+  "credito_pctl": {
+   "alta_conviccion": null,
+   "dias": 780,
+   "años": "2012–2026",
+   "brier_modelo": 0.24438,
+   "brier_constante": 0.24427,
+   "brier_50_50": 0.25,
+   "referencia": "constante",
+   "mejora": -0.00011,
+   "ic90": [
+    -0.00152,
+    0.00127
+   ],
+   "p_unilateral": 0.5625,
+   "mejora_mitad_1": 0.00129,
+   "mejora_mitad_2": -0.00174,
+   "acierto_modelo": 0.5795,
+   "acierto_constante": 0.5679,
+   "acierto_dias_fuertes": null,
+   "p_media": 0.555,
+   "p_rango_5_95": [
+    0.507,
+    0.597
+   ],
+   "aprueba": false
+  },
+  "dolar_20d": {
+   "alta_conviccion": null,
+   "dias": 780,
+   "años": "2012–2026",
+   "brier_modelo": 0.2444,
+   "brier_constante": 0.24427,
+   "brier_50_50": 0.25,
+   "referencia": "constante",
+   "mejora": -0.00013,
+   "ic90": [
+    -0.00068,
+    0.00044
+   ],
+   "p_unilateral": 0.632,
+   "mejora_mitad_1": 0.00015,
+   "mejora_mitad_2": -0.00044,
+   "acierto_modelo": 0.5744,
+   "acierto_constante": 0.5679,
+   "acierto_dias_fuertes": null,
+   "p_media": 0.549,
+   "p_rango_5_95": [
+    0.504,
+    0.576
+   ],
+   "aprueba": false
+  },
+  "petroleo_20d": {
+   "alta_conviccion": null,
+   "dias": 410,
+   "años": "2019–2026",
+   "brier_modelo": 0.24274,
+   "brier_constante": 0.24138,
+   "brier_50_50": 0.25,
+   "referencia": "constante",
+   "mejora": -0.00135,
+   "ic90": [
+    -0.00297,
+    8e-05
+   ],
+   "p_unilateral": 0.937,
+   "mejora_mitad_1": -0.00068,
+   "mejora_mitad_2": -0.00145,
+   "acierto_modelo": 0.5951,
+   "acierto_constante": 0.5951,
+   "acierto_dias_fuertes": null,
+   "p_media": 0.587,
+   "p_rango_5_95": [
+    0.554,
+    0.618
+   ],
+   "aprueba": false
+  },
+  "vix_pctl": {
+   "alta_conviccion": null,
+   "dias": 780,
+   "años": "2012–2026",
+   "brier_modelo": 0.24468,
+   "brier_constante": 0.24427,
+   "brier_50_50": 0.25,
+   "referencia": "constante",
+   "mejora": -0.00041,
+   "ic90": [
+    -0.00088,
+    6e-05
+   ],
+   "p_unilateral": 0.924,
+   "mejora_mitad_1": -0.00062,
+   "mejora_mitad_2": -0.00016,
+   "acierto_modelo": 0.5731,
+   "acierto_constante": 0.5679,
+   "acierto_dias_fuertes": null,
+   "p_media": 0.549,
+   "p_rango_5_95": [
+    0.496,
+    0.571
+   ],
+   "aprueba": false
+  },
+  "vix_term": {
+   "alta_conviccion": {
+    "cobertura": 0.005,
+    "dias": 4,
+    "acierto_modelo": 0.5,
+    "acierto_constante": 0.5,
+    "p": 1.0
+   },
+   "dias": 780,
+   "años": "2012–2026",
+   "brier_modelo": 0.24508,
+   "brier_constante": 0.24368,
+   "brier_50_50": 0.25,
+   "referencia": "constante",
+   "mejora": -0.0014,
+   "ic90": [
+    -0.00269,
+    -0.00019
+   ],
+   "p_unilateral": 0.9695,
+   "mejora_mitad_1": -0.00193,
+   "mejora_mitad_2": -0.00079,
+   "acierto_modelo": 0.5756,
+   "acierto_constante": 0.5679,
+   "acierto_dias_fuertes": null,
+   "p_media": 0.562,
+   "p_rango_5_95": [
+    0.484,
+    0.597
+   ],
+   "aprueba": false
+  },
+  "vix9d_vix": {
+   "alta_conviccion": {
+    "cobertura": 0.001,
+    "dias": 1,
+    "acierto_modelo": 0.0,
+    "acierto_constante": 0.0,
+    "p": 1.0
+   },
+   "dias": 675,
+   "años": "2014–2026",
+   "brier_modelo": 0.24376,
+   "brier_constante": 0.24305,
+   "brier_50_50": 0.25,
+   "referencia": "constante",
+   "mejora": -0.00071,
+   "ic90": [
+    -0.00155,
+    7e-05
+   ],
+   "p_unilateral": 0.933,
+   "mejora_mitad_1": -0.0012,
+   "mejora_mitad_2": -0.00027,
+   "acierto_modelo": 0.5881,
+   "acierto_constante": 0.5881,
+   "acierto_dias_fuertes": null,
+   "p_media": 0.574,
+   "p_rango_5_95": [
+    0.544,
+    0.599
+   ],
+   "aprueba": false
+  },
+  "nq_20d": {
+   "alta_conviccion": null,
+   "dias": 780,
+   "años": "2012–2026",
+   "brier_modelo": 0.24449,
+   "brier_constante": 0.24427,
+   "brier_50_50": 0.25,
+   "referencia": "constante",
+   "mejora": -0.00022,
+   "ic90": [
+    -0.00081,
+    0.00032
+   ],
+   "p_unilateral": 0.7345,
+   "mejora_mitad_1": -0.00055,
+   "mejora_mitad_2": 0.00016,
+   "acierto_modelo": 0.5782,
+   "acierto_constante": 0.5679,
+   "acierto_dias_fuertes": null,
+   "p_media": 0.548,
+   "p_rango_5_95": [
+    0.505,
+    0.577
+   ],
+   "aprueba": false
+  },
+  "nq_ma200": {
+   "alta_conviccion": null,
+   "dias": 780,
+   "años": "2012–2026",
+   "brier_modelo": 0.24429,
+   "brier_constante": 0.24427,
+   "brier_50_50": 0.25,
+   "referencia": "constante",
+   "mejora": -2e-05,
+   "ic90": [
+    -0.00029,
+    0.00025
+   ],
+   "p_unilateral": 0.5455,
+   "mejora_mitad_1": -2e-05,
+   "mejora_mitad_2": -2e-05,
+   "acierto_modelo": 0.5718,
+   "acierto_constante": 0.5679,
+   "acierto_dias_fuertes": null,
+   "p_media": 0.551,
+   "p_rango_5_95": [
+    0.502,
+    0.571
+   ],
+   "aprueba": false
+  },
+  "nota_semana": {
+   "alta_conviccion": null,
+   "dias": 780,
+   "años": "2012–2026",
+   "brier_modelo": 0.24457,
+   "brier_constante": 0.24427,
+   "brier_50_50": 0.25,
+   "referencia": "constante",
+   "mejora": -0.0003,
+   "ic90": [
+    -0.00108,
+    0.00051
+   ],
+   "p_unilateral": 0.721,
+   "mejora_mitad_1": -0.0001,
+   "mejora_mitad_2": -0.00052,
+   "acierto_modelo": 0.5731,
+   "acierto_constante": 0.5679,
+   "acierto_dias_fuertes": null,
+   "p_media": 0.55,
+   "p_rango_5_95": [
+    0.503,
+    0.58
+   ],
+   "aprueba": false
+  },
+  "nota_ultimo": {
+   "alta_conviccion": {
+    "cobertura": 0.009,
+    "dias": 7,
+    "acierto_modelo": 0.286,
+    "acierto_constante": 0.714,
+    "p": 0.8985
+   },
+   "dias": 780,
+   "años": "2012–2026",
+   "brier_modelo": 0.24457,
+   "brier_constante": 0.24427,
+   "brier_50_50": 0.25,
+   "referencia": "constante",
+   "mejora": -0.0003,
+   "ic90": [
+    -0.00158,
+    0.00102
+   ],
+   "p_unilateral": 0.6305,
+   "mejora_mitad_1": 0.00069,
+   "mejora_mitad_2": -0.00145,
+   "acierto_modelo": 0.5705,
+   "acierto_constante": 0.5679,
+   "acierto_dias_fuertes": null,
+   "p_media": 0.55,
+   "p_rango_5_95": [
+    0.494,
+    0.592
+   ],
+   "aprueba": false
+  }
+ },
+ "aprobadas": [],
+ "control_todas_largas": {
+  "alta_conviccion": {
+   "cobertura": 0.186,
+   "dias": 145,
+   "acierto_modelo": 0.586,
+   "acierto_constante": 0.6,
+   "p": 0.701
+  },
+  "dias": 780,
+  "años": "2012–2026",
+  "brier_modelo": 0.24685,
+  "brier_constante": 0.24427,
+  "brier_50_50": 0.25,
+  "referencia": "constante",
+  "mejora": -0.00258,
+  "ic90": [
+   -0.00596,
+   0.00078
+  ],
+  "p_unilateral": 0.898,
+  "mejora_hasta_2019": -0.00151,
+  "mejora_desde_2020": -0.00381,
+  "acierto_modelo": 0.5641,
+  "acierto_constante": 0.5679,
+  "acierto_dias_fuertes": null,
+  "p_media": 0.582,
+  "p_rango_5_95": [
+   0.485,
+   0.674
+  ],
+  "variables": [
+   "tipos_3m",
+   "curva",
+   "fed_4s",
+   "credito_20d",
+   "credito_pctl",
+   "dolar_20d",
+   "vix_pctl",
+   "nq_20d",
+   "nq_ma200",
+   "nota_semana",
+   "nota_ultimo"
+  ]
+ },
+ "control_todas_desde_2016": {
+  "alta_conviccion": {
+   "cobertura": 0.424,
+   "dias": 174,
+   "acierto_modelo": 0.466,
+   "acierto_constante": 0.609,
+   "p": 0.9995
+  },
+  "dias": 410,
+  "años": "2019–2026",
+  "brier_modelo": 0.26186,
+  "brier_constante": 0.24138,
+  "brier_50_50": 0.25,
+  "referencia": "constante",
+  "mejora": -0.02047,
+  "ic90": [
+   -0.0311,
+   -0.0103
+  ],
+  "p_unilateral": 0.9995,
+  "mejora_hasta_2019": -0.02874,
+  "mejora_desde_2020": -0.01927,
+  "acierto_modelo": 0.5317,
+  "acierto_constante": 0.5951,
+  "acierto_dias_fuertes": null,
+  "p_media": 0.582,
+  "p_rango_5_95": [
+   0.408,
+   0.802
+  ],
+  "variables": [
+   "tipos_3m",
+   "curva",
+   "fed_4s",
+   "liqneta_4s",
+   "nfci",
+   "stlfsi",
+   "credito_20d",
+   "credito_pctl",
+   "dolar_20d",
+   "petroleo_20d",
+   "vix_pctl",
+   "vix_term",
+   "vix9d_vix",
+   "nq_20d",
+   "nq_ma200",
+   "nota_semana",
+   "nota_ultimo"
+  ]
+ }
+}

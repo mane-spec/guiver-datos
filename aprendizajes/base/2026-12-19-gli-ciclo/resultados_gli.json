@@ -1,0 +1,205 @@
+{
+ "gli_desde": "2008-01-02",
+ "nota": "GLI = Fed neta + BCE + BoJ en USD; sin PBoC ni BoE",
+ "pruebas": {
+  "impulso_H4": {
+   "n": 776,
+   "mejora_brier": -0.0014,
+   "p": 0.9135,
+   "mejora_2012_19": -0.0004,
+   "mejora_2020_26": -0.00257,
+   "tamaño_2012_19": 0.079,
+   "tamaño_2020_26": -0.131,
+   "acierto": 0.651,
+   "acierto_siempre_on": 0.651,
+   "aprueba": false
+  },
+  "aceleracion_H4": {
+   "n": 776,
+   "mejora_brier": -0.00012,
+   "p": 0.567,
+   "mejora_2012_19": -0.00013,
+   "mejora_2020_26": -0.00011,
+   "tamaño_2012_19": 0.045,
+   "tamaño_2020_26": -0.009,
+   "acierto": 0.651,
+   "acierto_siempre_on": 0.651,
+   "aprueba": false
+  },
+  "giro_al_alza_H4": {
+   "n": 776,
+   "mejora_brier": -0.00053,
+   "p": 0.887,
+   "mejora_2012_19": -0.00093,
+   "mejora_2020_26": -6e-05,
+   "tamaño_2012_19": -0.062,
+   "tamaño_2020_26": 0.0,
+   "acierto": 0.651,
+   "acierto_siempre_on": 0.651,
+   "aprueba": false
+  },
+  "expansion_acelerando_H4": {
+   "n": 776,
+   "mejora_brier": -0.00125,
+   "p": 0.988,
+   "mejora_2012_19": -0.0023,
+   "mejora_2020_26": -3e-05,
+   "tamaño_2012_19": -0.082,
+   "tamaño_2020_26": 0.002,
+   "acierto": 0.651,
+   "acierto_siempre_on": 0.651,
+   "aprueba": false
+  },
+  "impulso_H8": {
+   "n": 772,
+   "mejora_brier": -0.00298,
+   "p": 0.918,
+   "mejora_2012_19": -0.0003,
+   "mejora_2020_26": -0.00613,
+   "tamaño_2012_19": 0.244,
+   "tamaño_2020_26": -0.359,
+   "acierto": 0.648,
+   "acierto_siempre_on": 0.655,
+   "aprueba": false
+  },
+  "aceleracion_H8": {
+   "n": 772,
+   "mejora_brier": -0.00084,
+   "p": 0.6145,
+   "mejora_2012_19": 0.00218,
+   "mejora_2020_26": -0.0044,
+   "tamaño_2012_19": 0.17,
+   "tamaño_2020_26": -0.082,
+   "acierto": 0.641,
+   "acierto_siempre_on": 0.655,
+   "aprueba": false
+  },
+  "giro_al_alza_H8": {
+   "n": 772,
+   "mejora_brier": 0.00273,
+   "p": 0.0675,
+   "mejora_2012_19": 0.00134,
+   "mejora_2020_26": 0.00437,
+   "tamaño_2012_19": 0.16,
+   "tamaño_2020_26": 0.491,
+   "acierto": 0.655,
+   "acierto_siempre_on": 0.655,
+   "aprueba": false
+  },
+  "expansion_acelerando_H8": {
+   "n": 772,
+   "mejora_brier": -0.00272,
+   "p": 0.9945,
+   "mejora_2012_19": -0.00419,
+   "mejora_2020_26": -0.00099,
+   "tamaño_2012_19": -0.201,
+   "tamaño_2020_26": 0.035,
+   "acierto": 0.655,
+   "acierto_siempre_on": 0.655,
+   "aprueba": false
+  },
+  "impulso_H13": {
+   "n": 767,
+   "mejora_brier": -0.00092,
+   "p": 0.6985,
+   "mejora_2012_19": -0.00094,
+   "mejora_2020_26": -0.00088,
+   "tamaño_2012_19": 0.201,
+   "tamaño_2020_26": -0.416,
+   "acierto": 0.696,
+   "acierto_siempre_on": 0.696,
+   "aprueba": false
+  },
+  "aceleracion_H13": {
+   "n": 767,
+   "mejora_brier": -0.00125,
+   "p": 0.786,
+   "mejora_2012_19": 0.00098,
+   "mejora_2020_26": -0.00391,
+   "tamaño_2012_19": 0.056,
+   "tamaño_2020_26": -0.197,
+   "acierto": 0.696,
+   "acierto_siempre_on": 0.696,
+   "aprueba": false
+  },
+  "giro_al_alza_H13": {
+   "n": 767,
+   "mejora_brier": 0.0002,
+   "p": 0.4155,
+   "mejora_2012_19": -0.00095,
+   "mejora_2020_26": 0.00158,
+   "tamaño_2012_19": -0.014,
+   "tamaño_2020_26": 0.275,
+   "acierto": 0.696,
+   "acierto_siempre_on": 0.696,
+   "aprueba": false
+  },
+  "expansion_acelerando_H13": {
+   "n": 767,
+   "mejora_brier": -0.00216,
+   "p": 0.949,
+   "mejora_2012_19": -0.00242,
+   "mejora_2020_26": -0.00184,
+   "tamaño_2012_19": -0.095,
+   "tamaño_2020_26": 0.127,
+   "acierto": 0.696,
+   "acierto_siempre_on": 0.696,
+   "aprueba": false
+  }
+ },
+ "tendencia_off_H4": {
+  "gli_expansion_acelerando": {
+   "n": 104,
+   "pct_on_despues": 0.721
+  },
+  "gli_resto": {
+   "n": 126,
+   "pct_on_despues": 0.619
+  },
+  "gli_impulso_pos": {
+   "n": 138,
+   "pct_on_despues": 0.71
+  },
+  "gli_impulso_neg": {
+   "n": 92,
+   "pct_on_despues": 0.598
+  }
+ },
+ "tendencia_off_H8": {
+  "gli_expansion_acelerando": {
+   "n": 104,
+   "pct_on_despues": 0.76
+  },
+  "gli_resto": {
+   "n": 122,
+   "pct_on_despues": 0.689
+  },
+  "gli_impulso_pos": {
+   "n": 138,
+   "pct_on_despues": 0.754
+  },
+  "gli_impulso_neg": {
+   "n": 88,
+   "pct_on_despues": 0.67
+  }
+ },
+ "tendencia_off_H13": {
+  "gli_expansion_acelerando": {
+   "n": 104,
+   "pct_on_despues": 0.769
+  },
+  "gli_resto": {
+   "n": 121,
+   "pct_on_despues": 0.719
+  },
+  "gli_impulso_pos": {
+   "n": 138,
+   "pct_on_despues": 0.761
+  },
+  "gli_impulso_neg": {
+   "n": 87,
+   "pct_on_despues": 0.713
+  }
+ },
+ "aprobadas": []
+}

@@ -1,0 +1,259 @@
+{
+ "corte": "2026-12-18",
+ "desde": "2026-09-25",
+ "generado_utc": "2026-12-19T02:16:20+00:00",
+ "fuentes_ok": 18,
+ "fuentes_total": 34,
+ "fuentes": {
+  "IORB": {
+   "ok": false,
+   "parte": "P1-A",
+   "error": "HTTPError: HTTP Error 403: Forbidden",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=IORB&cosd=2026-09-25&coed=2026-12-18"
+  },
+  "WRESBAL": {
+   "ok": false,
+   "parte": "P1-B",
+   "error": "HTTPError: HTTP Error 403: Forbidden",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=WRESBAL&cosd=2026-09-25&coed=2026-12-18"
+  },
+  "BAMLC0A0CM": {
+   "ok": false,
+   "parte": "P3-B",
+   "error": "HTTPError: HTTP Error 403: Forbidden",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=BAMLC0A0CM&cosd=2026-09-25&coed=2026-12-18"
+  },
+  "BAMLH0A0HYM2": {
+   "ok": false,
+   "parte": "P3-B",
+   "error": "HTTPError: HTTP Error 403: Forbidden",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=BAMLH0A0HYM2&cosd=2026-09-25&coed=2026-12-18"
+  },
+  "BAMLH0A2HYB": {
+   "ok": false,
+   "parte": "P3-B",
+   "error": "HTTPError: HTTP Error 403: Forbidden",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=BAMLH0A2HYB&cosd=2026-09-25&coed=2026-12-18"
+  },
+  "BAMLH0A3HYC": {
+   "ok": false,
+   "parte": "P3-B",
+   "error": "HTTPError: HTTP Error 403: Forbidden",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=BAMLH0A3HYC&cosd=2026-09-25&coed=2026-12-18"
+  },
+  "BAMLH0A0HYM2EY": {
+   "ok": false,
+   "parte": "P3-B",
+   "error": "HTTPError: HTTP Error 403: Forbidden",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=BAMLH0A0HYM2EY&cosd=2026-09-25&coed=2026-12-18"
+  },
+  "BAMLH0A2HYBEY": {
+   "ok": false,
+   "parte": "P3-B",
+   "error": "HTTPError: HTTP Error 403: Forbidden",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=BAMLH0A2HYBEY&cosd=2026-09-25&coed=2026-12-18"
+  },
+  "BAMLH0A3HYCEY": {
+   "ok": false,
+   "parte": "P3-B",
+   "error": "HTTPError: HTTP Error 403: Forbidden",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=BAMLH0A3HYCEY&cosd=2026-09-25&coed=2026-12-18"
+  },
+  "DGS2": {
+   "ok": false,
+   "parte": "P3-B/P3-C",
+   "error": "HTTPError: HTTP Error 403: Forbidden",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS2&cosd=2026-09-25&coed=2026-12-18"
+  },
+  "DGS5": {
+   "ok": false,
+   "parte": "P3-B",
+   "error": "HTTPError: HTTP Error 403: Forbidden",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS5&cosd=2026-09-25&coed=2026-12-18"
+  },
+  "SP500": {
+   "ok": false,
+   "parte": "P3-F",
+   "error": "HTTPError: HTTP Error 403: Forbidden",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=SP500&cosd=2026-09-25&coed=2026-12-18"
+  },
+  "NASDAQ100": {
+   "ok": false,
+   "parte": "P3-F",
+   "error": "HTTPError: HTTP Error 403: Forbidden",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=NASDAQ100&cosd=2026-09-25&coed=2026-12-18"
+  },
+  "VIXCLS": {
+   "ok": false,
+   "parte": "P3-motor7",
+   "error": "HTTPError: HTTP Error 403: Forbidden",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=VIXCLS&cosd=2025-11-13&coed=2026-12-18"
+  },
+  "VXVCLS": {
+   "ok": false,
+   "parte": "P3-motor7",
+   "error": "HTTPError: HTTP Error 403: Forbidden",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=VXVCLS&cosd=2026-09-25&coed=2026-12-18"
+  },
+  "nyfed_tipos": {
+   "ok": true,
+   "parte": "P1-A",
+   "filas": 343,
+   "ultima": {
+    "SOFRAI": "2026-12-18",
+    "EFFR": "2026-12-17",
+    "OBFR": "2026-12-17",
+    "TGCR": "2026-12-17",
+    "BGCR": "2026-12-17",
+    "SOFR": "2026-12-17"
+   },
+   "url": "https://markets.newyorkfed.org/api/rates/all/search.json?startDate=2026-09-25&endDate=2026-12-18"
+  },
+  "nyfed_rp": {
+   "ok": true,
+   "parte": "P1-B",
+   "filas": 116,
+   "ultima": "2026-12-18",
+   "url": "https://markets.newyorkfed.org/api/rp/results/search.json?startDate=2026-09-25&endDate=2026-12-18",
+   "intentos_fallidos": [
+    "/rp/all/all/results/search.json?startDate=2026-09-25&endDate=2026-12-18 → HTTPError: HTTP Error 400: Bad Request"
+   ]
+  },
+  "tga": {
+   "ok": true,
+   "parte": "P2-A",
+   "filas": 57,
+   "ultima": "2026-12-17",
+   "url": "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/accounting/dts/operating_cash_balance?sort=-record_date&page[size]=1000&page[number]=1&filter=record_date:gte:2026-09-25,record_date:lte:2026-12-18"
+  },
+  "subastas": {
+   "ok": true,
+   "parte": "P2-C/P2-D",
+   "filas": 590,
+   "ultima": "2026-10-22",
+   "url": "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/accounting/od/auctions_query?sort=-auction_date&page[size]=1000&page[number]=1&filter=auction_date:gte:2025-06-16,auction_date:lte:2026-12-18",
+   "fuente": "fiscaldata (secundaria para subastas: puede ir semanas atrasada)"
+  },
+  "subastas_proximas": {
+   "ok": true,
+   "parte": "P2-B/P2-E",
+   "filas": 101,
+   "ultima": "2026-10-29",
+   "url": "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/accounting/od/upcoming_auctions?sort=auction_date&page[size]=1000&page[number]=1",
+   "fuente": "fiscaldata (secundaria para subastas: puede ir semanas atrasada)"
+  },
+  "buybacks": {
+   "ok": true,
+   "parte": "P2-A/P2-B",
+   "filas": 17,
+   "ultima": "2026-12-17",
+   "url": "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/accounting/od/buybacks_operations?sort=-operation_date&page[size]=1000&page[number]=1&filter=operation_date:gte:2026-09-25",
+   "fuente": "fiscaldata (secundaria para subastas: puede ir semanas atrasada)"
+  },
+  "subastas_td": {
+   "ok": true,
+   "parte": "P2-C/P2-D",
+   "filas": 250,
+   "ultima": "2026-12-17",
+   "url": "https://www.treasurydirect.gov/TA_WS/securities/auctioned?format=json&days=551",
+   "intentos_fallidos": []
+  },
+  "anunciadas_td": {
+   "ok": true,
+   "parte": "P2-B/P2-E",
+   "filas": 40,
+   "ultima": "2026-12-23",
+   "url": "https://www.treasurydirect.gov/TA_WS/securities/announced?format=json&days=30",
+   "intentos_fallidos": []
+  },
+  "proximas_td": {
+   "ok": true,
+   "parte": "P2-B/P2-E",
+   "filas": 16,
+   "ultima": "2026-12-29",
+   "url": "https://www.treasurydirect.gov/TA_WS/securities/upcoming?format=json",
+   "intentos_fallidos": []
+  },
+  "fails": {
+   "ok": true,
+   "parte": "P3-A",
+   "filas": 76,
+   "ultima": "2026-12-09",
+   "ofr_series_ok": 4,
+   "nota": "semanal (miércoles), se publica el jueves de la semana siguiente"
+  },
+  "fomc_calendario": {
+   "ok": true,
+   "parte": "P1-A/P3-C/P3-D",
+   "caracteres": 18090,
+   "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"
+  },
+  "qra_pagina": {
+   "ok": true,
+   "parte": "P2-E",
+   "caracteres": 11006,
+   "url": "https://home.treasury.gov/policy-issues/financing-the-government/quarterly-refunding"
+  },
+  "bea_calendario": {
+   "ok": true,
+   "parte": "P3-D",
+   "caracteres": 2643,
+   "url": "https://www.bea.gov/news/schedule"
+  },
+  "sifma_festivos": {
+   "ok": true,
+   "parte": "P1-C/P2-E/P3-D",
+   "caracteres": 6032,
+   "url": "https://www.sifma.org/resources/general/holiday-schedule/"
+  },
+  "fed_comunicados": {
+   "ok": true,
+   "parte": "P1-C",
+   "caracteres": 9134,
+   "url": "https://www.federalreserve.gov/newsevents/pressreleases.htm"
+  },
+  "calendario_tentativo": {
+   "ok": true,
+   "parte": "P2-B/P2-E",
+   "bytes": 27527,
+   "url": "https://home.treasury.gov/system/files/221/Tentative-Auction-Schedule.pdf"
+  },
+  "audjpy": {
+   "ok": true,
+   "parte": "P3-F",
+   "filas": 61,
+   "url": "https://api.frankfurter.app/2026-09-25..2026-12-18?from=AUD&to=JPY"
+  },
+  "VIX9D": {
+   "ok": true,
+   "parte": "P3-motor7",
+   "filas": 22,
+   "ultima": "2026-12-18",
+   "url": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VIX9D_History.csv"
+  },
+  "xeurbi": {
+   "ok": false,
+   "parte": "P1-C",
+   "error": "TimeoutError: The read operation timed out",
+   "url": "https://www.cmegroup.com/reports/cme-xccy-basis-historical-data.csv"
+  }
+ },
+ "archivos": {
+  "anunciadas_td.csv": "bef6004a217da108133ca6e2ffabcdaf3eac8c2f18a7604d024803d882f6e92e",
+  "bea_calendario.txt": "b693490f70276c285313fa21d5a277897a800c45cee9b41ed5a894e2ad582ae6",
+  "buybacks.csv": "7740bcea195d1d240771ca78aa54926db943e302a0c5594af50450fa94df92ca",
+  "calendario_tentativo.txt": "6a2fa98ab844368a0afb005849dd1d3c7a7c34b0f49b2441a2540275641ec700",
+  "dts_saldo_bruto.csv": "c05bb66d7ead109b4b849275d0d2f38afa675d96554b5127f6c4c285778be065",
+  "fed_comunicados.txt": "10a3451624429acae34af3d61699c59a624e045a685b75e8582768c9ca7c6480",
+  "fomc_calendario.txt": "6e71b3a3c713632189950274b10ae23a4cbbf05c8a0e5b97af3b90c05be3f66a",
+  "nyfed_rp_bruto.json": "afe6176372229eb96bfb6653f19a326d625a7fd4ae0a59e0cce778108cffbcc3",
+  "proximas_td.csv": "3b748cbd2b75268d6d84cc23b9286955d70469e0c9d773044d0a809db23eb06e",
+  "qra_pagina.txt": "bf2b40a2b89775ab5d3514d39075cc969f93d3434847d143f1e48a84e402f913",
+  "series.csv": "41c40f69d4cc686eb6362f62f08f9e83c18ed59e38624a10bdeb2819125c8a04",
+  "sifma_festivos.txt": "715c7d6ea30db3fb72ead85271e0863405b5a4913eb825ce500df3df3baf0845",
+  "subastas.csv": "f5bc814919852bf3e72b8a0e505204da1ec9c800165d5a0f8e09ec14eba2b6cf",
+  "subastas_proximas.csv": "65748b2b95f4bc791a997a94164a10eb4b01f27d9e1d7e7bf12433784f1393ba",
+  "subastas_td.csv": "61a404fcdae0c79ec91fa9e9a31ffdb783fc799c0d7a4f1a030639b4342b8d1d"
+ },
+ "aviso": "Lo que no esté aquí con ok=true se busca con WebFetch como siempre."
+}

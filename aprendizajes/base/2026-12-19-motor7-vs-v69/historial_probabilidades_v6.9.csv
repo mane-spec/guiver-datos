@@ -1,0 +1,36 @@
+corte,dia_evaluado,on,neutral,off,resultado_real,provisional_resultado,provisional_nota,base_usada,modo,nota
+2026-10-31,2026-11-02,34,40,26,neu,,,25/50/25,normal,reemitida 2026-11-01 con v6.3
+2026-10-31,2026-11-03,28,40,32,neu,,,25/50/25,normal,reemitida 2026-11-01 con v6.3
+2026-10-31,2026-11-04,31,40,29,on,,,25/50/25,normal,ajuste manual analista 1-nov; motor 32/40/28
+2026-10-31,2026-11-05,27,42,31,off,,,25/50/25,normal,
+2026-10-31,2026-11-06,29,40,31,nc,,,25/50/25,normal,ajuste manual analista 1-nov; motor 32/40/28
+2026-11-07,2026-11-09,24,44,32,on,,,25/50/25,tensión,
+2026-11-07,2026-11-10,19,26,55,neu,,,25/50/25,tensión,
+2026-11-07,2026-11-11,25,50,25,nc,,,25/50/25,tensión,Veterans Day (mercado de bonos cerrado)
+2026-11-07,2026-11-12,18,30,52,neu,,,25/50/25,tensión,
+2026-11-07,2026-11-13,24,43,33,nc,,,25/50/25,tensión,
+2026-11-14,2026-11-16,22,41,37,neu,,,25/50/25,normal,reemitida 2026-11-15 con v6.9
+2026-11-14,2026-11-17,22,41,37,neu,,,25/50/25,normal,reemitida 2026-11-15 con v6.9
+2026-11-14,2026-11-18,27,37,36,neu,,,25/50/25,normal,reemitida 2026-11-15 con v6.9
+2026-11-14,2026-11-19,26,45,29,neu,,,25/50/25,normal,reemitida 2026-11-15 con v6.9
+2026-11-14,2026-11-20,24,49,27,nc,off,-1.345,25/50/25,normal,reemitida 2026-11-15 con v6.9; falta crédito
+2026-11-22,2026-11-23,24,45,31,on,,,25/50/25,normal,
+2026-11-22,2026-11-24,22,41,37,neu,,,25/50/25,normal,
+2026-11-22,2026-11-25,26,35,39,neu,,,25/50/25,normal,
+2026-11-22,2026-11-26,25,50,25,,,,25/50/25,normal,Thanksgiving (sin sesión; no evaluado)
+2026-11-22,2026-11-27,22,41,37,nc,on,0.813,25/50/25,normal,faltan crédito y refugio
+2026-11-29,2026-11-30,12,34,54,neu,,,20/60/20,tensión,
+2026-11-29,2026-12-01,19,41,40,on,,,20/60/20,tensión,
+2026-11-29,2026-12-02,16,50,34,neu,,,20/60/20,tensión,
+2026-11-29,2026-12-03,18,49,33,neu,,,20/60/20,tensión,
+2026-11-29,2026-12-04,19,41,40,nc,neu,-0.108,20/60/20,tensión,faltan crédito y refugio
+2026-12-06,2026-12-07,27,47,26,off,,,25/55/20,tensión,
+2026-12-06,2026-12-08,30,41,29,neu,,,25/55/20,tensión,
+2026-12-06,2026-12-09,30,34,36,neu,,,25/55/20,tensión,ajuste manual analista 6-dic; motor 30/41/29
+2026-12-06,2026-12-10,33,41,26,off,,,25/55/20,tensión,ajuste manual analista 6-dic; motor 35/31/34 (ver aviso: la evaluación usó 35/31/34)
+2026-12-06,2026-12-11,26,49,25,nc,neu,-0.04,25/55/20,tensión,falta crédito
+2026-12-13,2026-12-14,23,52,25,,,,25/55/20,normal,sin evaluar todavía
+2026-12-13,2026-12-15,24,44,32,,,,25/55/20,normal,sin evaluar todavía
+2026-12-13,2026-12-16,25,49,26,,,,25/55/20,normal,sin evaluar todavía
+2026-12-13,2026-12-17,23,52,25,,,,25/55/20,normal,sin evaluar todavía
+2026-12-13,2026-12-18,23,52,25,,,,25/55/20,normal,sin evaluar todavía

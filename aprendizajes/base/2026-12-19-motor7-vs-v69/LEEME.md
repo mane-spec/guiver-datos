@@ -13,3 +13,17 @@ Motor 7 v2.1+VIX9D, calculado con el código de la rama integracion-motor7-v21 y
 - En esas 3 semanas hubo 4 días fuertes de 14 (29 %, el doble de lo normal) y casi todos los demás fueron laterales. Eso favorece a v6.9, que reparte más probabilidad hacia on y off. El motor 7 da un ~80 % de neutral casi todos los días.
 - El motor 7 acierta mejor CUÁNTO se mueve el día (Brier del día fuerte) y v6.9 mejor la forma de 3 clases.
 - Con 14 días no se puede decidir. En la validación larga (2016–2026), el motor 7 mejora a la frecuencia un 1,45 % en el día fuerte, pero contra v6.9 no hay historia comparable.
+
+## Ampliación con el historial de Mario (19-dic-2026, 10:45)
+Mario subió `historial_probabilidades_v6.9.csv` (cortes 31-oct a 13-dic). Con etiqueta v2.1 (hasta el 11-dic) quedan 28 días, 8 fuertes. `comparar_ampliado.py` (VIX de Cboe hasta el viernes de cada corte). Los 14 días de antes se reproducen igual.
+
+| 28 días | RPS | Brier con laterales | Brier del día fuerte |
+|---|---|---|---|
+| v6.9 publicado | 0,135 | 0,457 | 0,308 |
+| Motor 7 v2.1+VIX9D | **0,129** | **0,454** | **0,215** |
+| Base (frecuencia) | 0,134 | 0,484 | 0,223 |
+
+- Diferencia de RPS v6.9 − motor 7: +0,006, t = 0,4: empate estadístico.
+- En los 8 días fuertes gana v6.9 (RPS 0,315 frente a 0,412); en los 20 tranquilos gana el motor 7 (0,015 frente a 0,063). El motor 7 gana en RPS 21 de 28 días, casi todos tranquilos.
+- Las 3 semanas nuevas (22-nov a 6-dic, 3 fuertes de 14) van claramente para el motor 7 (0,095 frente a 0,131), pero el motor 7 apenas mejora a la base.
+- Conclusión: sigue sin ganador claro. La regla de los 40 días se mantiene; estos 28 días no cuentan para ella (no eran sombra fijada antes).

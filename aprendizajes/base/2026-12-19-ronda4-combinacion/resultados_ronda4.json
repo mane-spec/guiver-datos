@@ -214,5 +214,42 @@
    0.18,
    0.57
   ]
+ },
+ "off_fuerte": {
+  "dias_fuertes_2012_26": 623,
+  "off_entre_fuertes_2012_26": 0.445,
+  "V1_indice": {
+   "n": 623,
+   "mejora_brier": -0.00014,
+   "p": 0.5285,
+   "mejora_2012_19": 0.00095,
+   "mejora_2020_26": -0.00161,
+   "off_por_tercil": {
+    "bajo": 0.481,
+    "medio": 0.415,
+    "alto": 0.438
+   },
+   "n_por_tercil": 210,
+   "aprueba": false
+  },
+  "V2_vix": {
+   "n": 623,
+   "mejora_brier": -0.00089,
+   "p": 0.8875,
+   "mejora_2012_19": -0.00158,
+   "mejora_2020_26": 4e-05,
+   "off_por_tercil": {
+    "bajo": 0.459,
+    "medio": 0.432,
+    "alto": 0.442
+   },
+   "n_por_tercil": 209,
+   "aprueba": false
+  },
+  "tras_fomc": {
+   "n": 47,
+   "off_tras_fomc": 0.574,
+   "off_resto": 0.434
+  }
  }
 }

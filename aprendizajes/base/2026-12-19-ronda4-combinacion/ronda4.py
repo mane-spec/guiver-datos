@@ -158,3 +158,27 @@ res['C'] = {'dias': int(len(h)), 'on_real': round(float(y.mean()), 3), 'v69_tal_
             'rango_p_v69': [round(float(pv.min()), 2), round(float(pv.max()), 2)]}
 print(json.dumps(res['C'], ensure_ascii=False, indent=1))
 json.dump(res, open(SAL, 'w'), ensure_ascii=False, indent=1, default=str)
+
+# ---- Anexo (PREREGISTRO_off_fuerte.md): lado de los días fuertes ----
+F = Dd.dropna(subset=['anio']).copy(); F = F[F['clase'].isin(['on', 'off'])]; F['y'] = (F['clase'] == 'off').astype(int)
+F['vixp'] = -W['s1'].reindex(F['semana']).values; F['postfomc'] = (fomc.shift(1).fillna(False) | fomc.shift(2).fillna(False)).reindex(F.index).values
+res['off_fuerte'] = {'dias_fuertes_2012_26': int((F['anio'] >= 2012).sum()), 'off_entre_fuertes_2012_26': round(float(F.loc[F['anio'] >= 2012, 'y'].mean()), 3)}
+for nom, col, signo in (('V1_indice', 'C', -1), ('V2_vix', 'vixp', 1)):
+    Fd = F.dropna(subset=[col]); pred = []
+    for Y in range(2012, 2027):
+        tr = Fd[Fd['anio'] < Y]; te = Fd[Fd['anio'] == Y]
+        if len(te) == 0 or len(tr) < 60: continue
+        m = LogisticRegression(C=1e4).fit(tr[[col]], tr['y']); const = tr['y'].mean(); b = m.coef_[0][0]
+        p = m.predict_proba(te[[col]])[:, 1] if b * signo > 0 else np.full(len(te), const)
+        pred.append(pd.DataFrame({'p': p, 'const': const, 'y': te['y'], 'bloque': te['bloque'], 'anio': Y, 'x': te[col]}, index=te.index))
+    P = pd.concat(pred); gan = ((P['const'] - P['y']) ** 2 - (P['p'] - P['y']) ** 2).values
+    bl = P['bloque'].values; ub = np.unique(bl); ix = [np.where(bl == u)[0] for u in ub]
+    gs = np.array([gan[i].sum() for i in ix]); nn = np.array([len(i) for i in ix]); kk = rng.integers(0, len(ub), (2000, len(ub))); bb = gs[kk].sum(1) / nn[kk].sum(1)
+    a = P['anio'].values; q = pd.qcut(P['x'], 3, labels=['bajo', 'medio', 'alto'])
+    e = {'n': int(len(P)), 'mejora_brier': round(float(gan.mean()), 5), 'p': round(float((bb <= 0).mean()), 4), 'mejora_2012_19': round(float(gan[a <= 2019].mean()), 5), 'mejora_2020_26': round(float(gan[a >= 2020].mean()), 5),
+         'off_por_tercil': {k: round(float(P['y'][q == k].mean()), 3) for k in ('bajo', 'medio', 'alto')}, 'n_por_tercil': int((q == 'bajo').sum())}
+    e['aprueba'] = bool(e['p'] < 0.025 and e['mejora_2012_19'] > 0 and e['mejora_2020_26'] > 0); res['off_fuerte'][nom] = e
+G = F[F['anio'] >= 2012]
+res['off_fuerte']['tras_fomc'] = {'n': int(G['postfomc'].sum()), 'off_tras_fomc': round(float(G.loc[G['postfomc'] == True, 'y'].mean()), 3), 'off_resto': round(float(G.loc[G['postfomc'] != True, 'y'].mean()), 3)}
+print(json.dumps(res['off_fuerte'], ensure_ascii=False, indent=1))
+json.dump(res, open(SAL, 'w'), ensure_ascii=False, indent=1, default=str)

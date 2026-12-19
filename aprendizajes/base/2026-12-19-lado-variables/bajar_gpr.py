@@ -3,6 +3,7 @@ import urllib.request, io, csv, sys
 import pandas as pd
 URL = "https://www.matteoiacoviello.com/gpr_files/data_gpr_daily_recent.xls"
 req = urllib.request.Request(URL, headers={"User-Agent": "GuiverResearch-datos/1.0 (bot; estudio)"})
+import os; os.makedirs("datos", exist_ok=True)
 raw = urllib.request.urlopen(req, timeout=60).read()
 df = pd.read_excel(io.BytesIO(raw))
 print(df.columns.tolist()[:12]); print(df.tail(3))

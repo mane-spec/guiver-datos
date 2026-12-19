@@ -1,0 +1,22 @@
+--- 2007-2027
+todos los previos (IPC+empleo)                   previos n=1317 bajistas 29.5 % alcistas 36.6 % | normales n=3039 bajistas 30.6 % alcistas 33.8 % | p=0.464
+previos IPC                                      previos n= 636 bajistas 28.6 % alcistas 36.9 % | normales n=3039 bajistas 30.6 % alcistas 33.8 % | p=0.329
+previos empleo                                   previos n= 681 bajistas 30.2 % alcistas 36.3 % | normales n=3039 bajistas 30.6 % alcistas 33.8 % | p=0.870
+previos con inflación al mando y subidas         previos n= 139 bajistas 31.7 % alcistas 36.7 % | normales n=3039 bajistas 30.6 % alcistas 33.8 % | p=0.786
+previos con inflación al mando (cualquiera)      previos n= 284 bajistas 27.8 % alcistas 39.1 % | normales n=3039 bajistas 30.6 % alcistas 33.8 % | p=0.335
+previos con miedo de fondo                       previos n= 338 bajistas 41.7 % alcistas 28.4 % | normales n=3039 bajistas 30.6 % alcistas 33.8 % | p=0.000
+--- 2007-2017
+todos los previos (IPC+empleo)                   previos n= 691 bajistas 29.1 % alcistas 33.1 % | normales n=1498 bajistas 30.4 % alcistas 34.3 % | p=0.542
+previos IPC                                      previos n= 346 bajistas 30.3 % alcistas 32.9 % | normales n=1498 bajistas 30.4 % alcistas 34.3 % | p=0.992
+previos empleo                                   previos n= 345 bajistas 27.8 % alcistas 33.3 % | normales n=1498 bajistas 30.4 % alcistas 34.3 % | p=0.351
+previos con inflación al mando y subidas         previos n=  11 bajistas  9.1 % alcistas 36.4 % | normales n=1498 bajistas 30.4 % alcistas 34.3 % | p=0.126
+previos con inflación al mando (cualquiera)      previos n=  41 bajistas 17.1 % alcistas 41.5 % | normales n=1498 bajistas 30.4 % alcistas 34.3 % | p=0.067
+previos con miedo de fondo                       previos n= 211 bajistas 40.8 % alcistas 26.5 % | normales n=1498 bajistas 30.4 % alcistas 34.3 % | p=0.002
+--- 2017-2027
+todos los previos (IPC+empleo)                   previos n= 626 bajistas 29.9 % alcistas 40.4 % | normales n=1541 bajistas 30.8 % alcistas 33.4 % | p=0.684
+previos IPC                                      previos n= 290 bajistas 26.6 % alcistas 41.7 % | normales n=1541 bajistas 30.8 % alcistas 33.4 % | p=0.152
+previos empleo                                   previos n= 336 bajistas 32.7 % alcistas 39.3 % | normales n=1541 bajistas 30.8 % alcistas 33.4 % | p=0.478
+previos con inflación al mando y subidas         previos n= 128 bajistas 33.6 % alcistas 36.7 % | normales n=1541 bajistas 30.8 % alcistas 33.4 % | p=0.505
+previos con inflación al mando (cualquiera)      previos n= 243 bajistas 29.6 % alcistas 38.7 % | normales n=1541 bajistas 30.8 % alcistas 33.4 % | p=0.722
+previos con miedo de fondo                       previos n= 127 bajistas 43.3 % alcistas 31.5 % | normales n=1541 bajistas 30.8 % alcistas 33.4 % | p=0.003
+CONTROL miedo: días normales del mismo periodo n=1047 bajistas 35.0 %

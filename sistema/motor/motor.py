@@ -540,6 +540,8 @@ def evaluar(d3, d3_prev):
     prev = {d["fecha"]: d["prob"] for d in d3_prev.get("resultado", {}).get("dias", [])}
     prev_m7 = {d["fecha"]: d["prob_m7"] for d in d3_prev.get("resultado", {}).get("dias", []) if d.get("prob_m7")}
     r_m7, bl_m7 = [], []
+    ints = {k: [] for k in ("emitido", "motor7", "base", "304030")}            # 19-dic-2026: intensidad + lado
+    lad = {k: [] for k in ("emitido", "motor7", "50_50", "58_42")}; pesos_lado = {k: [] for k in lad}
     base_prev = d3_prev.get("resultado", {}).get("base", list(BASE_INICIAL))
     filas, b_emit, b_base, b_prior = [], [], [], []
     r_emit, r_base, bl_emit, bl_base = [], [], [], []
@@ -570,6 +572,14 @@ def evaluar(d3, d3_prev):
             if q:
                 fila["prob_m7"] = q; fila["rps_m7"], fila["brier_lat_m7"] = round(rps3(q, t), 4), round(brier_lat(q, t), 4)
                 r_m7.append(fila["rps_m7"]); bl_m7.append(fila["brier_lat_m7"])
+            lr = lado_real(o, ce)
+            cand = {"emitido": p, "motor7": q, "base": pb, "304030": dict(zip(("on", "neu", "off"), PRIOR))}
+            for k, pp in cand.items():
+                if pp and (k != "motor7" or q): ints[k].append(brier_intensidad(pp, o))
+            if lr:
+                fila["lado_real"], fila["peso_lado"] = lr
+                for k, pp in {"emitido": p, "motor7": q, **{r: {"on": 100 * v, "neu": 0, "off": 100 * (1 - v)} for r, v in LADO_REFERENCIAS.items()}}.items():
+                    if pp: lad[k].append(lr[1] * brier_lado(pp, lr[0])); pesos_lado[k].append(lr[1])
             b_emit.append(fila["brier"])
             b_base.append(brier(dict(zip(("on", "neu", "off"), base_prev)), o))
             b_prior.append(brier(dict(zip(("on", "neu", "off"), PRIOR)), o))
@@ -581,11 +591,13 @@ def evaluar(d3, d3_prev):
             "dias_puntuados": len(b_emit), "rps_emitido": media(r_emit), "rps_base": media(r_base),
             "brier_lat_emitido": media(bl_emit), "brier_lat_base": media(bl_base),
             "rps_motor7": media(r_m7), "brier_lat_motor7": media(bl_m7), "dias_motor7": len(r_m7),
+            "intensidad": {k: media(v) for k, v in ints.items()} | {"dias": len(ints["emitido"]), "dias_motor7": len(ints["motor7"])},
+            "lado": {k: (round(sum(v) / sum(pesos_lado[k]), 4) if v else None) for k, v in lad.items()} | {"dias": len(lad["emitido"]), "dias_motor7": len(lad["motor7"])},
             "pistas": evaluar_pistas(d3, prev, base_prev),
             "direccion": evaluar_direccion(filas, prev_dias)}
 
 # ---------------------------------------------------------------- motor 7 (revisión del 18-dic-2026)
-MOTOR7_PUBLICA = False   # 19-dic-2026, decisión de Mario: v6.9 sigue publicado y el motor 7 va EN SOMBRA (prob_m7); a los 40 días puntuados gana el de menor RPS
+MOTOR7_PUBLICA = False   # 19-dic-2026, decisión de Mario: v6.9 sigue publicado y el motor 7 va EN SOMBRA (prob_m7). Criterio (cambiado el 19-dic tras el consejo 23): intensidad + lado, no RPS; ver LADO_PESOS
 FECHA_MOTOR7 = "2026-12-31"   # (primer informe con motor 7: domingo 3-ene-2027, corte del viernes 1-ene) cortes desde esta fecha publican las probabilidades del motor 7; los anteriores se repiten con v6.9
 
 def aplicar_motor7(d3, res, ruta_datos3=None):
@@ -612,7 +624,7 @@ def aplicar_motor7(d3, res, ruta_datos3=None):
             x = por_fecha.get(d["fecha"])
             if x: d["prob_m7"] = dict(x["prob"]); d["p_fuerte_m7"] = x["p_fuerte"]; d["neutral_m7"] = x["neutral"]
         res["motor7_sombra"] = {k: r7[k] for k in ("version", "corte", "vix", "lado", "entrenamiento", "avisos")}
-        res["nota_motor7"] = "motor 7 en sombra (prob_m7): no se publica; se puntúa junto a v6.9 con RPS y Brier con laterales"
+        res["nota_motor7"] = "motor 7 en sombra (prob_m7): no se publica; se puntúa junto a v6.9 por intensidad (¿día fuerte?) y lado (¿hacia dónde?), frente al 30/40/30, la base, 50/50 y 58/42"
         return res
     for d in res["dias"]:
         x = por_fecha.get(d["fecha"])
@@ -642,6 +654,31 @@ def rps3(p, t):
 def brier_lat(p, t):
     q = [p["on"] / 100, p["neu"] / 100, p["off"] / 100]
     return sum((q[i] - t[i]) ** 2 for i in range(3))
+
+# ---------------------------------------------------------------- criterio de la sombra: intensidad + lado (19-dic-2026)
+# Decisión de Mario tras el consejo 23: no se premia acertar los neutrales («nunca son neutrales, siempre hay inclinación»).
+# Dos notas separadas, fijadas antes del informe del 3-ene-2027:
+#  · intensidad = Brier binario de P(on)+P(off) frente a «hubo día fuerte» (on u off en la cesta)
+#  · lado = Brier de P(on | hay lado) = on/(on+off) frente al lado real del día, en TODOS los días clasificados:
+#    fuerte → su lado (peso 2); lateral alcista/bajista → su lado (peso 1); plano → signo de la nota de la cesta (peso 0,5).
+#  Referencias del lado: 50/50 y 58/42 (on_si_fuerte histórico congelado). A los 40 días solo se descarta: si nadie gana al
+#  50/50 en el lado, el informe dice «sin lado demostrado» y publica solo la intensidad. Elegir un lado pide ~150 días con lado.
+LADO_PESOS = {"fuerte": 2.0, "lateral": 1.0, "plano": 0.5}
+LADO_REFERENCIAS = {"50_50": 0.50, "58_42": 0.58}
+def lado_real(o, cesta):
+    """(lado, peso) del día según la cesta, o None si no hay forma de saberlo."""
+    if o in ("on", "off"): return o, LADO_PESOS["fuerte"]
+    if o != "neu": return None
+    tramo = (cesta or {}).get("tramo"); nota = (cesta or {}).get("nota")
+    if tramo == "lateral alcista": return "on", LADO_PESOS["lateral"]
+    if tramo == "lateral bajista": return "off", LADO_PESOS["lateral"]
+    if nota is not None and nota != 0: return ("on" if nota > 0 else "off"), LADO_PESOS["plano"]
+    return None
+def brier_intensidad(p, o):
+    return ((p["on"] + p["off"]) / 100 - (1.0 if o in ("on", "off") else 0.0)) ** 2
+def brier_lado(p, lado):
+    q = p["on"] / (p["on"] + p["off"]) if (p["on"] + p["off"]) > 0 else 0.5
+    return (q - (1.0 if lado == "on" else 0.0)) ** 2
 
 # ---------------------------------------------------------------- aprendizaje (P-020)
 # Mide si "lo que dijimos" coincidió con lo que pasó y aprende de ello. Nunca cambia nada solo:
@@ -1640,7 +1677,7 @@ def registrar(hist, carpeta, evaluacion=None):
     if evaluacion:
         sem["evaluacion_rev"] = {k: evaluacion[k] for k in ("recuento", "brier_emitido", "brier_base", "brier_304030", "dias_puntuados",
                                                              "rps_emitido", "rps_base", "brier_lat_emitido", "brier_lat_base",
-                                                             "rps_motor7", "brier_lat_motor7", "dias_motor7") if k in evaluacion}
+                                                             "rps_motor7", "brier_lat_motor7", "dias_motor7", "intensidad", "lado") if k in evaluacion}
         # revisión 18-dic: el día sin crédito (normalmente el viernes, FRED T+1) se guarda para cerrarlo la semana siguiente
         sem["nc_pendientes"] = [{"fecha": x["fecha"], "datos": {k: x.get(k) for k in CAMPOS_CESTA}}
                                 for x in evaluacion["dias"] if x["resultado"] == "nc" and "crédito" in (x.get("cesta") or {}).get("motivo", "")]

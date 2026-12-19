@@ -24,3 +24,11 @@ excursión adversa), exportada de MT5: Historial → clic derecho → Informe (H
    on) frente al lado de la cesta v2.1 en la duración de la operación; días con catalizador (empleo, IPC, FOMC, fin de
    mes); probabilidad de día fuerte del motor 7 en esos días.
 Con ~20 operaciones la potencia es baja: un resultado sin ventaja demostrada no quiere decir que no la haya.
+
+## Primer resultado (19-dic, 12:40), con las 25 posiciones de las capturas del móvil (solo hora de cierre)
+La suma cuadra con el beneficio de MT5 (1.922,60). Ideas = posiciones abiertas juntas y cerradas a la vez (16).
+- Posiciones: 20 de 25 ganadoras (80 %); esperanza 76,9 USD, IC 90 % [31; 122]; factor de beneficio 5,28;
+  ganancia media 118,6, pérdida media −89,8.
+- Ideas: 11 de 16 (69 %); esperanza 120 USD, IC 90 % [25; 219], p ≈ 0,02.
+- Lado: casi todo risk-off (8 cortos en US2000, corto US100, cortos en petróleo, largo USDCAD, largo GBPNZD) más EURGBP corto.
+- Falta la prueba que decide (entradas al azar), que necesita la hora de apertura (pestaña Transacciones).

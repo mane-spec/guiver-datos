@@ -1,0 +1,29 @@
+name: Estudio funding 2 (transmisión) (rama estudio-base)
+on:
+  push:
+    branches: [estudio-base]
+    paths: ["aprendizajes/base/2026-12-19-funding-tension/bajar2.py", ".github/workflows/estudio-funding2.yml"]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  bajar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Bajar OFR, NY Fed, Cboe, FRED y Tesoro
+        working-directory: aprendizajes/base/2026-12-19-funding-tension
+        env:
+          FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
+        run: python3 bajar2.py
+      - name: Guardar
+        if: always()
+        run: |
+          git config user.name "guiver-datos-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add aprendizajes/base/2026-12-19-funding-tension/datos/
+          git commit -m "Funding: OFR FSI y repo por segmento, dealers, Cboe, IOER" || echo "sin cambios"
+          git pull --rebase -q && git push

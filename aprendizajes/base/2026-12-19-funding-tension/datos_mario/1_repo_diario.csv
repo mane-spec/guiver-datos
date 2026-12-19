@@ -1,0 +1,26 @@
+fecha,sofr,sofr_p99,sofr_vol_bn,effr,tgcr,bgcr,iorb,sofr_iorb_pb,tgcr_iorb_pb,p99_iorb_pb,effr_iorb_pb,onrrp_bn,srf_bn,sofr_ge_iorb,gc_ge_iorb,srf_material_ge1bn,tenso_regla_informe,estado,fuente
+2026-11-09,3.88,3.96,3100,3.88,3.86,3.86,3.9,-2,-4,6,-2,0.252,0.005,False,False,False,False,CONFIRMED,semanas/2026-11-23/datos1.json
+2026-11-10,3.89,3.97,3159,3.88,3.87,3.87,3.9,-1,-3,7,-2,0.152,0.005,False,False,False,False,CONFIRMED,semanas/2026-11-23/datos1.json
+2026-11-11,,,,,,,,,,,,,,,,,,holiday (Veterans Day),semanas/2026-11-23/datos1.json
+2026-11-12,3.9,3.98,3138,3.88,3.87,3.87,3.9,0,-3,8,-2,0.25,0.001,True,False,False,False,CONFIRMED,semanas/2026-11-23/datos1.json
+2026-11-13,3.9,3.97,3092,3.88,3.87,3.87,3.9,0,-3,7,-2,0.325,0.0,True,False,False,False,CONFIRMED,semanas/2026-11-23/datos1.json
+2026-11-16,3.93,4.0,3170,3.88,3.9,3.9,3.9,3,0,10,-2,0.182,0.002,True,True,False,True,CONFIRMED,semanas/2026-11-23/datos1.json
+2026-11-17,3.92,3.99,3173,3.88,3.9,3.9,3.9,2,0,9,-2,0.351,0.104,True,True,False,True,CONFIRMED,semanas/2026-11-23/datos1.json
+2026-11-18,3.9,3.98,3134,3.88,3.88,3.88,3.9,0,-2,8,-2,0.331,0.0,True,False,False,False,CONFIRMED,semanas/2026-11-23/datos1.json
+2026-11-19,3.91,3.98,3161,3.88,3.88,3.88,3.9,1,-2,8,-2,0.405,0.003,True,False,False,False,CONFIRMED,semanas/2026-11-23/datos1.json
+2026-11-20,3.92,4.0,3141,3.88,3.89,3.89,3.9,2,-1,10,-2,0.401,0.001,True,False,False,False,CONFIRMED,semanas/2026-11-30/datos1.json
+2026-11-23,3.92,3.99,3173,3.88,3.9,3.9,3.9,2,0,9,-2,0.35,0.0,True,True,False,True,CONFIRMED,semanas/2026-11-30/datos1.json
+2026-11-24,3.94,4.02,3158,3.88,3.92,3.92,3.9,4,2,12,-2,0.301,0.002,True,True,False,True,CONFIRMED,semanas/2026-11-30/datos1.json
+2026-11-25,3.95,4.03,3145,3.88,3.93,3.93,3.9,5,3,13,-2,0.3,0.0,True,True,False,True,CONFIRMED,semanas/2026-11-30/datos1.json
+2026-11-26,,,,,,,,,,,,,,,,,,holiday (Thanksgiving),semanas/2026-11-30/datos1.json
+2026-11-27,3.98,4.08,3110,3.88,,,3.9,8,,18,-2,0.35,23.15,True,,True,True,CONFIRMED (TGCR/BGCR sin valor en el proyecto),semanas/2026-12-07/parte1.md + 2026-11-30/datos1.json
+2026-11-30,4.03,4.1,3445,3.89,3.99,3.99,3.9,13,9,20,-1,0.242,41.668,True,True,True,True,CONFIRMED,semanas/2026-12-14/datos1.json
+2026-12-01,4.02,4.09,3332,3.89,4.0,4.0,3.9,12,10,19,-1,0.57,34.01,True,True,True,True,CONFIRMED,semanas/2026-12-14/datos1.json
+2026-12-02,3.99,4.07,3310,3.89,3.97,3.97,3.9,9,7,17,-1,0.876,2.604,True,True,True,True,CONFIRMED,semanas/2026-12-14/datos1.json
+2026-12-03,3.93,4.02,3298,3.89,3.91,3.91,3.9,3,1,12,-1,0.94,1.01,True,True,True,True,CONFIRMED,semanas/2026-12-14/datos1.json
+2026-12-04,3.91,3.98,3243,3.89,3.88,3.88,3.9,1,-2,8,-1,0.504,0.001,True,False,False,False,CONFIRMED,semanas/2026-12-14/datos1.json
+2026-12-07,3.91,3.99,3204,3.89,3.89,3.89,3.9,1,-1,9,-1,0.686,0.008,True,False,False,False,CONFIRMED,semanas/2026-12-14/datos1.json
+2026-12-08,3.91,3.99,3221,3.89,3.89,3.89,3.9,1,-1,9,-1,0.481,0.106,True,False,False,False,CONFIRMED,semanas/2026-12-14/datos1.json
+2026-12-09,3.91,3.99,3255,3.89,3.89,3.89,3.9,1,-1,9,-1,0.281,0.009,True,False,False,False,CONFIRMED,semanas/2026-12-14/datos1.json
+2026-12-10,4.15,4.23,3303,4.14,4.13,4.13,4.15,0,-2,8,-1,2.645,0.003,True,False,False,False,"CONFIRMED (primer día IORB 4,15)",semanas/2026-12-14/datos1.json
+2026-12-11,,,,,,,4.15,,,,,0.376,0.001,,,False,,PENDING (T+1): tipos no están en el proyecto,semanas/2026-12-14/datos1.json

@@ -3,20 +3,20 @@
  "sha256": {
   "sistema/contrato.md": "389a4b6706270c91684e229d4edc76b672b8554a58fd9efdfa4148c48ea42573",
   "sistema/investigadores.md": "bf6379f91a01553ef2d10dd539a2f6f4dd7525f337b70ca5b60a741c2959fc0e",
-  "sistema/motor/motor.py": "b630a0aa153694416784b34e1bc97e126f3c69d12cbdabd7091f837746076e74",
+  "sistema/motor/motor.py": "2ddbabf31f7935ffea0f0af20e564fde2bb2839795c08de000da051e6ca47b3e",
   "sistema/prompts/parte1.md": "506c3e26e5f6a5945e873738502e8f41c7fa53b9edee289ab714b25f59d68a21",
   "sistema/prompts/parte2.md": "4f369bd9e9278c162707535d43473ddde8417fe3db8168365e0c8c7ae7d86d3f",
-  "sistema/prompts/parte3.md": "edab2660297288b28fae5447baa218ad2ef31a10c361cfae19b3908e257317e8",
-  "sistema/prompts/final.md": "9fff1f7720338b94c495e2ca2f75481cd88a5261dd825140db8ffea31fed08d6",
+  "sistema/prompts/parte3.md": "ec0ffba1987d4c5dbfe6224905715cc57e0bf5ee076fb859d6c24dc0022370fc",
+  "sistema/prompts/final.md": "129ed20a39de3061f838ab1bc73a3a5fa82cb3fb617e49949565dd2dcffac4d6",
   "sistema/simulador/plantilla.html": "eff9ebf2782ee13d006a66dfaddf2dcff56d43b1803e56a3d4c46b37efbc7235",
   "sistema/simulador/build.py": "ac6923594671d4e21eda2198a5d68cb976e728ff9b01d6576d072b8d19aa263d",
   "sistema/orquestador.md": "9d65309dbbf5b3f02ffa56738378497c10751979e720862839da5ffad075eb1f",
-  "sistema/versiones.json": "b696755b45cb6373ce54d2e0cdc7c3abf0834f1624e43be625b1d6eab3633311",
+  "sistema/versiones.json": "9d9c4403ea69512346af3a636b40152a7a99e975586a3e7e64b4d1a8fd6400c3",
   "sistema/arranque.md": "3db4e6e2c1a2e467be5628dbca6d4635ad44e88958dfaebd8ca74d69b31aa9b3",
   "sistema/comprobar.py": "a98fa28abba179131fdb1eee3dd616955b081434fbc33c1fbcf092447a16f211",
   "sistema/precedentes.py": "de4f3749e8cb9be7ef736dd5e4c4cdd9cf09b492d6dba41066ebdef64b6bd8f8",
-  "sistema/motor/motor7.py": "613fe7ebe3c9eb3041aafcea554f9b49de5df08e71b88087e7d4ef04d773e5a0",
-  "sistema/motor/motor7_coef.json": "c91d599b79cace20ee3e4aa86ec3676df38b15a068e31dd05bacd1885b69bb9a",
+  "sistema/motor/motor7.py": "4f87dca5aad152c8e76146a0bd17c7d31a48d439b4e9ac3624f171d09a8c3797",
+  "sistema/motor/motor7_coef.json": "0bd49dbc6dfce15eb86e737901ae0d2460b0956bdff4ddfb752874494fa0d4cd",
   "sistema/motor/calendario_eventos.json": "8883d7c4017a539407621d7d10c455a410e3165aea4c5e2d70a5527e24f773b6"
  }
 }

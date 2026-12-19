@@ -578,7 +578,7 @@ def evaluar(d3, d3_prev):
             "direccion": evaluar_direccion(filas, prev_dias)}
 
 # ---------------------------------------------------------------- motor 7 (revisión del 18-dic-2026)
-FECHA_MOTOR7 = "2026-12-24"   # cortes desde esta fecha publican las probabilidades del motor 7; los anteriores se repiten con v6.9
+FECHA_MOTOR7 = "2026-12-31"   # (primer informe con motor 7: domingo 3-ene-2027, corte del viernes 1-ene) cortes desde esta fecha publican las probabilidades del motor 7; los anteriores se repiten con v6.9
 
 def aplicar_motor7(d3, res, ruta_datos3=None):
     """Sustituye las probabilidades publicadas por las del motor 7 (P(día fuerte) con VIX + calendario; lado por

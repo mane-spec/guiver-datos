@@ -23,7 +23,7 @@ REGLAS
 ESTRUCTURA (exactamente estas secciones y en este orden)
 
 # Liquidez global · semana del {OBJ_LUNES} al {OBJ_VIERNES}
-Línea bajo el título: "Guiver Research · corte {CORTE} · motor de probabilidades: el de datos3.resultado.motor_publicado (motor 7 desde el corte del 27-dic-2026; v6.9 antes)"
+Línea bajo el título: "Guiver Research · corte {CORTE} · motor de probabilidades: el de datos3.resultado.motor_publicado (motor 7 v2.1+VIX9D desde el corte del 1-ene-2027; v6.9 antes)"
 
 ## Conclusión
 Cinco líneas como máximo:

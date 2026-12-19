@@ -89,7 +89,7 @@ SIFMA_HASTA = dt.date(2027, 1, 1)
 SERIES_BONOS_DIARIAS = {"IORB", "DGS2", "DGS5", "BAMLC0A0CM", "BAMLH0A0HYM2", "BAMLH0A2HYB",
                         "BAMLH0A3HYC", "BAMLH0A0HYM2EY", "BAMLH0A2HYBEY", "BAMLH0A3HYCEY"}
 # Series con otro calendario (bolsa, fixing del BCE): retraso en lun–vie, como antes.
-CALENDARIO_PROPIO = ("SP500", "NASDAQ100", "AUDJPY", "VIXCLS", "VXVCLS")
+CALENDARIO_PROPIO = ("SP500", "NASDAQ100", "AUDJPY", "VIXCLS", "VXVCLS", "VIX9D")
 
 
 def calendario_bonos(filas):
@@ -513,6 +513,45 @@ def f_audjpy(corte, desde, filas, man):
         man["audjpy"] = {"ok": False, "parte": "P3-F", "error": str(e), "url": url}
 
 
+def parse_cboe(texto):
+    """CSV histórico de índices de Cboe: DATE (MM/DD/AAAA) y CLOSE (o una columna con el nombre del índice)."""
+    filas = list(csv.reader(io.StringIO(texto)))
+    if not filas:
+        return []
+    cab = [c.strip().upper() for c in filas[0]]
+    ic = cab.index("CLOSE") if "CLOSE" in cab else len(cab) - 1
+    out = []
+    for r in filas[1:]:
+        try:
+            m, d, a = r[0].strip().split("/")
+            out.append((f"{a}-{int(m):02d}-{int(d):02d}", a_num(r[ic])))
+        except (ValueError, IndexError):
+            continue
+    return out
+
+
+def f_cboe_vix9d(corte, filas, man):
+    """VIX a 9 días de Cboe (motor 7 v2.1: variable VIX9D/VIX). Cboe autorizado el 18-dic-2026."""
+    d0 = (corte - dt.timedelta(days=30)).isoformat()
+    err = None
+    for url in ("https://cdn.cboe.com/api/global/us_indices/daily_prices/VIX9D_History.csv",
+                "https://cdn-api.cboe.com/api/global/us_indices/daily_prices/VIX9D_History.csv"):
+        try:
+            obs = [o for o in parse_cboe(get(url)) if d0 <= o[0] <= corte.isoformat()]
+            if not obs:
+                raise RuntimeError("CSV de Cboe sin filas en la ventana")
+            for fecha, v in obs:
+                filas.append(fila("VIX9D", fecha, v, "índice", "Cboe", corte,
+                                  "VIX a 9 días al cierre (VIX9D/VIX, motor 7 v2.1)",
+                                  estado=None if v is not None else "PENDING"))
+            man["VIX9D"] = {"ok": True, "parte": "P3-motor7", "filas": len(obs),
+                            "ultima": max((o[0] for o in obs if o[1] is not None), default=None), "url": url}
+            return
+        except Exception as e:  # noqa: BLE001
+            err = f"{url}: {e}"
+    man["VIX9D"] = {"ok": False, "parte": "P3-motor7", "error": err}
+
+
 def f_xeurbi(corte, man, carpeta):
     url = "https://www.cmegroup.com/reports/cme-xccy-basis-historical-data.csv"
     try:
@@ -539,6 +578,7 @@ def construir(corte, base="paquete"):
     f_fails(corte, filas, man, carpeta)
     f_calendarios(corte, man, carpeta)
     f_audjpy(corte, desde, filas, man)
+    f_cboe_vix9d(corte, filas, man)
     f_xeurbi(corte, man, carpeta)
 
     try:  # P-055: si falla, el paquete sale como antes (lun–vie, sin quitar filas)
@@ -588,6 +628,7 @@ def selftest():
     assert ultimo_viernes(dt.date(2026, 11, 13)) == dt.date(2026, 11, 13)
     assert dias_habiles(dt.date(2026, 11, 12), dt.date(2026, 11, 13)) == 1
     assert dias_habiles(dt.date(2026, 11, 6), dt.date(2026, 11, 13)) == 5
+    assert parse_cboe("DATE,OPEN,HIGH,LOW,CLOSE\n12/17/2026,15.1,16.2,14.9,15.8\nmal,1,1,1,1\n") == [("2026-12-17", 15.8)]
     assert parse_fred("observation_date,DGS2\n2026-11-12,3.51\n2026-11-13,.\n", "DGS2") == \
         [("2026-11-12", 3.51), ("2026-11-13", None)]
     t = parse_nyfed_tipos({"refRates": [{"type": "SOFR", "effectiveDate": "2026-11-12",

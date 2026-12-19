@@ -131,3 +131,25 @@ No mejora: es la misma señal. El aviso del informe ya es la regla de liquidaci�
 - Lectura posible (sin comprobar): con las opciones ya nerviosas el mercado está cubierto y la tensión no sorprende; con las opciones tranquilas la tensión pilla al mercado sin cobertura. Va en el mismo sentido que «la tensión prevista no se materializa» (TR2).
 - Otras variables (exploratorio): cambio del VIX en 5 días y VIX9D/VIX, nada; SKEW alto 43 % frente a 32 % (p 0,10); VVIX alto 41 % frente a 33 % (p 0,20).
 - Para confirmarlo hace falta el registro en vivo con la regla ya escrita en este sentido: día tenso + VIX/VIX3M por debajo de su mediana de 250 sesiones.
+
+## Ronda amplia sobre la transmisión (PREREGISTRO_ronda_transmision.md; pista_a.py, ronda_bc.py)
+
+Búsqueda en internet con 6 agentes: INVESTIGACION_transmision.md. Datos nuevos bajados: OFR FSI, repo por segmento del OFR, repo patrocinado, primary dealers, COR3M, VXTLT, IOER.
+
+**A. Comprobaciones de la pista de opciones (2021–26)**
+- A1 rebote: pasa. La interacción tenso × opciones tranquilas sigue tras controlar por la bolsa de los 5 días previos y el nivel del VIX (p 0,001).
+- A2 episodios: pasa. 63 episodios, 45,5 % frente a 26,7 %. Quitando 2026 la diferencia casi desaparece (+0,4 puntos).
+- A3 ventana limpia D+1 a D+2: **no pasa**. 50 % frente a 45 %, diferencia de diferencias +6,5 puntos, p 0,23. El efecto está en el mismo día D, no después.
+- Por años: 2026 aporta +49 puntos; 2025, +8; 2024, +6. Placebo de fechas: p 0,001. Rendimiento medio D a D+2 en día tenso: +0,02 con opciones tranquilas y +0,52 con nerviosas.
+
+**B. Réplica 2018–jul-2021 (nunca mirada; 821 días, 197 tensos con SOFR − IOER)**: **no se replica**. Opciones tranquilas 41,2 % de caídas, nerviosas 45,0 %; diferencia de diferencias −1,8 puntos (p 0,56). Sin marzo–abril de 2020, igual.
+
+La pista de las opciones queda descartada: falla la ventana limpia y no se replica. Era un rebote del mismo día, concentrado en 2026.
+
+**C. Variables nuevas (días tensos P-065, 2021–26)**
+- C1 tensión fuera de calendario: 37,0 % frente a 38,4 % la de calendario (p 0,56). Nada. En crédito HY a 5 sesiones, 46 % frente a 39 % (p 0,19).
+- C2 GCF − triparty: no se puede calcular, el OFR solo da 280 valores de GCF. Sustituto no preregistrado, DVP − triparty alto: 43,3 % frente a 32,0 % (p 0,09; diferencia de diferencias +15 puntos, p 0,07); en crédito, nada. Pista débil.
+- C3 subíndice Funding del OFR FSI alto: 36,2 % frente a 39,1 % (p 0,63). Nada; en crédito sale al revés.
+- Actuaciones de la Fed (9 fechas, descriptivo): tras el anuncio del fin del QT (29-oct-2025) el SOFR − IORB pasó de 12 a 23 pb y la bolsa cayó; tras el fin efectivo (1-dic-2025) bajó de 16 a 6 pb. Sin patrón común en la bolsa.
+
+**Nada aprueba.** Van unas 165 pruebas.

@@ -1,0 +1,118 @@
+{
+ "A1_rebote": {
+  "interaccion": 1.009,
+  "p": 0.0013,
+  "pasa": true
+ },
+ "A2_episodios": {
+  "episodios": 63,
+  "tranquilo": [
+   33,
+   0.455
+  ],
+  "nervioso": [
+   30,
+   0.267
+  ],
+  "dif": 0.188,
+  "sin_abril_2025": 0.179,
+  "sin_cada_anio": {
+   "2021": 0.202,
+   "2022": 0.144,
+   "2023": 0.25,
+   "2024": 0.271,
+   "2025": 0.25,
+   "2026": 0.004
+  },
+  "pasa": true
+ },
+ "por_dia_sin_cada_anio": {
+  "2021": 0.187,
+  "2022": 0.171,
+  "2023": 0.206,
+  "2024": 0.186,
+  "2025": 0.273,
+  "2026": 0.09
+ },
+ "por_dia_por_anio": {
+  "2021": [
+   1,
+   0,
+   NaN
+  ],
+  "2022": [
+   2,
+   10,
+   0.3
+  ],
+  "2023": [
+   8,
+   2,
+   0.125
+  ],
+  "2024": [
+   16,
+   8,
+   0.062
+  ],
+  "2025": [
+   50,
+   28,
+   0.079
+  ],
+  "2026": [
+   17,
+   32,
+   0.487
+  ]
+ },
+ "A3_D1_D2": {
+  "tenso_tranquilo": 0.5,
+  "tenso_nervioso": 0.45,
+  "dif_de_dif": 0.065,
+  "p": 0.234,
+  "pasa": false
+ },
+ "informativas": {
+  "umbral_fijo": {
+   "ratio<0.90": [
+    105,
+    0.429
+   ],
+   "0.90-1.00": [
+    57,
+    0.316
+   ],
+   ">1.00": [
+    12,
+    0.167
+   ]
+  },
+  "mediana_125_500": {
+   "125": 0.17,
+   "500": 0.133
+  },
+  "fin_de_mes": {
+   "cerca": [
+    75,
+    0.169
+   ],
+   "resto": [
+    99,
+    0.192
+   ]
+  },
+  "rendimiento_medio_D_a_D2": {
+   "tenso_tranquilo": 0.016,
+   "tenso_nervioso": 0.516,
+   "calma_tranquilo": 0.144,
+   "calma_nervioso": 0.132
+  },
+  "placebo_fechas": {
+   "dif_real": 0.182,
+   "media_placebo": -0.055,
+   "p_placebo_mayor_o_igual": 0.001
+  }
+ },
+ "pista_viva": false
+}

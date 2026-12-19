@@ -1,0 +1,205 @@
+{
+ "B_replica": {
+  "dias": 821,
+  "tensos": 197,
+  "por_anio": {
+   "2018": 48,
+   "2019": 122,
+   "2020": 23,
+   "2021": 4
+  },
+  "todo": {
+   "n_tenso_si": 97,
+   "n_tenso_no": 100,
+   "tenso_si": 0.412,
+   "tenso_no": 0.45,
+   "dif": -0.038,
+   "p_dif": 0.6253,
+   "calma_si": 0.35,
+   "calma_no": 0.37,
+   "dif_de_dif": -0.018,
+   "p_dif_de_dif": 0.5613
+  },
+  "sin_mar_abr_2020": {
+   "n_tenso_si": 97,
+   "n_tenso_no": 90,
+   "tenso_si": 0.412,
+   "tenso_no": 0.422,
+   "dif": -0.01,
+   "p_dif": 0.5247,
+   "calma_si": 0.35,
+   "calma_no": 0.367,
+   "dif_de_dif": 0.007,
+   "p_dif_de_dif": 0.4773
+  },
+  "solo_D1_D2": {
+   "n_tenso_si": 97,
+   "n_tenso_no": 100,
+   "tenso_si": 0.402,
+   "tenso_no": 0.39,
+   "dif": 0.012,
+   "p_dif": 0.4447,
+   "calma_si": 0.374,
+   "calma_no": 0.359,
+   "dif_de_dif": -0.002,
+   "p_dif_de_dif": 0.508
+  },
+  "se_replica": false
+ },
+ "C1_fuera_de_calendario": {
+  "bolsa": {
+   "n_tenso_si": 92,
+   "n_tenso_no": 73,
+   "tenso_si": 0.37,
+   "tenso_no": 0.384,
+   "dif": -0.014,
+   "p_dif": 0.5603
+  },
+  "hy_5_sesiones": {
+   "n_tenso_si": 85,
+   "n_tenso_no": 59,
+   "tenso_si": 0.459,
+   "tenso_no": 0.39,
+   "dif": 0.069,
+   "p_dif": 0.1923
+  },
+  "aprueba": false
+ },
+ "C2_sustituto_dvp_menos_triparty_exploratorio": {
+  "nota": "GCF solo tiene 280 valores en el OFR; se usa DVP − triparty, no preregistrado",
+  "bolsa": {
+   "n_tenso_si": 67,
+   "n_tenso_no": 100,
+   "tenso_si": 0.433,
+   "tenso_no": 0.32,
+   "dif": 0.113,
+   "p_dif": 0.094,
+   "calma_si": 0.419,
+   "calma_no": 0.456,
+   "dif_de_dif": 0.15,
+   "p_dif_de_dif": 0.0663
+  },
+  "hy_5_sesiones": {
+   "n_tenso_si": 59,
+   "n_tenso_no": 88,
+   "tenso_si": 0.424,
+   "tenso_no": 0.432,
+   "dif": -0.008,
+   "p_dif": 0.5467,
+   "calma_si": 0.459,
+   "calma_no": 0.441,
+   "dif_de_dif": -0.027,
+   "p_dif_de_dif": 0.6283
+  }
+ },
+ "C2_gcf_menos_triparty": {
+  "bolsa": {
+   "n_tenso_si": 0,
+   "n_tenso_no": 8,
+   "tenso_si": null,
+   "tenso_no": 0.5,
+   "dif": NaN,
+   "p_dif": NaN,
+   "calma_si": null,
+   "calma_no": 0.75,
+   "dif_de_dif": NaN,
+   "p_dif_de_dif": NaN
+  },
+  "hy_5_sesiones": {
+   "n_tenso_si": 0,
+   "n_tenso_no": 8,
+   "tenso_si": null,
+   "tenso_no": 0.5,
+   "dif": NaN,
+   "p_dif": NaN,
+   "calma_si": null,
+   "calma_no": 0.889,
+   "dif_de_dif": NaN,
+   "p_dif_de_dif": NaN
+  },
+  "aprueba": false
+ },
+ "C3_ofr_fsi_funding": {
+  "bolsa": {
+   "n_tenso_si": 105,
+   "n_tenso_no": 69,
+   "tenso_si": 0.362,
+   "tenso_no": 0.391,
+   "dif": -0.029,
+   "p_dif": 0.6233,
+   "calma_si": 0.451,
+   "calma_no": 0.42,
+   "dif_de_dif": -0.06,
+   "p_dif_de_dif": 0.715
+  },
+  "hy_5_sesiones": {
+   "n_tenso_si": 90,
+   "n_tenso_no": 63,
+   "tenso_si": 0.356,
+   "tenso_no": 0.524,
+   "dif": -0.168,
+   "p_dif": 0.9553,
+   "calma_si": 0.41,
+   "calma_no": 0.516,
+   "dif_de_dif": -0.062,
+   "p_dif_de_dif": 0.736
+  },
+  "aprueba": false
+ },
+ "fed_actua": {
+  "2025-10-29": {
+   "que": "anuncia fin del QT",
+   "sofr_iorb_3_antes": 12.3,
+   "sofr_iorb_3_despues": 23.0,
+   "bolsa_D_a_D2": -0.89
+  },
+  "2025-12-01": {
+   "que": "fin del QT",
+   "sofr_iorb_3_antes": 16.0,
+   "sofr_iorb_3_despues": 6.0,
+   "bolsa_D_a_D2": 0.17
+  },
+  "2025-12-10": {
+   "que": "compras de reservas y SRF sin límite",
+   "sofr_iorb_3_antes": 3.7,
+   "sofr_iorb_3_despues": 4.3,
+   "bolsa_D_a_D2": -0.79
+  },
+  "2026-04-14": {
+   "que": "compras a 25.000 M",
+   "sofr_iorb_3_antes": -4.7,
+   "sofr_iorb_3_despues": 3.0,
+   "bolsa_D_a_D2": 2.18
+  },
+  "2026-05-14": {
+   "que": "compras a 10.000 M",
+   "sofr_iorb_3_antes": -5.3,
+   "sofr_iorb_3_despues": -12.0,
+   "bolsa_D_a_D2": -0.68
+  },
+  "2026-08-14": {
+   "que": "compras a 0",
+   "sofr_iorb_3_antes": -2.3,
+   "sofr_iorb_3_despues": -0.7,
+   "bolsa_D_a_D2": -1.54
+  },
+  "2025-06-26": {
+   "que": "SRF de mañana",
+   "sofr_iorb_3_antes": -8.3,
+   "sofr_iorb_3_despues": 2.7,
+   "bolsa_D_a_D2": 1.01
+  },
+  "2025-03-19": {
+   "que": "QT a 5.000 M",
+   "sofr_iorb_3_antes": -9.0,
+   "sofr_iorb_3_despues": -10.0,
+   "bolsa_D_a_D2": 0.82
+  },
+  "2024-05-01": {
+   "que": "QT más lento",
+   "sofr_iorb_3_antes": -7.3,
+   "sofr_iorb_3_despues": -9.0,
+   "bolsa_D_a_D2": 2.51
+  }
+ }
+}

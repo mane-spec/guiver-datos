@@ -102,3 +102,15 @@ Opciones (log VIX/VIX3M y cambio del VIX en 5 sesiones), B frente al control B0:
 - La recalibración B0 también empeora a A (0,185 frente a 0,149 en esos días): ajustar con toda la historia vuelve a exagerar. A, que solo mira el último año, es lo más estable.
 
 Conclusión: el método que queda es A, que no gana a «el último día conocido fue tenso» en R1 y sí en R2. Las opciones no entran. Lo que decide es el registro en vivo desde el 20-dic-2026 (10 episodios nuevos).
+
+## Frente a la previsión de funding que ya hace el informe (exploratorio, comparar_informe.py)
+
+Mismos 27 días (2-nov a 10-dic-2026), tensión P-065, que coincide 27/27 con la columna «tenso» del informe. Fiscaldata no da subastas de nov–dic, así que en esos días la regla mecánica usa las marcas del propio informe (settle_neto_absorcion20, fin de mes) más el primer y último día del mes: la comparación es en parte circular.
+
+| | Avisos | Aciertos | Precisión | Cobertura |
+|---|---|---|---|---|
+| Informe | 11 | 7 | 64 % | 78 % |
+| Método A (P ≥ 30 %, domingo) | 11 | 7 | 64 % | 78 % |
+| «Último día conocido tenso» | 5 | 3 | 60 % | 33 % |
+
+No mejora: es la misma señal. El aviso del informe ya es la regla de liquidación de cupones y fin de mes; el método solo le pone una probabilidad (cerca del 50 % en los días marcados y del 17 % en el resto; Brier 0,182 frente a 0,232 de la frecuencia). Cambian dos días que se compensan: el método avisa el 2-nov (primer día del mes, hubo tensión) y no el 2-dic (el informe sí, por su «ventana de presión», y hubo tensión). Con la regla SOFR y TGCR sobre IORB, las marcas del informe aciertan 9 de 11 (82 %, cobertura 64 %) y el método avisa más (22 avisos, 55 %, cobertura 86 %).

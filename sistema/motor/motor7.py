@@ -46,6 +46,12 @@ def dias_obj(corte, datos3=None):
 def variables_vix(series_csv, corte, coef):
     avisos = []
     vix = serie(series_csv, "VIXCLS", corte); v3 = serie(series_csv, "VXVCLS", corte)
+    # Respaldo de Cboe (mismo índice; FRED lo copia de Cboe) si FRED falla o va por detrás.
+    vc = serie(series_csv, "VIX_CBOE", corte); v3c = serie(series_csv, "VIX3M_CBOE", corte)
+    if vc and (not vix or vc[-1][0] > vix[-1][0]):
+        avisos.append("VIX de Cboe (VIX_CBOE) en lugar de VIXCLS de FRED"); vix = vc
+    if v3c and (not v3 or v3c[-1][0] > v3[-1][0]):
+        avisos.append("VIX 3M de Cboe (VIX3M_CBOE) en lugar de VXVCLS de FRED"); v3 = v3c
     if not vix:
         avisos.append("sin VIX en el paquete: se usa la mediana del entrenamiento (el motor queda en la base)")
         return None, None, None, avisos

@@ -22,11 +22,13 @@ if sys.argv[1] == "base":
         except Exception as e: log[k] = str(e)[:120]
     json.dump(log, open("datos/descarga_base.json", "w"), indent=1)
 else:
+    t0 = time.time()
     q = urllib.request.quote('(war OR crisis OR recession OR tariffs OR selloff) sourcelang:english')
     for modo in ("timelinetone", "timelinevolraw"):
         partes = []
         for a in range(2017, 2027):
             for h in (("0101", "0630"), ("0701", "1231")):
+                if time.time() - t0 > 540: log["corte"] = "parado a los 9 minutos"; break
                 u = (f"https://api.gdeltproject.org/api/v2/doc/doc?query={q}&mode={modo}&format=json&timelinesmooth=0"
                      f"&startdatetime={a}{h[0]}000000&enddatetime={a}{h[1]}235959")
                 try:
@@ -36,5 +38,6 @@ else:
         with open(f"datos/gdelt_{modo}.csv", "w") as f:
             f.write("fecha,valor\n")
             for p in partes: f.write(f"{p['date'][:8]},{p['value']}\n")
+        if time.time() - t0 > 540: break
     json.dump(log, open("datos/descarga_gdelt.json", "w"), indent=1)
 print(json.dumps(log, indent=1))

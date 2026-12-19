@@ -26,7 +26,8 @@ from collections import defaultdict
 AQUI = os.path.dirname(os.path.abspath(__file__))
 CACHE = os.path.join(AQUI, "cache")
 UA = "GuiverResearch-datos/1.0 (+github actions; registro en vivo del motor)"
-FRED = ["DEXUSAL", "DEXUSNZ", "DEXJPUS", "DEXSZUS", "DEXUSEU", "DEXCAUS", "NASDAQCOM", "SP500", "BAA10Y", "VIXCLS", "VXVCLS"]
+FRED = ["DEXUSAL", "DEXUSNZ", "DEXJPUS", "DEXSZUS", "DEXUSEU", "DEXCAUS", "NASDAQCOM", "SP500", "BAA10Y", "VIXCLS", "VXVCLS",
+        "WALCL", "WTREGEN", "RRPONTSYD", "ECBASSETSW", "JPNASSETS", "DGS2"]   # GLI y pistas en sombra (liquidez.py)
 CBOE = {"VIX9D": "VIX9D", "VIX": "VIX", "VIX3M": "VIX3M"}
 CBOE_URLS = ["https://cdn.cboe.com/api/global/us_indices/daily_prices/{s}_History.csv",
              "https://cdn-api.cboe.com/api/global/us_indices/daily_prices/{s}_History.csv"]

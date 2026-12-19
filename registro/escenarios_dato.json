@@ -1,0 +1,12 @@
+{
+ "fuente": "estudio-base, aprendizajes/base/2026-12-19-catalizadores (etiqueta v2.1, 2007–2026, sorpresa con ALFRED frente al consenso de la biblioteca). Con la sorpresa CONOCIDA: es plan de reacción, no previsión.",
+ "nfp": {"nombre": "Empleo (14:30 Madrid)", "caliente": {"lado": "on", "texto": "probable on: 70 % de los días fuertes on; 72 % alcista entre los días con lado", "n": 86},
+         "frio": {"lado": "off", "texto": "probable off: 82 % de los días fuertes off; 60 % bajista entre los días con lado", "n": 68},
+         "en_linea": {"lado": "sin lado", "texto": "sin lado (56 % alcista)", "n": 68}},
+ "cpi": {"nombre": "IPC (14:30 Madrid)", "caliente": {"lado": "sin lado", "texto": "sin lado claro (54 % alcista)", "n": 61},
+         "frio": {"lado": "on", "texto": "probable on: 73 % alcista entre los días con lado", "n": 78},
+         "en_linea": {"lado": "sin lado", "texto": "sin lado (55 % alcista)", "n": 85}},
+ "fomc": {"nombre": "FOMC (20:00 Madrid)", "general": {"lado": "inclinado a on", "texto": "66 % alcista entre los días con lado (p 0,01); pocos días fuertes (12 %)", "n": 159}},
+ "fin_mes": {"texto": "60 % de los días fuertes off (p 0,12, sin confirmar)"},
+ "inicio_mes": {"texto": "más movimiento: 25,5 % de días fuertes frente al 17 %"}
+}

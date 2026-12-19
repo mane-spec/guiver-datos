@@ -18,3 +18,7 @@ Noticias:
 ## Criterio
 p < 0,05/17 por bootstrap por semanas, mejora en las dos mitades y acierto por encima de «siempre on».
 Lo que apruebe se congela y va en sombra (sin tocar el informe sin el «sí» de Mario).
+
+## Resultado del tono de GDELT (19-dic-2026, 14:35 Madrid)
+La descarga lenta cubre solo 2017, mitad de 2018, 2019, mitad de 2021, mitad de 2024 y mitad de 2025 (868 días útiles).
+Con unos 380 días de prueba no mejora: p 0,42 (2020–26) y 0,57 (2012–26). La cobertura no basta para juzgarlo y GDELT se da por cerrado.

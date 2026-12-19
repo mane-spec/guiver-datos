@@ -1,0 +1,27 @@
+name: Estudio ronda 2 lado (BTC) (rama estudio-base)
+on:
+  push:
+    branches: [estudio-base]
+    paths: ["aprendizajes/base/2026-12-19-ronda2-lado/bajar_btc.py", ".github/workflows/estudio-ronda2-lado.yml"]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  bajar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Bajar BTC de Coinbase
+        working-directory: aprendizajes/base/2026-12-19-ronda2-lado
+        run: python3 bajar_btc.py
+      - name: Guardar
+        if: always()
+        run: |
+          git config user.name "guiver-datos-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add aprendizajes/base/2026-12-19-ronda2-lado/datos/
+          git commit -m "Ronda 2: velas diarias de BTC (Coinbase)" || echo "sin cambios"
+          git pull --rebase -q && git push

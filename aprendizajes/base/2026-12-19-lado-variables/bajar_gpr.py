@@ -7,8 +7,8 @@ import os; os.makedirs("datos", exist_ok=True)
 raw = urllib.request.urlopen(req, timeout=60).read()
 df = pd.read_excel(io.BytesIO(raw))
 print(df.columns.tolist()[:12]); print(df.tail(3))
-fe = next(c for c in df.columns if str(c).lower() in ("date", "day"))
+fe = "DAY"
 cols = [c for c in df.columns if str(c).upper() in ("GPRD", "GPRD_ACT", "GPRD_THREAT", "GPRD_MA7", "GPRD_MA30")]
-out = df[[fe] + cols].copy(); out[fe] = pd.to_datetime(out[fe]).dt.strftime("%Y-%m-%d")
+out = df[[fe] + cols].copy(); out[fe] = pd.to_datetime(out[fe].astype(int).astype(str), format="%Y%m%d").dt.strftime("%Y-%m-%d")
 out.rename(columns={fe: "fecha"}).to_csv("datos/gpr_diario.csv", index=False)
 print("ok", len(out))

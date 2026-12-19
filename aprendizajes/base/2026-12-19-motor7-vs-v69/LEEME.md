@@ -27,3 +27,9 @@ Mario subió `historial_probabilidades_v6.9.csv` (cortes 31-oct a 13-dic). Con e
 - En los 8 días fuertes gana v6.9 (RPS 0,315 frente a 0,412); en los 20 tranquilos gana el motor 7 (0,015 frente a 0,063). El motor 7 gana en RPS 21 de 28 días, casi todos tranquilos.
 - Las 3 semanas nuevas (22-nov a 6-dic, 3 fuertes de 14) van claramente para el motor 7 (0,095 frente a 0,131), pero el motor 7 apenas mejora a la base.
 - Conclusión: sigue sin ganador claro. La regla de los 40 días se mantiene; estos 28 días no cuentan para ella (no eran sombra fijada antes).
+
+## Historial ampliado (con «dijimos», 19-dic, 10:51)
+- Las probabilidades on/neutral/off son idénticas a las del primero: la tabla de 28 días no cambia.
+- Lado dicho (columna `dijimos`; 27 off, 6 on, 2 empate) frente a la etiqueta v2.1:
+  - Días fuertes: 4 de 8 (50 %). «Siempre on», que es lo que hace el motor 7, también acierta 4 de 8.
+  - Días fuertes y laterales con lado: 12 de 22 (55 %), frente a 9 de 22 de «siempre on». Con 22 días no es significativo (binomial p ≈ 0,4).

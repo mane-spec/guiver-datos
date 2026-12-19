@@ -1,0 +1,36 @@
+corte,dia_evaluado,on,neutral,off,dijimos,resultado_real,tramo,inclinacion,nota_cesta,spx_pct,provisional_resultado,provisional_tramo,provisional_inclinacion,provisional_nota,base_usada,modo,nota
+2026-10-31,2026-11-02,34,40,26,on,neu,lateral,,,,,,,,25/50/25,normal,reemitida 2026-11-01 con v6.3; sin evaluacion.json de esa semana (nota y S&P no disponibles)
+2026-10-31,2026-11-03,28,40,32,off,neu,lateral,,,,,,,,25/50/25,normal,reemitida 2026-11-01 con v6.3; sin evaluacion.json de esa semana (nota y S&P no disponibles)
+2026-10-31,2026-11-04,31,40,29,on,on,,,,,,,,,25/50/25,normal,acierto; ajuste manual analista 1-nov; motor 32/40/28
+2026-10-31,2026-11-05,27,42,31,off,off,,,,,,,,,25/50/25,normal,acierto
+2026-10-31,2026-11-06,29,40,31,off,nc,,,,,,,,,25/50/25,normal,ajuste manual analista 1-nov; motor 32/40/28
+2026-11-07,2026-11-09,24,44,32,off,on,,,1.374,2.35,,,,,25/50/25,tensión,al revés
+2026-11-07,2026-11-10,19,26,55,off,neu,lateral bajista,a favor,-0.42,-0.38,,,,,25/50/25,tensión,
+2026-11-07,2026-11-11,25,50,25,eq,nc,,,,1.31,neu,lateral alcista,,0.883,25/50/25,tensión,Veterans Day (bonos cerrados); on = off emitido: sin inclinación
+2026-11-07,2026-11-12,18,30,52,off,neu,lateral bajista,a favor,-0.288,-0.35,,,,,25/50/25,tensión,
+2026-11-07,2026-11-13,24,43,33,off,nc,,,,-0.4,neu,lateral bajista,a favor,-0.537,25/50/25,tensión,falta crédito
+2026-11-14,2026-11-16,22,41,37,off,neu,lateral bajista,a favor,-0.64,-1.92,,,,,25/50/25,normal,reemitida 2026-11-15 con v6.9
+2026-11-14,2026-11-17,22,41,37,off,neu,lateral bajista,a favor,-0.49,-1.03,,,,,25/50/25,normal,reemitida 2026-11-15 con v6.9
+2026-11-14,2026-11-18,27,37,36,off,neu,lateral bajista,a favor,-0.251,-0.23,,,,,25/50/25,normal,reemitida 2026-11-15 con v6.9
+2026-11-14,2026-11-19,26,45,29,off,neu,lateral bajista,a favor,-0.32,-2.02,,,,,25/50/25,normal,reemitida 2026-11-15 con v6.9
+2026-11-14,2026-11-20,24,49,27,off,nc,,,,-3.7,off,,,-1.345,25/50/25,normal,reemitida 2026-11-15 con v6.9; falta crédito; provisional = día fuerte off (acierto provisional)
+2026-11-22,2026-11-23,24,45,31,off,on,,,1.673,4.73,,,,,25/50/25,normal,al revés
+2026-11-22,2026-11-24,22,41,37,off,neu,lateral,,0.046,-0.5,,,,,25/50/25,normal,
+2026-11-22,2026-11-25,26,35,39,off,neu,lateral bajista,a favor,-0.299,-0.25,,,,,25/50/25,normal,
+2026-11-22,2026-11-26,25,50,25,eq,,,,,,,,,,25/50/25,normal,Thanksgiving (sin sesión; no evaluado)
+2026-11-22,2026-11-27,22,41,37,off,nc,,,,1.6,on,,,0.813,25/50/25,normal,faltan crédito y refugio; provisional = día fuerte on (al revés provisional)
+2026-11-29,2026-11-30,12,34,54,off,neu,lateral alcista,en contra,0.539,0.65,,,,,20/60/20,tensión,
+2026-11-29,2026-12-01,19,41,40,off,on,,,1.027,0.81,,,,,20/60/20,tensión,al revés
+2026-11-29,2026-12-02,16,50,34,off,neu,lateral alcista,en contra,0.3,-0.04,,,,,20/60/20,tensión,
+2026-11-29,2026-12-03,18,49,33,off,neu,lateral,,-0.247,0.06,,,,,20/60/20,tensión,
+2026-11-29,2026-12-04,19,41,40,off,nc,,,,-1.47,neu,lateral,,-0.108,20/60/20,tensión,faltan crédito y refugio
+2026-12-06,2026-12-07,27,47,26,on,off,,,-0.904,-1.02,,,,,25/55/20,tensión,al revés
+2026-12-06,2026-12-08,30,41,29,on,neu,lateral alcista,a favor,0.284,0.48,,,,,25/55/20,tensión,
+2026-12-06,2026-12-09,30,34,36,off,neu,lateral alcista,en contra,0.585,0.01,,,,,25/55/20,tensión,ajuste manual analista 6-dic; motor 30/41/29 (con el motor habría sido a favor)
+2026-12-06,2026-12-10,33,41,26,on,off,,,-0.958,-2.91,,,,,25/55/20,tensión,al revés; ajuste manual analista 6-dic; motor 35/31/34 (la evaluación usó 35/31/34)
+2026-12-06,2026-12-11,26,49,25,on,nc,,,,0.28,neu,lateral,,-0.04,25/55/20,tensión,falta crédito
+2026-12-13,2026-12-14,23,52,25,off,,,,,,,,,,25/55/20,normal,sin evaluar todavía
+2026-12-13,2026-12-15,24,44,32,off,,,,,,,,,,25/55/20,normal,sin evaluar todavía
+2026-12-13,2026-12-16,25,49,26,off,,,,,,,,,,25/55/20,normal,sin evaluar todavía
+2026-12-13,2026-12-17,23,52,25,off,,,,,,,,,,25/55/20,normal,sin evaluar todavía
+2026-12-13,2026-12-18,23,52,25,off,,,,,,,,,,25/55/20,normal,sin evaluar todavía

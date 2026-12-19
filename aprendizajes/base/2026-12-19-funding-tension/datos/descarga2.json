@@ -1,0 +1,22 @@
+{
+ "ofr_fsi.csv": 519692,
+ "REPO-TRI_AR_OO-P": 2235,
+ "REPO-TRIV1_AR_OO-P": 2231,
+ "REPO-GCF_AR_OO-P": 2151,
+ "REPO-DVP_AR_OO-P": 2151,
+ "REPO-TRI_TV_OO-P": 2235,
+ "REPO-GCF_TV_OO-P": 2151,
+ "REPO-DVP_TV_OO-P": 2151,
+ "FICC-SPONSORED_REPO_VOL": 1676,
+ "FICC-SPONSORED_REVREPO_VOL": 1676,
+ "nyfed_pd.json": 265355,
+ "cboe_COR3M.csv": 267998,
+ "cboe_VXTLT.csv": 120285,
+ "cboe_VIX3M.csv": 221365,
+ "cboe_VIX.csv": 476134,
+ "tesoro_calendario.xml": 91853,
+ "fred_IOER": 1670,
+ "fred_WRESBAL": 520,
+ "fred_BAMLH0A0HYM2": 794,
+ "fred_BAMLC0A0CM": 794
+}

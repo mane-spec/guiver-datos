@@ -1,0 +1,206 @@
+{
+ "gamma": {
+  "a_contaminada": {
+   "on_sube": 0.605,
+   "n_sube": 453,
+   "on_baja": 0.499,
+   "n_baja": 481,
+   "on_resto": 0.546,
+   "p_dif": 0.0
+  },
+  "b_bolsa": {
+   "on_sube": 0.561,
+   "n_sube": 456,
+   "on_baja": 0.522,
+   "n_baja": 481,
+   "on_resto": 0.557,
+   "p_dif": 0.0735
+  },
+  "c_alineada": {
+   "on_sube": 0.561,
+   "n_sube": 456,
+   "on_baja": 0.507,
+   "n_baja": 481,
+   "on_resto": 0.548,
+   "p_dif": 0.044
+  },
+  "d_forex_t2": {
+   "on_sube": 0.575,
+   "n_sube": 456,
+   "on_baja": 0.52,
+   "n_baja": 481,
+   "on_resto": 0.525,
+   "p_dif": 0.048
+  }
+ },
+ "nasdaq": {
+  "a_contaminada": {
+   "on_sube": 0.569,
+   "n_sube": 654,
+   "on_baja": 0.503,
+   "n_baja": 527,
+   "on_resto": 0.55,
+   "p_dif": 0.0075
+  },
+  "b_bolsa": {
+   "on_sube": 0.544,
+   "n_sube": 656,
+   "on_baja": 0.529,
+   "n_baja": 527,
+   "on_resto": 0.561,
+   "p_dif": 0.301
+  },
+  "c_alineada": {
+   "on_sube": 0.532,
+   "n_sube": 656,
+   "on_baja": 0.53,
+   "n_baja": 526,
+   "on_resto": 0.549,
+   "p_dif": 0.4595
+  },
+  "d_forex_t2": {
+   "on_sube": 0.54,
+   "n_sube": 656,
+   "on_baja": 0.544,
+   "n_baja": 526,
+   "on_resto": 0.524,
+   "p_dif": 0.544
+  }
+ },
+ "vix": {
+  "a_contaminada": {
+   "on_sube": 0.572,
+   "n_sube": 444,
+   "on_baja": 0.502,
+   "n_baja": 488,
+   "on_resto": 0.551,
+   "p_dif": 0.014
+  },
+  "b_bolsa": {
+   "on_sube": 0.557,
+   "n_sube": 445,
+   "on_baja": 0.519,
+   "n_baja": 489,
+   "on_resto": 0.559,
+   "p_dif": 0.1305
+  },
+  "c_alineada": {
+   "on_sube": 0.578,
+   "n_sube": 445,
+   "on_baja": 0.525,
+   "n_baja": 488,
+   "on_resto": 0.542,
+   "p_dif": 0.0385
+  },
+  "d_forex_t2": {
+   "on_sube": 0.56,
+   "n_sube": 445,
+   "on_baja": 0.523,
+   "n_baja": 488,
+   "on_resto": 0.527,
+   "p_dif": 0.1245
+  }
+ },
+ "bitcoin": {
+  "a_contaminada": {
+   "on_sube": 0.598,
+   "n_sube": 346,
+   "on_baja": 0.497,
+   "n_baja": 350,
+   "on_resto": 0.54,
+   "p_dif": 0.0035
+  },
+  "b_bolsa": {
+   "on_sube": 0.588,
+   "n_sube": 347,
+   "on_baja": 0.534,
+   "n_baja": 350,
+   "on_resto": 0.551,
+   "p_dif": 0.0675
+  },
+  "c_alineada": {
+   "on_sube": 0.559,
+   "n_sube": 347,
+   "on_baja": 0.516,
+   "n_baja": 349,
+   "on_resto": 0.552,
+   "p_dif": 0.0855
+  },
+  "d_forex_t2": {
+   "on_sube": 0.539,
+   "n_sube": 347,
+   "on_baja": 0.579,
+   "n_baja": 349,
+   "on_resto": 0.519,
+   "p_dif": 0.8645
+  }
+ },
+ "nota_t": {
+  "a_contaminada": {
+   "on_sube": 0.549,
+   "n_sube": 612,
+   "on_baja": 0.533,
+   "n_baja": 503,
+   "on_resto": 0.549,
+   "p_dif": 0.2975
+  },
+  "b_bolsa": {
+   "on_sube": 0.546,
+   "n_sube": 613,
+   "on_baja": 0.527,
+   "n_baja": 503,
+   "on_resto": 0.56,
+   "p_dif": 0.2345
+  },
+  "c_alineada": {
+   "on_sube": 0.548,
+   "n_sube": 613,
+   "on_baja": 0.532,
+   "n_baja": 502,
+   "on_resto": 0.544,
+   "p_dif": 0.281
+  },
+  "d_forex_t2": {
+   "on_sube": 0.545,
+   "n_sube": 613,
+   "on_baja": 0.516,
+   "n_baja": 502,
+   "on_resto": 0.529,
+   "p_dif": 0.145
+  }
+ },
+ "decide_gamma": {
+  "a_contaminada": {
+   "n": 3155,
+   "mejora_brier": 0.00018,
+   "p": 0.2945,
+   "hasta_2019": -0.00012,
+   "desde_2020": 0.00043,
+   "aprueba": false
+  },
+  "b_bolsa": {
+   "n": 3159,
+   "mejora_brier": -9e-05,
+   "p": 0.8105,
+   "hasta_2019": -0.00019,
+   "desde_2020": 0.0,
+   "aprueba": false
+  },
+  "c_alineada": {
+   "n": 3158,
+   "mejora_brier": -0.00035,
+   "p": 0.864,
+   "hasta_2019": -0.00077,
+   "desde_2020": -0.0,
+   "aprueba": false
+  },
+  "d_forex_t2": {
+   "n": 3158,
+   "mejora_brier": -0.00023,
+   "p": 0.727,
+   "hasta_2019": -0.00039,
+   "desde_2020": -0.0001,
+   "aprueba": false
+  }
+ }
+}

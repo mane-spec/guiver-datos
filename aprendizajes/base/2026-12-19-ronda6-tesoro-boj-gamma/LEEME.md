@@ -18,3 +18,20 @@ víspera, así que la tarde de la víspera cuenta en los dos lados. En forex da 
 Lo mismo vale para cualquier prueba «con datos de la víspera» sobre la cesta entera.
 
 SqueezeMetrics no es fuente oficial: Mario la autorizó el 19-dic-2026 solo para este estudio.
+
+## Medida diaria alineada (PREREGISTRO_alineado.md, alineado.py, resultados_alineado.json)
+Nota alineada para una señal del cierre de t = 0,5 × bolsa de t+1 + 0,5 × forex de t+2 (mediodía t+1 → mediodía t+2).
+% on el día siguiente tras «sube > 1 σ» / tras «baja > 1 σ» (2012–26):
+
+| Señal del cierre | Como se medía (con solape) | Solo bolsa | Alineada |
+|---|---|---|---|
+| Cambio de la gamma | 60,5 / 49,9 | 56,1 / 52,2 | 56,1 / 50,7 (p 0,04) |
+| Nasdaq del día | 56,9 / 50,3 | 54,4 / 52,9 | 53,2 / 53,0 |
+| Baja / sube el VIX | 57,2 / 50,2 | 55,7 / 51,9 | 57,8 / 52,5 (p 0,04) |
+| Bitcoin (día UTC) | 59,8 / 49,7 | 58,8 / 53,4 | 55,9 / 51,6 (p 0,09) |
+| Nota de la cesta | 54,9 / 53,3 | 54,6 / 52,7 | 54,8 / 53,2 |
+
+- La prueba que decidía (gamma sobre la alineada, hacia delante, α 0,0125): Brier −0,0004, p 0,86. No aprueba.
+- La mitad de lo que se veía con la gamma y todo lo del Nasdaq era solape. Con la medida limpia quedan unos 4–5 puntos
+  en los días extremos de gamma, VIX y Bitcoin (un 25–30 % de los días), sin pasar el criterio.
+- La medida alineada es prudente: no cuenta las 20 horas de forex entre el cierre y el mediodía siguiente.

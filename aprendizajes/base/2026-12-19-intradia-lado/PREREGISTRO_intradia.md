@@ -24,3 +24,8 @@ solo entrenan). Referencias: 50/50 y la frecuencia de «lo que queda» on en el 
 Aprueba si mejora el Brier de la mejor referencia con p < 0,05 / 4 (dos cortes × dos modelos: solo la variable 1, y todas),
 en las dos mitades del periodo de prueba, y con acierto mayor que la referencia. Con ~400 días de prueba solo se detectan
 efectos de unos 6–7 puntos de acierto.
+
+## Resultado (19-dic, 13:10)
+- Lo que QUEDA del día (lo operable): nada aprueba. Corte 09:00: acierto 54 % frente al 55,5 % de la constante. Corte 15:00: 52,5–54 % frente al 53 %.
+- El día ENTERO sí se «acierta» a las 09:00 (68 %) y a las 15:00 (76 %), pero solo porque la mañana ya forma parte del
+  día: es saber lo que ha pasado, no prever. Después del corte, el resto del día va 50/50.

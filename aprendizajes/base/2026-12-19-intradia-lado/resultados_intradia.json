@@ -1,0 +1,190 @@
+{
+ "A_0900_Madrid|r_resto|solo_manana": {
+  "dias": 425,
+  "desde": "2025-05-01",
+  "brier_modelo": 0.2481,
+  "brier_ref": 0.2479,
+  "mejora": -0.0002,
+  "ic90": [
+   -0.0021,
+   0.0017
+  ],
+  "p": 0.566,
+  "mejora_mitad_1": -0.0009,
+  "mejora_mitad_2": 0.0005,
+  "acierto_modelo": 0.541,
+  "acierto_ref": 0.555,
+  "on_real_%": 56.5,
+  "coef_ultimo": {
+   "r_man": 0.075
+  },
+  "aprueba": false
+ },
+ "A_0900_Madrid|r_resto|todas": {
+  "dias": 425,
+  "desde": "2025-05-01",
+  "brier_modelo": 0.2513,
+  "brier_ref": 0.2479,
+  "mejora": -0.0034,
+  "ic90": [
+   -0.0084,
+   0.0016
+  ],
+  "p": 0.8695,
+  "mejora_mitad_1": -0.0015,
+  "mejora_mitad_2": -0.0053,
+  "acierto_modelo": 0.539,
+  "acierto_ref": 0.555,
+  "on_real_%": 56.5,
+  "coef_ultimo": {
+   "r_man": 0.007,
+   "r_man_fx": 0.135,
+   "r_man_eq": -0.141,
+   "dia_ant": -0.045,
+   "vix_man": -0.156,
+   "rango_man": 0.11
+  },
+  "aprueba": false
+ },
+ "A_0900_Madrid|r_dia|solo_manana": {
+  "dias": 425,
+  "desde": "2025-05-01",
+  "brier_modelo": 0.2099,
+  "brier_ref": 0.2481,
+  "mejora": 0.0382,
+  "ic90": [
+   0.0251,
+   0.0514
+  ],
+  "p": 0.0,
+  "mejora_mitad_1": 0.0513,
+  "mejora_mitad_2": 0.0252,
+  "acierto_modelo": 0.682,
+  "acierto_ref": 0.553,
+  "on_real_%": 56.5,
+  "coef_ultimo": {
+   "r_man": 0.973
+  },
+  "aprueba": false
+ },
+ "A_0900_Madrid|r_dia|todas": {
+  "dias": 425,
+  "desde": "2025-05-01",
+  "brier_modelo": 0.2097,
+  "brier_ref": 0.2481,
+  "mejora": 0.0383,
+  "ic90": [
+   0.0233,
+   0.0538
+  ],
+  "p": 0.0,
+  "mejora_mitad_1": 0.0541,
+  "mejora_mitad_2": 0.0227,
+  "acierto_modelo": 0.652,
+  "acierto_ref": 0.553,
+  "on_real_%": 56.5,
+  "coef_ultimo": {
+   "r_man": 0.418,
+   "r_man_fx": 0.69,
+   "r_man_eq": -0.051,
+   "dia_ant": -0.057,
+   "vix_man": -0.153,
+   "rango_man": 0.247
+  },
+  "aprueba": false
+ },
+ "B_1500_Madrid|r_resto|solo_manana": {
+  "dias": 425,
+  "desde": "2025-05-01",
+  "brier_modelo": 0.2501,
+  "brier_ref": 0.2496,
+  "mejora": -0.0006,
+  "ic90": [
+   -0.0013,
+   0.0002
+  ],
+  "p": 0.9005,
+  "mejora_mitad_1": -0.0008,
+  "mejora_mitad_2": -0.0003,
+  "acierto_modelo": 0.525,
+  "acierto_ref": 0.532,
+  "on_real_%": 53.2,
+  "coef_ultimo": {
+   "r_man": -0.006
+  },
+  "aprueba": false
+ },
+ "B_1500_Madrid|r_resto|todas": {
+  "dias": 425,
+  "desde": "2025-05-01",
+  "brier_modelo": 0.2495,
+  "brier_ref": 0.2496,
+  "mejora": 0.0001,
+  "ic90": [
+   -0.0049,
+   0.0049
+  ],
+  "p": 0.496,
+  "mejora_mitad_1": 0.0042,
+  "mejora_mitad_2": -0.004,
+  "acierto_modelo": 0.539,
+  "acierto_ref": 0.532,
+  "on_real_%": 53.2,
+  "coef_ultimo": {
+   "r_man": -0.015,
+   "r_man_fx": 0.145,
+   "r_man_eq": -0.193,
+   "dia_ant": -0.016,
+   "vix_man": -0.088,
+   "rango_man": 0.137
+  },
+  "aprueba": false
+ },
+ "B_1500_Madrid|r_dia|solo_manana": {
+  "dias": 425,
+  "desde": "2025-05-01",
+  "brier_modelo": 0.1697,
+  "brier_ref": 0.2481,
+  "mejora": 0.0784,
+  "ic90": [
+   0.0656,
+   0.0913
+  ],
+  "p": 0.0,
+  "mejora_mitad_1": 0.0761,
+  "mejora_mitad_2": 0.0807,
+  "acierto_modelo": 0.762,
+  "acierto_ref": 0.553,
+  "on_real_%": 56.5,
+  "coef_ultimo": {
+   "r_man": 1.617
+  },
+  "aprueba": false
+ },
+ "B_1500_Madrid|r_dia|todas": {
+  "dias": 425,
+  "desde": "2025-05-01",
+  "brier_modelo": 0.17,
+  "brier_ref": 0.2481,
+  "mejora": 0.0781,
+  "ic90": [
+   0.0606,
+   0.0955
+  ],
+  "p": 0.0,
+  "mejora_mitad_1": 0.0774,
+  "mejora_mitad_2": 0.0788,
+  "acierto_modelo": 0.751,
+  "acierto_ref": 0.553,
+  "on_real_%": 56.5,
+  "coef_ultimo": {
+   "r_man": 0.768,
+   "r_man_fx": 0.926,
+   "r_man_eq": 0.263,
+   "dia_ant": 0.019,
+   "vix_man": -0.099,
+   "rango_man": 0.435
+  },
+  "aprueba": false
+ }
+}

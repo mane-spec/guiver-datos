@@ -66,3 +66,10 @@ Funding y transmisión (día tenso: SOFR − IORB ≥ 5 pb o el diferencial sube
 - Transmisión 0 de 9: en los días tensos la cesta dio 1 on, 7 neutrales y 1 nc. Los 3 off (5-nov, 7-dic y 10-dic) llegaron sin tensión. Cuadra con los ejemplos de Mario (30-nov a 4-dic: 3/3 tensos, 0 transmisión; 7–11-dic sin tensión).
 - v6.9 subió algo el off en días tensos (37 % frente a 34 %) y no compensó; el motor 7 no usa funding (20 % frente a 19 % de día fuerte).
 Marcador de capas: no se puede medir sin las lecturas por capa de cada informe (evaluacion.json del proyecto REPORTES POR PARTES).
+
+## Funding con la previsión real del informe y marcador de capas (19-dic, 11:10)
+Archivos de Mario: `funding_prevista_por_dia.csv` y `capas_por_semana.csv`. Sustituyen a la aproximación mecánica de arriba.
+- Funding (26 días con veredicto): acierto 7, fallo 4, sorpresa 2, calma 13. De 11 días con tensión prevista hubo tensión en 7 (64 %); de 9 días tensos se habían previsto 7 (78 %). La previsión de tensión funciona.
+- Transmisión 0 de 8 clasificables: en los 9 días tensos la cesta dio 7 neutrales, 1 on y 1 nc. Días con tensión prevista: 1 off de 10 clasificables. Días sin ella: 2 off de 12. La tensión de funding no adelantó los off en estas 6 semanas.
+- Marcador de capas (9 capas × 3 semanas = 27): acierto 9, a medias 7, fallo 3, sin dato 8. Mejores: Cash/settlements (2 aciertos, 1 a medias) y FedWatch (2 y 1). Peor: Crédito (1 acierto, 2 fallos) y Fails (2 a medias, 1 fallo). Auctions, MOVE, Banca y XEURBI solo tienen 1 semana con dato.
+- Nada de esto cambia la comparación de probabilidades: ni v6.9 ni el motor 7 ganan por usar o no el funding.

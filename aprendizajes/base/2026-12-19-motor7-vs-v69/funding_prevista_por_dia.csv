@@ -1,0 +1,30 @@
+dia,sofr_menos_iorb_pb,cambio_pb,tenso,tension_prevista,motivo_prevista,veredicto_funding,resultado_cesta,fuente_prevista
+2026-11-02,5,0,sí,no,(settle_neto_inyeccion20: inyección; no es catalizador),sorpresa,neu,historial factores_dias
+2026-11-03,7,2,sí,sí,settle_neto_absorcion20,acierto,neu,historial factores_dias
+2026-11-04,4,-3,no,no,,calma,on,historial factores_dias
+2026-11-05,2,-2,no,sí,settle_neto_absorcion20,fallo,off,historial factores_dias
+2026-11-06,-1,-3,no,no,,calma,nc,historial factores_dias
+2026-11-09,-2,-1,no,no,,calma,on,historial factores_dias (semana en modo tensión: ver aviso)
+2026-11-10,-1,1,no,sí,settle_neto_absorcion20,fallo,neu,historial factores_dias (semana en modo tensión: ver aviso)
+2026-11-11,,,,no,,sin dato (Veterans Day),nc,historial factores_dias
+2026-11-12,0,1,no,sí,settle_neto_absorcion20,fallo,neu,historial factores_dias (semana en modo tensión: ver aviso)
+2026-11-13,0,0,no,no,,calma,nc,historial factores_dias (semana en modo tensión: ver aviso)
+2026-11-16,3,3,sí,sí,settle_neto_absorcion20,acierto,neu,historial factores_dias
+2026-11-17,2,-1,no,sí,settle_neto_absorcion20,fallo,neu,historial factores_dias
+2026-11-18,0,-2,no,no,,calma,neu,historial factores_dias
+2026-11-19,1,1,no,no,,calma,neu,historial factores_dias
+2026-11-20,2,1,no,no,,calma,nc,historial factores_dias
+2026-11-23,2,0,no,no,,calma,on,historial factores_dias
+2026-11-24,4,2,sí,sí,settle_neto_absorcion20,acierto,neu,historial factores_dias
+2026-11-25,5,1,sí,no,(subasta_cupon_condiciones_2de3: no es catalizador de caja),sorpresa,neu,historial factores_dias
+2026-11-27,8,3,sí,sí,settle_neto_absorcion20,acierto,nc,historial factores_dias
+2026-11-30,13,5,sí,sí,"settle_neto_absorcion20, fin_mes",acierto,neu,informe (funding_rev P-065)
+2026-12-01,12,-1,sí,sí,ventana de presión de funding,acierto,on,informe (funding_rev P-065)
+2026-12-02,9,-3,sí,sí,ventana de presión de funding,acierto,neu,informe (funding_rev P-065)
+2026-12-03,3,-6,no,no,,calma,neu,informe (funding_rev P-065)
+2026-12-04,1,-2,no,no,,pendiente en el informe (cesta nc); por funding sería calma,nc,informe (funding_rev P-065)
+2026-12-07,1,0,no,no,,calma,off,informe (funding_rev P-065)
+2026-12-08,1,0,no,no,,calma,neu,informe (funding_rev P-065)
+2026-12-09,1,0,no,no,,calma,neu,informe (funding_rev P-065)
+2026-12-10,0,-1,no,no,,calma,off,informe (funding_rev P-065)
+2026-12-11,,,,no,,pendiente (sin SOFR),nc,informe (funding_rev P-065)

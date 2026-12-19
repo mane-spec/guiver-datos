@@ -1,0 +1,10 @@
+capa,senal_corte_22nov,senal_corte_29nov,senal_corte_06dic,senal_corte_13dic,veredicto_22nov_a_29nov,veredicto_29nov_a_06dic,veredicto_06dic_a_13dic
+Funding,MIXTA,CONFIRMA ESTRÉS,CONFIRMA ESTRÉS,MIXTA,a medias,acierto,a medias
+Auctions/duration,MIXTA,sin dato en lo encontrado,MIXTA,CONTRADICE ESTRÉS,,,a medias
+Cash/settlements,CONFIRMA ESTRÉS,CONFIRMA ESTRÉS,CONFIRMA ESTRÉS,MIXTA,acierto,acierto,a medias
+MOVE,MIXTA,sin dato en lo encontrado,CONTRADICE ESTRÉS,CONTRADICE ESTRÉS,,,acierto
+Fails,CONTRADICE ESTRÉS,MIXTA,CONTRADICE ESTRÉS,CONFIRMA ESTRÉS (leve),a medias,a medias,fallo
+Crédito,CONFIRMA ESTRÉS,CONFIRMA ESTRÉS,CONTRADICE ESTRÉS,CONFIRMA ESTRÉS,acierto,fallo,fallo
+Banca,NO CONFIRMADA,sin dato en lo encontrado,CONTRADICE ESTRÉS,CONTRADICE ESTRÉS,,,acierto
+FedWatch,MIXTA,MIXTA (hawkish),MIXTA,CONFIRMA ESTRÉS,acierto,acierto,a medias
+XEURBI,CONTRADICE ESTRÉS,sin dato en lo encontrado,CONTRADICE ESTRÉS,CONTRADICE ESTRÉS,,,acierto

@@ -43,11 +43,21 @@ def _get(url):
 
 def descargar(hasta):
     os.makedirs(CACHE, exist_ok=True)
+    clave = os.environ.get("FRED_API_KEY", "").strip()   # secreto de GitHub; API oficial de FRED (fredgraph da 403 desde Actions)
     for s in FRED:
         url = f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={s}"  # con cosd/coed FRED da 403 (19-dic-2026)
+        k = clave
         for i in range(3):
-            try: open(os.path.join(CACHE, f"{s}.csv"), "w").write(_get(url)); break
-            except Exception as e: print("reintento", s, e); time.sleep(5 * (i + 1))
+            try:
+                if k:
+                    js = json.loads(_get("https://api.stlouisfed.org/fred/series/observations?series_id=" + s + "&api_key=" + k + "&file_type=json"))
+                    texto = "observation_date," + s + "\n" + "".join(f"{o['date']},{o['value']}\n" for o in js["observations"])
+                else:
+                    texto = _get(url)
+                open(os.path.join(CACHE, f"{s}.csv"), "w").write(texto); break
+            except Exception as e:
+                print("reintento", s, str(e).replace(clave, "***") if clave else e); time.sleep(5 * (i + 1))
+                if k and i == 1: k = ""   # último intento por fredgraph
     for k, s in CBOE.items():
         for u in CBOE_URLS:
             try: open(os.path.join(CACHE, f"cboe_{k}.csv"), "w").write(_get(u.format(s=s))); break

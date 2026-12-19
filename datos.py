@@ -137,6 +137,25 @@ def get(url, intentos=3, espera=4):
     raise RuntimeError(f"{type(ultimo).__name__}: {ultimo}")
 
 
+def fred_csv(serie):
+    """CSV de FRED (fecha, valor). Con FRED_API_KEY (secreto de GitHub) usa la API oficial; si no hay clave o falla,
+    fredgraph.csv. FRED da 403 a fredgraph desde Actions desde el 19-dic-2026. La clave nunca sale en errores ni manifiesto."""
+    clave = os.environ.get("FRED_API_KEY", "").strip()
+    err = None
+    if clave:
+        url = ("https://api.stlouisfed.org/fred/series/observations?"
+               + urllib.parse.urlencode({"series_id": serie, "api_key": clave, "file_type": "json"}))
+        try:
+            js = json.loads(get(url))
+            return "observation_date," + serie + "\n" + "".join(f"{o['date']},{o['value']}\n" for o in js.get("observations", [])), "FRED API"
+        except Exception as e:  # noqa: BLE001
+            err = "API: " + str(e).replace(clave, "***")
+    try:
+        return get(f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={serie}"), "FRED"
+    except Exception as e:  # noqa: BLE001
+        raise RuntimeError(((err + "; ") if err else "") + "fredgraph: " + str(e)) from None
+
+
 def fila(serie, fecha, valor, unidad, fuente, corte, nota="", estado=None):
     f = dt.date.fromisoformat(fecha[:10])
     if estado is None:
@@ -205,13 +224,14 @@ def f_fred(corte, desde, filas, man):
         # FRED devuelve 403 si la URL lleva cosd/coed; sin ellos sirve la serie completa: se filtra aquí.
         url = f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={serie}"
         try:
-            obs = parse_fred(get(url), serie)
+            texto, via = fred_csv(serie)
+            obs = parse_fred(texto, serie)
             obs = [o for o in obs if d0.isoformat() <= o[0] <= corte.isoformat()]
             for fecha, v in obs:
                 filas.append(fila(serie, fecha, v, unidad, "FRED", corte,
                                   nota, estado=None if v is not None else "PENDING"))
             ultima = max((o[0] for o in obs if o[1] is not None), default=None)
-            man[serie] = {"ok": True, "parte": parte, "filas": len(obs), "ultima": ultima, "url": url}
+            man[serie] = {"ok": True, "parte": parte, "filas": len(obs), "ultima": ultima, "url": url, "via": via}
         except Exception as e:  # noqa: BLE001
             man[serie] = {"ok": False, "parte": parte, "error": str(e), "url": url}
 

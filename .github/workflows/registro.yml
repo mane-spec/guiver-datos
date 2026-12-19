@@ -36,7 +36,7 @@ jobs:
       - name: Previsión (domingo)
         if: github.event.schedule == '13 7 * * 0' || github.event.inputs.accion == 'prever'
         working-directory: registro
-        run: python3 registro.py --prever
+        run: python3 registro.py --prever && python3 informe.py
       - name: Cierre (martes y miércoles)
         if: github.event.schedule == '7 12 * * 2,3' || github.event.inputs.accion == 'cerrar'
         working-directory: registro

@@ -18,6 +18,10 @@ proporción de on de los 5 años anteriores para el lado.
 Criterios de parada (fijados antes): 30-jun-2027 revisión de funcionamiento (≥ 95 % de días cerrados, ninguna previsión
 escrita después del lunes 14:30 UTC); 17-dic-2027 revisión de P(día fuerte) frente a la frecuencia de 5 años (se retira si es
 peor con IC por meses que excluye 0); el lado solo se juzga con ≥ 280 días fuertes registrados.
+Lado del régimen EN SOMBRA (19-dic-2026, petición de Mario): P(on) de las 2 semanas siguientes según el ciclo de tipos
+(cambio del 2Y en 63 sesiones; lado_regimen_coef.json, congelado). Hipótesis NO aprobada (p 0,013 frente a 0,0018 del
+preregistro); se registra para validarla con semanas nuevas y no cambia las probabilidades oficiales. Se cierra en
+cierre_lado.csv y evaluacion_lado.json frente a 50/50 y a la frecuencia de on del entrenamiento.
 Fuentes: FRED y Cboe (CSV de índices de volatilidad), con User-Agent de bot.
 """
 import csv, json, math, os, sys, time, statistics as st, datetime as dt, urllib.request, bisect, hashlib, random
@@ -26,7 +30,8 @@ from collections import defaultdict
 AQUI = os.path.dirname(os.path.abspath(__file__))
 CACHE = os.path.join(AQUI, "cache")
 UA = "GuiverResearch-datos/1.0 (+github actions; registro en vivo del motor)"
-FRED = ["DEXUSAL", "DEXUSNZ", "DEXJPUS", "DEXSZUS", "DEXUSEU", "DEXCAUS", "NASDAQCOM", "SP500", "BAA10Y", "VIXCLS", "VXVCLS"]
+FRED = ["DEXUSAL", "DEXUSNZ", "DEXJPUS", "DEXSZUS", "DEXUSEU", "DEXCAUS", "NASDAQCOM", "SP500", "BAA10Y", "VIXCLS", "VXVCLS",
+        "DGS2", "SOFR", "IORB"]   # DGS2: lado del régimen en sombra; SOFR/IORB: funding, solo se apunta (19-dic-2026)
 CBOE = {"VIX9D": "VIX9D", "VIX": "VIX", "VIX3M": "VIX3M"}
 CBOE_URLS = ["https://cdn.cboe.com/api/global/us_indices/daily_prices/{s}_History.csv",
              "https://cdn-api.cboe.com/api/global/us_indices/daily_prices/{s}_History.csv"]
@@ -185,11 +190,30 @@ def prever(viernes):
            "datos": {"vix": [v, fv], "vix3m": [t3, f3], "vix9d": [n9, f9]},
            "referencias": {"frecuencia_fuerte_5_anios": coef["frecuencia_fuerte_5_anios"], "on_si_fuerte": q},
            "aviso": "El lado no tiene señal demostrada: on/off salen de P(día fuerte) × reparto histórico.", "dias": dias}
+    reg["lado_regimen_sombra"] = lado_regimen(viernes, dias)
     os.makedirs(os.path.join(AQUI, "prevision"), exist_ok=True)
     p = os.path.join(AQUI, "prevision", f"{lunes.isoformat()}.json")
     if os.path.exists(p):
         print("ya existe, no se reescribe:", p); return
     json.dump(reg, open(p, "w"), indent=1, ensure_ascii=False); print("escrita", p)
+
+def lado_regimen(viernes, dias):
+    """Sombra: P(on) del régimen de 2 semanas por el ciclo de tipos. No toca las probabilidades oficiales."""
+    c = json.load(open(os.path.join(AQUI, "lado_regimen_coef.json")))
+    g2 = leer_fred("DGS2"); fs = [f for f in sorted(g2) if f <= viernes]
+    out = {"version": c["version"], "coef_sha256": hashlib.sha256(open(os.path.join(AQUI, "lado_regimen_coef.json"), "rb").read()).hexdigest()[:16],
+           "aviso": "Hipótesis en sombra, no aprobada: no se usa en el informe."}
+    if len(fs) < 64 or (dt.date.fromisoformat(viernes) - dt.date.fromisoformat(fs[-1])).days > 7:
+        out["p_on_2_semanas"] = None; out["error"] = "sin DGS2 suficiente o atrasado"; return out
+    d2y = g2[fs[-1]] - g2[fs[-64]]
+    p = 1 / (1 + math.exp(-(c["coef"] * (d2y - c["media"]) / c["desv"] + c["intercepto"])))
+    sofr, fsofr = _asof(leer_fred("SOFR"), viernes); iorb, _ = _asof(leer_fred("IORB"), viernes)
+    out.update({"dgs2": [g2[fs[-1]], fs[-1]], "cambio_2y_63_sesiones": round(d2y, 3), "p_on_2_semanas": round(p, 4),
+                "lado": "on" if p >= 0.5 else "off", "referencia_on": round(c["frecuencia_on_entrenamiento"], 4),
+                "funding_sofr_menos_iorb": round(sofr - iorb, 3) if sofr is not None and iorb is not None else None,
+                "dias": [{"fecha": d["fecha"], "p_on_fuerte": round(d["p_dia_fuerte"] * p, 4), "p_off_fuerte": round(d["p_dia_fuerte"] * (1 - p), 4),
+                          "lado": "on" if p >= 0.5 else "off"} for d in dias]})
+    return out
 
 # ------------------------------------------------------------------ cierre y evaluación
 CAMPOS = ["fecha", "corte_viernes", "h", "clase", "nota", "forex", "rv", "credito", "p_dia_fuerte", "p_on", "p_lat_alc", "p_plano",
@@ -226,6 +250,44 @@ def cerrar():
         w.writerows(nuevas)
     print(f"cerrados {len(nuevas)}; PENDING (sin forex de FRED todavía) {len(pendientes)}: {pendientes}")
     evaluar()
+    cerrar_lado(et)
+
+CAMPOS_LADO = ["lunes", "corte_viernes", "p_on_2_semanas", "referencia_on", "dias_etiquetados", "nota_2_semanas", "on_real", "cerrado_utc"]
+
+def cerrar_lado(et):
+    """Sombra del lado del régimen: se cierra cuando están etiquetados los 10 días hábiles desde el lunes previsto."""
+    pc = os.path.join(AQUI, "cierre_lado.csv"); hechos = set()
+    if os.path.exists(pc): hechos = {r["lunes"] for r in csv.DictReader(open(pc))}
+    nuevas = []
+    carpeta = os.path.join(AQUI, "prevision")
+    for fn in sorted(os.listdir(carpeta)):
+        reg = json.load(open(os.path.join(carpeta, fn))); lunes = fn[:10]
+        lr = reg.get("lado_regimen_sombra") or {}
+        if lunes in hechos or lr.get("p_on_2_semanas") is None: continue
+        dias = [d.isoformat() for d in _habiles(dt.date.fromisoformat(lunes), 10)]
+        if not et or dias[-1] > max(et): continue
+        notas = [et[f]["nota"] for f in dias if f in et]
+        if not notas: continue
+        tot = round(sum(notas), 3)
+        nuevas.append({"lunes": lunes, "corte_viernes": reg["corte_viernes"], "p_on_2_semanas": lr["p_on_2_semanas"],
+                       "referencia_on": lr["referencia_on"], "dias_etiquetados": len(notas), "nota_2_semanas": tot,
+                       "on_real": "" if tot == 0 else int(tot > 0), "cerrado_utc": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")})
+    if nuevas:
+        nuevo = not os.path.exists(pc)
+        with open(pc, "a", newline="") as fh:
+            w = csv.DictWriter(fh, fieldnames=CAMPOS_LADO)
+            if nuevo: w.writeheader()
+            w.writerows(nuevas)
+    if not os.path.exists(pc): return
+    rows = [r for r in csv.DictReader(open(pc)) if r["on_real"] != ""]
+    out = {"semanas_cerradas": len(rows), "nota": "Sombra del lado del régimen; referencias fijadas antes: 50/50 y frecuencia de on del entrenamiento."}
+    if rows:
+        y = [int(r["on_real"]) for r in rows]
+        bm = [(float(r["p_on_2_semanas"]) - a) ** 2 for r, a in zip(rows, y)]
+        br = [(float(r["referencia_on"]) - a) ** 2 for r, a in zip(rows, y)]
+        out.update({"brier_regimen": round(sum(bm) / len(bm), 4), "brier_frecuencia": round(sum(br) / len(br), 4),
+                    "brier_50_50": 0.25, "acierto_regimen_%": round(100 * sum((float(r["p_on_2_semanas"]) >= .5) == a for r, a in zip(rows, y)) / len(y), 1)})
+    json.dump(out, open(os.path.join(AQUI, "evaluacion_lado.json"), "w"), indent=1, ensure_ascii=False); print("lado en sombra:", out)
 
 def evaluar():
     pc = os.path.join(AQUI, "cierre.csv")

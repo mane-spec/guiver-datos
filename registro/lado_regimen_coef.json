@@ -1,0 +1,13 @@
+{
+ "version": "lado-regimen v1 (ciclo de tipos, 19-dic-2026; hipótesis en sombra, NO aprobada)",
+ "variable": "cambio del DGS2 en 63 sesiones hasta el viernes (puntos)",
+ "horizonte": "suma de la nota v2.1 de las 2 semanas siguientes (lunes a viernes x2)",
+ "entrenamiento": "semanas 2020-12 a 2026-11, una por semana",
+ "n": 313,
+ "media": 0.19805111821086263,
+ "desv": 0.5431387633347198,
+ "coef": -0.39699009666338586,
+ "intercepto": 0.42157452118091254,
+ "frecuencia_on_entrenamiento": 0.6006389776357828,
+ "validacion": "estudio-base 2026-12-19-lado-variables, anexo 6: 2020-26 ventana 6 años, mejora Brier +0,0074 frente a la constante, p 0,013 (umbral preregistrado 0,0018), positiva en 2020-22 y 2023-26"
+}

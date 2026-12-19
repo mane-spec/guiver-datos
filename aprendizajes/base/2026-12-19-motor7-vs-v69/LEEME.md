@@ -33,3 +33,17 @@ Mario subió `historial_probabilidades_v6.9.csv` (cortes 31-oct a 13-dic). Con e
 - Lado dicho (columna `dijimos`; 27 off, 6 on, 2 empate) frente a la etiqueta v2.1:
   - Días fuertes: 4 de 8 (50 %). «Siempre on», que es lo que hace el motor 7, también acierta 4 de 8.
   - Días fuertes y laterales con lado: 12 de 22 (55 %), frente a 9 de 22 de «siempre on». Con 22 días no es significativo (binomial p ≈ 0,4).
+
+## Con la clasificación del propio informe (REV de 5 niveles, 19-dic, 10:56)
+Mario pidió medir con la cesta del REV (resultado_real del historial: on/neu/off; nc fuera) y con las referencias del informe (base del momento y 30/40/30), Brier de 3 clases. 22 días, 7 fuertes. Días en `dias_rev.csv`.
+
+| 22 días | Brier (3 clases) |
+|---|---|
+| v6.9 publicado | 0,664 |
+| Motor 7 v2.1+VIX9D | **0,494** |
+| Base del momento (25/50/25, 20/60/20, 25/55/20) | 0,529 |
+| Fija 30/40/30 | 0,604 |
+
+- Diferencia v6.9 − motor 7: +0,170, t = 1,42 (no significativo); el motor 7 gana 15 de 22 días.
+- v6.9 no gana a ninguna de las dos referencias en estas 6 semanas; el motor 7 gana a las dos.
+- Dirección en los 7 días fuertes: v6.9 «dijimos» 2 aciertos y 5 al revés; el motor 7 (siempre on > off) 4 y 3.

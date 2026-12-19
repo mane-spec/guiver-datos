@@ -202,11 +202,11 @@ def parse_fiscal(js):
 def f_fred(corte, desde, filas, man):
     for serie, (unidad, parte, nota) in FRED.items():
         d0 = corte - dt.timedelta(days=FRED_VENTANA_DIAS[serie]) if serie in FRED_VENTANA_DIAS else desde
-        url = (f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={serie}"
-               f"&cosd={d0.isoformat()}&coed={corte.isoformat()}")
+        # FRED devuelve 403 si la URL lleva cosd/coed; sin ellos sirve la serie completa: se filtra aquí.
+        url = f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={serie}"
         try:
             obs = parse_fred(get(url), serie)
-            obs = [o for o in obs if o[0] <= corte.isoformat()]
+            obs = [o for o in obs if d0.isoformat() <= o[0] <= corte.isoformat()]
             for fecha, v in obs:
                 filas.append(fila(serie, fecha, v, unidad, "FRED", corte,
                                   nota, estado=None if v is not None else "PENDING"))

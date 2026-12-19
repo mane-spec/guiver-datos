@@ -1,0 +1,27 @@
+name: Estudio ronda 3 lado (GDELT despacio) (rama estudio-base)
+on:
+  push:
+    branches: [estudio-base]
+    paths: ["aprendizajes/base/2026-12-19-ronda3-lado/bajar_gdelt_lento.py", ".github/workflows/estudio-ronda3-lado.yml"]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  bajar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Bajar tono de GDELT despacio
+        working-directory: aprendizajes/base/2026-12-19-ronda3-lado
+        run: python3 bajar_gdelt_lento.py
+      - name: Guardar
+        if: always()
+        run: |
+          git config user.name "guiver-datos-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add aprendizajes/base/2026-12-19-ronda3-lado/datos/
+          git commit -m "Ronda 3: tono de GDELT completo" || echo "sin cambios"
+          git pull --rebase -q && git push

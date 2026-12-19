@@ -1,0 +1,62 @@
+{
+ "acuerdo_signo_semanal_proxy_v21_2007_2026": 0.91,
+ "semanas_comprobacion": 1040,
+ "P5_H2": {
+  "n_semanas": 1357,
+  "semanas_2y_baja_25pb": 469,
+  "pct_on_2y_baja": 0.561,
+  "pct_on_resto": 0.565,
+  "diferencia": -0.005,
+  "p_unilateral": 0.567,
+  "alfa": 0.00625,
+  "baja_con_bolsa_cayendo": {
+   "n": 222,
+   "pct_on": 0.527
+  },
+  "baja_con_bolsa_subiendo": {
+   "n": 247,
+   "pct_on": 0.591
+  },
+  "pct_on_baja_1986_1998": 0.592,
+  "pct_on_resto_1986_1998": 0.572,
+  "pct_on_baja_1999_2011": 0.518,
+  "pct_on_resto_1999_2011": 0.559,
+  "logistica": {
+   "mejora_brier": -0.00039,
+   "mejora_1990_2000": -0.00053,
+   "mejora_2001_2011": -0.00025,
+   "esperanza_tamaño_1990_2000": -0.0255,
+   "esperanza_tamaño_2001_2011": -0.0023
+  },
+  "aprueba": false
+ },
+ "P5_H3": {
+  "n_semanas": 1357,
+  "semanas_2y_baja_25pb": 469,
+  "pct_on_2y_baja": 0.574,
+  "pct_on_resto": 0.578,
+  "diferencia": -0.004,
+  "p_unilateral": 0.5515,
+  "alfa": 0.00625,
+  "baja_con_bolsa_cayendo": {
+   "n": 222,
+   "pct_on": 0.518
+  },
+  "baja_con_bolsa_subiendo": {
+   "n": 247,
+   "pct_on": 0.623
+  },
+  "pct_on_baja_1986_1998": 0.61,
+  "pct_on_resto_1986_1998": 0.56,
+  "pct_on_baja_1999_2011": 0.523,
+  "pct_on_resto_1999_2011": 0.593,
+  "logistica": {
+   "mejora_brier": -0.00042,
+   "mejora_1990_2000": -0.00071,
+   "mejora_2001_2011": -0.00013,
+   "esperanza_tamaño_1990_2000": -0.0482,
+   "esperanza_tamaño_2001_2011": -0.0084
+  },
+  "aprueba": false
+ }
+}

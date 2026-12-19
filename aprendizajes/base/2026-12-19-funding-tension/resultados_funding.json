@@ -1,0 +1,726 @@
+{
+ "comprobacion_zip": {
+  "sesiones": 22,
+  "tensas_zip": 10,
+  "tensas_calculadas": 10,
+  "coinciden": 22,
+  "distintas": []
+ },
+ "frecuencia_por_anio": {
+  "R1": {
+   "2021": 0.0,
+   "2022": 0.0,
+   "2023": 0.0,
+   "2024": 0.016,
+   "2025": 0.197,
+   "2026": 0.135
+  },
+  "R2": {
+   "2021": 0.013,
+   "2022": 0.048,
+   "2023": 0.04,
+   "2024": 0.096,
+   "2025": 0.313,
+   "2026": 0.192
+  },
+  "R3": {
+   "2021": 0.0,
+   "2022": 0.0,
+   "2023": 0.0,
+   "2024": 0.012,
+   "2025": 0.12,
+   "2026": 0.024
+  }
+ },
+ "prevision": {
+  "R1_domingo": {
+   "n": 956,
+   "tensos": 81,
+   "frecuencia": 0.085,
+   "brier": {
+    "p": 0.1243,
+    "F": 0.0819,
+    "M": 0.0809,
+    "P": 0.0686
+   },
+   "mejor_referencia": "P",
+   "mejora_brier": -0.0557,
+   "mejora_pct": -81.2,
+   "p": 1.0,
+   "mejora_2023_24": 0.0,
+   "mejora_2025_26": -0.1165,
+   "aviso_30": {
+    "avisos": 192,
+    "precision": 0.135,
+    "cobertura": 0.321
+   },
+   "regla_mecanica": {
+    "avisos": 71,
+    "precision": 0.338,
+    "cobertura": 0.296
+   },
+   "calibracion": {
+    "(-0.001, 0.1]": [
+     0.01,
+     0.06,
+     730
+    ],
+    "(0.1, 0.2]": [
+     0.16,
+     0.18,
+     22
+    ],
+    "(0.2, 0.4]": [
+     0.31,
+     0.19,
+     27
+    ],
+    "(0.4, 0.6]": [
+     0.52,
+     0.01,
+     68
+    ],
+    "(0.6, 1.0]": [
+     0.75,
+     0.23,
+     109
+    ]
+   },
+   "por_anio": {
+    "2023": {
+     "tensos": 0,
+     "brier_modelo": 0.0,
+     "brier_ref": 0.0
+    },
+    "2024": {
+     "tensos": 4,
+     "brier_modelo": 0.016,
+     "brier_ref": 0.016
+    },
+    "2025": {
+     "tensos": 49,
+     "brier_modelo": 0.1817,
+     "brier_ref": 0.1448
+    },
+    "2026": {
+     "tensos": 28,
+     "brier_modelo": 0.3346,
+     "brier_ref": 0.1228
+    }
+   },
+   "aprueba": false,
+   "pesos_muestra_entera": {
+    "dom_rrp": -1.02,
+    "dom_R1_20": 0.65,
+    "netc20": 0.35,
+    "dom_sp": 0.21,
+    "primero": 0.21,
+    "dom_R1_5": -0.17,
+    "dom_R1_ult": 0.17,
+    "ultimo": 0.16,
+    "dia15": 0.12,
+    "dom_srf": 0.12,
+    "netc_s": 0.11,
+    "fin_anio": 0.1,
+    "dom_tg": 0.1,
+    "dom_dtga": 0.04,
+    "dom_p99": 0.02,
+    "fin_trim": -0.02
+   }
+  },
+  "R1_vispera": {
+   "n": 956,
+   "tensos": 81,
+   "frecuencia": 0.085,
+   "brier": {
+    "p": 0.0984,
+    "F": 0.0819,
+    "M": 0.0809,
+    "P": 0.0646
+   },
+   "mejor_referencia": "P",
+   "mejora_brier": -0.0338,
+   "mejora_pct": -52.2,
+   "p": 0.985,
+   "mejora_2023_24": 0.0,
+   "mejora_2025_26": -0.0707,
+   "aviso_30": {
+    "avisos": 240,
+    "precision": 0.258,
+    "cobertura": 0.765
+   },
+   "regla_mecanica": {
+    "avisos": 71,
+    "precision": 0.338,
+    "cobertura": 0.296
+   },
+   "calibracion": {
+    "(-0.001, 0.1]": [
+     0.0,
+     0.02,
+     685
+    ],
+    "(0.1, 0.2]": [
+     0.14,
+     0.18,
+     11
+    ],
+    "(0.2, 0.4]": [
+     0.3,
+     0.05,
+     38
+    ],
+    "(0.4, 0.6]": [
+     0.51,
+     0.1,
+     81
+    ],
+    "(0.6, 1.0]": [
+     0.8,
+     0.38,
+     141
+    ]
+   },
+   "por_anio": {
+    "2023": {
+     "tensos": 0,
+     "brier_modelo": 0.0,
+     "brier_ref": 0.0
+    },
+    "2024": {
+     "tensos": 4,
+     "brier_modelo": 0.016,
+     "brier_ref": 0.016
+    },
+    "2025": {
+     "tensos": 49,
+     "brier_modelo": 0.1151,
+     "brier_ref": 0.14
+    },
+    "2026": {
+     "tensos": 28,
+     "brier_modelo": 0.2953,
+     "brier_ref": 0.1103
+    }
+   },
+   "aprueba": false,
+   "pesos_muestra_entera": {
+    "vis_rrp": -0.84,
+    "vis_R1_20": 0.51,
+    "netc20": 0.51,
+    "vis_tg": 0.4,
+    "vis_sp": 0.38,
+    "primero": 0.23,
+    "vis_dtga": 0.19,
+    "netc_s": 0.09,
+    "ultimo": 0.07,
+    "fin_anio": 0.06,
+    "vis_R1_5": 0.05,
+    "vis_srf": 0.04,
+    "fin_trim": 0.04,
+    "dia15": -0.03,
+    "vis_R1_ult": 0.03,
+    "vis_p99": 0.02
+   }
+  },
+  "R2_domingo": {
+   "n": 956,
+   "tensos": 152,
+   "frecuencia": 0.159,
+   "brier": {
+    "p": 0.158,
+    "F": 0.1418,
+    "M": 0.1286,
+    "P": 0.1409
+   },
+   "mejor_referencia": "M",
+   "mejora_brier": -0.0295,
+   "mejora_pct": -22.9,
+   "p": 0.9625,
+   "mejora_2023_24": -0.0242,
+   "mejora_2025_26": -0.0352,
+   "aviso_30": {
+    "avisos": 382,
+    "precision": 0.267,
+    "cobertura": 0.671
+   },
+   "regla_mecanica": {
+    "avisos": 142,
+    "precision": 0.465,
+    "cobertura": 0.434
+   },
+   "calibracion": {
+    "(-0.001, 0.1]": [
+     0.02,
+     0.06,
+     375
+    ],
+    "(0.1, 0.2]": [
+     0.14,
+     0.15,
+     101
+    ],
+    "(0.2, 0.4]": [
+     0.3,
+     0.13,
+     179
+    ],
+    "(0.4, 0.6]": [
+     0.51,
+     0.15,
+     144
+    ],
+    "(0.6, 1.0]": [
+     0.79,
+     0.44,
+     157
+    ]
+   },
+   "por_anio": {
+    "2023": {
+     "tensos": 10,
+     "brier_modelo": 0.0386,
+     "brier_ref": 0.035
+    },
+    "2024": {
+     "tensos": 24,
+     "brier_modelo": 0.1228,
+     "brier_ref": 0.078
+    },
+    "2025": {
+     "tensos": 78,
+     "brier_modelo": 0.2256,
+     "brier_ref": 0.2629
+    },
+    "2026": {
+     "tensos": 40,
+     "brier_modelo": 0.2625,
+     "brier_ref": 0.1406
+    }
+   },
+   "aprueba": false,
+   "pesos_muestra_entera": {
+    "dom_R2_20": 0.65,
+    "dom_rrp": -0.61,
+    "netc_s": 0.34,
+    "netc20": 0.32,
+    "dom_sp": -0.31,
+    "ultimo": 0.21,
+    "fin_trim": 0.14,
+    "primero": 0.13,
+    "dom_tg": -0.11,
+    "dom_R2_ult": 0.11,
+    "fin_anio": -0.11,
+    "dom_srf": 0.1,
+    "dom_p99": 0.1,
+    "dia15": 0.05,
+    "dom_dtga": -0.03,
+    "dom_R2_5": 0.01
+   }
+  },
+  "R2_vispera": {
+   "n": 956,
+   "tensos": 152,
+   "frecuencia": 0.159,
+   "brier": {
+    "p": 0.167,
+    "F": 0.1418,
+    "M": 0.1286,
+    "P": 0.1416
+   },
+   "mejor_referencia": "M",
+   "mejora_brier": -0.0384,
+   "mejora_pct": -29.9,
+   "p": 0.988,
+   "mejora_2023_24": -0.0304,
+   "mejora_2025_26": -0.0472,
+   "aviso_30": {
+    "avisos": 461,
+    "precision": 0.269,
+    "cobertura": 0.816
+   },
+   "regla_mecanica": {
+    "avisos": 142,
+    "precision": 0.465,
+    "cobertura": 0.434
+   },
+   "calibracion": {
+    "(-0.001, 0.1]": [
+     0.02,
+     0.05,
+     305
+    ],
+    "(0.1, 0.2]": [
+     0.15,
+     0.04,
+     108
+    ],
+    "(0.2, 0.4]": [
+     0.29,
+     0.09,
+     147
+    ],
+    "(0.4, 0.6]": [
+     0.5,
+     0.12,
+     173
+    ],
+    "(0.6, 1.0]": [
+     0.83,
+     0.45,
+     223
+    ]
+   },
+   "por_anio": {
+    "2023": {
+     "tensos": 10,
+     "brier_modelo": 0.0397,
+     "brier_ref": 0.035
+    },
+    "2024": {
+     "tensos": 24,
+     "brier_modelo": 0.1339,
+     "brier_ref": 0.078
+    },
+    "2025": {
+     "tensos": 78,
+     "brier_modelo": 0.2368,
+     "brier_ref": 0.2629
+    },
+    "2026": {
+     "tensos": 40,
+     "brier_modelo": 0.2755,
+     "brier_ref": 0.1406
+    }
+   },
+   "aprueba": false,
+   "pesos_muestra_entera": {
+    "vis_rrp": -0.8,
+    "vis_R2_20": 0.75,
+    "vis_sp": -0.61,
+    "vis_srf": 0.4,
+    "netc20": 0.36,
+    "netc_s": 0.31,
+    "ultimo": 0.28,
+    "vis_R2_5": -0.25,
+    "primero": 0.18,
+    "vis_tg": -0.18,
+    "vis_R2_ult": 0.17,
+    "vis_p99": 0.16,
+    "vis_dtga": -0.15,
+    "fin_trim": 0.12,
+    "fin_anio": -0.11,
+    "dia15": 0.04
+   }
+  },
+  "R3_domingo": {
+   "n": 956,
+   "tensos": 38,
+   "frecuencia": 0.04,
+   "brier": {
+    "p": 0.0496,
+    "F": 0.0394,
+    "M": 0.0387,
+    "P": 0.0407
+   },
+   "mejor_referencia": "M",
+   "mejora_brier": -0.0109,
+   "mejora_pct": -28.2,
+   "p": 0.9775,
+   "mejora_2023_24": 0.0,
+   "mejora_2025_26": -0.0228,
+   "aviso_30": {
+    "avisos": 74,
+    "precision": 0.176,
+    "cobertura": 0.342
+   },
+   "regla_mecanica": {
+    "avisos": 71,
+    "precision": 0.239,
+    "cobertura": 0.447
+   },
+   "calibracion": {
+    "(-0.001, 0.1]": [
+     0.01,
+     0.03,
+     764
+    ],
+    "(0.1, 0.2]": [
+     0.14,
+     0.0,
+     94
+    ],
+    "(0.2, 0.4]": [
+     0.3,
+     0.16,
+     56
+    ],
+    "(0.4, 0.6]": [
+     0.53,
+     0.13,
+     23
+    ],
+    "(0.6, 1.0]": [
+     0.79,
+     0.21,
+     19
+    ]
+   },
+   "por_anio": {
+    "2023": {
+     "tensos": 0,
+     "brier_modelo": 0.0,
+     "brier_ref": 0.0
+    },
+    "2024": {
+     "tensos": 3,
+     "brier_modelo": 0.012,
+     "brier_ref": 0.012
+    },
+    "2025": {
+     "tensos": 30,
+     "brier_modelo": 0.0986,
+     "brier_ref": 0.1187
+    },
+    "2026": {
+     "tensos": 5,
+     "brier_modelo": 0.0957,
+     "brier_ref": 0.0214
+    }
+   },
+   "aprueba": false,
+   "pesos_muestra_entera": {
+    "dom_rrp": -0.67,
+    "dia15": 0.5,
+    "dom_R3_20": 0.5,
+    "dom_srf": 0.44,
+    "primero": 0.38,
+    "fin_trim": 0.38,
+    "netc20": 0.37,
+    "dom_R3_5": -0.29,
+    "dom_p99": 0.28,
+    "dom_sp": 0.24,
+    "fin_anio": -0.13,
+    "netc_s": 0.13,
+    "dom_tg": -0.12,
+    "dom_dtga": 0.11,
+    "dom_R3_ult": 0.1,
+    "ultimo": 0.08
+   }
+  },
+  "R3_vispera": {
+   "n": 956,
+   "tensos": 38,
+   "frecuencia": 0.04,
+   "brier": {
+    "p": 0.0552,
+    "F": 0.0394,
+    "M": 0.0387,
+    "P": 0.0403
+   },
+   "mejor_referencia": "M",
+   "mejora_brier": -0.0165,
+   "mejora_pct": -42.7,
+   "p": 0.949,
+   "mejora_2023_24": 0.0,
+   "mejora_2025_26": -0.0346,
+   "aviso_30": {
+    "avisos": 89,
+    "precision": 0.281,
+    "cobertura": 0.658
+   },
+   "regla_mecanica": {
+    "avisos": 71,
+    "precision": 0.239,
+    "cobertura": 0.447
+   },
+   "calibracion": {
+    "(-0.001, 0.1]": [
+     0.01,
+     0.01,
+     769
+    ],
+    "(0.1, 0.2]": [
+     0.14,
+     0.01,
+     74
+    ],
+    "(0.2, 0.4]": [
+     0.28,
+     0.12,
+     34
+    ],
+    "(0.4, 0.6]": [
+     0.51,
+     0.14,
+     21
+    ],
+    "(0.6, 1.0]": [
+     0.92,
+     0.34,
+     58
+    ]
+   },
+   "por_anio": {
+    "2023": {
+     "tensos": 0,
+     "brier_modelo": 0.0,
+     "brier_ref": 0.0
+    },
+    "2024": {
+     "tensos": 3,
+     "brier_modelo": 0.012,
+     "brier_ref": 0.012
+    },
+    "2025": {
+     "tensos": 30,
+     "brier_modelo": 0.1386,
+     "brier_ref": 0.1187
+    },
+    "2026": {
+     "tensos": 5,
+     "brier_modelo": 0.0735,
+     "brier_ref": 0.0214
+    }
+   },
+   "aprueba": false,
+   "pesos_muestra_entera": {
+    "netc20": 0.59,
+    "vis_R3_20": 0.53,
+    "vis_tg": 0.52,
+    "vis_srf": 0.44,
+    "fin_trim": 0.4,
+    "vis_sp": 0.35,
+    "vis_R3_5": -0.3,
+    "primero": 0.27,
+    "vis_dtga": 0.27,
+    "dia15": 0.26,
+    "vis_rrp": -0.21,
+    "fin_anio": -0.18,
+    "netc_s": 0.13,
+    "ultimo": -0.1,
+    "vis_p99": 0.09,
+    "vis_R3_ult": -0.09
+   }
+  }
+ },
+ "transmision": {
+  "dias": 1335,
+  "desde": "2021-07-29",
+  "hasta": "2026-12-09",
+  "TR1_fuerte_vs_calma": {
+   "n_fuerte": 43,
+   "off_fuerte": 0.465,
+   "n_calma": 1131,
+   "off_calma": 0.439,
+   "p": 0.3965
+  },
+  "tabla": {
+   "calma": {
+    "n": 1131,
+    "bolsa_off_D": 0.473,
+    "bolsa_off_D_a_D2": 0.439,
+    "bolsa_off_D1_D2": 0.439,
+    "forex_off_tramo_siguiente": 0.46,
+    "cesta_off_D_a_D2": 0.441,
+    "bolsa_media_D_a_D2": 0.137,
+    "credito_pb_D_a_D2": -0.12,
+    "vix_pct_D_a_D2": -0.15,
+    "cesta_dia_fuerte_off": 0.059,
+    "cesta_dia_fuerte_on": 0.086
+   },
+   "tenso_R1": {
+    "n": 95,
+    "bolsa_off_D": 0.432,
+    "bolsa_off_D_a_D2": 0.432,
+    "bolsa_off_D1_D2": 0.537,
+    "forex_off_tramo_siguiente": 0.421,
+    "cesta_off_D_a_D2": 0.442,
+    "bolsa_media_D_a_D2": 0.029,
+    "credito_pb_D_a_D2": 0.11,
+    "vix_pct_D_a_D2": 1.19,
+    "cesta_dia_fuerte_off": 0.053,
+    "cesta_dia_fuerte_on": 0.116
+   },
+   "tenso_R2": {
+    "n": 174,
+    "bolsa_off_D": 0.402,
+    "bolsa_off_D_a_D2": 0.374,
+    "bolsa_off_D1_D2": 0.477,
+    "forex_off_tramo_siguiente": 0.437,
+    "cesta_off_D_a_D2": 0.448,
+    "bolsa_media_D_a_D2": 0.246,
+    "credito_pb_D_a_D2": -0.09,
+    "vix_pct_D_a_D2": 0.61,
+    "cesta_dia_fuerte_off": 0.075,
+    "cesta_dia_fuerte_on": 0.098
+   },
+   "fuerte_R3": {
+    "n": 43,
+    "bolsa_off_D": 0.442,
+    "bolsa_off_D_a_D2": 0.465,
+    "bolsa_off_D1_D2": 0.581,
+    "forex_off_tramo_siguiente": 0.512,
+    "cesta_off_D_a_D2": 0.465,
+    "bolsa_media_D_a_D2": 0.031,
+    "credito_pb_D_a_D2": -0.19,
+    "vix_pct_D_a_D2": 1.04,
+    "cesta_dia_fuerte_off": 0.023,
+    "cesta_dia_fuerte_on": 0.14
+   },
+   "primer_dia_episodio_R1": {
+    "n": 30,
+    "bolsa_off_D": 0.433,
+    "bolsa_off_D_a_D2": 0.3,
+    "bolsa_off_D1_D2": 0.533,
+    "forex_off_tramo_siguiente": 0.367,
+    "cesta_off_D_a_D2": 0.367,
+    "bolsa_media_D_a_D2": 0.587,
+    "credito_pb_D_a_D2": -0.53,
+    "vix_pct_D_a_D2": -1.86,
+    "cesta_dia_fuerte_off": 0.033,
+    "cesta_dia_fuerte_on": 0.1
+   },
+   "R1_dias_siguientes": {
+    "n": 65,
+    "bolsa_off_D": 0.431,
+    "bolsa_off_D_a_D2": 0.492,
+    "bolsa_off_D1_D2": 0.538,
+    "forex_off_tramo_siguiente": 0.446,
+    "cesta_off_D_a_D2": 0.477,
+    "bolsa_media_D_a_D2": -0.228,
+    "credito_pb_D_a_D2": 0.4,
+    "vix_pct_D_a_D2": 2.59,
+    "cesta_dia_fuerte_off": 0.062,
+    "cesta_dia_fuerte_on": 0.123
+   }
+  },
+  "TR2_sorpresa_vs_prevista": {
+   "n_sorpresa": 50,
+   "off_sorpresa": 0.46,
+   "n_prevista": 26,
+   "off_prevista": 0.385,
+   "p": 0.189
+  },
+  "fails_semanales": {
+   "sin_dias_tensos": {
+    "semanas": 241,
+    "fails_medios_bn": 114.4,
+    "cambio_semana_bn": -0.3,
+    "cambio_semana_siguiente_bn": 1.8
+   },
+   "1_2_dias_tensos": {
+    "semanas": 20,
+    "fails_medios_bn": 114.1,
+    "cambio_semana_bn": -4.3,
+    "cambio_semana_siguiente_bn": -13.6
+   },
+   "3_o_mas": {
+    "semanas": 17,
+    "fails_medios_bn": 125.6,
+    "cambio_semana_bn": 10.0,
+    "cambio_semana_siguiente_bn": -8.1
+   }
+  }
+ }
+}

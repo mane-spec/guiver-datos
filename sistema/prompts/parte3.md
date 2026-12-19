@@ -370,7 +370,7 @@ Reglas:
 
 9. PROBABILIDADES DIARIAS DE OBJ (método v6, calculadas por motor.py)
 
-Motor 7 (revisión del 18-dic-2026, aprobada por el usuario): desde el corte del 1-ene-2027 (informe del 3-ene), `motor.py prob` publica en datos3.resultado las probabilidades del motor 7 v2.1+VIX9D: P(día fuerte) con el VIX del viernes (nivel, percentil de 1 año, VIX/VIX3M y VIX9D/VIX del paquete W/datos_api/series.csv) y el calendario del día (empleo, lunes, viernes, inicio y fin de mes, posición en la semana), calibrada con Platt; «día fuerte» según la etiqueta v2.1 (50 % forex, 50 % bolsa). El lado no tiene señal demostrada desde el domingo: on y off se reparten con la frecuencia histórica. Los pasos 1–4 de abajo se siguen rellenando igual: alimentan el motor v6.9, que queda como contraste en dias[].prob_v69, y la narrativa; no cambian las probabilidades publicadas. En el informe no escribas una dirección como si fuera una previsión. Si el motor avisa "motor 7 no aplicado", se publica v6.9 y se dice.
+Motor 7 EN SOMBRA (decisión del usuario del 19-dic-2026): las probabilidades publicadas siguen siendo las de v6.9 (pasos 1–4 de abajo, sin cambios). Desde el corte del 1-ene-2027, `motor.py prob` calcula además el motor 7 v2.1+VIX9D y lo guarda en dias[].prob_m7 (con p_fuerte_m7); NO se publica ni se menciona como previsión en el informe. Cada semana la evaluación puntúa los dos con RPS y Brier con laterales (rps_emitido frente a rps_motor7); con 40 días puntuados el usuario decide cuál se publica (gana el de menor RPS). Si el motor avisa "motor 7 no aplicado", no pasa nada: v6.9 se publica igual.
 
 9.0 Evaluación de la semana anterior
 **Datos.** Para cada día de REV recoge en datos3.json → evaluacion_rev.dias:

@@ -3,7 +3,7 @@
   "vigente": {
     "orquestador": "O7",
     "arranque": "A2 (copia según copiar_a_T)",
-    "metodo": "motor 7 v2.1+VIX9D para las probabilidades publicadas desde el corte del 1-ene-2027 (informe del 3-ene; v6.9 queda como contraste en prob_v69)",
+    "metodo": "v6.9 publicado; motor 7 v2.1+VIX9D en sombra (prob_m7) desde el corte del 1-ene-2027; con 40 días puntuados gana el de menor RPS (decisión del usuario, 19-dic-2026)",
     "contrato": "C5",
     "investigadores": "I3",
     "aprendizaje": "A1",
@@ -66,7 +66,7 @@
     },
     {
       "fecha": "2026-12-18",
-      "cambio": "revisión del método (aprobada por el usuario): motor 7 v2.1+VIX9D publica las probabilidades desde el corte del 1-ene-2027 (P(día fuerte) con VIX, VIX/VIX3M, VIX9D/VIX y calendario, calibrado con Platt, etiqueta v2.1; lado por climatología, sin señal demostrada); evaluar añade RPS y Brier con laterales; registrar guarda los días sin crédito y los cierra la semana siguiente con el HY/CCC publicado; paquete con VIXCLS, VXVCLS y VIX9D (Cboe). Estudio y validación en la rama estudio-base (aprendizajes/base/2026-12-18-base-historica/)."
+      "cambio": "revisión del método (aprobada por el usuario): motor 7 v2.1+VIX9D EN SOMBRA desde el corte del 1-ene-2027, v6.9 sigue publicado (P(día fuerte) con VIX, VIX/VIX3M, VIX9D/VIX y calendario, calibrado con Platt, etiqueta v2.1; lado por climatología, sin señal demostrada); evaluar añade RPS y Brier con laterales; registrar guarda los días sin crédito y los cierra la semana siguiente con el HY/CCC publicado; paquete con VIXCLS, VXVCLS y VIX9D (Cboe). Estudio y validación en la rama estudio-base (aprendizajes/base/2026-12-18-base-historica/)."
     }
   ]
 }

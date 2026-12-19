@@ -538,6 +538,8 @@ def evaluar_pistas(d3, prev, base_prev):
 
 def evaluar(d3, d3_prev):
     prev = {d["fecha"]: d["prob"] for d in d3_prev.get("resultado", {}).get("dias", [])}
+    prev_m7 = {d["fecha"]: d["prob_m7"] for d in d3_prev.get("resultado", {}).get("dias", []) if d.get("prob_m7")}
+    r_m7, bl_m7 = [], []
     base_prev = d3_prev.get("resultado", {}).get("base", list(BASE_INICIAL))
     filas, b_emit, b_base, b_prior = [], [], [], []
     r_emit, r_base, bl_emit, bl_base = [], [], [], []
@@ -564,6 +566,10 @@ def evaluar(d3, d3_prev):
             pb = dict(zip(("on", "neu", "off"), base_prev))
             fila["rps"], fila["brier_lat"] = round(rps3(p, t), 4), round(brier_lat(p, t), 4)
             r_emit.append(fila["rps"]); bl_emit.append(fila["brier_lat"]); r_base.append(rps3(pb, t)); bl_base.append(brier_lat(pb, t))
+            q = prev_m7.get(d["fecha"])
+            if q:
+                fila["prob_m7"] = q; fila["rps_m7"], fila["brier_lat_m7"] = round(rps3(q, t), 4), round(brier_lat(q, t), 4)
+                r_m7.append(fila["rps_m7"]); bl_m7.append(fila["brier_lat_m7"])
             b_emit.append(fila["brier"])
             b_base.append(brier(dict(zip(("on", "neu", "off"), base_prev)), o))
             b_prior.append(brier(dict(zip(("on", "neu", "off"), PRIOR)), o))
@@ -574,10 +580,12 @@ def evaluar(d3, d3_prev):
             "brier_base": media(b_base), "brier_304030": media(b_prior),
             "dias_puntuados": len(b_emit), "rps_emitido": media(r_emit), "rps_base": media(r_base),
             "brier_lat_emitido": media(bl_emit), "brier_lat_base": media(bl_base),
+            "rps_motor7": media(r_m7), "brier_lat_motor7": media(bl_m7), "dias_motor7": len(r_m7),
             "pistas": evaluar_pistas(d3, prev, base_prev),
             "direccion": evaluar_direccion(filas, prev_dias)}
 
 # ---------------------------------------------------------------- motor 7 (revisión del 18-dic-2026)
+MOTOR7_PUBLICA = False   # 19-dic-2026, decisión de Mario: v6.9 sigue publicado y el motor 7 va EN SOMBRA (prob_m7); a los 40 días puntuados gana el de menor RPS
 FECHA_MOTOR7 = "2026-12-31"   # (primer informe con motor 7: domingo 3-ene-2027, corte del viernes 1-ene) cortes desde esta fecha publican las probabilidades del motor 7; los anteriores se repiten con v6.9
 
 def aplicar_motor7(d3, res, ruta_datos3=None):
@@ -598,6 +606,13 @@ def aplicar_motor7(d3, res, ruta_datos3=None):
     spec = importlib.util.spec_from_file_location("motor7", ruta_m7); m7 = importlib.util.module_from_spec(spec); spec.loader.exec_module(m7)
     r7 = m7.prob(serie, str(d3["corte"]), d3)
     por_fecha = {d["fecha"]: d for d in r7["dias"] if not d.get("festivo")}
+    if not MOTOR7_PUBLICA:   # sombra: se calcula y se guarda, no cambia nada de lo publicado
+        for d in res["dias"]:
+            x = por_fecha.get(d["fecha"])
+            if x: d["prob_m7"] = dict(x["prob"]); d["p_fuerte_m7"] = x["p_fuerte"]; d["neutral_m7"] = x["neutral"]
+        res["motor7_sombra"] = {k: r7[k] for k in ("version", "corte", "vix", "lado", "entrenamiento", "avisos")}
+        res["nota_motor7"] = "motor 7 en sombra (prob_m7): no se publica; se puntúa junto a v6.9 con RPS y Brier con laterales"
+        return res
     for d in res["dias"]:
         x = por_fecha.get(d["fecha"])
         if not x: continue
@@ -1620,10 +1635,11 @@ def registrar(hist, carpeta, evaluacion=None):
     sem = {"obj": d3["obj"], "rev": d3["rev"], "corte": d3["corte"], "prompt": d3.get("prompt"),
            "base_usada": res["base"], "modo": res["modo"],
            "regimen": d3.get("regimen", {}).get("estado"),
-           "prob_emitidas": [{"fecha": x["fecha"], **x["prob"]} for x in res["dias"]]}
+           "prob_emitidas": [{"fecha": x["fecha"], **x["prob"], **({"m7": x["prob_m7"]} if x.get("prob_m7") else {})} for x in res["dias"]]}
     if evaluacion:
         sem["evaluacion_rev"] = {k: evaluacion[k] for k in ("recuento", "brier_emitido", "brier_base", "brier_304030", "dias_puntuados",
-                                                             "rps_emitido", "rps_base", "brier_lat_emitido", "brier_lat_base") if k in evaluacion}
+                                                             "rps_emitido", "rps_base", "brier_lat_emitido", "brier_lat_base",
+                                                             "rps_motor7", "brier_lat_motor7", "dias_motor7") if k in evaluacion}
         # revisión 18-dic: el día sin crédito (normalmente el viernes, FRED T+1) se guarda para cerrarlo la semana siguiente
         sem["nc_pendientes"] = [{"fecha": x["fecha"], "datos": {k: x.get(k) for k in CAMPOS_CESTA}}
                                 for x in evaluacion["dias"] if x["resultado"] == "nc" and "crédito" in (x.get("cesta") or {}).get("motivo", "")]

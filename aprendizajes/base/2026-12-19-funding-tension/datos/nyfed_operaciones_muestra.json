@@ -1,0 +1,135 @@
+[
+ {
+  "operationId": "RP 123119 2",
+  "auctionStatus": "Results",
+  "operationDate": "2019-12-31",
+  "settlementDate": "2019-12-31",
+  "maturityDate": "2020-01-02",
+  "operationType": "Reverse Repo",
+  "operationMethod": "Fixed Rate",
+  "settlementType": "Same Day",
+  "termCalenderDays": 2,
+  "term": "Overnight",
+  "closeTime": "13:15",
+  "note": "",
+  "lastUpdated": "2019-12-31 13:15:49",
+  "participatingCpty": 45,
+  "acceptedCpty": 45,
+  "totalAmtSubmitted": 64087000000,
+  "totalAmtAccepted": 64087000000,
+  "details": [
+   {
+    "securityType": "Treasury",
+    "amtSubmitted": 64087000000,
+    "amtAccepted": 64087000000,
+    "percentAwardRate": 1.45
+   }
+  ],
+  "propositions": [
+   {
+    "counterpartyType": "bank",
+    "amtAccepted": 0
+   },
+   {
+    "counterpartyType": "gse",
+    "amtAccepted": 14200000000
+   },
+   {
+    "counterpartyType": "mmf",
+    "amtAccepted": 47387000000
+   },
+   {
+    "counterpartyType": "pd",
+    "amtAccepted": 2500000000
+   }
+  ]
+ },
+ {
+  "operationId": "RP 123119 1",
+  "auctionStatus": "Results",
+  "operationDate": "2019-12-31",
+  "settlementDate": "2019-12-31",
+  "maturityDate": "2020-01-02",
+  "operationType": "Repo",
+  "operationMethod": "Multiple Price",
+  "settlementType": "Same Day",
+  "termCalenderDays": 2,
+  "term": "Overnight",
+  "closeTime": "08:00",
+  "note": "",
+  "lastUpdated": "2019-12-31 08:00:45",
+  "totalAmtSubmitted": 25600000000,
+  "totalAmtAccepted": 25600000000,
+  "details": [
+   {
+    "securityType": "Treasury",
+    "amtSubmitted": 15250000000,
+    "amtAccepted": 15250000000,
+    "percentHighRate": 1.56,
+    "percentLowRate": 1.55,
+    "percentStopOutRate": 1.55,
+    "percentWeightedAverageRate": 1.551
+   },
+   {
+    "securityType": "Agency",
+    "amtSubmitted": 2000000000,
+    "amtAccepted": 2000000000,
+    "percentHighRate": 1.55,
+    "percentLowRate": 1.55,
+    "percentStopOutRate": 1.55,
+    "percentWeightedAverageRate": 1.55
+   },
+   {
+    "securityType": "Mortgage-Backed",
+    "amtSubmitted": 8350000000,
+    "amtAccepted": 8350000000,
+    "percentHighRate": 1.56,
+    "percentLowRate": 1.55,
+    "percentStopOutRate": 1.55,
+    "percentWeightedAverageRate": 1.551
+   }
+  ]
+ },
+ {
+  "operationId": "RP 123019 1",
+  "auctionStatus": "Results",
+  "operationDate": "2019-12-30",
+  "settlementDate": "2019-12-30",
+  "maturityDate": "2020-01-14",
+  "operationType": "Repo",
+  "operationMethod": "Multiple Price",
+  "settlementType": "Same Day",
+  "termCalenderDays": 15,
+  "term": "Term",
+  "closeTime": "08:15",
+  "note": "",
+  "lastUpdated": "2019-12-30 08:15:58",
+  "totalAmtSubmitted": 8300000000,
+  "totalAmtAccepted": 8300000000,
+  "details": [
+   {
+    "securityType": "Treasury",
+    "amtSubmitted": 6050000000,
+    "amtAccepted": 6050000000,
+    "percentHighRate": 1.57,
+    "percentLowRate": 1.56,
+    "percentStopOutRate": 1.56,
+    "percentWeightedAverageRate": 1.57
+   },
+   {
+    "securityType": "Agency",
+    "amtSubmitted": 0,
+    "amtAccepted": 0
+   },
+   {
+    "securityType": "Mortgage-Backed",
+    "amtSubmitted": 2250000000,
+    "amtAccepted": 2250000000,
+    "percentHighRate": 1.58,
+    "percentLowRate": 1.56,
+    "percentStopOutRate": 1.56,
+    "percentWeightedAverageRate": 1.562
+   }
+  ]
+ }
+]

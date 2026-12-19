@@ -1,0 +1,131 @@
+{
+ "resto": {
+  "n": 3912,
+  "fuertes": 16.9,
+  "on": 9.1,
+  "off": 7.8,
+  "off_entre_fuertes": 46.2,
+  "bajista_entre_con_lado": 46.4,
+  "nota_media": 0.027
+ },
+ "cpi": {
+  "n": 237,
+  "fuertes": 17.7,
+  "on": 10.1,
+  "off": 7.6,
+  "off_entre_fuertes": 42.9,
+  "bajista_entre_con_lado": 40.8,
+  "nota_media": 0.083,
+  "p_fuertes_vs_resto": 0.7581,
+  "p_bajista_vs_resto": 0.1855
+ },
+ "nfp": {
+  "n": 232,
+  "fuertes": 26.3,
+  "on": 13.8,
+  "off": 12.5,
+  "off_entre_fuertes": 47.5,
+  "bajista_entre_con_lado": 44.0,
+  "nota_media": 0.049,
+  "p_fuertes_vs_resto": 0.0003,
+  "p_bajista_vs_resto": 0.5576
+ },
+ "fomc": {
+  "n": 159,
+  "fuertes": 11.9,
+  "on": 8.2,
+  "off": 3.8,
+  "off_entre_fuertes": 31.6,
+  "bajista_entre_con_lado": 33.7,
+  "nota_media": 0.166,
+  "p_fuertes_vs_resto": 0.0981,
+  "p_bajista_vs_resto": 0.0117
+ },
+ "fin_mes": {
+  "n": 239,
+  "fuertes": 15.9,
+  "on": 6.3,
+  "off": 9.6,
+  "off_entre_fuertes": 60.5,
+  "bajista_entre_con_lado": 53.0,
+  "nota_media": -0.043,
+  "p_fuertes_vs_resto": 0.6745,
+  "p_bajista_vs_resto": 0.1164
+ },
+ "inicio_mes": {
+  "n": 239,
+  "fuertes": 25.5,
+  "on": 13.0,
+  "off": 12.6,
+  "off_entre_fuertes": 49.2,
+  "bajista_entre_con_lado": 42.3,
+  "nota_media": 0.123,
+  "p_fuertes_vs_resto": 0.0007,
+  "p_bajista_vs_resto": 0.2892
+ },
+ "cualquier_catalizador": {
+  "n": 1058,
+  "fuertes": 20.1,
+  "on": 10.4,
+  "off": 9.7,
+  "off_entre_fuertes": 48.4,
+  "bajista_entre_con_lado": 43.9,
+  "nota_media": 0.067,
+  "p_fuertes_vs_resto": 0.0159,
+  "p_bajista_vs_resto": 0.244
+ },
+ "cpi_caliente": {
+  "n": 61,
+  "fuertes": 19.7,
+  "on": 13.1,
+  "off": 6.6,
+  "off_entre_fuertes": 33.3,
+  "bajista_entre_con_lado": 45.9,
+  "nota_media": 0.078
+ },
+ "cpi_frio": {
+  "n": 78,
+  "fuertes": 16.7,
+  "on": 10.3,
+  "off": 6.4,
+  "off_entre_fuertes": 38.5,
+  "bajista_entre_con_lado": 27.1,
+  "nota_media": 0.233
+ },
+ "cpi_en_linea": {
+  "n": 85,
+  "fuertes": 18.8,
+  "on": 9.4,
+  "off": 9.4,
+  "off_entre_fuertes": 50.0,
+  "bajista_entre_con_lado": 45.3,
+  "nota_media": 0.005
+ },
+ "nfp_caliente": {
+  "n": 86,
+  "fuertes": 31.4,
+  "on": 22.1,
+  "off": 9.3,
+  "off_entre_fuertes": 29.6,
+  "bajista_entre_con_lado": 28.3,
+  "nota_media": 0.302
+ },
+ "nfp_frio": {
+  "n": 68,
+  "fuertes": 25.0,
+  "on": 4.4,
+  "off": 20.6,
+  "off_entre_fuertes": 82.4,
+  "bajista_entre_con_lado": 60.0,
+  "nota_media": -0.266
+ },
+ "nfp_en_linea": {
+  "n": 68,
+  "fuertes": 22.1,
+  "on": 13.2,
+  "off": 8.8,
+  "off_entre_fuertes": 40.0,
+  "bajista_entre_con_lado": 43.5,
+  "nota_media": 0.113
+ }
+}

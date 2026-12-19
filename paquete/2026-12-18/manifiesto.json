@@ -1,14 +1,15 @@
 {
  "corte": "2026-12-18",
  "desde": "2026-09-25",
- "generado_utc": "2026-12-19T03:13:50+00:00",
- "fuentes_ok": 24,
- "fuentes_total": 36,
+ "generado_utc": "2026-12-19T03:33:53+00:00",
+ "fuentes_ok": 23,
+ "fuentes_total": 34,
  "fuentes": {
   "IORB": {
-   "ok": false,
+   "ok": true,
    "parte": "P1-A",
-   "error": "HTTPError: HTTP Error 403: Forbidden",
+   "filas": 82,
+   "ultima": "2026-12-18",
    "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=IORB"
   },
   "WRESBAL": {
@@ -18,10 +19,9 @@
    "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=WRESBAL"
   },
   "BAMLC0A0CM": {
-   "ok": true,
+   "ok": false,
    "parte": "P3-B",
-   "filas": 57,
-   "ultima": "2026-12-17",
+   "error": "HTTPError: HTTP Error 403: Forbidden",
    "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=BAMLC0A0CM"
   },
   "BAMLH0A0HYM2": {
@@ -81,9 +81,10 @@
    "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=SP500"
   },
   "NASDAQ100": {
-   "ok": false,
+   "ok": true,
    "parte": "P3-F",
-   "error": "HTTPError: HTTP Error 403: Forbidden",
+   "filas": 59,
+   "ultima": "2026-12-17",
    "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=NASDAQ100"
   },
   "VIXCLS": {
@@ -235,20 +236,6 @@
    "ultima": "2026-12-18",
    "url": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VIX9D_History.csv"
   },
-  "VIX_CBOE": {
-   "ok": true,
-   "parte": "P3-motor7",
-   "filas": 284,
-   "ultima": "2026-12-18",
-   "url": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VIX_History.csv"
-  },
-  "VIX3M_CBOE": {
-   "ok": true,
-   "parte": "P3-motor7",
-   "filas": 22,
-   "ultima": "2026-12-18",
-   "url": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VIX3M_History.csv"
-  },
   "xeurbi": {
    "ok": false,
    "parte": "P1-C",
@@ -258,17 +245,17 @@
  },
  "archivos": {
   "anunciadas_td.csv": "bef6004a217da108133ca6e2ffabcdaf3eac8c2f18a7604d024803d882f6e92e",
-  "bea_calendario.txt": "8ee69890c67d027261c7694185b81104e1b739908cace609ddea7e041351d2b9",
+  "bea_calendario.txt": "4649a30bd75990ffc7c82a64a94a6bb15c660cd29787ed8d71ee08cedcc34bd5",
   "buybacks.csv": "7740bcea195d1d240771ca78aa54926db943e302a0c5594af50450fa94df92ca",
   "calendario_tentativo.txt": "6a2fa98ab844368a0afb005849dd1d3c7a7c34b0f49b2441a2540275641ec700",
   "dts_saldo_bruto.csv": "c05bb66d7ead109b4b849275d0d2f38afa675d96554b5127f6c4c285778be065",
-  "fed_comunicados.txt": "9471c3dc38c4430d36632f2c771ddcf0f472ac61010f65e256edde0465f2eaa8",
-  "fomc_calendario.txt": "e7fc670c9021a73ee2cf73c3fe79376870ead91469101d486aefe448ef6dfc76",
+  "fed_comunicados.txt": "3c9d71fd27ffa053d46649d4e0b48fe582b850a8d2a20c26c7ce307c1407efb8",
+  "fomc_calendario.txt": "e5b50e25a1eb8f4c10e706849f2a60120a4fbe95af2c9f23a658ffafebd62f74",
   "nyfed_rp_bruto.json": "afe6176372229eb96bfb6653f19a326d625a7fd4ae0a59e0cce778108cffbcc3",
   "proximas_td.csv": "3b748cbd2b75268d6d84cc23b9286955d70469e0c9d773044d0a809db23eb06e",
-  "qra_pagina.txt": "2b12a196012f8e33fbc68ccda7156f6a18e3db8b567eecc5a06407ec6281024b",
-  "series.csv": "75ce32729d4a74b6c54aed0d2d11363bb4ec80c1a1999f38fe2f68745c0ef9bc",
-  "sifma_festivos.txt": "2aee50d768b2e88ebed6a9e8a5914525f55617508c0a9fbbb4033aa7a7308563",
+  "qra_pagina.txt": "83a72cc0789553f14cd9ba358a6543818a3f55509b5d44f4488b286d344f55ba",
+  "series.csv": "205d180ee3c2986246ec7bbe8976453b1a4fe890bb2411f16eb9b34d8ad9a3aa",
+  "sifma_festivos.txt": "d32e17ca16a9bef1fa994377e81049a1269510d136e7f32913d3fc2cc9a8bc39",
   "subastas.csv": "f5bc814919852bf3e72b8a0e505204da1ec9c800165d5a0f8e09ec14eba2b6cf",
   "subastas_proximas.csv": "65748b2b95f4bc791a997a94164a10eb4b01f27d9e1d7e7bf12433784f1393ba",
   "subastas_td.csv": "61a404fcdae0c79ec91fa9e9a31ffdb783fc799c0d7a4f1a030639b4342b8d1d"

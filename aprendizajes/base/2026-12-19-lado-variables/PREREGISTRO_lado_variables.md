@@ -93,3 +93,9 @@ Corrección de Mario (12:11, antes de ver ningún resultado del anexo 4): la pre
 publica la previsión: del lunes de la semana del dato a la víspera (D-1). Si el dato cae en lunes no hay previa y el
 evento no entra en C2. Ventana completa = lunes..D+2. Como variante secundaria (a veces se descuenta semanas antes),
 previa larga = 10 sesiones antes del dato (D-10..D-1).
+
+## Anexo 5 (19-dic-2026, 12:35 Madrid) — solo los días de alta convicción (propuesto en el consejo 24), antes de mirarlo
+En vez de forzar un lado cada día, el modelo solo «habla» cuando se separa de la constante: |P(on) − constante| ≥ 0,08.
+Modelos: las dos combinaciones de control (todas las largas; todas desde 2016) y cada variable individual, periodo
+2020–2026 con ventana de 6 años, lado del día y swing. Aprueba si cubre ≥ 10 % de los días y su acierto en esos días
+supera al de la constante en esos mismos días con p < 0,05 / (número de modelos), bootstrap por semanas.

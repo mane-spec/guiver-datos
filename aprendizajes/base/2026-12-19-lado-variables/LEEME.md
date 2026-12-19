@@ -15,3 +15,7 @@ estudio-lado-variables.yml). Los scripts esperan todo en una carpeta plana (ver 
 | Ídem, lado swing D..D+2 | resultados_reciente_swing.json | ninguna aprueba |
 | Dato × contexto (antes y con sorpresa), cesta/bolsa/dólar, día y swing | resultados_dato_contexto.json | ninguna aprueba |
 | Descuento previo (desde el lunes) y canales | resultados_ventanas_canales.json | ninguna aprueba |
+| Solo días de alta convicción (anexo 5) | resultados_reciente*_conviccion.json | ninguna aprueba (las individuales casi nunca se separan de la constante; las combinaciones, 53–54 % frente a 52–55 %) |
+
+Consejo 24 (19-dic): no construir el motor de lado; la pista del funding (p = 0,029, 54 casos 2025-26) se queda como
+hipótesis congelada a validar con datos nuevos, controlando el fin de mes. Siguiente paso: medir las operaciones reales.

@@ -160,7 +160,18 @@ def evaluar(P):
     accc = np.average(((P['const'] > 0.5) == (P['y'] == 1)), weights=P['w'])
     fu = P['clase'].isin(['on', 'off'])
     accf = float(np.mean((P['p'][fu] > 0.5) == (P['y'][fu] == 1))) if fu.any() else None
-    return {'dias': int(len(P)), 'años': f"{P['anio'].min()}–{P['anio'].max()}", 'brier_modelo': round(br(bm), 5),
+    sel = (P['p'] - P['const']).abs() >= 0.08
+    conv = None
+    if sel.sum() > 0:
+        hit_m = ((P['p'] > .5) == (P['y'] == 1)).astype(float); hit_c = ((P['const'] > .5) == (P['y'] == 1)).astype(float)
+        dif = (hit_m - hit_c)[sel]; ss = P['sem'][sel].values; uu = np.unique(ss)
+        gd = np.array([dif.values[ss == u].sum() for u in uu]); nd = np.array([(ss == u).sum() for u in uu])
+        bb = []
+        for _ in range(2000):
+            k = rng.integers(0, len(uu), len(uu)); bb.append(gd[k].sum() / nd[k].sum())
+        conv = {'cobertura': round(float(sel.mean()), 3), 'dias': int(sel.sum()), 'acierto_modelo': round(float(hit_m[sel].mean()), 3),
+                'acierto_constante': round(float(hit_c[sel].mean()), 3), 'p': round(float((np.array(bb) <= 0).mean()), 4)}
+    return {'alta_conviccion': conv, 'dias': int(len(P)), 'años': f"{P['anio'].min()}–{P['anio'].max()}", 'brier_modelo': round(br(bm), 5),
             'brier_constante': round(ref_c, 5), 'brier_50_50': round(ref_5, 5), 'referencia': 'constante' if ref_c <= ref_5 else '50/50',
             'mejora': round(float(gs.sum() / ws.sum()), 5), 'ic90': [round(float(np.percentile(boots, 5)), 5), round(float(np.percentile(boots, 95)), 5)],
             'p_unilateral': round(float((boots <= 0).mean()), 4),

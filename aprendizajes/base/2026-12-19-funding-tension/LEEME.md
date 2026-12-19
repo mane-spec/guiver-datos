@@ -114,3 +114,20 @@ Mismos 27 días (2-nov a 10-dic-2026), tensión P-065, que coincide 27/27 con la
 | «Último día conocido tenso» | 5 | 3 | 60 % | 33 % |
 
 No mejora: es la misma señal. El aviso del informe ya es la regla de liquidación de cupones y fin de mes; el método solo le pone una probabilidad (cerca del 50 % en los días marcados y del 17 % en el resto; Brier 0,182 frente a 0,232 de la frecuencia). Cambian dos días que se compensan: el método avisa el 2-nov (primer día del mes, hubo tensión) y no el 2-dic (el informe sí, por su «ventana de presión», y hubo tensión). Con la regla SOFR y TGCR sobre IORB, las marcas del informe aciertan 9 de 11 (82 %, cobertura 64 %) y el método avisa más (22 avisos, 55 %, cobertura 86 %).
+
+## Opciones y transmisión (PREREGISTRO_transmision_opciones.md, transmision_opciones.py)
+
+1.335 días, jul-2021 a dic-2026. Señal con el cierre de D−1: VIX/VIX3M por encima de su mediana de 250 sesiones («opciones nerviosas»). Resultado = bolsa a la baja de D a D+2.
+
+| | Opciones nerviosas | Opciones tranquilas |
+|---|---|---|
+| Día tenso P-065 (80 / 94) | 27,5 % | 45,7 % |
+| Tensión fuerte (18 / 25) | 22 % | 64 % |
+| Día tenso regla del informe (53 / 42) | 38 % | 50 % |
+| Día de calma | 46,2 % | 41,5 % |
+
+- **La hipótesis preregistrada no se cumple**: esperaba más transmisión con las opciones nerviosas y sale al revés (p 0,99 en el sentido previsto).
+- El resultado contrario es grande y no estaba previsto, así que es una **pista, no un resultado**: la tensión se transmite cuando las opciones están tranquilas. Diferencia de −18 puntos en días tensos frente a +5 en calma; diferencia de diferencias −23 puntos (p a dos colas ≈ 0,007). Con tensión fuerte, el VIX sube después el 84 % de las veces con opciones tranquilas y el 22 % con nerviosas; el crédito se amplía el 56 % frente al 28 %.
+- Lectura posible (sin comprobar): con las opciones ya nerviosas el mercado está cubierto y la tensión no sorprende; con las opciones tranquilas la tensión pilla al mercado sin cobertura. Va en el mismo sentido que «la tensión prevista no se materializa» (TR2).
+- Otras variables (exploratorio): cambio del VIX en 5 días y VIX9D/VIX, nada; SKEW alto 43 % frente a 32 % (p 0,10); VVIX alto 41 % frente a 33 % (p 0,20).
+- Para confirmarlo hace falta el registro en vivo con la regla ya escrita en este sentido: día tenso + VIX/VIX3M por debajo de su mediana de 250 sesiones.

@@ -3,10 +3,10 @@
   "vigente": {
     "orquestador": "O7",
     "arranque": "A2 (copia según copiar_a_T)",
-    "metodo": "v6.9 publicado; motor 7 v2.1+VIX9D en sombra (prob_m7) desde el corte del 1-ene-2027; criterio de la sombra: intensidad + lado (no RPS), fijado el 19-dic-2026 por el usuario tras el consejo 23",
+    "metodo": "v6.9.1 publicado (mismas probabilidades que v6.9); motor 7 v2.1+VIX9D en sombra (prob_m7) desde el corte del 1-ene-2027; criterio de la sombra: intensidad + lado (no RPS), fijado el 19-dic-2026 por el usuario tras el consejo 23",
     "contrato": "C5",
     "investigadores": "I3",
-    "aprendizaje": "A1",
+    "aprendizaje": "A1.1 (v6.9.1: sin excluir días por causa; factores del día)",
     "prompt_parte1": "P1 v2",
     "prompt_parte2": "P2 v5.1",
     "prompt_parte3": "P3 v6.4 (motor 7 + rezagados de crédito)",
@@ -71,6 +71,10 @@
     {
       "fecha": "2026-12-19",
       "cambio": "criterio de la sombra (aprobado por el usuario tras el consejo 23): evaluar puntúa intensidad (Brier binario de P(on)+P(off)) y lado (Brier de on/(on+off) en todos los días clasificados, pesos fuerte 2 / lateral 1 / plano 0,5) frente a base, 30/40/30, 50/50 y 58/42; sustituye al RPS como regla de los 40 días. No cambia las probabilidades publicadas."
+    },
+    {
+      "fecha": "2026-12-20",
+      "cambio": "v6.9.1, correcciones aprobadas por el usuario sin cambiar probabilidades: (1) evaluar usa lo publicado (historial.prob_emitidas) si difiere de datos3 (caso 10-dic: publicado 33/41/26, evaluado 35/31/34); (2) P-065 (acierto de funding y transmisión) entra al repo desde los parches, con una sola definición de día tenso: SOFR − IORB ≥ +5 pb o sube ≥ +2 pb; (3) el aprendizaje ya no saca de la muestra los días fuertes sin causa «liquidez» (decía off 4,8 % cuando fue ~14 %) y anota la causa; (4) los factores de cada día son los efectivos tras P-021, no los de la semana; (5) validar acepta el ajuste manual con motivo; (6) prompts y contrato con la versión real."
     }
   ]
 }

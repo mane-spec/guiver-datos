@@ -1,4 +1,4 @@
-DIAGNÓSTICO DE LIQUIDEZ GLOBAL — PARTE 3 DE 3 (v6.3 · método v6.3; evaluación con P-025 y P-026 desde el 8-nov-2026)
+DIAGNÓSTICO DE LIQUIDEZ GLOBAL — PARTE 3 DE 3 (P3 v6.4 · método v6.9.1, ver sistema/versiones.json; evaluación con P-025 y P-026 desde el 8-nov-2026)
 MOVE, fails, crédito, banca, FedWatch, XEURBI, GLI, validación final y probabilidades diarias
 
 Cambios del método frente a v6, aprobados por el usuario el 29-oct-2026. Todo lo demás del método v6 (pesos, umbrales, regla de grupo, topes, fórmula y tabla de control) sigue igual:
@@ -386,7 +386,7 @@ Motor 7 EN SOMBRA (decisión del usuario del 19-dic-2026): las probabilidades pu
 
 **Rezagados.** Si la evaluación de la semana anterior (en {HISTORIAL}, semanas[-1].pistas_rev) dejó días "nc" por retraso, búscalos ahora y escríbelos en evaluacion_rev.rezagados = [{fecha, rut_pct|ndx_pct|audjpy_pct}]. Si la clasificación principal dejó un día "nc" por falta de crédito (semanas[-1].nc_pendientes; suele ser el viernes, porque FRED publica HY y CCC un día después), escribe también {fecha, hy_pb, ccc_pb} con el cambio diario del HY y del CCC OAS de ese día (paquete: BAMLH0A0HYM2 y BAMLH0A3HYC). El orquestador los completa en el historial y el motor cierra ese día con su resultado definitivo.
 
-**Cálculo.** Ejecuta: python3 {MOTOR} evaluar {CARPETA}datos3.json {DATOS3_ANTERIOR}
+**Cálculo.** Ejecuta: python3 {MOTOR} evaluar {CARPETA}datos3.json {DATOS3_ANTERIOR} {HISTORIAL} (con el historial, el motor evalúa lo que se publicó de verdad, también si hubo ajuste del analista; v6.9.1)
 - Si no hay DATOS3_ANTERIOR pero sí PUENTE3_ANTERIOR, crea {CARPETA}datos3_anterior_min.json con resultado.dias = [{fecha, prob:{on,neu,off}}] y resultado.base, copiados de las líneas del puente, y úsalo.
 - El motor clasifica cada día con la cesta (P-026):
   - cada movimiento se divide por su σ de 20 sesiones, con el signo del riesgo (VIX, DXY, MOVE y diferenciales que suben = off) y recortado a ±3;
@@ -570,7 +570,7 @@ Corte: __ · REV: __ · OBJ: __ · Cierres de mercado en OBJ: __
 Puentes: Parte 1 utilizable/reconstruido · Parte 2 utilizable/reconstruido · Captura GLI: sí (fecha) / no
 Calendario OBJ: completo a fecha de corte / parcial (falta: __)
 Confianza general: alta / media / baja
-Método de probabilidades: v6.3 (motor.py) · base __/__/__ · modo normal / tensión · sensibilidad a settlements activa / inactiva
+Método de probabilidades: v6.9.1 (motor.py) · base __/__/__ · modo normal / tensión · sensibilidad a settlements activa / inactiva
 
 Estado final preliminar:
 normalización / estrés incipiente / estrés sistémico / crisis de liquidez
@@ -628,7 +628,7 @@ Frase final preliminar:
 "No estamos en crisis de liquidez mientras ___, pero la tesis cambia si ___."
 
 Cierre fijo:
-"Probabilidades calculadas solo para OBJ con el método v6.3 (motor.py) y la información disponible al corte. No reutilizar en informes posteriores, salvo para medir aciertos."
+"Probabilidades calculadas solo para OBJ con el método v6.9.1 (motor.py) y la información disponible al corte. No reutilizar en informes posteriores, salvo para medir aciertos."
 
 **datos3.json.** Debe tener el esquema del CONTRATO §7, con:
 - capas, régimen, fondo, días, reglas de actualización (subastas y macro), modo de tensión, sensibilidad_settlement y confianza;

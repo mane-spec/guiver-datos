@@ -24,10 +24,10 @@ Uso:
   python3 motor.py aprender  <historial.json> [salida.json]  # aciertos de dirección, calibración y pesos aprendidos (P-020)
   python3 motor.py rellenar  <plantilla.md> <valores.json> <salida.md>
 """
-import json, math, sys, datetime as dt
+import json, math, re, sys, datetime as dt
 from collections import defaultdict
 
-METODO = "v6.9"   # + P-038 (evaluación provisional sin crédito, no puntúa) · v6.8 + P-037 (HY: el estrechamiento solo cuenta si baja la rentabilidad total) · v6.6 + P-035 (día de actas del FOMC: repricing del 2Y desde la reunión) · v6.5 + P-008 (evento de calendario solo SECONDARY → día en confianza baja) + P-017 (escenario del neto en el borde de 20 bn) · v6.4 + P-030 (el motor evalúa las condiciones de las subastas; MOVE ≥ 100 si venía de < 100, ≥ 110 si ya estaba en ≥ 100) · v6.3 + P-021 (funding solo con catalizador) + P-022 (festivo de bonos = base) · aprendizaje A1 (P-020) solo evalúa y propone; no cambia probabilidades · v6.2 + tensión con 2.ª capa (P-012) + base semanal (P-013) + probabilidades exactas sin empates (P-014)
+METODO = "v6.9"   # v6.9.1 (20-dic-2026, correcciones sin cambiar probabilidades: evaluar con lo publicado, P-065 en el repo, aprendizaje sin excluir días por causa, factores del día) · + P-038 (evaluación provisional sin crédito, no puntúa) · v6.8 + P-037 (HY: el estrechamiento solo cuenta si baja la rentabilidad total) · v6.6 + P-035 (día de actas del FOMC: repricing del 2Y desde la reunión) · v6.5 + P-008 (evento de calendario solo SECONDARY → día en confianza baja) + P-017 (escenario del neto en el borde de 20 bn) · v6.4 + P-030 (el motor evalúa las condiciones de las subastas; MOVE ≥ 100 si venía de < 100, ≥ 110 si ya estaba en ≥ 100) · v6.3 + P-021 (funding solo con catalizador) + P-022 (festivo de bonos = base) · aprendizaje A1 (P-020) solo evalúa y propone; no cambia probabilidades · v6.2 + tensión con 2.ª capa (P-012) + base semanal (P-013) + probabilidades exactas sin empates (P-014)
 BASE_INICIAL = (20, 50, 30)          # on / neutral / off (%)
 PRIOR = (30, 40, 30)
 PESO_PRIOR_SESIONES = 10
@@ -536,8 +536,16 @@ def evaluar_pistas(d3, prev, base_prev):
                   "brier_base": media(b_b), "dias_puntuados": len(b_e), "dias": dias}
     return out
 
-def evaluar(d3, d3_prev):
+def evaluar(d3, d3_prev, publicadas=None):
+    """publicadas (v6.9.1): {fecha: {on, neu, off}} con lo que se publicó de verdad (historial.prob_emitidas). Si el analista
+    ajustó a mano después del motor y datos3 quedó con lo del motor, manda lo publicado (caso del 10-dic-2026)."""
     prev = {d["fecha"]: d["prob"] for d in d3_prev.get("resultado", {}).get("dias", [])}
+    fuente_prob = {f: "datos3" for f in prev}
+    for f, q in (publicadas or {}).items():
+        q = {k: q[k] for k in ("on", "neu", "off") if k in q}
+        if len(q) == 3 and (f in prev or not prev):
+            if prev.get(f) != q: fuente_prob[f] = "publicada (distinta de datos3)"
+            prev[f] = q
     prev_m7 = {d["fecha"]: d["prob_m7"] for d in d3_prev.get("resultado", {}).get("dias", []) if d.get("prob_m7")}
     r_m7, bl_m7 = [], []
     ints = {k: [] for k in ("emitido", "motor7", "base", "304030")}            # 19-dic-2026: intensidad + lado
@@ -563,6 +571,7 @@ def evaluar(d3, d3_prev):
         p = prev.get(d["fecha"])
         if o != "nc" and p:
             fila["prob_emitida"] = p
+            if fuente_prob.get(d["fecha"], "").startswith("publicada"): fila["prob_fuente"] = fuente_prob[d["fecha"]]
             fila["brier"] = round(brier(p, o), 4)
             t = objetivo_lateral(o, ce.get("tramo"))
             pb = dict(zip(("on", "neu", "off"), base_prev))
@@ -585,8 +594,8 @@ def evaluar(d3, d3_prev):
             b_prior.append(brier(dict(zip(("on", "neu", "off"), PRIOR)), o))
         filas.append(fila)
     media = lambda v: round(sum(v) / len(v), 4) if v else None
-    prev_dias = {d["fecha"]: d for d in d3_prev.get("resultado", {}).get("dias", [])}
-    return {"dias": filas, "recuento": cuenta, "brier_emitido": media(b_emit),
+    prev_dias = {d["fecha"]: {**d, "prob": prev.get(d["fecha"], d.get("prob"))} for d in d3_prev.get("resultado", {}).get("dias", [])}
+    return {"dias": filas, "prob_distinta_de_datos3": sorted(f for f, v in fuente_prob.items() if v.startswith("publicada")), "recuento": cuenta, "brier_emitido": media(b_emit),
             "brier_base": media(b_base), "brier_304030": media(b_prior),
             "dias_puntuados": len(b_emit), "rps_emitido": media(r_emit), "rps_base": media(r_base),
             "brier_lat_emitido": media(bl_emit), "brier_lat_base": media(bl_base),
@@ -594,7 +603,49 @@ def evaluar(d3, d3_prev):
             "intensidad": {k: media(v) for k, v in ints.items()} | {"dias": len(ints["emitido"]), "dias_motor7": len(ints["motor7"])},
             "lado": {k: (round(sum(v) / sum(pesos_lado[k]), 4) if v else None) for k, v in lad.items()} | {"dias": len(lad["emitido"]), "dias_motor7": len(lad["motor7"])},
             "pistas": evaluar_pistas(d3, prev, base_prev),
-            "direccion": evaluar_direccion(filas, prev_dias)}
+            "direccion": evaluar_direccion(filas, prev_dias), "funding": evaluar_funding(d3, d3_prev, filas)}
+
+# ---------------------------------------------------------------- P-065: acierto de funding y transmisión (solo evaluación)
+# Aprobada por el usuario el 6-dic-2026; vivía solo en parches (registro/parches/P-065.patch del proyecto) y entra al repo en v6.9.1.
+# Separa dos preguntas: ¿acertamos la tensión de funding? y ¿esa tensión se trasladó a los activos? No cambia probabilidades.
+# Definición única (texto = código): día tenso = SOFR − IORB ≥ +5 pb o sube ≥ +2 pb frente a la sesión anterior publicada.
+# GC ≥ IORB y el SRF material NO entran en la definición del día tenso (son señales de presión, no el resultado que se mide).
+FUNDING_TENSO_NIVEL_PB = 5
+FUNDING_TENSO_SUBIDA_PB = 2
+
+def evaluar_funding(d3, d3_prev, filas):
+    ser = [x for x in (d3.get("series") or {}).get("sofr_iorb", []) if x.get("pb") is not None]
+    obs = {}
+    for i, x in enumerate(ser):
+        dl = x["pb"] - ser[i - 1]["pb"] if i else None
+        obs[x["fecha"]] = {"sofr_iorb_pb": x["pb"], "delta_pb": dl,
+                           "tenso": x["pb"] >= FUNDING_TENSO_NIVEL_PB or (dl is not None and dl >= FUNDING_TENSO_SUBIDA_PB)}
+    pf = d3_prev.get("presion_funding") or {}
+    ventana = set(re.findall(r"\d{4}-\d{2}-\d{2}", str(pf.get("ventana") or ""))) if pf.get("confirmada") else set()
+    res = {f["fecha"]: f["resultado"] for f in filas}
+    dias, c = [], {"acierto": 0, "fallo": 0, "sorpresa": 0, "calma": 0, "pendiente": 0}
+    for r in d3_prev.get("resultado", {}).get("dias", []):
+        f = r["fecha"]
+        cat = [t["id"] for t in r.get("traza_direccion", []) if t.get("id") in CATALIZADORES_CAJA and t.get("pts", 0) > 0]
+        prevista = bool(cat) or f in ventana
+        o = obs.get(f)
+        v = ("pendiente" if o is None else "acierto" if prevista and o["tenso"] else "fallo" if prevista
+             else "sorpresa" if o["tenso"] else "calma")
+        c[v] += 1
+        x = {"fecha": f, "tension_prevista": prevista,
+             "motivo": ", ".join(cat) or ("ventana de presión de funding" if f in ventana else "sin catalizador"),
+             "veredicto": v, "activos": res.get(f)}
+        if o: x.update(o)
+        dias.append(x)
+    tensos = [x for x in dias if x.get("tenso") and x["activos"] in ("on", "neu", "off")]
+    n = c["acierto"] + c["fallo"]
+    return {"dias": dias, "recuento": c,
+            "funding": {"acertados": c["acierto"], "previstos": n, "tasa": round(c["acierto"] / n, 3) if n else None, "sorpresas": c["sorpresa"]},
+            "transmision": {"dias_tensos": len(tensos), "off": sum(1 for x in tensos if x["activos"] == "off"),
+                            "neu": sum(1 for x in tensos if x["activos"] == "neu"), "on": sum(1 for x in tensos if x["activos"] == "on")},
+            "nota": f"Funding tenso = SOFR − IORB ≥ +{FUNDING_TENSO_NIVEL_PB} pb o subida ≥ +{FUNDING_TENSO_SUBIDA_PB} pb en el día (solo SOFR − IORB). "
+                    "Tensión prevista = día con catalizador de caja con puntos (absorción neta ≥ 20 bn, fin de mes, fin de trimestre o fecha de impuestos) "
+                    "o dentro de la ventana de presión de funding confirmada. Transmisión = de los días con funding tenso, cuántos acabaron risk-off (P-065)."}
 
 # ---------------------------------------------------------------- motor 7 (revisión del 18-dic-2026)
 MOTOR7_PUBLICA = False   # 19-dic-2026, decisión de Mario: v6.9 sigue publicado y el motor 7 va EN SOMBRA (prob_m7). Criterio (cambiado el 19-dic tras el consejo 23): intensidad + lado, no RPS; ver LADO_PESOS
@@ -766,13 +817,14 @@ def evaluar_direccion(filas, prev_dias):
 
 def _registro_factores(d3, res):
     """Factores activos y componentes de puntos de cada día emitido (para aprender después)."""
-    fondo = [t["id"] for t in res.get("fondo", {}).get("traza", [])]
+    fondo_sem = [t["id"] for t in res.get("fondo", {}).get("traza", [])]
     por_fecha = {d.get("fecha"): d for d in d3.get("dias", [])}
     out = []
     for x in res.get("dias", []):
         d = por_fecha.get(x["fecha"], {})
         r = {"fecha": x["fecha"], "prob": x["prob"], "base": res.get("base"), "modo": x["modo"], "confianza": x["confianza"],
-             "fondo": fondo, "dispersion": [e["id"] if isinstance(e, dict) else e for e in d.get("dispersion", [])],
+             "fondo": [t["id"] for t in x["fondo_traza"] if isinstance(t, dict) and t.get("id")] if isinstance(x.get("fondo_traza"), list) else fondo_sem,
+             "fondo_semana": fondo_sem, "dispersion": [e["id"] if isinstance(e, dict) else e for e in d.get("dispersion", [])],
              "direccion": [t["id"] for t in x.get("traza_direccion", []) if t.get("pts")],
              "componentes": {"fondo_off": x["fondo_off"], "fondo_on": x["fondo_on"], "disp": x["dispersion"],
                              "dir_off": x["dir_off"], "dir_on": x["dir_on"]}}
@@ -783,19 +835,20 @@ def _registro_factores(d3, res):
 
 def dataset_aprendizaje(hist):
     """Une cada día emitido con su resultado (que llega una semana después, en resultados_rev)."""
-    emit, resu, excl = {}, {}, set()
+    emit, resu, excl, causas = {}, {}, set(), {}
     for s in hist.get("semanas", []):
         for p in s.get("prob_emitidas", []):
             emit.setdefault(p["fecha"], {"fecha": p["fecha"], "prob": {k: p[k] for k in ("on", "neu", "off")},
                                          "base": s.get("base_usada")})
         for f in s.get("factores_dias", []): emit[f["fecha"]] = {**emit.get(f["fecha"], {}), **f}
         for d in (s.get("direccion_rev") or {}).get("dias", []):
-            if d.get("causa") and d["causa"] != "liquidez": excl.add(d["fecha"])   # P-025
+            if d.get("causa"): causas[d["fecha"]] = d["causa"]   # v6.9.1: la causa se anota; ya no excluye el día (antes P-025 sesgaba la muestra)
             emit.setdefault(d["fecha"], {"fecha": d["fecha"], "prob": d["prob"]})
             if d.get("manual"): emit[d["fecha"]].setdefault("motor", [d["manual"]["motor"][k] for k in ("on", "neu", "off")])
             resu.setdefault(d["fecha"], d["resultado"])
         for r in s.get("resultados_rev", []): resu[r["fecha"]] = r["resultado"]
-    return [{**emit[f], "resultado": resu[f]} for f in sorted(emit) if resu.get(f) in ("on", "neu", "off") and f not in excl]
+    return [{**emit[f], "resultado": resu[f], **({"causa": causas[f]} if f in causas else {})}
+            for f in sorted(emit) if resu.get(f) in ("on", "neu", "off") and f not in excl]
 
 def _modelo_dia(th, r):
     a_on, a_off, k_fo, k_fn, k_d, k_do, k_dn = th
@@ -868,8 +921,21 @@ def aprendizaje(hist):
                                                         "brier_motor": round(brier(dict(zip(("on", "neu", "off"), r["motor"])), r["resultado"]), 4)} for r in man]}
     # 5. pesos aprendidos (neurona softmax del motor)
     out["pesos"] = ajustar_pesos(datos) if sum(1 for r in datos if r.get("componentes")) >= 3 else None
+    # 6. causa de los días fuertes (solo se cuenta; desde v6.9.1 no saca días de la muestra)
+    cz = defaultdict(int)
+    for r in datos:
+        if r["resultado"] in ("on", "off"): cz[f'{r["resultado"]}:{r.get("causa") or "sin_causa"}'] += 1
+    out["causas_dias_fuertes"] = dict(sorted(cz.items()))
+    # 7. P-065: funding acertado frente a transmisión a los activos, acumulado
+    fr = [s_["funding_rev"] for s_ in hist.get("semanas", []) if s_.get("funding_rev")]
+    out["funding_transmision"] = {"semanas": len(fr),
+        "funding_acertados": sum(x["funding"]["acertados"] for x in fr), "funding_previstos": sum(x["funding"]["previstos"] for x in fr),
+        "sorpresas": sum(x["funding"]["sorpresas"] for x in fr),
+        "dias_tensos": sum(x["transmision"]["dias_tensos"] for x in fr), "tensos_off": sum(x["transmision"]["off"] for x in fr)}
     out["senales"] = senales_aprendizaje(out)
     return out
+
+FACTORES_FUNDING = ("sofr_ge_iorb", "gc_ge_iorb", "srf_material")
 
 def senales_aprendizaje(a):
     """Convierte el diagnóstico en propuestas solo cuando la muestra lo permite; si no, dice cuánto falta."""
@@ -893,8 +959,15 @@ def senales_aprendizaje(a):
             for lado in ("off", "on"):
                 gap = v[f"{lado}_observado"] - v[f"{lado}_predicho"]
                 if abs(gap) > 15:
-                    s.append(f"Factor {f}: con él activo se predijo {lado} {v[f'{lado}_predicho']} % y ocurrió {v[f'{lado}_observado']} % "
-                             f"({v['n']} días). Su peso parece {'corto' if gap > 0 else 'excesivo'}.")
+                    t = (f"Factor {f}: con él activo se predijo {lado} {v[f'{lado}_predicho']} % y ocurrió {v[f'{lado}_observado']} % "
+                         f"({v['n']} días). Su peso parece {'corto' if gap > 0 else 'excesivo'}.")
+                    ft = a.get("funding_transmision") or {}
+                    if f in FACTORES_FUNDING and ft.get("funding_previstos"):   # P-065: separar diagnóstico de funding y transmisión
+                        t += (f" Matiz P-065: el funding se acertó {ft['funding_acertados']} de {ft['funding_previstos']} días previstos; "
+                              f"de {ft['dias_tensos']} días con funding tenso, {ft['tensos_off']} acabaron risk-off: "
+                              + ("falla la transmisión a los activos, no el diagnóstico de funding." if ft["funding_acertados"] * 2 >= ft["funding_previstos"]
+                                 else "falla también el diagnóstico de funding."))
+                    s.append(t)
     man = a.get("ajustes_manuales", {})
     if man.get("n", 0) >= MIN_AJUSTES_MANUALES:
         peor = sum(1 for x in man["dias"] if x["brier_publicado"] > x["brier_motor"])
@@ -1119,6 +1192,18 @@ def selftest():
                            {"fecha": "y", "resultado": "on", "prob_emitida": {"on": 20, "neu": 40, "off": 40}}], {})
     assert t["recuento"]["acierto"] == 1 and t["recuento"]["al_reves"] == 1 and t["tasa_acierto"] == 0.5
     assert aprendizaje({})["senales"] == []
+    # v6.9.1: el aprendizaje no saca de la muestra los días fuertes sin causa «liquidez»
+    h_ = {"semanas": [{"prob_emitidas": [{"fecha": "2026-01-05", "on": 20, "neu": 40, "off": 40}],
+                       "direccion_rev": {"dias": [{"fecha": "2026-01-05", "prob": {"on": 20, "neu": 40, "off": 40}, "resultado": "off", "causa": "sector"}]},
+                       "resultados_rev": [{"fecha": "2026-01-05", "resultado": "off"}]}]}
+    assert len(dataset_aprendizaje(h_)) == 1 and dataset_aprendizaje(h_)[0]["causa"] == "sector"
+    # v6.9.1: la evaluación usa lo publicado si difiere de datos3 (caso 10-dic)
+    d3p_ = {"resultado": {"base": [20, 60, 20], "dias": [{"fecha": "2026-01-05", "prob": {"on": 35, "neu": 31, "off": 34}}]}}
+    d3_ = {"evaluacion_rev": {"dias": [{"fecha": "2026-01-05", "spx_pct": -2, "rsp_pct": -2, "ndx_pct": -2, "rut_pct": -2, "hy_pb": 20, "ccc_pb": 40,
+                                         "move_pct": 8, "dxy_pct": 1, "vix_pct": 20}]}}
+    ev_ = evaluar(d3_, d3p_, {"2026-01-05": {"fecha": "2026-01-05", "on": 33, "neu": 41, "off": 26}})
+    assert ev_["dias"][0]["prob_emitida"] == {"on": 33, "neu": 41, "off": 26} and ev_["prob_distinta_de_datos3"] == ["2026-01-05"]
+    assert "funding" in ev_ and evaluar(d3_, d3p_)["dias"][0]["prob_emitida"]["on"] == 35
     # P-030: MOVE ≥ 100 si venía de < 100; ≥ 110 si ya estaba en ≥ 100; 2 de 3 en subastas; TIPS exige MOVE y hawkish
     mv = lambda vals: {"move": [{"fecha": str(i), "valor": v} for i, v in enumerate(vals)]}
     assert condicion_move(mv([95, 96, 97, 98, 99, 101]))["ok"] and not condicion_move(mv([102, 99, 99, 99, 99, 105]))["ok"]
@@ -1614,7 +1699,13 @@ def validar(parte, carpeta, marc):
             # recálculo independiente: el resultado guardado debe coincidir con el motor
             rec = calcular(d)
             for a, b in zip(rec["dias"], res["dias"]):
-                if a["prob"] != b["prob"]: err.append(f'{a["fecha"]}: resultado guardado {b["prob"]} ≠ recálculo {a["prob"]}')
+                aj = b.get("ajuste_manual") if isinstance(b.get("ajuste_manual"), dict) else None   # ajuste del analista pedido por el usuario
+                if aj:
+                    pm = dict(zip(("on", "neu", "off"), aj.get("motor") or []))
+                    if pm != a["prob"]: err.append(f'{a["fecha"]}: ajuste manual con motor {pm} ≠ recálculo {a["prob"]}')
+                    elif sum(b["prob"].values()) != 100: err.append(f'{a["fecha"]}: el ajuste manual no suma 100')
+                    elif not aj.get("motivo"): err.append(f'{a["fecha"]}: ajuste manual sin motivo')
+                elif a["prob"] != b["prob"]: err.append(f'{a["fecha"]}: resultado guardado {b["prob"]} ≠ recálculo {a["prob"]}')
             # las cifras del puente deben coincidir con el motor
             for x in res["dias"]:
                 p = x["prob"]
@@ -1689,6 +1780,8 @@ def registrar(hist, carpeta, evaluacion=None):
                                  for k, v in evaluacion["pistas"].items()}
         if evaluacion.get("direccion"):
             sem["direccion_rev"] = evaluacion["direccion"]
+        if evaluacion.get("funding"):                         # P-065
+            sem["funding_rev"] = evaluacion["funding"]
     sem["factores_dias"] = _registro_factores(d3, res)
     rez = completar_rezagados(hist, d3.get("evaluacion_rev", {}).get("rezagados", []))
     rez += cerrar_dias_sin_credito(hist, d3.get("evaluacion_rev", {}).get("rezagados", []), sigmas_de_series(d3.get("series")))
@@ -1840,7 +1933,10 @@ if __name__ == "__main__":
             print(f["fecha"], f["gli"], f.get("d4"), f.get("A"), f.get("estado"), f.get("causa_dominante"))
         if "desplazado" in r: print("CONTEXTO (desplazado 13 semanas, no puntúa):", r["desplazado"]["fecha"], r["desplazado"].get("estado"))
     elif cmd == "evaluar":
-        print(json.dumps(evaluar(_load(sys.argv[2]), _load(sys.argv[3])), ensure_ascii=False, indent=2))
+        pub = None   # evaluar <datos3> <datos3_anterior> [historial.json]: manda lo publicado (historial.prob_emitidas)
+        if len(sys.argv) > 4:
+            pub = {p["fecha"]: p for s_ in _load(sys.argv[4]).get("semanas", []) for p in s_.get("prob_emitidas", [])}
+        print(json.dumps(evaluar(_load(sys.argv[2]), _load(sys.argv[3]), pub), ensure_ascii=False, indent=2))
     elif cmd == "aprender":   # aprender <historial.json> [salida.json]
         a = aprendizaje(_load(sys.argv[2]))
         if len(sys.argv) > 3: _save(sys.argv[3], a)

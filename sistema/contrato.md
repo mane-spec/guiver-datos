@@ -181,7 +181,7 @@ En `ledger`, la semana REV lleva un registro por (día de settlement, familia). 
 ### datos3.json (Parte 3) — entrada del motor y del simulador
 ```json
 {
-  "parte": 3, "prompt": "P3 v6.3", "metodo": "v6.9", "corte": "…", "base": [20, 50, 30],
+  "parte": 3, "prompt": "P3 v6.4", "metodo": "v6.9.1", "corte": "…", "base": [20, 50, 30],
   "rev": ["…","…"], "obj": ["…","…"],
   "confianza": "alta|media|baja", "capas_con_dato_actual": 0,
   "modo_tension": {"por_funding": false, "por_move": false},

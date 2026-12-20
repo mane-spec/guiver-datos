@@ -102,7 +102,7 @@ d) auditoria: agente nuevo que no ha visto el trabajo, con la orden de leer T/co
    Escribe W/auditoria.md (✓/✗ y la corrección exacta). Si hay ✗ en 1–5, 8 o 10: un ciclo de corrección con un redactor de la Parte 3 (como en c), que vuelve a ejecutar motor.py prob, y validar 3 otra vez. Sube y marca.
 
 e) registro:
-   - Si hay datos3 anterior: python3 T/motor.py evaluar W/datos3.json <anterior> > W/evaluacion.json
+   - Si hay datos3 anterior: python3 T/motor.py evaluar W/datos3.json <anterior> T/historial.json > W/evaluacion.json (con el historial evalúa lo publicado de verdad, v6.9.1)
    - python3 T/motor.py registrar T/historial.json W [W/evaluacion.json] (semana, retrasos de fuentes, serie diaria de funding, pistas Nasdaq/Russell/AUDJPY, rezagados de la semana anterior y, si toca, recalibración de la base).
    - Las propuestas que devuelva, más las líneas "posible propuesta de método" de la Parte 3 o del auditor, se añaden al final de registro/propuestas.md con estado PENDIENTE.
    - Sube historial.json, propuestas.md, evaluacion.json y estado.json. Nunca modifiques prompts, pesos, umbrales ni el motor.

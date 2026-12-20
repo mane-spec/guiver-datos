@@ -1,0 +1,38 @@
+{
+ "cuenta": {
+  "episodios_dia1": 15,
+  "dias_2_o_mas": 7,
+  "episodios_con_dia2": 5,
+  "control_calendario_sin_tension": 64
+ },
+ "sp500_D-1_a_D+2": {
+  "off_dia1": 0.133,
+  "off_dia2_o_mas": 0.6,
+  "dif_2_menos_1": 0.467,
+  "ic90": [
+   0.0,
+   0.867
+  ],
+  "off_control_calendario": 0.578,
+  "n_dia1": 15,
+  "n_ep_dia2": 5
+ },
+ "nota_v21_D_a_D+2": {
+  "off_dia1": 0.267,
+  "off_dia2_o_mas": 0.6,
+  "dif_2_menos_1": 0.333,
+  "ic90": [
+   -0.085,
+   0.8
+  ],
+  "off_control_calendario": 0.508,
+  "n_dia1": 15,
+  "n_ep_dia2": 5
+ },
+ "ret_medio": {
+  "dia1": 1.468,
+  "dia2_o_mas": 0.557,
+  "control": -0.214
+ },
+ "aprueba": false
+}

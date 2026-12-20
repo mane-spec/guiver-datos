@@ -1,0 +1,139 @@
+{
+ "corte_viernes": "2026-12-18",
+ "escrito_utc": "2026-12-20T07:16:39Z",
+ "motor": "motor7-v2.1+vix9d (paso 7, 18-dic-2026)",
+ "coef_sha256": "0bd49dbc6dfce15e",
+ "datos": {
+  "vix": [
+   17.39,
+   "2026-12-18"
+  ],
+  "vix3m": [
+   22.01,
+   "2026-12-17"
+  ],
+  "vix9d": [
+   14.29,
+   "2026-12-18"
+  ]
+ },
+ "referencias": {
+  "frecuencia_fuerte_5_anios": 0.14947197400487408,
+  "on_si_fuerte": 0.5815217391304348
+ },
+ "aviso": "El lado no tiene señal demostrada: on/off salen de P(día fuerte) × reparto histórico.",
+ "dias": [
+  {
+   "fecha": "2026-12-21",
+   "h": 1,
+   "p_dia_fuerte": 0.1154,
+   "probabilidades": {
+    "on": 0.0671,
+    "lateral alcista": 0.2729,
+    "plano": 0.3667,
+    "lateral bajista": 0.245,
+    "off": 0.0483
+   },
+   "variables": {
+    "vix_log": 2.8559,
+    "vix_pctl": 0.4762,
+    "vix_term": 0.7901,
+    "vix9d_vix": 0.8217,
+    "lunes": 1.0,
+    "viernes": 0.0,
+    "inicio_mes": 0.0,
+    "fin_mes": 0.0,
+    "empleo": 0.0,
+    "h1": 1.0,
+    "h2": 0.0,
+    "h3": 0.0,
+    "h4": 0.0,
+    "h5": 0.0
+   }
+  },
+  {
+   "fecha": "2026-12-22",
+   "h": 2,
+   "p_dia_fuerte": 0.1133,
+   "probabilidades": {
+    "on": 0.0659,
+    "lateral alcista": 0.2736,
+    "plano": 0.3676,
+    "lateral bajista": 0.2456,
+    "off": 0.0474
+   },
+   "variables": {
+    "vix_log": 2.8559,
+    "vix_pctl": 0.4762,
+    "vix_term": 0.7901,
+    "vix9d_vix": 0.8217,
+    "lunes": 0.0,
+    "viernes": 0.0,
+    "inicio_mes": 0.0,
+    "fin_mes": 0.0,
+    "empleo": 0.0,
+    "h1": 0.0,
+    "h2": 1.0,
+    "h3": 0.0,
+    "h4": 0.0,
+    "h5": 0.0
+   }
+  },
+  {
+   "fecha": "2026-12-23",
+   "h": 3,
+   "p_dia_fuerte": 0.0845,
+   "probabilidades": {
+    "on": 0.0492,
+    "lateral alcista": 0.2824,
+    "plano": 0.3795,
+    "lateral bajista": 0.2536,
+    "off": 0.0354
+   },
+   "variables": {
+    "vix_log": 2.8559,
+    "vix_pctl": 0.4762,
+    "vix_term": 0.7901,
+    "vix9d_vix": 0.8217,
+    "lunes": 0.0,
+    "viernes": 0.0,
+    "inicio_mes": 0.0,
+    "fin_mes": 0.0,
+    "empleo": 0.0,
+    "h1": 0.0,
+    "h2": 0.0,
+    "h3": 1.0,
+    "h4": 0.0,
+    "h5": 0.0
+   }
+  },
+  {
+   "fecha": "2026-12-24",
+   "h": 4,
+   "p_dia_fuerte": 0.106,
+   "probabilidades": {
+    "on": 0.0617,
+    "lateral alcista": 0.2758,
+    "plano": 0.3706,
+    "lateral bajista": 0.2476,
+    "off": 0.0444
+   },
+   "variables": {
+    "vix_log": 2.8559,
+    "vix_pctl": 0.4762,
+    "vix_term": 0.7901,
+    "vix9d_vix": 0.8217,
+    "lunes": 0.0,
+    "viernes": 0.0,
+    "inicio_mes": 0.0,
+    "fin_mes": 0.0,
+    "empleo": 0.0,
+    "h1": 0.0,
+    "h2": 0.0,
+    "h3": 0.0,
+    "h4": 1.0,
+    "h5": 0.0
+   }
+  }
+ ]
+}

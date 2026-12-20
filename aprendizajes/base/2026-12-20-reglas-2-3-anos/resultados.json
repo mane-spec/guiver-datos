@@ -1,0 +1,276 @@
+{
+ "muestra": [
+  "2024-01-02",
+  "2026-10-30"
+ ],
+ "semanas": 148,
+ "reglas": {
+  "sofr_semana": {
+   "R1": {
+    "dias_activa": 179,
+    "dias": 707,
+    "p_si": 0.363,
+    "p_no": 0.03,
+    "diferencia": 0.333,
+    "ic90": [
+     0.236,
+     0.43
+    ],
+    "auc": 0.81,
+    "mitad1": 0.044,
+    "mitad2": 0.335,
+    "pasa": true
+   },
+   "R2": {
+    "dias_activa": 179,
+    "dias": 707,
+    "p_si": 0.307,
+    "p_no": 0.165,
+    "diferencia": 0.142,
+    "ic90": [
+     0.061,
+     0.23
+    ],
+    "auc": 0.584,
+    "mitad1": 0.094,
+    "mitad2": 0.089,
+    "pasa": true
+   }
+  },
+  "sofr_p021": {
+   "R1": {
+    "dias_activa": 28,
+    "dias": 707,
+    "p_si": 0.714,
+    "p_no": 0.09,
+    "diferencia": 0.624,
+    "ic90": [
+     0.477,
+     0.778
+    ],
+    "auc": 0.617,
+    "mitad1": 0.322,
+    "mitad2": 0.587,
+    "pasa": true
+   },
+   "R2": {
+    "dias_activa": 28,
+    "dias": 707,
+    "p_si": 0.75,
+    "p_no": 0.178,
+    "diferencia": 0.572,
+    "ic90": [
+     0.456,
+     0.688
+    ],
+    "auc": 0.568,
+    "mitad1": 0.538,
+    "mitad2": 0.529,
+    "pasa": true
+   }
+  },
+  "sofr_prop": {
+   "R1": {
+    "dias_activa": 44,
+    "dias": 707,
+    "p_si": 0.455,
+    "p_no": 0.092,
+    "diferencia": 0.363,
+    "ic90": [
+     0.235,
+     0.49
+    ],
+    "auc": 0.604,
+    "mitad1": 0.072,
+    "mitad2": 0.417,
+    "pasa": true
+   },
+   "R2": {
+    "dias_activa": 44,
+    "dias": 707,
+    "p_si": 0.659,
+    "p_no": 0.17,
+    "diferencia": 0.489,
+    "ic90": [
+     0.387,
+     0.589
+    ],
+    "auc": 0.589,
+    "mitad1": 0.466,
+    "mitad2": 0.461,
+    "pasa": true
+   }
+  },
+  "solo_catalizador": {
+   "R1": {
+    "dias_activa": 106,
+    "dias": 707,
+    "p_si": 0.255,
+    "p_no": 0.09,
+    "diferencia": 0.165,
+    "ic90": [
+     0.102,
+     0.231
+    ],
+    "auc": 0.604,
+    "mitad1": 0.055,
+    "mitad2": 0.246,
+    "pasa": true
+   },
+   "R2": {
+    "dias_activa": 106,
+    "dias": 707,
+    "p_si": 0.557,
+    "p_no": 0.138,
+    "diferencia": 0.419,
+    "ic90": [
+     0.345,
+     0.494
+    ],
+    "auc": 0.666,
+    "mitad1": 0.414,
+    "mitad2": 0.412,
+    "pasa": true
+   }
+  },
+  "fw_nivel": {
+   "off": {
+    "dias_activa": 164,
+    "dias": 707,
+    "p_si": 0.037,
+    "p_no": 0.074,
+    "diferencia": -0.037,
+    "ic90": [
+     -0.066,
+     -0.005
+    ],
+    "auc": 0.446,
+    "mitad1": -0.08,
+    "mitad2": -0.024,
+    "pasa": false
+   },
+   "R1": {
+    "dias_activa": 164,
+    "dias": 707,
+    "p_si": 0.079,
+    "p_no": 0.125,
+    "diferencia": -0.046,
+    "ic90": [
+     -0.107,
+     0.026
+    ],
+    "auc": 0.46,
+    "mitad1": -0.014,
+    "mitad2": -0.241,
+    "pasa": false
+   }
+  },
+  "fw_cambio": {
+   "off": {
+    "dias_activa": 166,
+    "dias": 707,
+    "p_si": 0.054,
+    "p_no": 0.068,
+    "diferencia": -0.014,
+    "ic90": [
+     -0.05,
+     0.025
+    ],
+    "auc": 0.479,
+    "mitad1": -0.052,
+    "mitad2": 0.026,
+    "pasa": false
+   },
+   "R1": {
+    "dias_activa": 166,
+    "dias": 707,
+    "p_si": 0.048,
+    "p_no": 0.135,
+    "diferencia": -0.087,
+    "ic90": [
+     -0.143,
+     -0.031
+    ],
+    "auc": 0.423,
+    "mitad1": 0.009,
+    "mitad2": -0.161,
+    "pasa": false
+   }
+  },
+  "hy15": {
+   "off": {
+    "dias_activa": 89,
+    "dias": 707,
+    "p_si": 0.079,
+    "p_no": 0.063,
+    "diferencia": 0.016,
+    "ic90": [
+     -0.032,
+     0.069
+    ],
+    "auc": 0.514,
+    "mitad1": -0.0,
+    "mitad2": 0.032,
+    "pasa": false
+   },
+   "R1": {
+    "dias_activa": 89,
+    "dias": 707,
+    "p_si": 0.191,
+    "p_no": 0.104,
+    "diferencia": 0.087,
+    "ic90": [
+     -0.021,
+     0.217
+    ],
+    "auc": 0.547,
+    "mitad1": 0.073,
+    "mitad2": 0.07,
+    "pasa": false
+   }
+  },
+  "hy15_causa": {
+   "off": {
+    "dias_activa": 89,
+    "dias": 707,
+    "p_si": 0.079,
+    "p_no": 0.063,
+    "diferencia": 0.016,
+    "ic90": [
+     -0.032,
+     0.069
+    ],
+    "auc": 0.514,
+    "mitad1": -0.0,
+    "mitad2": 0.032,
+    "pasa": false
+   },
+   "R1": {
+    "dias_activa": 89,
+    "dias": 707,
+    "p_si": 0.191,
+    "p_no": 0.104,
+    "diferencia": 0.087,
+    "ic90": [
+     -0.021,
+     0.217
+    ],
+    "auc": 0.547,
+    "mitad1": 0.073,
+    "mitad2": 0.07,
+    "pasa": false
+   }
+  }
+ },
+ "base": {
+  "fija_20_60_20": 0.359,
+  "frecuencia_2_anos": 0.2647,
+  "actual_semilla_30_40_30": 0.2648,
+  "dias": 706,
+  "frecuencia_muestra": {
+   "on": 0.084,
+   "neu": 0.851,
+   "off": 0.065
+  }
+ }
+}

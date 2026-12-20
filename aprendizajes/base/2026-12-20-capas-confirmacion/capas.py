@@ -48,7 +48,7 @@ for R in ('R1', 'R2'):
     ub = P['bl'].unique(); bs = [beta(pd.concat([P[P['bl'] == u] for u in rng.choice(ub, len(ub))])) for _ in range(2000)]
     r['principal_a_con_controles'] = {'coef': round(float(beta(P)), 3), 'p_una_cola': round(float((np.array(bs) <= 0).mean()), 4)}
     r['por_capa_a'] = {c: comp(P, c, 'a') for c in ('move_ok', 'move_refugio', 'move_sube', 'fails', 'credito', 'srfm')}
-    r['move_lectura'] = {k: {'n': int(P[m].sum()), 'a': round(float(P.loc[m, 'a'].mean()), 3) if m.sum() else None, 'b': round(float(P.loc[m, 'b'].mean()), 3) if m.sum() else None, 'c': round(float(P.loc[m, 'c'].mean()), 2) if m.sum() else None}
+    r['move_lectura'] = {k: {'n': int(m.sum()), 'a': round(float(P.loc[m, 'a'].mean()), 3) if m.sum() else None, 'b': round(float(P.loc[m, 'b'].mean()), 3) if m.sum() else None, 'c': round(float(P.loc[m, 'c'].mean()), 2) if m.sum() else None}
                          for k, m in (('deterioro_confirmado', P['move_det']), ('subiendo_solo', P['move_solo']), ('subiendo_con_refugio', P['move_refugio']), ('no_subiendo', ~P['move_sube']))}
     r['por_numero_de_capas'] = {str(int(k)): {'n': int(len(g)), 'a': round(float(g['a'].mean()), 3), 'b': round(float(g['b'].mean()), 3)} for k, g in P.groupby('n_capas')}
     N = Z[~Z[R].astype(bool)]; N = N.assign(ap=(N['a'] > 0).astype(float)); r['sin_presion_aparece'] = {c: comp(N, c, 'ap') for c in ('conf_sin_srf', 'move_ok', 'fails', 'credito')}

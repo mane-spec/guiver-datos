@@ -1,0 +1,466 @@
+{
+ "A dic25-dic26 | T0 SOFR>=IORB": {
+  "on": {
+   "n": 22,
+   "obs_%": 14,
+   "normal_%": 25,
+   "dif": -11,
+   "p": 0.279,
+   "encogida_%": 19
+  },
+  "off": {
+   "n": 22,
+   "obs_%": 23,
+   "normal_%": 7,
+   "dif": 16,
+   "p": 0.012,
+   "encogida_%": 15
+  },
+  "on_lat": {
+   "n": 22,
+   "obs_%": 23,
+   "normal_%": 37,
+   "dif": -14,
+   "p": 0.182,
+   "encogida_%": 30
+  },
+  "off_lat": {
+   "n": 22,
+   "obs_%": 45,
+   "normal_%": 13,
+   "dif": 33,
+   "p": 0.0,
+   "encogida_%": 30
+  },
+  "aj_sube": {
+   "n": 22,
+   "obs_%": 59,
+   "normal_%": 66,
+   "dif": -7,
+   "p": 0.635,
+   "encogida_%": 62
+  },
+  "cantidad_on": {
+   "n": 11,
+   "obs_%": 9,
+   "normal_%": 23,
+   "dif": -14,
+   "p": 0.278,
+   "encogida_%": 18
+  },
+  "cantidad_on_lat": {
+   "n": 11,
+   "obs_%": 27,
+   "normal_%": 36,
+   "dif": -9,
+   "p": 0.753,
+   "encogida_%": 33
+  }
+ },
+ "A dic25-dic26 | T1 SRF>=1000M": {
+  "on": {
+   "n": 7,
+   "obs_%": 29,
+   "normal_%": 28,
+   "dif": 1,
+   "p": 1.0,
+   "encogida_%": 28
+  },
+  "off": {
+   "n": 7,
+   "obs_%": 14,
+   "normal_%": 18,
+   "dif": -4,
+   "p": 1.0,
+   "encogida_%": 17
+  },
+  "on_lat": {
+   "n": 7,
+   "obs_%": 29,
+   "normal_%": 29,
+   "dif": -1,
+   "p": 1.0,
+   "encogida_%": 29
+  },
+  "off_lat": {
+   "n": 7,
+   "obs_%": 43,
+   "normal_%": 30,
+   "dif": 13,
+   "p": 0.684,
+   "encogida_%": 34
+  },
+  "aj_sube": {
+   "n": 7,
+   "obs_%": 43,
+   "normal_%": 55,
+   "dif": -12,
+   "p": 0.706,
+   "encogida_%": 52
+  },
+  "cantidad_on": {
+   "n": 3,
+   "obs_%": 0,
+   "normal_%": 27,
+   "dif": -27,
+   "p": 0.558,
+   "encogida_%": 23
+  },
+  "cantidad_on_lat": {
+   "n": 3,
+   "obs_%": 33,
+   "normal_%": 27,
+   "dif": 6,
+   "p": 1.0,
+   "encogida_%": 28
+  }
+ },
+ "A dic25-dic26 | T2 p99 SOFR-IORB>=10pb": {
+  "on": {
+   "n": 17,
+   "obs_%": 6,
+   "normal_%": 24,
+   "dif": -18,
+   "p": 0.09,
+   "encogida_%": 15
+  },
+  "off": {
+   "n": 17,
+   "obs_%": 12,
+   "normal_%": 16,
+   "dif": -4,
+   "p": 0.74,
+   "encogida_%": 14
+  },
+  "on_lat": {
+   "n": 17,
+   "obs_%": 24,
+   "normal_%": 36,
+   "dif": -12,
+   "p": 0.321,
+   "encogida_%": 30
+  },
+  "off_lat": {
+   "n": 17,
+   "obs_%": 29,
+   "normal_%": 27,
+   "dif": 3,
+   "p": 1.0,
+   "encogida_%": 28
+  },
+  "aj_sube": {
+   "n": 17,
+   "obs_%": 47,
+   "normal_%": 59,
+   "dif": -12,
+   "p": 0.437,
+   "encogida_%": 53
+  },
+  "cantidad_on": {
+   "n": 12,
+   "obs_%": 8,
+   "normal_%": 23,
+   "dif": -15,
+   "p": 0.311,
+   "encogida_%": 18
+  },
+  "cantidad_on_lat": {
+   "n": 12,
+   "obs_%": 25,
+   "normal_%": 35,
+   "dif": -10,
+   "p": 0.554,
+   "encogida_%": 32
+  }
+ },
+ "A dic25-dic26 | T3 TGCR>=IORB": {
+  "on": {
+   "n": 18,
+   "obs_%": 17,
+   "normal_%": 22,
+   "dif": -6,
+   "p": 0.591,
+   "encogida_%": 20
+  },
+  "off": {
+   "n": 18,
+   "obs_%": 0,
+   "normal_%": 15,
+   "dif": -15,
+   "p": 0.089,
+   "encogida_%": 8
+  },
+  "on_lat": {
+   "n": 18,
+   "obs_%": 33,
+   "normal_%": 34,
+   "dif": -1,
+   "p": 1.0,
+   "encogida_%": 34
+  },
+  "off_lat": {
+   "n": 18,
+   "obs_%": 33,
+   "normal_%": 25,
+   "dif": 8,
+   "p": 0.581,
+   "encogida_%": 29
+  },
+  "aj_sube": {
+   "n": 18,
+   "obs_%": 61,
+   "normal_%": 62,
+   "dif": -1,
+   "p": 1.0,
+   "encogida_%": 62
+  },
+  "cantidad_on": {
+   "n": 15,
+   "obs_%": 20,
+   "normal_%": 23,
+   "dif": -3,
+   "p": 1.0,
+   "encogida_%": 22
+  },
+  "cantidad_on_lat": {
+   "n": 15,
+   "obs_%": 33,
+   "normal_%": 34,
+   "dif": -1,
+   "p": 1.0,
+   "encogida_%": 34
+  }
+ },
+ "B 2019-nov25 | T0 SOFR>=IORB": {
+  "on": {
+   "n": 50,
+   "obs_%": 36,
+   "normal_%": 23,
+   "dif": 13,
+   "p": 0.045,
+   "encogida_%": 32
+  },
+  "off": {
+   "n": 50,
+   "obs_%": 18,
+   "normal_%": 19,
+   "dif": -1,
+   "p": 0.868,
+   "encogida_%": 18
+  },
+  "on_lat": {
+   "n": 50,
+   "obs_%": 36,
+   "normal_%": 30,
+   "dif": 6,
+   "p": 0.36,
+   "encogida_%": 34
+  },
+  "off_lat": {
+   "n": 50,
+   "obs_%": 16,
+   "normal_%": 24,
+   "dif": -8,
+   "p": 0.238,
+   "encogida_%": 18
+  },
+  "aj_sube": {
+   "n": 50,
+   "obs_%": 58,
+   "normal_%": 54,
+   "dif": 4,
+   "p": 0.572,
+   "encogida_%": 57
+  },
+  "cantidad_on": {
+   "n": 37,
+   "obs_%": 41,
+   "normal_%": 24,
+   "dif": 17,
+   "p": 0.023,
+   "encogida_%": 35
+  },
+  "cantidad_on_lat": {
+   "n": 37,
+   "obs_%": 38,
+   "normal_%": 29,
+   "dif": 8,
+   "p": 0.292,
+   "encogida_%": 35
+  }
+ },
+ "B 2019-nov25 | T1 SRF>=1000M": {
+  "on": {
+   "n": 16,
+   "obs_%": 56,
+   "normal_%": 25,
+   "dif": 31,
+   "p": 0.005,
+   "encogida_%": 39
+  },
+  "off": {
+   "n": 16,
+   "obs_%": 6,
+   "normal_%": 17,
+   "dif": -11,
+   "p": 0.324,
+   "encogida_%": 12
+  },
+  "on_lat": {
+   "n": 16,
+   "obs_%": 44,
+   "normal_%": 31,
+   "dif": 13,
+   "p": 0.278,
+   "encogida_%": 37
+  },
+  "off_lat": {
+   "n": 16,
+   "obs_%": 19,
+   "normal_%": 22,
+   "dif": -4,
+   "p": 0.779,
+   "encogida_%": 21
+  },
+  "aj_sube": {
+   "n": 16,
+   "obs_%": 69,
+   "normal_%": 54,
+   "dif": 15,
+   "p": 0.315,
+   "encogida_%": 61
+  },
+  "cantidad_on": {
+   "n": 14,
+   "obs_%": 57,
+   "normal_%": 25,
+   "dif": 32,
+   "p": 0.009,
+   "encogida_%": 38
+  },
+  "cantidad_on_lat": {
+   "n": 14,
+   "obs_%": 43,
+   "normal_%": 31,
+   "dif": 12,
+   "p": 0.38,
+   "encogida_%": 36
+  }
+ },
+ "B 2019-nov25 | T2 p99 SOFR-IORB>=10pb": {
+  "on": {
+   "n": 37,
+   "obs_%": 41,
+   "normal_%": 24,
+   "dif": 16,
+   "p": 0.031,
+   "encogida_%": 35
+  },
+  "off": {
+   "n": 37,
+   "obs_%": 8,
+   "normal_%": 18,
+   "dif": -10,
+   "p": 0.136,
+   "encogida_%": 12
+  },
+  "on_lat": {
+   "n": 37,
+   "obs_%": 41,
+   "normal_%": 29,
+   "dif": 11,
+   "p": 0.153,
+   "encogida_%": 37
+  },
+  "off_lat": {
+   "n": 37,
+   "obs_%": 14,
+   "normal_%": 23,
+   "dif": -10,
+   "p": 0.178,
+   "encogida_%": 17
+  },
+  "aj_sube": {
+   "n": 37,
+   "obs_%": 54,
+   "normal_%": 55,
+   "dif": -1,
+   "p": 1.0,
+   "encogida_%": 54
+  },
+  "cantidad_on": {
+   "n": 30,
+   "obs_%": 47,
+   "normal_%": 25,
+   "dif": 22,
+   "p": 0.007,
+   "encogida_%": 38
+  },
+  "cantidad_on_lat": {
+   "n": 30,
+   "obs_%": 43,
+   "normal_%": 29,
+   "dif": 14,
+   "p": 0.105,
+   "encogida_%": 38
+  }
+ },
+ "B 2019-nov25 | T3 TGCR>=IORB": {
+  "on": {
+   "n": 36,
+   "obs_%": 36,
+   "normal_%": 25,
+   "dif": 11,
+   "p": 0.122,
+   "encogida_%": 32
+  },
+  "off": {
+   "n": 36,
+   "obs_%": 19,
+   "normal_%": 18,
+   "dif": 2,
+   "p": 0.829,
+   "encogida_%": 19
+  },
+  "on_lat": {
+   "n": 36,
+   "obs_%": 28,
+   "normal_%": 30,
+   "dif": -3,
+   "p": 0.85,
+   "encogida_%": 29
+  },
+  "off_lat": {
+   "n": 36,
+   "obs_%": 17,
+   "normal_%": 22,
+   "dif": -5,
+   "p": 0.557,
+   "encogida_%": 19
+  },
+  "aj_sube": {
+   "n": 36,
+   "obs_%": 58,
+   "normal_%": 55,
+   "dif": 4,
+   "p": 0.738,
+   "encogida_%": 57
+  },
+  "cantidad_on": {
+   "n": 26,
+   "obs_%": 42,
+   "normal_%": 25,
+   "dif": 17,
+   "p": 0.062,
+   "encogida_%": 35
+  },
+  "cantidad_on_lat": {
+   "n": 26,
+   "obs_%": 27,
+   "normal_%": 30,
+   "dif": -3,
+   "p": 0.83,
+   "encogida_%": 28
+  }
+ }
+}

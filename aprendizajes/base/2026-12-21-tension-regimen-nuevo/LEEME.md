@@ -1,0 +1,16 @@
+# Tensión redefinida para el régimen nuevo (21-dic-2026)
+Preregistro en PREREGISTRO.md; regimen.py; resultados.json; casos_regimen_nuevo.csv. Salida: cesta v2.1 en D+1..D+3 («_lat» = 2 de 3 días del lado, contando laterales). Control: mismo periodo, mismo calendario y bolsa.
+
+## Hallazgo: el signo de la transmisión se dio la vuelta en dic-2025
+| | 2019–nov-2025 | dic-2025–dic-2026 |
+|---|---|---|
+| SOFR ≥ IORB, día on fuerte | 36 % vs 23 % (+13, p 0,045) | 14 % vs 25 % (−11) |
+| SOFR ≥ IORB, lado off con laterales | 16 % vs 24 % | **45 % vs 13 % (+33, p < 0,001, n 22)** |
+| SOFR ≥ IORB, día off fuerte | 18 % vs 19 % | **23 % vs 7 % (+16, p 0,012)** |
+| SRF ≥ 1.000 M, día on | **56 % vs 25 % (p 0,005, n 16)** | 29 % vs 28 % (n 7) |
+| Cola SOFR p99 ≥ +10 pb, día on | 41 % vs 24 % (p 0,031) | 6 % vs 24 % (p 0,09) |
+| TGCR ≥ IORB | on 36 vs 25 | off 0 vs 15 (p 0,09) |
+- Antes de dic-2025 la tensión (y sobre todo el uso del SRF) acababa en risk-on: la Fed ponía el suelo. Desde dic-2025, con el SRF sin tope y compras de reservas, que el SOFR siga por encima del IORB significa que la tensión es real pese a la red, y la cesta se inclina a off en los 3 días siguientes (10 de 22 casos; probabilidad encogida 30 % frente a 13 %). Pasa el umbral corregido por pruebas múltiples (p < 0,0125).
+- Cantidad 6/11 y balance 4/11 con lado off: los dos por encima de lo normal.
+- AUDJPY: 59 % frente a 66 % (no aprueba): en los cruces de riesgo va en el mismo sentido, sin fuerza.
+- Límites: un solo año, 22 casos, régimen elegido por la fecha del cambio de la Fed (no por los datos). Exploratorio: a la sombra desde el 3-ene como «riesgo off» en el régimen actual.

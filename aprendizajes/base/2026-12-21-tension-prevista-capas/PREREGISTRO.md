@@ -8,3 +8,6 @@ Mario: «la tensión se puede prever mucho antes, y además medir el mismo día 
   B) Previsión + capas (entrada al cierre de D): S&P y AUD/JPY de D a D+2 en días previstos con ≥ 2 capas, frente a días previstos con 0 capas y frente a días no previstos emparejados con ≥ 2 capas.
   C) Lado liquidez: en días previstos, % con tensión P-065 en D, y en D+1..D+2, según capas (0, 1, ≥ 2).
 - Criterio de pista: diferencia ≥ 10 puntos, p < 0,05 (Monte Carlo, 10.000) y mismo signo en las dos mitades. Si no, se anota sin aprobar.
+
+## Enmienda (21-dic, antes de ver el resultado): MOVE real
+Mario aportó el MOVE diario 2021–2026 (datos/move_diario_2021.csv). Variante «MOVE»: misma prueba en 2021-01 a 2026-12 con la capa 4 = MOVE sube ≥ 5 % en D y el 10 años no cae más de 3 pb (si sube con los tipos bajando es refugio, no cuenta), en lugar del VXTLT. Mismo criterio de pista.

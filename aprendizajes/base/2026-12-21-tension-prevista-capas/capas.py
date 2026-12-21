@@ -1,4 +1,4 @@
-"""Tensión prevista y capas del mismo día (PREREGISTRO.md). Uso: python3 -I capas.py <aprendizajes/base> <carpeta salida>"""
+"""Tensión prevista y capas del mismo día (PREREGISTRO.md). Uso: python3 -I capas.py <aprendizajes/base> <carpeta salida> [move.csv]"""
 import sys, json, warnings; warnings.filterwarnings('ignore')
 import numpy as np, pandas as pd
 B = sys.argv[1].rstrip('/') + '/'; O = sys.argv[2].rstrip('/') + '/'
@@ -17,10 +17,15 @@ ch = lambda x: (x / x.shift(1) - 1) * 100
 c_repo = repo >= 1
 c_rrp = (rrp.shift(1) > 50) & (ch(rrp) <= -10)
 c_vix = ch(vix) >= 5
-c_vx = ch(vx) >= 5
+USAR_MOVE = len(sys.argv) > 3
+if USAR_MOVE:
+    mv = pd.read_csv(sys.argv[3], parse_dates=['fecha']).set_index('fecha')['move'].reindex(idx)
+    c_vx = (ch(mv) >= 5) & ((d10 - d10.shift(1)) * 100 > -3)
+else:
+    c_vx = ch(vx) >= 5
 c_bon = (d10 - d10.shift(1)) * 100 >= 5
 c_hy = (hy - hy.shift(1)) * 100 >= 5
-L = pd.DataFrame({'repo_srf': c_repo, 'rrp_cae': c_rrp, 'vix_sube': c_vix, 'vxtlt_sube(sust. MOVE)': c_vx, 'bonos_venta': c_bon, 'hy_ensancha': c_hy}).fillna(False)
+L = pd.DataFrame({'repo_srf': c_repo, 'rrp_cae': c_rrp, 'vix_sube': c_vix, ('move_sube' if USAR_MOVE else 'vxtlt_sube(sust. MOVE)'): c_vx, 'bonos_venta': c_bon, 'hy_ensancha': c_hy}).fillna(False)
 ncap = L.sum(axis=1)
 w = lambda x, a, b: (x.shift(-b) / x.shift(-a) - 1) * 100
 sA, aA = w(spx, -1, 2), w(aj, -1, 2)
@@ -28,7 +33,7 @@ sB, aB = w(spx, 0, 2), w(aj, 0, 2)
 tenso_fut = (tenso.shift(-1, fill_value=False) | tenso.shift(-2, fill_value=False))
 ctx = pd.DataFrame({'bolsa': np.where(spx.shift(1) < ma.shift(1), 'bajista', 'alcista'), 'vix': np.where(vix.ffill().shift(1) >= 20, 'VIX≥20', 'VIX<20'),
                     'mitad': np.where(idx < pd.Timestamp('2022-01-01'), '2018-21', '2022-26')}, index=idx)
-base = (idx >= pd.Timestamp('2018-04-03')) & ~idx.isin(list(fx)) & sA.notna().values & sB.notna().values
+base = (idx >= pd.Timestamp('2021-01-05' if USAR_MOVE else '2018-04-03')) & ~idx.isin(list(fx)) & sA.notna().values & sB.notna().values
 F = ctx.assign(prev=cal.values, ncap=ncap, tenso_D=tenso, tenso_fut=tenso_fut, sA=sA, aA=aA, sB=sB, aB=aB)[base]
 key = ['bolsa', 'vix', 'mitad']
 def comparar(Z, R, col):

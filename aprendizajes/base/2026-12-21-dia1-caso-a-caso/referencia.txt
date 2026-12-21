@@ -1,0 +1,56 @@
+            n  sube  media
+bolsa                     
+alcista  1421    58   0.13
+bajista   379    58   0.29 
+
+                n  sube  media
+tipos                         
+2Y bajando    742    63   0.29
+2Y subiendo  1058    54   0.07 
+
+           n  sube  media
+vixg                     
+VIX<20  1114    57   0.08
+VIX≥20   686    59   0.30 
+
+                       n  sube  media
+bolsa   tipos                        
+alcista 2Y bajando   625    62   0.17
+        2Y subiendo  796    54   0.09
+bajista 2Y bajando   117    67   0.92
+        2Y subiendo  262    53   0.01 
+
+Tensión real (SOFR ≥ IORB): 100 casos, S&P sube 59 %
+          n  sube  media
+bolsa                   
+alcista  81    53   0.05
+bajista  19    84   0.99 
+
+              n  sube  media
+tipos                       
+2Y bajando   59    63   0.29
+2Y subiendo  41    54   0.15 
+
+            n  sube  media
+tam                       
+pequeño    91    62   0.35
+salto ≥10   9    33  -0.95 
+
+                                   n  sube  media
+era                                              
+1 reservas escasas 2018-19        41    66   0.47
+2 crisis repo y repo Fed 2019-21  14    50  -0.31
+3 RRP lleno 2021-24                1     0  -1.70
+4 RRP vaciándose 2024-25          19    74   0.61
+5 SRF sin tope y compras 2025-26  25    44  -0.07 
+
+     fecha  dif_pb  sube_pb                                     causa  repo_fed_bn   spx  audjpy   usd
+2018-12-17    11.0     10.0                    impuestos, cupones ≥20          0.0 -3.58   -1.11 -0.62
+2019-02-28    18.0     21.0                   fin de mes, cupones ≥20          0.0  0.02   -0.02  0.58
+2019-07-15    11.0     10.0                               cupones ≥20          0.0 -0.97    0.29  0.10
+2019-09-30    55.0     53.0 fin de trimestre, fin de mes, cupones ≥20         63.5 -2.50   -1.75  0.21
+2019-11-29    10.0     10.0                   fin de mes, cupones ≥20         88.4 -1.92    0.12 -0.20
+2024-09-30     6.0     12.0 fin de trimestre, fin de mes, cupones ≥20          2.6 -0.50    2.18  0.38
+2024-12-31     9.0     12.0 fin de trimestre, fin de mes, cupones ≥20          0.0  0.60   -0.20  0.49
+2025-09-30     9.0     11.0 fin de trimestre, fin de mes, cupones ≥20          6.0  0.81   -0.67  0.26
+2025-12-26    11.0     10.0                               cupones ≥20         17.3 -0.52    0.22  0.05

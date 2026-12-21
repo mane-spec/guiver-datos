@@ -1,0 +1,218 @@
+{
+ "todos": {
+  "n": 99,
+  "AUDJPY": {
+   "sube_%": 60,
+   "normal_%": 55,
+   "dif": 5,
+   "p": 0.366,
+   "por_mitad": {
+    "2018-21": 5,
+    "2022-26": 4
+   },
+   "mediana_%": 0.22,
+   "mediana_normal_%": 0.07
+  },
+  "NZDJPY": {
+   "sube_%": 55,
+   "normal_%": 54,
+   "dif": 1,
+   "p": 0.92,
+   "por_mitad": {
+    "2018-21": 3,
+    "2022-26": -1
+   },
+   "mediana_%": 0.08,
+   "mediana_normal_%": 0.08
+  },
+  "GBPAUD": {
+   "sube_%": 44,
+   "normal_%": 50,
+   "dif": -5,
+   "p": 0.324,
+   "por_mitad": {
+    "2018-21": -6,
+    "2022-26": -4
+   },
+   "mediana_%": -0.07,
+   "mediana_normal_%": 0.0
+  },
+  "AUDNZD": {
+   "sube_%": 54,
+   "normal_%": 50,
+   "dif": 4,
+   "p": 0.484,
+   "por_mitad": {
+    "2018-21": -1,
+    "2022-26": 9
+   },
+   "mediana_%": 0.04,
+   "mediana_normal_%": 0.01
+  },
+  "cociente_mov_riesgo/flojo": {
+   "senal": 1.18,
+   "normal": 1.48
+  }
+ },
+ "cantidad": {
+  "n": 79,
+  "AUDJPY": {
+   "sube_%": 58,
+   "normal_%": 55,
+   "dif": 4,
+   "p": 0.581,
+   "por_mitad": {
+    "2018-21": 9,
+    "2022-26": -5
+   },
+   "mediana_%": 0.19,
+   "mediana_normal_%": 0.07
+  },
+  "NZDJPY": {
+   "sube_%": 54,
+   "normal_%": 54,
+   "dif": 1,
+   "p": 0.91,
+   "por_mitad": {
+    "2018-21": 6,
+    "2022-26": -7
+   },
+   "mediana_%": 0.09,
+   "mediana_normal_%": 0.08
+  },
+  "GBPAUD": {
+   "sube_%": 43,
+   "normal_%": 50,
+   "dif": -6,
+   "p": 0.257,
+   "por_mitad": {
+    "2018-21": -9,
+    "2022-26": -3
+   },
+   "mediana_%": -0.09,
+   "mediana_normal_%": 0.0
+  },
+  "AUDNZD": {
+   "sube_%": 53,
+   "normal_%": 50,
+   "dif": 3,
+   "p": 0.572,
+   "por_mitad": {
+    "2018-21": -1,
+    "2022-26": 10
+   },
+   "mediana_%": 0.04,
+   "mediana_normal_%": 0.01
+  },
+  "cociente_mov_riesgo/flojo": {
+   "senal": 1.22,
+   "normal": 1.48
+  }
+ },
+ "balance": {
+  "n": 20,
+  "AUDJPY": {
+   "sube_%": 65,
+   "normal_%": 54,
+   "dif": 11,
+   "p": 0.382,
+   "por_mitad": {
+    "2018-21": -17,
+    "2022-26": 29
+   },
+   "mediana_%": 0.24,
+   "mediana_normal_%": 0.07
+  },
+  "NZDJPY": {
+   "sube_%": 55,
+   "normal_%": 54,
+   "dif": 1,
+   "p": 1.0,
+   "por_mitad": {
+    "2018-21": -16,
+    "2022-26": 13
+   },
+   "mediana_%": 0.07,
+   "mediana_normal_%": 0.08
+  },
+  "GBPAUD": {
+   "sube_%": 50,
+   "normal_%": 50,
+   "dif": 0,
+   "p": 1.0,
+   "por_mitad": {
+    "2018-21": 13,
+    "2022-26": -8
+   },
+   "mediana_%": -0.0,
+   "mediana_normal_%": 0.0
+  },
+  "AUDNZD": {
+   "sube_%": 55,
+   "normal_%": 50,
+   "dif": 5,
+   "p": 0.822,
+   "por_mitad": {
+    "2018-21": 0,
+    "2022-26": 8
+   },
+   "mediana_%": 0.15,
+   "mediana_normal_%": 0.01
+  },
+  "cociente_mov_riesgo/flojo": {
+   "senal": 0.9,
+   "normal": 1.48
+  }
+ },
+ "desde dic-2025": {
+  "n": 24,
+  "AUDJPY": {
+   "sube_%": 54,
+   "normal_%": 54,
+   "dif": 0,
+   "p": 1.0,
+   "por_mitad": {
+    "2022-26": 0
+   },
+   "mediana_%": 0.11,
+   "mediana_normal_%": 0.07
+  },
+  "NZDJPY": {
+   "sube_%": 42,
+   "normal_%": 53,
+   "dif": -12,
+   "p": 0.314,
+   "por_mitad": {
+    "2022-26": -12
+   },
+   "mediana_%": -0.14,
+   "mediana_normal_%": 0.08
+  },
+  "GBPAUD": {
+   "sube_%": 50,
+   "normal_%": 51,
+   "dif": -1,
+   "p": 1.0,
+   "por_mitad": {
+    "2022-26": -1
+   },
+   "mediana_%": -0.01,
+   "mediana_normal_%": 0.0
+  },
+  "AUDNZD": {
+   "sube_%": 62,
+   "normal_%": 50,
+   "dif": 13,
+   "p": 0.225,
+   "por_mitad": {
+    "2022-26": 13
+   },
+   "mediana_%": 0.2,
+   "mediana_normal_%": 0.01
+  },
+  "cociente_mov_riesgo/flojo": {
+   "senal": 0.87,
+   "normal": 1.48
+  }
+ }
+}

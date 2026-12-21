@@ -16,3 +16,7 @@ Salida: etiqueta v2.1 de la cesta (forex + renta variable), algún día on / off
 - Lectura: la tensión de cantidad (impuestos, cupones, fin de mes, sin venta de bonos) tiende a acabar en risk-on de la cesta. La de balance no. Con la bolsa bajista sube el riesgo de off (y de on): más movimiento, sin aprobar.
 - Ojo: en el régimen actual (SRF sin tope y compras de reservas desde dic-2025) el rebote no aparece (21 % frente a 24 %, n 24). Puede ser que la Fed ya quite la tensión antes de que haya nada que rebotar. Se vigila en vivo desde el 3-ene.
 - 2026 caso a caso (casos.csv): de 24 primeros días, on en D+1..D+3 en 5 y off en 4. El «87 % de rebote» no aparece en la cesta; venía de días que no eran tensión real.
+
+## Anexo: medido en los cruces que opera Mario (cruces.py, cruces.json; cierre D → D+3, H.10)
+- Toda tensión real (99): AUDJPY sube 60 % frente a 55 % (p 0,37); NZDJPY 55 frente a 54; GBPAUD 44 frente a 50; AUDNZD 54 frente a 50. Tensión de cantidad: AUDJPY 58 frente a 55. Nada aprueba: el rebote de la cesta no llega con fuerza a los cruces de riesgo.
+- Descriptivo (sin prueba): el movimiento de los cruces de riesgo frente a los flojos baja tras la tensión (cociente 1,18 frente a 1,48 normal; balance 0,90; desde dic-2025, 0,87). Tras una tensión los flojos se mueven más de lo normal en proporción: no son el refugio que se espera.

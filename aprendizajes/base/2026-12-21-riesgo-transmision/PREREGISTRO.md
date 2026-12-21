@@ -12,3 +12,7 @@ Mario: «depende del contexto, pero sí hay probabilidad o al menos riesgo de tr
 - Probabilidad: por cada contexto, tasa encogida hacia la del control con prior Beta de fuerza 20 (un contexto con pocos casos casi no se separa de lo normal), con IC 90 %. Prueba: permutación (10.000) contra el control. Criterio de «riesgo distinto del normal»: |dif| ≥ 10 puntos, p < 0,05 y mismo signo en 2018–21 y 2022–26.
 - Sin periodo apartado limpio (2018–26 ya se ha mirado): lo que salga se valida en vivo desde el 3-ene. Con ~100 casos solo se detectan diferencias de ~15–20 puntos.
 - Caso a caso: tabla de 2026 (el «87 %» que recuerda Mario) con qué pasó en la cesta.
+
+## Anexo (21-dic, antes de ver): medirlo como lo usa Mario
+Mario: con señal elige cruces a favor del risk-on/off; sin ella, cruces flojos (GBPAUD, AUDNZD). Mismos 99 días y mismo control (mismo calendario y bolsa).
+Cierre D → cierre D+3 (H.10 de la Fed): % que sube y mediana de AUDJPY y NZDJPY (cruces de riesgo) y de GBPAUD y AUDNZD (flojos); y cociente de movimiento absoluto riesgo/flojo. Hipótesis: tras tensión de cantidad, AUDJPY/NZDJPY suben más que lo normal. Mismo criterio (|dif| ≥ 10, p < 0,05, mismo signo en las dos mitades).

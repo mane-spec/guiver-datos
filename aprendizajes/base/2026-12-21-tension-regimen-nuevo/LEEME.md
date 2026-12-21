@@ -24,3 +24,7 @@ Preregistro en PREREGISTRO.md; regimen.py; resultados.json; casos_regimen_nuevo.
 - Grupo flojo (EURJPY, EURGBP, GBPCAD, AUDNZD, USDJPY, EURCHF), tras SOFR ≥ IORB, cierre D → D+3 en sentido off: régimen nuevo 41 % frente a 43 % (p 1); 2019–25, 46 % frente a 49 %. Los flojos no se inclinan: son neutrales de verdad.
 - GBPAUD en el régimen nuevo: en sentido off solo el 27 % (frente al 43 %), AUDNZD 32 % (frente al 51 %). n 22, descriptivo.
 - Lo que sí se mueve a off en el régimen nuevo (descriptivo, n 22): los cruces con yen: NZDJPY 68 % frente a 38 %, EURJPY 68 % frente a 39 %, CADJPY 64 % frente a 39 %, GBPJPY 59 % frente a 39 %. AUDJPY no (41 % frente a 37 %). En 2019–25, nada.
+
+## Anexo 4: placebo de fechas y balance de los dealers (anexo4.py, anexo4.json)
+- Placebo: en 29 ventanas de 12 meses anteriores a 2025 (sin solaparse con el periodo nuevo) la diferencia del lado off va de −31 a +6 (mediana −7). Ninguna llega a +32. Las ventanas que entran en 2026 suben poco a poco (may-2025 +6, sep-2025 +20, dic-2025 +32): el giro está en los datos de 2026, no en la fecha elegida.
+- Dealers (NY Fed semanal, con 8 días de retraso): ni la financiación en repo ni los fails separan las tensiones que se transmiten (régimen nuevo: fails altos 47 %, bajos 40 %; 2019–25 on: 33 % frente a 38 %). Swap spreads: sin serie oficial gratuita. SLR: interruptor de régimen en el protocolo.

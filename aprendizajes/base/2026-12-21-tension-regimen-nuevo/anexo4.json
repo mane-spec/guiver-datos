@@ -1,0 +1,115 @@
+{
+ "dif_dic2025": 32,
+ "ventanas_previas_sin_solape": 29,
+ "previas_con_dif_>=_ref": 0,
+ "max_previa": 6,
+ "mediana_previa": -7.0,
+ "ultimas_ventanas": [
+  {
+   "inicio": "2024-11-01",
+   "dif_off_lat": -13,
+   "n": 13
+  },
+  {
+   "inicio": "2024-12-01",
+   "dif_off_lat": -15,
+   "n": 13
+  },
+  {
+   "inicio": "2025-01-01",
+   "dif_off_lat": -31,
+   "n": 10
+  },
+  {
+   "inicio": "2025-02-01",
+   "dif_off_lat": -14,
+   "n": 13
+  },
+  {
+   "inicio": "2025-03-01",
+   "dif_off_lat": -4,
+   "n": 14
+  },
+  {
+   "inicio": "2025-04-01",
+   "dif_off_lat": 0,
+   "n": 16
+  },
+  {
+   "inicio": "2025-05-01",
+   "dif_off_lat": 6,
+   "n": 16
+  },
+  {
+   "inicio": "2025-06-01",
+   "dif_off_lat": 9,
+   "n": 16
+  },
+  {
+   "inicio": "2025-07-01",
+   "dif_off_lat": 12,
+   "n": 17
+  },
+  {
+   "inicio": "2025-08-01",
+   "dif_off_lat": 18,
+   "n": 18
+  },
+  {
+   "inicio": "2025-09-01",
+   "dif_off_lat": 20,
+   "n": 22
+  },
+  {
+   "inicio": "2025-10-01",
+   "dif_off_lat": 26,
+   "n": 20
+  },
+  {
+   "inicio": "2025-11-01",
+   "dif_off_lat": 30,
+   "n": 21
+  },
+  {
+   "inicio": "2025-12-01",
+   "dif_off_lat": 32,
+   "n": 22
+  }
+ ],
+ "dealers_A_off_lat": {
+  "repo_alto=True": {
+   "n": 0,
+   "%": null
+  },
+  "repo_alto=False": {
+   "n": 22,
+   "%": 45
+  },
+  "fails_alto=True": {
+   "n": 17,
+   "%": 47
+  },
+  "fails_alto=False": {
+   "n": 5,
+   "%": 40
+  }
+ },
+ "dealers_B_on": {
+  "repo_alto=True": {
+   "n": 16,
+   "%": 31
+  },
+  "repo_alto=False": {
+   "n": 34,
+   "%": 38
+  },
+  "fails_alto=True": {
+   "n": 18,
+   "%": 33
+  },
+  "fails_alto=False": {
+   "n": 32,
+   "%": 38
+  }
+ }
+}

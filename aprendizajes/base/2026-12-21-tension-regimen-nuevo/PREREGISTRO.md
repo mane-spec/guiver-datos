@@ -18,3 +18,8 @@ Mario: «sí» a comprobarlo. Solo T0 en el periodo A (22 casos), salida lado of
 
 ## Anexo 3 (21-dic, 18:50, antes de ver): escala de riesgo de los cruces
 Mario: «¿los cruces flojos se mueven, aunque sea ligeramente, a favor del riesgo?». Escala: beta semanal (viernes a viernes, 2019–2025) de cada cruce H.10 frente al S&P; de más a menos riesgo. Tras T0 (SOFR ≥ IORB), cierre D → D+3: % de veces que cada cruce se mueve en el sentido off (signo contrario a su beta) y mediana del movimiento en «unidades de riesgo» (retorno × signo de la beta), frente a días sin tensión del mismo calendario y bolsa. Periodos A (dic-2025→) y B (2019–nov-2025). Descriptivo por cruce; prueba solo para el grupo flojo (beta en el tercio bajo) agregado.
+
+## Anexo 4 (21-dic, 19:10, antes de ver): placebo de fechas y balance de los dealers
+Consejo 39: la fecha de corte se eligió tras ver los datos; Mario: «vamos a ello».
+1) Placebo de ventanas: misma comparación (T0, lado off con laterales en D+1..D+3, control mismo calendario y bolsa) en cada ventana de 12 meses que empieza el día 1 de cada mes, de ene-2019 a dic-2025. ¿Cuántas ventanas anteriores a dic-2025 dan una diferencia ≥ la de dic-2025? Si ≥ 10 % de ellas, el giro no es especial.
+2) Balance de los dealers (NY Fed, semanal, se usa el último dato publicado: fecha + 8 días ≤ D): financiación en repo de los dealers (PDSORA-UTSETTOT) y fails (PDFTD+PDFTR), cada uno sobre/bajo su mediana de 52 semanas. Casos T0 de A (lado off) y de B (día on), por grupo. Descriptivo. Swap spreads: sin serie gratuita oficial, no se mide. SLR: interruptor de régimen, no dato.

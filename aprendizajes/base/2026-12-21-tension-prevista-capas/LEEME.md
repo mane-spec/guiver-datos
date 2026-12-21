@@ -1,0 +1,6 @@
+# Tensión prevista y capas del mismo día (21-dic-2026)
+Preregistro en PREREGISTRO.md; capas.py; resultados.json; dias_previstos.csv. 2018-04 a 2026-12, sin FOMC. MOVE = VXTLT (sustituto). HY solo desde dic-2023.
+- Previsión: tensión P-065 en D el 41 % de los días previstos (299) frente al 13 % del resto. Mercado de D−1 a D+2 en días previstos: 58 % frente a 58 % (sin efecto).
+- Previsión + capas del día D (entrada al cierre de D, S&P de D a D+2): 0 capas 52 % frente a 60 % (−8, p 0,09); 1 capa 65 % (+6); ≥ 2 capas 47 % frente a 58 % (−12, p 0,054; −10 en 2018–21 y −12 en 2022–26). No aprueba por poco (p ≥ 0,05) y la escalera no es limpia (1 capa sale al revés). Frente a los previstos con 0 capas, −2.
+- Liquidez: en días previstos con repo/SRF ≥ 1.000 M la tensión sigue en D+1..D+2 el 53 % frente al 28 % sin capas; con HY ensanchando, 42 %; con ON RRP cayendo, 12 %. Descriptivo.
+- Días no previstos con ≥ 2 capas de mercado: tensión en D 12 % frente a 13 %; las capas de mercado no detectan la tensión sorpresa.

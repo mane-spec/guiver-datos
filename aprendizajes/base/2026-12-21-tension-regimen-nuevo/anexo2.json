@@ -1,0 +1,44 @@
+{
+ "reservas_mediana_bn": 3,
+ "reservas_rango_bn": [
+  3,
+  3
+ ],
+ "reservas bajas": {
+  "n": 16,
+  "off_lat_%": 50,
+  "normal_%": 23
+ },
+ "reservas altas": {
+  "n": 6,
+  "off_lat_%": 33,
+  "normal_%": 14
+ },
+ "reservas bajando 4s": {
+  "n": 10,
+  "off_lat_%": 40,
+  "normal_%": 16
+ },
+ "reservas subiendo 4s": {
+  "n": 12,
+  "off_lat_%": 50,
+  "normal_%": 21
+ },
+ "control cal+bolsa+10a dia": {
+  "obs_%": 45,
+  "normal_%": 19,
+  "dif": 26,
+  "p": 0.005
+ },
+ "control cal+bolsa+10a 5 sesiones": {
+  "obs_%": 45,
+  "normal_%": 19,
+  "dif": 26,
+  "p": 0.004
+ },
+ "casos con 10a subiendo 5s": {
+  "n": 5,
+  "off_lat_%": 60,
+  "sin": 41
+ }
+}

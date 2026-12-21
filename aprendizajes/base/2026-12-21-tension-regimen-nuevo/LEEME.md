@@ -14,3 +14,7 @@ Preregistro en PREREGISTRO.md; regimen.py; resultados.json; casos_regimen_nuevo.
 - Cantidad 6/11 y balance 4/11 con lado off: los dos por encima de lo normal.
 - AUDJPY: 59 % frente a 66 % (no aprueba): en los cruces de riesgo va en el mismo sentido, sin fuerza.
 - Límites: un solo año, 22 casos, régimen elegido por la fecha del cambio de la Fed (no por los datos). Exploratorio: a la sombra desde el 3-ene como «riesgo off» en el régimen actual.
+
+## Anexo 2: ¿balance de la Fed o emisión/tipos? (anexo2.py, anexo2.json)
+- Controlando por tipos (mismo calendario, bolsa y 10 años subiendo el día o en 5 sesiones): lado off 45 % frente a 19 % (+26, p 0,005 y 0,004). No es solo emisión o subida de tipos.
+- Reservas: con reservas bajas 50 % frente a 23 % (n 16); altas 33 % frente a 14 % (n 6); bajando o subiendo en 4 semanas, 40 % y 50 %. Pasa en todos los niveles: lo que cuenta es el régimen de la red (SRF sin tope), no cuántas reservas hay ese día. Descriptivo, n pequeño.

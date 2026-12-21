@@ -10,3 +10,8 @@ Salida: etiqueta v2.1 de la cesta, algún día on / off en D+1..D+3; también on
 Control: días sin la condición, mismo calendario y misma bolsa (sobre/bajo media 200), mismo periodo.
 Periodos: A) régimen nuevo dic-2025 → dic-2026 (el que importa; exploratorio por tamaño); B) ene-2019 → nov-2025 como referencia.
 Criterio de pista en A: |dif| ≥ 10 puntos y p < 0,05 (permutación 10.000), y mismo signo en B no exigido (régimen distinto). Con 4 definiciones × 2 lados, cualquier p > 0,0125 se marca como «no concluyente». Probabilidades encogidas hacia lo normal (prior fuerza 20). Caso a caso de A en casos_regimen_nuevo.csv.
+
+## Anexo 2 (21-dic, 18:05, antes de ver): ¿balance de la Fed o emisión/tipos?
+Mario: «sí» a comprobarlo. Solo T0 en el periodo A (22 casos), salida lado off con laterales en D+1..D+3.
+1) Reservas (WRESBAL semanal, último dato ≤ D): casos con reservas bajo/sobre la mediana del periodo A, y con reservas bajando/subiendo en 4 semanas. Descriptivo (n pequeño).
+2) Control por tipos: repetir la comparación emparejando además por el 10 años (sube ≥ 3 pb en D sí/no) y, aparte, por el 10 años en 5 sesiones (sube ≥ 10 pb sí/no). Si el lado off sigue ≥ 10 puntos por encima con p < 0,05, no es solo tipos/emisión.

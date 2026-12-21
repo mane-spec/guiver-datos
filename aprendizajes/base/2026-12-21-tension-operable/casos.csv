@@ -1,0 +1,33 @@
+fecha,bolsa,cal,vix,mitad,dif_pb,sube_pb,p90_pb,salto,repo_D_bn,sigue_tensa,empeora,spx_d1d3,audjpy_d1d3
+2019-04-02,alcista,sin calendario,VIX<20,2019-21,6.0,0.0,6.0,menor,0.0,True,False,0.67,-0.15
+2019-04-15,alcista,calendario,VIX<20,2019-21,7.0,3.0,6.0,menor,0.0,True,True,-0.07,-0.34
+2019-04-26,alcista,sin calendario,VIX<20,2019-21,6.0,1.0,6.0,menor,0.0,True,True,-0.66,-0.78
+2019-05-15,alcista,sin calendario,VIX<20,2019-21,13.0,9.0,7.0,menor,0.0,True,False,-1.25,0.18
+2019-05-31,alcista,calendario,VIX<20,2019-21,14.0,9.0,8.0,menor,0.0,False,False,2.98,0.1
+2019-06-26,alcista,sin calendario,VIX<20,2019-21,8.0,2.0,8.0,menor,0.0,True,True,1.35,0.14
+2019-07-15,alcista,calendario,VIX<20,2019-21,11.0,10.0,9.1,salto ≥10,0.0,True,False,-0.3,-0.24
+2019-09-04,alcista,sin calendario,VIX<20,2019-21,11.0,4.0,10.1,menor,0.0,True,False,0.08,0.96
+2019-09-16,alcista,calendario,VIX<20,2019-21,33.0,23.0,11.0,salto ≥10,0.0,True,True,0.04,-1.03
+2019-09-24,alcista,sin calendario,VIX<20,2019-21,16.0,11.0,11.1,salto ≥10,105.0,True,True,-0.77,0.46
+2019-10-15,alcista,calendario,VIX<20,2019-21,20.0,15.0,12.1,salto ≥10,87.7,True,True,-0.12,1.1
+2020-12-29,alcista,sin calendario,VIX≥20,2019-21,0.0,1.0,0.0,menor,0.0,True,False,-0.84,-0.44
+2023-12-28,alcista,sin calendario,VIX<20,2022-26,0.0,1.0,-8.0,menor,0.0,True,False,-1.36,0.26
+2024-07-01,alcista,calendario,VIX<20,2022-26,0.0,7.0,-7.0,menor,0.0,False,False,1.06,0.76
+2024-09-30,alcista,calendario,VIX<20,2022-26,6.0,12.0,-5.0,salto ≥10,2.6,True,True,-0.15,1.53
+2024-10-31,alcista,calendario,VIX≥20,2022-26,0.0,9.0,-5.0,menor,0.0,False,False,0.94,0.13
+2024-12-16,alcista,calendario,VIX<20,2022-26,0.0,5.0,-5.0,menor,0.0,False,False,-3.03,1.4
+2024-12-24,alcista,sin calendario,VIX<20,2022-26,0.0,9.0,-5.0,menor,0.0,True,True,-2.16,-0.6
+2025-03-31,bajista,calendario,VIX≥20,2022-26,1.0,7.0,-3.9,menor,0.0,False,False,-4.2,-1.1
+2025-04-08,bajista,sin calendario,VIX≥20,2022-26,0.0,7.0,-3.0,menor,0.1,True,True,-1.71,2.94
+2025-04-30,bajista,calendario,VIX≥20,2022-26,1.0,5.0,-2.9,menor,0.1,False,False,0.83,0.51
+2025-06-26,alcista,sin calendario,VIX<20,2022-26,0.0,4.0,-2.0,menor,0.0,True,True,0.4,-0.24
+2025-09-04,alcista,sin calendario,VIX<20,2022-26,1.0,2.0,-1.0,menor,0.0,True,False,0.48,0.62
+2025-09-11,alcista,sin calendario,VIX<20,2022-26,1.0,2.0,-1.0,menor,0.0,True,True,0.34,-0.25
+2025-09-25,alcista,sin calendario,VIX<20,2022-26,3.0,5.0,-0.9,menor,0.0,True,True,0.67,-0.01
+2025-10-10,alcista,sin calendario,VIX<20,2022-26,0.0,2.0,0.0,menor,0.0,True,True,-0.23,-0.67
+2025-11-07,alcista,sin calendario,VIX<20,2022-26,3.0,1.0,3.0,menor,2.0,True,True,-1.39,0.74
+2025-11-24,alcista,sin calendario,VIX≥20,2022-26,6.0,3.0,5.0,menor,0.0,True,True,1.23,1.45
+2025-12-15,alcista,calendario,VIX<20,2022-26,10.0,8.0,6.0,menor,16.8,False,True,-0.37,0.2
+2025-12-26,alcista,calendario,VIX<20,2022-26,11.0,10.0,6.2,salto ≥10,17.3,True,True,-0.87,0.13
+2026-10-30,alcista,calendario,VIX<20,2022-26,5.0,1.0,5.0,menor,0.0,True,True,1.95,0.31
+2026-11-25,bajista,sin calendario,VIX≥20,2022-26,5.0,1.0,4.1,menor,0.0,True,True,1.46,0.44

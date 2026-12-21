@@ -1,0 +1,208 @@
+{
+ "n_casos": 32,
+ "todos": {
+  "spx": {
+   "n": 32,
+   "observado": 47,
+   "esperado": 57,
+   "dif": -10,
+   "p": 0.285
+  },
+  "audjpy": {
+   "n": 32,
+   "observado": 62,
+   "esperado": 53,
+   "dif": 10,
+   "p": 0.28
+  },
+  "liquidez_sigue_tensa_%": 78,
+  "liquidez_empeora_%": 59,
+  "spx_por_mitad": {
+   "2019-21": -21,
+   "2022-26": -3
+  }
+ },
+ "bolsa=alcista": {
+  "spx": {
+   "n": 28,
+   "observado": 46,
+   "esperado": 57,
+   "dif": -10,
+   "p": 0.344
+  },
+  "audjpy": {
+   "n": 28,
+   "observado": 61,
+   "esperado": 51,
+   "dif": 10,
+   "p": 0.347
+  },
+  "liquidez_sigue_tensa_%": 82,
+  "liquidez_empeora_%": 61,
+  "spx_por_mitad": {
+   "2019-21": -21,
+   "2022-26": -3
+  }
+ },
+ "bolsa=bajista": {
+  "spx": {
+   "n": 4,
+   "observado": 50,
+   "esperado": 56,
+   "dif": -6,
+   "p": 1.0
+  },
+  "audjpy": {
+   "n": 4,
+   "observado": 75,
+   "esperado": 65,
+   "dif": 10,
+   "p": 1.0
+  },
+  "liquidez_sigue_tensa_%": 50,
+  "liquidez_empeora_%": 50,
+  "spx_por_mitad": {
+   "2019-21": null,
+   "2022-26": -6
+  }
+ },
+ "salto=salto ≥10": {
+  "spx": {
+   "n": 6,
+   "observado": 17,
+   "esperado": 57,
+   "dif": -40,
+   "p": 0.093
+  },
+  "audjpy": {
+   "n": 6,
+   "observado": 67,
+   "esperado": 50,
+   "dif": 17,
+   "p": 0.46
+  },
+  "liquidez_sigue_tensa_%": 100,
+  "liquidez_empeora_%": 83,
+  "spx_por_mitad": {
+   "2019-21": -37,
+   "2022-26": null
+  }
+ },
+ "salto=menor": {
+  "spx": {
+   "n": 26,
+   "observado": 54,
+   "esperado": 57,
+   "dif": -3,
+   "p": 0.843
+  },
+  "audjpy": {
+   "n": 26,
+   "observado": 62,
+   "esperado": 53,
+   "dif": 8,
+   "p": 0.437
+  },
+  "liquidez_sigue_tensa_%": 73,
+  "liquidez_empeora_%": 54,
+  "spx_por_mitad": {
+   "2019-21": -13,
+   "2022-26": 2
+  }
+ },
+ "cal=calendario": {
+  "spx": {
+   "n": 14,
+   "observado": 43,
+   "esperado": 52,
+   "dif": -10,
+   "p": 0.594
+  },
+  "audjpy": {
+   "n": 14,
+   "observado": 71,
+   "esperado": 54,
+   "dif": 17,
+   "p": 0.281
+  },
+  "liquidez_sigue_tensa_%": 50,
+  "liquidez_empeora_%": 50,
+  "spx_por_mitad": {
+   "2019-21": -21,
+   "2022-26": -3
+  }
+ },
+ "cal=sin calendario": {
+  "spx": {
+   "n": 18,
+   "observado": 50,
+   "esperado": 60,
+   "dif": -10,
+   "p": 0.477
+  },
+  "audjpy": {
+   "n": 18,
+   "observado": 56,
+   "esperado": 51,
+   "dif": 4,
+   "p": 0.813
+  },
+  "liquidez_sigue_tensa_%": 100,
+  "liquidez_empeora_%": 67,
+  "spx_por_mitad": {
+   "2019-21": -20,
+   "2022-26": -3
+  }
+ },
+ "mitad=2019-21": {
+  "spx": {
+   "n": 12,
+   "observado": 42,
+   "esperado": 62,
+   "dif": -21,
+   "p": 0.233
+  },
+  "audjpy": {
+   "n": 12,
+   "observado": 50,
+   "esperado": 49,
+   "dif": 1,
+   "p": 1.0
+  },
+  "liquidez_sigue_tensa_%": 92,
+  "liquidez_empeora_%": 50,
+  "spx_por_mitad": {
+   "2019-21": -21,
+   "2022-26": null
+  }
+ },
+ "mitad=2022-26": {
+  "spx": {
+   "n": 20,
+   "observado": 50,
+   "esperado": 53,
+   "dif": -3,
+   "p": 0.824
+  },
+  "audjpy": {
+   "n": 20,
+   "observado": 70,
+   "esperado": 55,
+   "dif": 15,
+   "p": 0.254
+  },
+  "liquidez_sigue_tensa_%": 70,
+  "liquidez_empeora_%": 65,
+  "spx_por_mitad": {
+   "2019-21": null,
+   "2022-26": -3
+  }
+ },
+ "control_negativo_P065_bajo_IORB": {
+  "n": 69,
+  "observado": 54,
+  "esperado": 56,
+  "dif": -2,
+  "p": 0.713
+ }
+}

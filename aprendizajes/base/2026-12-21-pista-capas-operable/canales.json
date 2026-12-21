@@ -1,0 +1,144 @@
+{
+ "bolsa_S&P": {
+  "n": 52,
+  "lado_on_%": 42,
+  "normal_%": 58,
+  "dif": -16,
+  "p": 0.027,
+  "dif_por_mitad": {
+   "2018-21": -24,
+   "2022-26": -15
+  },
+  "mediana_senal": -0.2,
+  "mediana_normal": 0.2
+ },
+ "bolsa_Nasdaq100": {
+  "n": 52,
+  "lado_on_%": 48,
+  "normal_%": 57,
+  "dif": -9,
+  "p": 0.208,
+  "dif_por_mitad": {
+   "2018-21": -24,
+   "2022-26": -7
+  },
+  "mediana_senal": -0.21,
+  "mediana_normal": 0.27
+ },
+ "credito_HY_OAS": {
+  "n": 38,
+  "lado_on_%": 50,
+  "normal_%": 49,
+  "dif": 1,
+  "p": 1.0,
+  "dif_por_mitad": {
+   "2022-26": 1
+  },
+  "mediana_senal": 0.5,
+  "mediana_normal": 0.0
+ },
+ "MOVE": {
+  "n": 52,
+  "lado_on_%": 63,
+  "normal_%": 54,
+  "dif": 9,
+  "p": 0.205,
+  "dif_por_mitad": {
+   "2018-21": 30,
+   "2022-26": 7
+  },
+  "mediana_senal": 2.03,
+  "mediana_normal": 0.49
+ },
+ "dolar_amplio": {
+  "n": 52,
+  "lado_on_%": 46,
+  "normal_%": 50,
+  "dif": -4,
+  "p": 0.585,
+  "dif_por_mitad": {
+   "2018-21": -13,
+   "2022-26": -3
+  },
+  "mediana_senal": -0.04,
+  "mediana_normal": 0.0
+ },
+ "carry_AUDJPY": {
+  "n": 52,
+  "lado_on_%": 52,
+  "normal_%": 55,
+  "dif": -4,
+  "p": 0.672,
+  "dif_por_mitad": {
+   "2018-21": -16,
+   "2022-26": -2
+  },
+  "mediana_senal": 0.1,
+  "mediana_normal": 0.11
+ },
+ "refugio_10a(tipo)": {
+  "n": 52,
+  "lado_on_%": 46,
+  "normal_%": 51,
+  "dif": -5,
+  "p": 0.58,
+  "dif_por_mitad": {
+   "2018-21": 8,
+   "2022-26": -6
+  },
+  "mediana_senal": -1.0,
+  "mediana_normal": 1.0
+ },
+ "VIX": {
+  "n": 52,
+  "lado_on_%": 48,
+  "normal_%": 55,
+  "dif": -7,
+  "p": 0.334,
+  "dif_por_mitad": {
+   "2018-21": -20,
+   "2022-26": -5
+  },
+  "mediana_senal": -0.37,
+  "mediana_normal": 0.97
+ },
+ "petroleo_WTI": {
+  "n": 52,
+  "lado_on_%": 52,
+  "normal_%": 54,
+  "dif": -2,
+  "p": 0.891,
+  "dif_por_mitad": {
+   "2018-21": 0,
+   "2022-26": -1
+  },
+  "mediana_senal": 0.31,
+  "mediana_normal": 0.28
+ },
+ "etiqueta_v21(nota D+1..D+2)": {
+  "n": 52,
+  "lado_on_%": 54,
+  "normal_%": 56,
+  "dif": -2,
+  "p": 0.783,
+  "dif_por_mitad": {
+   "2018-21": -21,
+   "2022-26": 0
+  },
+  "mediana_senal": 0.07,
+  "mediana_normal": 0.17
+ },
+ "etiqueta_v21_off_en_D+1/D+2": {
+  "n": 52,
+  "lado_on_%": 83,
+  "normal_%": 89,
+  "dif": -6,
+  "p": 0.171,
+  "dif_por_mitad": {
+   "2018-21": 9,
+   "2022-26": -8
+  },
+  "mediana_senal": 1.0,
+  "mediana_normal": 1.0
+ }
+}

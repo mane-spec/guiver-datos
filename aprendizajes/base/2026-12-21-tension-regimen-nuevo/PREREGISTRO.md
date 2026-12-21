@@ -15,3 +15,6 @@ Criterio de pista en A: |dif| ≥ 10 puntos y p < 0,05 (permutación 10.000), y 
 Mario: «sí» a comprobarlo. Solo T0 en el periodo A (22 casos), salida lado off con laterales en D+1..D+3.
 1) Reservas (WRESBAL semanal, último dato ≤ D): casos con reservas bajo/sobre la mediana del periodo A, y con reservas bajando/subiendo en 4 semanas. Descriptivo (n pequeño).
 2) Control por tipos: repetir la comparación emparejando además por el 10 años (sube ≥ 3 pb en D sí/no) y, aparte, por el 10 años en 5 sesiones (sube ≥ 10 pb sí/no). Si el lado off sigue ≥ 10 puntos por encima con p < 0,05, no es solo tipos/emisión.
+
+## Anexo 3 (21-dic, 18:50, antes de ver): escala de riesgo de los cruces
+Mario: «¿los cruces flojos se mueven, aunque sea ligeramente, a favor del riesgo?». Escala: beta semanal (viernes a viernes, 2019–2025) de cada cruce H.10 frente al S&P; de más a menos riesgo. Tras T0 (SOFR ≥ IORB), cierre D → D+3: % de veces que cada cruce se mueve en el sentido off (signo contrario a su beta) y mediana del movimiento en «unidades de riesgo» (retorno × signo de la beta), frente a días sin tensión del mismo calendario y bolsa. Periodos A (dic-2025→) y B (2019–nov-2025). Descriptivo por cruce; prueba solo para el grupo flojo (beta en el tercio bajo) agregado.

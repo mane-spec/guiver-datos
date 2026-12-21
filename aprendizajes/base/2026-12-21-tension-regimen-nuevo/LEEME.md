@@ -18,3 +18,9 @@ Preregistro en PREREGISTRO.md; regimen.py; resultados.json; casos_regimen_nuevo.
 ## Anexo 2: ¿balance de la Fed o emisión/tipos? (anexo2.py, anexo2.json)
 - Controlando por tipos (mismo calendario, bolsa y 10 años subiendo el día o en 5 sesiones): lado off 45 % frente a 19 % (+26, p 0,005 y 0,004). No es solo emisión o subida de tipos.
 - Reservas: con reservas bajas 50 % frente a 23 % (n 16); altas 33 % frente a 14 % (n 6); bajando o subiendo en 4 semanas, 40 % y 50 %. Pasa en todos los niveles: lo que cuenta es el régimen de la red (SRF sin tope), no cuántas reservas hay ese día. Descriptivo, n pequeño.
+
+## Anexo 3: escala de riesgo de los cruces (cruces_escala.py, cruces_escala.json)
+- Escala (beta semanal frente al S&P, 2019–nov-2025), de más a menos riesgo: AUDUSD 0,34 · AUDJPY 0,31 · NZDUSD 0,30 · NZDJPY 0,27 · AUDCHF 0,24 · GBPUSD 0,23 · EURAUD −0,21 · GBPJPY 0,20 · USDCAD −0,18 · CADJPY 0,15 · EURUSD 0,14 · GBPAUD −0,11 · EURJPY 0,10 · EURGBP −0,09 · GBPCAD 0,05 · AUDNZD 0,04 · USDJPY −0,03 · EURCHF 0,03.
+- Grupo flojo (EURJPY, EURGBP, GBPCAD, AUDNZD, USDJPY, EURCHF), tras SOFR ≥ IORB, cierre D → D+3 en sentido off: régimen nuevo 41 % frente a 43 % (p 1); 2019–25, 46 % frente a 49 %. Los flojos no se inclinan: son neutrales de verdad.
+- GBPAUD en el régimen nuevo: en sentido off solo el 27 % (frente al 43 %), AUDNZD 32 % (frente al 51 %). n 22, descriptivo.
+- Lo que sí se mueve a off en el régimen nuevo (descriptivo, n 22): los cruces con yen: NZDJPY 68 % frente a 38 %, EURJPY 68 % frente a 39 %, CADJPY 64 % frente a 39 %, GBPJPY 59 % frente a 39 %. AUDJPY no (41 % frente a 37 %). En 2019–25, nada.

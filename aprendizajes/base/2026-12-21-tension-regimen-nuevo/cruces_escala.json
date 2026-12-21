@@ -1,0 +1,292 @@
+{
+ "escala": [
+  {
+   "AUDUSD": 0.34
+  },
+  {
+   "AUDJPY": 0.31
+  },
+  {
+   "NZDUSD": 0.3
+  },
+  {
+   "NZDJPY": 0.27
+  },
+  {
+   "AUDCHF": 0.24
+  },
+  {
+   "GBPUSD": 0.23
+  },
+  {
+   "EURAUD": -0.21
+  },
+  {
+   "GBPJPY": 0.2
+  },
+  {
+   "USDCAD": -0.18
+  },
+  {
+   "CADJPY": 0.15
+  },
+  {
+   "EURUSD": 0.14
+  },
+  {
+   "GBPAUD": -0.11
+  },
+  {
+   "EURJPY": 0.1
+  },
+  {
+   "EURGBP": -0.09
+  },
+  {
+   "GBPCAD": 0.05
+  },
+  {
+   "AUDNZD": 0.04
+  },
+  {
+   "USDJPY": -0.03
+  },
+  {
+   "EURCHF": 0.03
+  }
+ ],
+ "A dic25-dic26": {
+  "AUDUSD": {
+   "beta": 0.34,
+   "sentido_off_%": 36,
+   "normal_%": 43,
+   "mediana_off_%": -0.2
+  },
+  "AUDJPY": {
+   "beta": 0.31,
+   "sentido_off_%": 41,
+   "normal_%": 37,
+   "mediana_off_%": -0.06
+  },
+  "NZDUSD": {
+   "beta": 0.3,
+   "sentido_off_%": 55,
+   "normal_%": 41,
+   "mediana_off_%": 0.18
+  },
+  "NZDJPY": {
+   "beta": 0.27,
+   "sentido_off_%": 68,
+   "normal_%": 38,
+   "mediana_off_%": 0.37
+  },
+  "AUDCHF": {
+   "beta": 0.24,
+   "sentido_off_%": 41,
+   "normal_%": 29,
+   "mediana_off_%": -0.17
+  },
+  "GBPUSD": {
+   "beta": 0.23,
+   "sentido_off_%": 59,
+   "normal_%": 46,
+   "mediana_off_%": 0.06
+  },
+  "EURAUD": {
+   "beta": -0.21,
+   "sentido_off_%": 27,
+   "normal_%": 35,
+   "mediana_off_%": -0.19
+  },
+  "GBPJPY": {
+   "beta": 0.2,
+   "sentido_off_%": 59,
+   "normal_%": 39,
+   "mediana_off_%": 0.1
+  },
+  "USDCAD": {
+   "beta": -0.18,
+   "sentido_off_%": 59,
+   "normal_%": 57,
+   "mediana_off_%": 0.17
+  },
+  "CADJPY": {
+   "beta": 0.15,
+   "sentido_off_%": 64,
+   "normal_%": 39,
+   "mediana_off_%": 0.34
+  },
+  "EURUSD": {
+   "beta": 0.14,
+   "sentido_off_%": 45,
+   "normal_%": 58,
+   "mediana_off_%": -0.03
+  },
+  "GBPAUD": {
+   "beta": -0.11,
+   "sentido_off_%": 27,
+   "normal_%": 43,
+   "mediana_off_%": -0.23
+  },
+  "EURJPY": {
+   "beta": 0.1,
+   "sentido_off_%": 68,
+   "normal_%": 39,
+   "mediana_off_%": 0.28
+  },
+  "EURGBP": {
+   "beta": -0.09,
+   "sentido_off_%": 41,
+   "normal_%": 43,
+   "mediana_off_%": -0.03
+  },
+  "GBPCAD": {
+   "beta": 0.05,
+   "sentido_off_%": 45,
+   "normal_%": 42,
+   "mediana_off_%": -0.05
+  },
+  "AUDNZD": {
+   "beta": 0.04,
+   "sentido_off_%": 32,
+   "normal_%": 51,
+   "mediana_off_%": -0.18
+  },
+  "USDJPY": {
+   "beta": -0.03,
+   "sentido_off_%": 41,
+   "normal_%": 69,
+   "mediana_off_%": -0.16
+  },
+  "EURCHF": {
+   "beta": 0.03,
+   "sentido_off_%": 59,
+   "normal_%": 41,
+   "mediana_off_%": 0.06
+  },
+  "GRUPO FLOJO EURJPY+EURGBP+GBPCAD+AUDNZD+USDJPY+EURCHF": {
+   "n": 22,
+   "sentido_off_%": 41,
+   "normal_%": 43,
+   "p": 1.0,
+   "mediana_off_%": -0.068
+  }
+ },
+ "B 2019-nov25": {
+  "AUDUSD": {
+   "beta": 0.34,
+   "sentido_off_%": 44,
+   "normal_%": 47,
+   "mediana_off_%": -0.04
+  },
+  "AUDJPY": {
+   "beta": 0.31,
+   "sentido_off_%": 42,
+   "normal_%": 46,
+   "mediana_off_%": -0.14
+  },
+  "NZDUSD": {
+   "beta": 0.3,
+   "sentido_off_%": 48,
+   "normal_%": 49,
+   "mediana_off_%": -0.01
+  },
+  "NZDJPY": {
+   "beta": 0.27,
+   "sentido_off_%": 46,
+   "normal_%": 47,
+   "mediana_off_%": -0.09
+  },
+  "AUDCHF": {
+   "beta": 0.24,
+   "sentido_off_%": 58,
+   "normal_%": 50,
+   "mediana_off_%": 0.2
+  },
+  "GBPUSD": {
+   "beta": 0.23,
+   "sentido_off_%": 42,
+   "normal_%": 49,
+   "mediana_off_%": -0.12
+  },
+  "EURAUD": {
+   "beta": -0.21,
+   "sentido_off_%": 52,
+   "normal_%": 50,
+   "mediana_off_%": 0.06
+  },
+  "GBPJPY": {
+   "beta": 0.2,
+   "sentido_off_%": 44,
+   "normal_%": 45,
+   "mediana_off_%": -0.15
+  },
+  "USDCAD": {
+   "beta": -0.18,
+   "sentido_off_%": 52,
+   "normal_%": 51,
+   "mediana_off_%": 0.02
+  },
+  "CADJPY": {
+   "beta": 0.15,
+   "sentido_off_%": 42,
+   "normal_%": 47,
+   "mediana_off_%": -0.19
+  },
+  "EURUSD": {
+   "beta": 0.14,
+   "sentido_off_%": 40,
+   "normal_%": 48,
+   "mediana_off_%": -0.1
+  },
+  "GBPAUD": {
+   "beta": -0.11,
+   "sentido_off_%": 46,
+   "normal_%": 51,
+   "mediana_off_%": -0.05
+  },
+  "EURJPY": {
+   "beta": 0.1,
+   "sentido_off_%": 42,
+   "normal_%": 46,
+   "mediana_off_%": -0.36
+  },
+  "EURGBP": {
+   "beta": -0.09,
+   "sentido_off_%": 50,
+   "normal_%": 47,
+   "mediana_off_%": -0.01
+  },
+  "GBPCAD": {
+   "beta": 0.05,
+   "sentido_off_%": 44,
+   "normal_%": 45,
+   "mediana_off_%": -0.03
+  },
+  "AUDNZD": {
+   "beta": 0.04,
+   "sentido_off_%": 52,
+   "normal_%": 50,
+   "mediana_off_%": 0.03
+  },
+  "USDJPY": {
+   "beta": -0.03,
+   "sentido_off_%": 54,
+   "normal_%": 52,
+   "mediana_off_%": 0.08
+  },
+  "EURCHF": {
+   "beta": 0.03,
+   "sentido_off_%": 52,
+   "normal_%": 54,
+   "mediana_off_%": 0.01
+  },
+  "GRUPO FLOJO EURJPY+EURGBP+GBPCAD+AUDNZD+USDJPY+EURCHF": {
+   "n": 50,
+   "sentido_off_%": 46,
+   "normal_%": 49,
+   "p": 0.677,
+   "mediana_off_%": -0.008
+  }
+ }
+}

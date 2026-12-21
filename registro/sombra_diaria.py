@@ -1,0 +1,136 @@
+#!/usr/bin/env python3
+"""Sombra diaria de la tensión de funding (protocolo del 21-dic-2026; ensayo en seco del 22-dic-2026 al 2-ene-2027).
+
+Cada día hábil, a las 14:10 de Madrid (el SOFR de D sale a las 8:00 de Nueva York de D+1):
+  --registrar  apunta en sombra/diario.csv el día D con lo que se sabe: SOFR, TGCR, cola p99, IORB, uso del SRF, ON RRP,
+               tensión prevista por calendario, si es primer día de episodio (SOFR ≥ IORB tras un día sin ello), causa
+               (10 años +3 pb = balance) y la probabilidad de lado off de la hipótesis H1 del régimen actual.
+  --cerrar     rellena el resultado cuando ya hay etiqueta de la cesta (v2.1, registro.etiquetas) para D+1, D+2 y D+3:
+               clases y «lado off» = 2 de 3 días off o lateral bajista.
+No publica nada: es solo registro. Un dato que falta se deja vacío, nunca 0.
+Fuentes: NY Fed (API pública de tipos y operaciones) y FRED (API oficial con FRED_API_KEY), con User-Agent de bot.
+"""
+import csv, json, os, sys, time, urllib.request
+from datetime import date, datetime, timedelta, timezone
+
+AQUI = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, AQUI)
+import registro as R
+
+NY = "https://markets.newyorkfed.org/api"
+UA = "GuiverResearch-datos/1.0 (+github actions; sombra diaria de funding)"
+DIARIO = os.path.join(AQUI, "sombra", "diario.csv")
+# Hipótesis del protocolo (knowledge/claude/protocolo-sombra-2027.md). Si la Fed cambia la red (tope del SRF, compras de
+# reservas, SLR), se cambia REGIMEN a mano con fecha y motivo, y H1 se suspende.
+REGIMEN = "SRF sin tope (desde 11-dic-2025)"
+H1 = {"primer_dia": 0.30, "normal": 0.13}
+# Reuniones del FOMC (día de la decisión). 2027: copiar de federalreserve.gov/monetarypolicy/fomccalendars.htm antes de fin de enero.
+FOMC = {"2026-12-09"}
+CAMPOS = ["fecha", "registrado_utc", "regimen", "sofr", "tgcr", "sofr_p99", "iorb", "sofr_iorb_pb", "tgcr_iorb_pb", "p99_iorb_pb",
+          "tension", "primer_dia", "srf_bn", "on_rrp_bn", "prevista", "motivo_prevista", "dgs10_cambio_pb", "causa", "fomc",
+          "p_lado_off", "clases_D1_D3", "lado_off", "off_fuerte", "on_fuerte", "cerrado_utc"]
+
+def _get(url, t=90):
+    return urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": UA}), timeout=t).read().decode()
+
+def _fred(serie):
+    k = os.environ.get("FRED_API_KEY", "").strip(); out = {}
+    if not k: return out
+    for i in range(3):
+        try:
+            js = json.loads(_get(f"https://api.stlouisfed.org/fred/series/observations?series_id={serie}&api_key={k}&file_type=json"
+                                 f"&observation_start={(date.today() - timedelta(days=60)).isoformat()}"))
+            for o in js["observations"]:
+                if o["value"] != ".": out[o["date"]] = float(o["value"])
+            return out
+        except Exception as e:
+            print("reintento FRED", serie, str(e).replace(k, "***")); time.sleep(5 * (i + 1))
+    return out
+
+def _nyfed():
+    a = (date.today() - timedelta(days=21)).isoformat(); b = date.today().isoformat()
+    tipos, ops = {}, {}
+    js = json.loads(_get(f"{NY}/rates/all/search.json?startDate={a}&endDate={b}"))
+    for r in js.get("refRates", []):
+        if r.get("type") in ("SOFR", "TGCR"): tipos.setdefault(r["effectiveDate"], {})[r["type"]] = (r.get("percentRate"), r.get("percentPercentile99"))
+    js = json.loads(_get(f"{NY}/rp/all/all/results/search.json?startDate={a}&endDate={b}", 180))
+    for o in (js.get("repo") or {}).get("operations", []):
+        d = o.get("operationDate"); t = o.get("operationType"); acc = o.get("totalAmtAccepted")
+        if d and t in ("Repo", "Reverse Repo") and acc is not None:
+            ops.setdefault(d, {"Repo": 0.0, "Reverse Repo": 0.0})[t] += float(acc) / 1e9
+    return tipos, ops
+
+def _prevista(d):
+    """Calendario de tensión prevista que se conoce de antemano (sin cupones: la API antigua de fiscaldata está congelada)."""
+    f = date.fromisoformat(d); motivos = []
+    sig = f + timedelta(days=1)
+    while sig.weekday() >= 5 or sig.isoformat() in R.FESTIVOS: sig += timedelta(days=1)
+    if sig.month != f.month: motivos.append("fin de mes" + (" y trimestre" if f.month in (3, 6, 9, 12) else ""))
+    ant = f - timedelta(days=1)
+    while ant.weekday() >= 5 or ant.isoformat() in R.FESTIVOS: ant -= timedelta(days=1)
+    if ant.month != f.month: motivos.append("inicio de mes")
+    if f.month in (3, 4, 6, 9, 12) and f.day >= 15 and (ant.month != f.month or ant.day < 15): motivos.append("impuestos")
+    return ("sí" if motivos else "no"), ", ".join(motivos)
+
+def leer():
+    if not os.path.exists(DIARIO): return []
+    return list(csv.DictReader(open(DIARIO)))
+
+def escribir(filas):
+    os.makedirs(os.path.dirname(DIARIO), exist_ok=True)
+    with open(DIARIO, "w", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=CAMPOS); w.writeheader(); w.writerows(sorted(filas, key=lambda r: r["fecha"]))
+
+def _pb(x, y): return "" if x in (None, "") or y in (None, "") else round((float(x) - float(y)) * 100, 1)
+
+def registrar():
+    filas = leer(); hechas = {r["fecha"] for r in filas}
+    tipos, ops = _nyfed(); iorb = _fred("IORB"); d10 = _fred("DGS10")
+    ahora = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M")
+    previo = {r["fecha"]: r for r in filas}
+    for d in sorted(tipos):
+        if d in hechas or "SOFR" not in tipos[d]: continue
+        sofr, p99 = tipos[d]["SOFR"]; tg = tipos[d].get("TGCR", (None, None))[0]
+        io = iorb.get(d) or (iorb[max(k for k in iorb if k <= d)] if any(k <= d for k in iorb) else None)
+        sp = _pb(sofr, io); tension = "" if sp == "" else ("sí" if sp >= 0 else "no")
+        ant = [r for r in sorted(previo.values(), key=lambda r: r["fecha"]) if r["fecha"] < d]
+        primer = "" if tension == "" or not ant else ("sí" if tension == "sí" and ant[-1]["tension"] == "no" else "no")
+        dd = sorted(k for k in d10 if k <= d); c10 = round((d10[dd[-1]] - d10[dd[-2]]) * 100, 1) if len(dd) >= 2 and dd[-1] == d else ""
+        fomc = "sí" if d in FOMC or (ant and ant[-1]["fecha"] in FOMC) else "no"
+        prev, motivo = _prevista(d)
+        p = "" if primer == "" else (H1["primer_dia"] if primer == "sí" and fomc == "no" else H1["normal"])
+        o = ops.get(d, {})
+        fila = {"fecha": d, "registrado_utc": ahora, "regimen": REGIMEN, "sofr": sofr, "tgcr": tg, "sofr_p99": p99, "iorb": io,
+                "sofr_iorb_pb": sp, "tgcr_iorb_pb": _pb(tg, io), "p99_iorb_pb": _pb(p99, io), "tension": tension, "primer_dia": primer,
+                "srf_bn": round(o["Repo"], 3) if o else "", "on_rrp_bn": round(o["Reverse Repo"], 1) if o else "",
+                "prevista": prev, "motivo_prevista": motivo, "dgs10_cambio_pb": c10,
+                "causa": "" if c10 == "" else ("balance" if c10 >= 3 else "cantidad"), "fomc": fomc, "p_lado_off": p}
+        filas.append({k: fila.get(k, "") for k in CAMPOS}); previo[d] = fila; print("registrado", d, tension, primer, p)
+    escribir(filas)
+
+def cerrar():
+    R.descargar(date.today().isoformat())
+    et = {e["fecha"]: e["clase"] for e in R.etiquetas()}; dias = sorted(et)
+    filas = leer(); ahora = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M")
+    for r in filas:
+        if r["cerrado_utc"]: continue
+        sig = [d for d in dias if d > r["fecha"]][:3]
+        if len(sig) < 3: continue
+        c = [et[d] for d in sig]
+        r["clases_D1_D3"] = " / ".join(c)
+        r["lado_off"] = "sí" if sum(x in ("off", "lateral bajista") for x in c) >= 2 else "no"
+        r["off_fuerte"] = "sí" if "off" in c else "no"; r["on_fuerte"] = "sí" if "on" in c else "no"
+        r["cerrado_utc"] = ahora; print("cerrado", r["fecha"], r["clases_D1_D3"])
+    escribir(filas)
+
+def selftest():
+    assert _prevista("2026-12-31")[0] == "sí" and "fin de mes" in _prevista("2026-12-31")[1]
+    assert "inicio de mes" in _prevista("2027-01-04")[1]
+    assert _prevista("2026-12-22")[0] == "no"
+    assert "impuestos" in _prevista("2026-12-15")[1]
+    assert _pb(3.92, 3.90) == 2.0 and _pb(None, 3.9) == ""
+    print("selftest OK")
+
+if __name__ == "__main__":
+    a = sys.argv[1] if len(sys.argv) > 1 else "--selftest"
+    {"--registrar": registrar, "--cerrar": cerrar, "--selftest": selftest}[a]()

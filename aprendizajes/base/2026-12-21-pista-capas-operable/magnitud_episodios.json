@@ -1,0 +1,50 @@
+{
+ "cierre_D_a_D+2": {
+  "senal": {
+   "n": 52,
+   "media_%": -0.01,
+   "mediana_%": -0.18,
+   "peor_25%": -0.75,
+   "sube_%": 40
+  },
+  "no_previstos": {
+   "n": 1178,
+   "media_%": 0.11,
+   "mediana_%": 0.21,
+   "peor_25%": -0.64,
+   "sube_%": 58
+  },
+  "episodios": {
+   "n": 47,
+   "media_%": -0.03,
+   "mediana_%": -0.21,
+   "peor_25%": -0.75,
+   "sube_%": 40,
+   "p_vs_no_previstos": 0.018
+  }
+ },
+ "cierre_D+1_a_D+3": {
+  "senal": {
+   "n": 52,
+   "media_%": 0.09,
+   "mediana_%": 0.22,
+   "peor_25%": -0.7,
+   "sube_%": 58
+  },
+  "no_previstos": {
+   "n": 1178,
+   "media_%": 0.13,
+   "mediana_%": 0.22,
+   "peor_25%": -0.6,
+   "sube_%": 58
+  },
+  "episodios": {
+   "n": 47,
+   "media_%": 0.01,
+   "mediana_%": 0.18,
+   "peor_25%": -0.74,
+   "sube_%": 55,
+   "p_vs_no_previstos": 0.766
+  }
+ }
+}

@@ -65,7 +65,7 @@ https://markets.newyorkfed.org/api/rp/all/all/results/lastTwoWeeks.json
 - Puede haber dos o más operaciones "Repo" por día (mañana, tarde y, a veces, una de precio múltiple): súmalas por día.
 - Campos: operationDate, operationType, totalAmtSubmitted, totalAmtAccepted (en dólares: divide entre 1.000.000.000 para bn), tipos si aparecen.
 - ON RRP y SRF son cosas distintas: nunca uses Reverse Repo para medir SRF.
-Clasificación del SRF por día: 0 o importes de millones = sin uso / técnico; miles de millones, o uso repetido varios días fuera de fin de mes, fin de trimestre y tax dates = material.
+Clasificación del SRF por día: 0 o importes de millones = sin uso / técnico; 5 bn o más aceptados en un día = material; por debajo de 5 bn = uso puntual (dilo con la cifra, pero no es material), aunque se repita. Mínimo fijado el 22-dic-2026: desde dic-2025, los 11 días con 5 bn o más fueron todos de tensión y 9 de ellos siguieron tensos al día siguiente; de los 5 días entre 1 y 5 bn, solo 1.
 
 E) EUR/USD CME XEURBI — CSV oficial (sin cabecera: fecha,ticker,valor en pb):
 https://www.cmegroup.com/reports/cme-xccy-basis-historical-data.csv

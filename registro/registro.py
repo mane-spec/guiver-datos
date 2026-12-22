@@ -154,7 +154,8 @@ def _asof(serie, fecha, max_dias=7):
 
 def prever(viernes):
     coef = json.load(open(os.path.join(AQUI, "motor_final_coef.json")))
-    vix = leer_cboe("VIX") or leer_fred("VIXCLS"); v3 = leer_fred("VXVCLS") or leer_cboe("VIX3M"); v9 = leer_cboe("VIX9D")
+    vix = leer_cboe("VIX") or leer_fred("VIXCLS"); v3f, v3c = leer_fred("VXVCLS"), leer_cboe("VIX3M"); v9 = leer_cboe("VIX9D")
+    v3 = v3c if v3c and (not v3f or max(v3c) > max(v3f)) else v3f   # el más reciente: FRED va un día por detrás (el 20-dic se usó VIX del 18 con VIX3M del 17)
     v, fv = _asof(vix, viernes); t3, f3 = _asof(v3, viernes); n9, f9 = _asof(v9, viernes)
     fv_all = sorted(f for f in vix if f <= viernes); ventana = [vix[f] for f in fv_all[-252:]]
     base = {"vix_log": math.log(v) if v else None, "vix_pctl": (sum(x <= v for x in ventana) / len(ventana)) if v else None,

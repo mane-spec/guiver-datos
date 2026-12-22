@@ -781,6 +781,43 @@ def aplicar_nivel(d3, res, ruta_datos3=None):
         res["avisos"].append(f"nivel previsto de funding no calculado: {e}")
     return res
 
+# ---------------------------------------------------------------- sesgo de la semana para elegir pares (22-dic-2026, añadido al lado)
+# Une dos cosas que ya se saben el domingo: si algún día la tensión prevista llega al 50 % (liquidez.nivel) y si el MOVE del viernes está
+# por encima de lo normal. NO cambia ninguna otra cifra. En prueba y SIN demostrar: 53 semanas (15-dic-2025 a 18-dic-2026), p 0,10 cuando el
+# corte era 0,01; antes de dic-2025 el MOVE no separaba. Estudio: estudio-base, 2026-12-22-transmision-domingo.
+SESGO_MOVE_NORMAL = 75.0             # mediana de 250 sesiones del MOVE, congelada
+SESGO_MOVE_FECHA = "2026-12-18"
+SESGO_MOVE_CADUCA = 90               # días naturales tras los que se avisa de renovarla
+SESGO_P_TENSION = 50
+SESGO_TABLA = {                      # condiciones que se cumplen: (estado, % on encogido, semanas que subió el grupo, casos)
+    2: ("semana inclinada a off", 41, 3, 11), 1: ("semana mixta", 55, 16, 29), 0: ("semana inclinada a on", 73, 11, 13)}
+SESGO_PARES_RIESGO = ["AUDJPY", "NZDJPY", "CADJPY", "GBPJPY", "AUDUSD", "NZDUSD", "AUDCHF", "NZDCHF", "EURAUD (al revés)", "GBPAUD (al revés)", "EURNZD (al revés)"]
+SESGO_PARES_FLOJOS = ["AUDNZD", "EURGBP"]
+
+def aplicar_sesgo_semana(d3, res):
+    """Añade resultado.sesgo_semana. Si falta el nivel previsto o el MOVE de la última semana, no lo calcula y deja un aviso."""
+    try:
+        corte = str(d3.get("corte") or "9999")
+        niveles = [(x["fecha"], x["liquidez"]["nivel"]["p"]) for x in res["dias"] if (x.get("liquidez") or {}).get("nivel")]
+        mv = sorted((x["fecha"], x["valor"]) for x in (d3.get("series") or {}).get("move") or [] if x.get("valor") is not None and x["fecha"] <= corte)
+        if not niveles: raise ValueError("falta el nivel previsto de funding")
+        if not mv: raise ValueError("falta el MOVE")
+        if (_d(min(x["fecha"] for x in res["dias"])) - _d(mv[-1][0])).days > 5: raise ValueError(f"el último MOVE es del {mv[-1][0]}")
+        dias = [{"fecha": f, "p": p} for f, p in niveles if p >= SESGO_P_TENSION]
+        alto = mv[-1][1] > SESGO_MOVE_NORMAL
+        estado, on, sube, n = SESGO_TABLA[bool(dias) + alto]
+        res["sesgo_semana"] = {
+            "estado": estado, "p_on": on, "p_off": 100 - on, "casos": {"sube": sube, "semanas": n},
+            "tension": {"si": bool(dias), "dias": dias, "p_max": max(p for _, p in niveles), "umbral": SESGO_P_TENSION},
+            "move": {"alto": alto, "valor": mv[-1][1], "fecha": mv[-1][0], "normal": SESGO_MOVE_NORMAL},
+            "pares_riesgo": SESGO_PARES_RIESGO, "pares_flojos": SESGO_PARES_FLOJOS,
+            "nota": "En prueba y sin demostrar: sale de 53 semanas desde dic-2025. p_on = probabilidad de que los pares de riesgo, en conjunto, suban de lunes a viernes. No cambia las probabilidades por día."}
+        if (_d(mv[-1][0]) - _d(SESGO_MOVE_FECHA)).days > SESGO_MOVE_CADUCA:
+            res["avisos"].append(f"sesgo de la semana: lo normal del MOVE ({SESGO_MOVE_NORMAL}) es del {SESGO_MOVE_FECHA}; toca renovarlo")
+    except Exception as e:
+        res["avisos"].append(f"sesgo de la semana no calculado: {e}")
+    return res
+
 # ---------------------------------------------------------------- risk on / risk off por día (22-dic-2026, petición del usuario)
 # Solo pone nombre al lado hacia el que ya se inclinan las probabilidades publicadas; NO las cambia. Un día nunca queda «neutral»:
 # si on = off manda el posible contagio de la tensión de liquidez y, si no lo hay, el histórico (el 54 % de los días acaban on, 2006–26).
@@ -1456,6 +1493,12 @@ def selftest():
         "presion_funding": {"confirmada": True, "ventana": "fin de mes; 2027-01-05"}, "dias": []}, {"avisos": [], "dias": [
         {"fecha": "2027-01-04", "traza_direccion": [{"id": "settle_neto_absorcion20", "pts": 2}]}, {"fecha": "2027-01-05"},
         {"fecha": "2027-01-06", "traza_direccion": [{"id": "settle_neto_absorcion20", "pts": 0}]}]})
+    def ses_(p, move, f="2027-01-01"):          # sesgo de la semana: 2, 1 y 0 condiciones; sin MOVE o con MOVE viejo no se calcula
+        r_ = {"avisos": [], "dias": [{"fecha": "2027-01-04", "liquidez": {"nivel": {"p": p}}}, {"fecha": "2027-01-05", "liquidez": {}}]}
+        return aplicar_sesgo_semana({"corte": "2027-01-01", "series": {"move": [{"fecha": f, "valor": move}, {"fecha": "2027-01-04", "valor": 999}]}}, r_)
+    assert [ses_(*v)["sesgo_semana"]["p_on"] for v in ((50, 80), (50, 75), (49, 80), (10, 60))] == [41, 55, 55, 73]
+    assert ses_(50, 80)["sesgo_semana"]["estado"] == "semana inclinada a off" and not ses_(50, 80)["avisos"]
+    for v in ((50, None), (50, 80, "2026-12-18")): assert "sesgo_semana" not in ses_(*v) and ses_(*v)["avisos"]
     assert [x["liquidez"]["p_off"] for x in rm_["dias"]] == [57, 57, 24] and [x["liquidez"]["estado"] for x in rm_["dias"]] == ["riesgo de off", "riesgo de off", "vigilar"], rm_
     assert [x["prob"] for x in rl_["dias"]] == [x["prob"] for x in antes_["dias"]]
     el_ = evaluar_liquidez({"series": {"sofr_iorb": [{"fecha": "2027-01-04", "pb": 6}]}}, {"resultado": rm_})
@@ -2075,6 +2118,8 @@ def registrar(hist, carpeta, evaluacion=None):
         sem["liquidez_emitida"] = [{"fecha": x["fecha"], **x["liquidez"]} for x in res["dias"] if x.get("liquidez")]
     if res.get("riesgo"):
         sem["riesgo_emitido"] = [{"fecha": x["fecha"], **x["riesgo"]} for x in res["dias"] if x.get("riesgo")]
+    if res.get("sesgo_semana"):
+        sem["sesgo_semana_emitido"] = {k: res["sesgo_semana"][k] for k in ("estado", "p_on", "p_off", "tension", "move")}
     sem["factores_dias"] = _registro_factores(d3, res)
     rez = completar_rezagados(hist, d3.get("evaluacion_rev", {}).get("rezagados", []))
     rez += cerrar_dias_sin_credito(hist, d3.get("evaluacion_rev", {}).get("rezagados", []), sigmas_de_series(d3.get("series")))
@@ -2213,7 +2258,7 @@ if __name__ == "__main__":
         res["reglas_actualizacion"] = reglas_actualizacion(d3)
         res["escenarios_borde"] = escenarios_borde(d3)
         res = aplicar_motor7(d3, res, sys.argv[2])
-        res = aplicar_nivel(d3, aplicar_riesgo(res), sys.argv[2])
+        res = aplicar_sesgo_semana(d3, aplicar_nivel(d3, aplicar_riesgo(res), sys.argv[2]))
         d3["resultado"] = res
         _save(sys.argv[2], d3)
         for d in res["dias"]:
@@ -2221,6 +2266,8 @@ if __name__ == "__main__":
             print(f'{d["fecha"]} {d.get("dia","")}: {p["on"]}/{p["neu"]}/{p["off"]}  pts off {d["pts_off"]} on {d["pts_on"]}  {d["modo"]} {d["confianza"]}'
                   + (f'  liquidez {d["liquidez"]["estado"]} ({d["liquidez"]["p_off"] if d["liquidez"]["p_off"] is not None else "—"} % off)' if d.get("liquidez") else "")
                   + (f'  → {d["riesgo"]["estado"]}' if d.get("riesgo") else ""))
+        if res.get("sesgo_semana"):
+            print(f'sesgo de la semana (en prueba): {res["sesgo_semana"]["estado"]} ({res["sesgo_semana"]["p_on"]} % on / {res["sesgo_semana"]["p_off"]} % off)')
         for a in res["avisos"]: print("AVISO:", a)
     elif cmd == "gli":
         r = gli(_load(sys.argv[2]), sys.argv[3] if len(sys.argv) > 3 else None)

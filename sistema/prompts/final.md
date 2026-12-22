@@ -33,6 +33,13 @@ Cinco líneas como máximo:
 - con el motor 7: el día con más probabilidad de día fuerte (resultado.dia_mas_movimiento, con su p_fuerte) y la frase "El lado (on u off) no tiene señal demostrada desde el domingo: el reparto es el histórico"; con v6.9: el día más risk-off y el más risk-on, con su %;
 - la frase "No estamos en crisis de liquidez mientras ___, pero la tesis cambia si ___" de la Parte 3.
 
+## Sesgo de la semana para tus pares
+Obligatoria si existe datos3.resultado.sesgo_semana. Está en prueba y sin demostrar: dilo en una frase. Tres líneas:
+- El estado en negrita, literal (semana inclinada a on / semana mixta / semana inclinada a off), con p_on y p_off en %: es la probabilidad de que los pares de riesgo, en conjunto, suban o bajen de lunes a viernes. Con "semana mixta", añade que no hay inclinación útil.
+- Por qué: si algún día llega al umbral de tensión prevista (tension.dias con su p; si no hay ninguno, tension.p_max) y si el MOVE (move.valor, move.fecha) está por encima de lo normal (move.normal). Casos: casos.sube de casos.semanas semanas parecidas acabaron con los pares de riesgo al alza.
+- Pares sensibles (pares_riesgo) y pares flojos, en los que no se vio diferencia (pares_flojos).
+Si contradice al sesgo por día de la sección siguiente, dilo: son dos medidas distintas (la semana de los pares y cada día del mercado). No la uses para cambiar ninguna otra cifra.
+
 ## Risk on / risk off por día
 Obligatoria si existe datos3.resultado.riesgo. Es hacia dónde se inclina el mercado cada día. Una frase al empezar: es el sesgo del día, no una previsión demostrada.
 Tabla: Día (AAAA-MM-DD) · Sesgo (dias[].riesgo.estado, literal: risk on probable / ligero risk on / ligero risk off / risk off probable / cerrado) · Prob. on / neutral / off · Por qué (riesgo.motivo y, si el día tiene factor propio, cuál) · Contagio de la liquidez (contagio_off con %, frente al resultado.riesgo.contagio_normal % normal; "—" si es null).

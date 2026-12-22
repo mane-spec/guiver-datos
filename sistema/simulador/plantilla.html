@@ -396,11 +396,17 @@ const R = {on:"subidas", off:"caídas", neu:"lateral", nc:"pendiente", eq:"—"}
 const tensos = dias.filter(x => (x.r.liquidez || {}).estado === "riesgo de off");
 const titular = (RTXT[reg] || cap(reg || "Sin diagnóstico")) + (tensos.length ? `, con riesgo de tensión el ${lista(tensos)}` : "");
 
+// Sesgo de la semana (en prueba): solo muestra lo que calculó el motor
+const sesgoSemana = s => !s ? "" : `<div class="liq"><h3>Tus pares esta semana (en prueba)</h3>
+    <p class="sub"><span class="lv ${s.p_on >= 60 ? "apoyo" : s.p_on <= 45 ? "vigilar" : "tranquilo"}" style="padding:2px 8px;border-radius:10px;font-weight:600">${esc(cap(s.estado))}</span> ${s.p_on} % on · ${s.p_off} % off</p>
+    <p class="strip-note">Probabilidad de que los pares de riesgo (AUD, NZD, CAD y GBP contra yen; AUD y NZD contra dólar y franco) suban o bajen, en conjunto, de lunes a viernes. ${s.tension.si ? `Hay tensión de liquidez probable el ${s.tension.dias.map(d => esc(fc(d.fecha))).join(", ")}` : "No hay ningún día con tensión de liquidez probable"} y el MOVE está ${s.move.alto ? "por encima" : "en o por debajo"} de lo normal (${num(s.move.valor,1)} frente a ${num(s.move.normal,1)}). En ${s.casos.semanas} semanas parecidas subieron ${s.casos.sube}. No está demostrado y no cambia lo de abajo.</p></div>`;
+
 let H = `
 <section class="hero">
   <div class="eyebrow">Previsión de liquidez · ${obj[0] ? `${esc(fc(obj[0]))} – ${esc(fc(obj[1]))}` : ""}</div>
   <h1>${esc(titular)}</h1>
   <p class="sub">${esc(resumen)}</p>
+  ${sesgoSemana(res.sesgo_semana)}
   <div class="strip" role="group" aria-label="Días de la semana">${dias.map(x => `
     <button class="dbtn" type="button" data-i="${x.i}" aria-pressed="false" aria-label="${esc(fdl(x.r.fecha))}: ${esc(NIVEL[x.nivel])}, ${x.p.off} % de probabilidad de caídas">
       <span class="dw">${esc(dw(x.r.fecha))}</span><span class="dd">${pd(x.r.fecha)?.d}</span>

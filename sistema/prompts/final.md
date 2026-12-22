@@ -33,6 +33,11 @@ Cinco líneas como máximo:
 - con el motor 7: el día con más probabilidad de día fuerte (resultado.dia_mas_movimiento, con su p_fuerte) y la frase "El lado (on u off) no tiene señal demostrada desde el domingo: el reparto es el histórico"; con v6.9: el día más risk-off y el más risk-on, con su %;
 - la frase "No estamos en crisis de liquidez mientras ___, pero la tesis cambia si ___" de la Parte 3.
 
+## Risk on / risk off por día
+Obligatoria si existe datos3.resultado.riesgo. Es hacia dónde se inclina el mercado cada día. Una frase al empezar: es el sesgo del día, no una previsión demostrada.
+Tabla: Día (AAAA-MM-DD) · Sesgo (dias[].riesgo.estado, literal: risk on probable / ligero risk on / ligero risk off / risk off probable / cerrado) · Prob. on / neutral / off · Por qué (riesgo.motivo y, si el día tiene factor propio, cuál) · Contagio de la liquidez (contagio_off con %, frente al resultado.riesgo.contagio_normal % normal; "—" si es null).
+Con "cerrado", pon "—" en las demás columnas. No añadas ni cambies etiquetas.
+
 ## Liquidez on/off por día
 Obligatoria si existe datos3.resultado.liquidez. Es la financiación, no los activos: dilo en una frase al empezar.
 Tabla: Día (AAAA-MM-DD) · Liquidez (dias[].liquidez.estado, literal: on / vigilar / riesgo de off / festivo) · Probabilidad de off (p_off con el signo %) · Por qué (motivo). Con festivo, la probabilidad es "—".
@@ -85,6 +90,7 @@ Solo contexto: no cambian ninguna probabilidad. Para cada día de OBJ con algo e
 - Pistas: Nasdaq 100, Russell 2000 y AUD/JPY, con su Brier, su base y los días pendientes.
 - Tabla de aciertos de dirección (evaluacion.json → direccion): Día · Emitido on / neu / off · Lo que dijimos · Lo que pasó · Veredicto (acierto / al revés / lateral alcista, lateral bajista o lateral, según direccion.dias[].tramo, con "se inclinó a favor / en contra" si trae inclinacion / pendiente). Nunca se escribe "normal" ni "neutral" para un día lateral. Encima de la tabla, el marcador de direccion.resumen: "Días fuertes acertados a/b · Días laterales acertados c/d" (lateral acertado = se inclinó a favor; los laterales sin inclinación no cuentan). La causa de cada día (P-025: con_causa, causa) es interna: no se escribe en el informe ni en la web; solo se usa en la auditoría y en el aprendizaje, con la tasa de acierto y, si hubo ajuste del analista, el Brier del motor frente al publicado.
 - Aprendizaje acumulado ({CARPETA}aprendizaje.json, P-020): tasa de dirección acumulada, calibración (probabilidad media frente a frecuencia observada), las señales de cambio que haya y lo que falta de muestra para cada juicio.
+- Risk on / risk off (evaluacion.json → riesgo, si trae días): Día · Dijimos · Pasó (on / off / pendiente), y aciertos frente a los que habría tenido decir siempre on. Los laterales cuentan por su lado.
 - Liquidez on/off (evaluacion.json → liquidez, si trae días): Día · Dijimos (estado y p_off) · Pasó (on / off / pendiente), y su Brier frente a brier_frecuencia (más bajo = mejor). Se juzga aparte de los activos: tensión acertada sin caída del mercado es un acierto.
 - Una línea sobre qué se acertó y qué se falló, con su causa.
 Si no hay evaluación: "Primera semana con el sistema: sin evaluación".

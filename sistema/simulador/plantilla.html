@@ -237,6 +237,7 @@ const dias = (res.dias || []).map((r, i) => {
   return {r, d, p, i, nivel, abierto, act, actMax, soloActivos, porActivo};
 });
 const NIVEL = {riesgo:"riesgo", vigilar:"vigilar", tranquilo:"tranquilo", apoyo:"a favor", festivo:"festivo"};
+const RG = {"risk on probable":["risk on","apoyo"], "ligero risk on":["ligero on","apoyo"], "ligero risk off":["ligero off","vigilar"], "risk off probable":["risk off","riesgo"], "cerrado":["cerrado","festivo"]};
 const LIQ = {"on":"apoyo", "vigilar":"vigilar", "riesgo de off":"riesgo", "festivo":"festivo"};
 const top = dias.reduce((a,b) => !a || b.p.off > a.p.off ? b : a, null);
 
@@ -408,6 +409,7 @@ let H = `
       ${x.act.length ? `<span class="pa">${x.act.filter(a => a.off >= 33 && !a.mercado).map(a => `<span><b>${a.off}%</b> ${esc(a.corto)}</span>`).join("")}</span>` : ""}
     </button>`).join("")}</div>
   <p class="strip-note">Probabilidad de un día de caídas del mercado en conjunto (S&amp;P 500). En amarillo, la probabilidad <b>solo en esos activos</b>, los días en que un evento les afecta más. Toca un día para ver por qué.</p>
+  ${dias.some(x => x.r.riesgo) ? `<div class="liq"><h3>Risk on / risk off</h3><div class="liq-r">${dias.map(x => { const g = RG[(x.r.riesgo || {}).estado] || ["—","festivo"]; return `<div class="liq-d"><span class="lv ${g[1]}">${esc(g[0])}</span></div>`; }).join("")}</div><p class="strip-note">Hacia dónde se inclina el mercado cada día. «Ligero» es menos de ${res.riesgo?.umbral_claro_pts ?? 8} puntos de diferencia entre subidas y caídas. Es un sesgo, no una previsión segura.</p></div>` : ""}
   ${dias.some(x => x.r.liquidez) ? `<div class="liq"><h3>Liquidez</h3><div class="liq-r">${dias.map(x => { const l = x.r.liquidez || {}; return `<div class="liq-d"><span class="lv ${LIQ[l.estado] || "festivo"}">${esc(l.estado === "riesgo de off" ? "riesgo off" : l.estado || "—")}</span><span class="pc">${ok(l.p_off) ? l.p_off + "%" : "—"}</span></div>`; }).join("")}</div><p class="strip-note">Probabilidad de que la financiación se tense ese día (lo normal es ${res.liquidez?.frecuencia_normal ?? "—"} %). No es la probabilidad de que caiga el mercado, que es la cifra de arriba.</p></div>` : ""}
 </section>
 <section id="dia" aria-live="polite"></section>
@@ -477,6 +479,7 @@ function pintarDia(i){
     <div class="pbar" aria-hidden="true"><span style="width:${x.p.off}%;background:var(--b-off)"></span><span style="width:${x.p.neu}%;background:var(--b-neu)"></span><span style="width:${x.p.on}%;background:var(--b-on)"></span></div>
     <div class="pkey"><div class="k-off"><b>${x.p.off}%</b>caídas</div><div><b>${x.p.neu}%</b>normal</div><div class="k-on"><b>${x.p.on}%</b>subidas</div></div>
     ${x.act.length ? `<div class="blk act"><h3>${x.soloActivos ? "Solo en estos activos" : "Por activo"}</h3><ul class="chg">${x.act.map(a => `<li><span><strong class="an">${esc(a.activo)}</strong><span class="am">${esc(a.motivo)}</span></span><b class="${a.off >= 33 ? "up" : ""}">${a.off} % caídas</b></li>`).join("")}</ul>${x.act.find(a => a.sin_efecto) ? `<p class="note">${esc(x.act.find(a => a.sin_efecto).sin_efecto)}</p>` : ""}<p class="note">${x.soloActivos ? `Solo afecta a estos activos; para el resto del mercado vale la cifra de arriba (${x.p.off} %).` : "El resto del mercado sigue la cifra de arriba."} Cálculo de cada activo: mitad la probabilidad del día, mitad lo que pasó en el histórico de este evento.</p></div>` : ""}
+    ${x.r.riesgo && x.r.riesgo.lado ? `<div class="blk"><h3>Sesgo: ${esc(x.r.riesgo.estado)}</h3><p>${esc(cap(x.r.riesgo.motivo))}.</p>${ok(x.r.riesgo.contagio_off) ? `<p class="note">Puede llegar tensión de la liquidez de los días anteriores: ${x.r.riesgo.contagio_off} % de que el mercado se incline a caídas, frente al ${res.riesgo.contagio_normal} % normal. Provisional.</p>` : ""}</div>` : ""}
     ${x.r.liquidez && ok(x.r.liquidez.p_off) ? `<div class="blk"><h3>Liquidez: ${esc(x.r.liquidez.estado)} · ${x.r.liquidez.p_off} % de tensión</h3><p>${esc(cap(x.r.liquidez.motivo))}.</p>${res.liquidez?.transmision ? `<p class="note">Si la tensión llega, el mercado se inclina a caídas en los 3 días siguientes el ${res.liquidez.transmision.si_hay_tension} % de las veces, frente al ${res.liquidez.transmision.normal} % normal. Provisional: ${res.liquidez.transmision.casos} casos.</p>` : ""}</div>` : ""}
     <div class="blk"><h3>Qué puede pasar</h3><p class="lead">${esc(quePasa(x))}</p></div>
     <div class="blk"><h3>Por qué</h3><ul>${porQue(x).map(t => `<li>${t}</li>`).join("")}</ul></div>

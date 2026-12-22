@@ -1,0 +1,31 @@
+nov 20 17
+   viejo {'brier': 0.2529, 'aciertos': '11/16', 'fuertes': '3/6', 'dice off': 17, 'off medio en dias off/on': (60.8, 59.9)}
+   nuevo {'brier': 0.2324, 'aciertos': '11/16', 'fuertes': '2/5', 'dice off': 15, 'off medio en dias off/on': (53.9, 50.1)}
+   A {'brier': 0.2352, 'aciertos': '11/16', 'fuertes': '5/6', 'dice off': 9, 'off medio en dias off/on': (49.9, 46.9)}
+   B {'brier': np.float64(0.2458), 'aciertos': '9/17', 'fuertes': '4/6', 'dice off': np.int64(7), 'off medio en dias off/on': (49.0, 48.5)}
+   C {'brier': np.float64(0.2571), 'aciertos': '9/17', 'fuertes': '3/6', 'dice off': np.int64(11), 'off medio en dias off/on': (48.8, 48.5)}
+dic 14 13
+   viejo {'brier': 0.2933, 'aciertos': '5/14', 'fuertes': '0/5', 'dice off': 10, 'off medio en dias off/on': (54.8, 56.4)}
+   nuevo {'brier': 0.2735, 'aciertos': '4/13', 'fuertes': '0/5', 'dice off': 5, 'off medio en dias off/on': (47.0, 50.0)}
+   A {'brier': 0.2474, 'aciertos': '6/14', 'fuertes': '2/5', 'dice off': 7, 'off medio en dias off/on': (49.0, 49.1)}
+   B {'brier': np.float64(0.26), 'aciertos': '5/14', 'fuertes': '1/5', 'dice off': np.int64(8), 'off medio en dias off/on': (49.4, 50.8)}
+   C {'brier': np.float64(0.2827), 'aciertos': '5/14', 'fuertes': '1/5', 'dice off': np.int64(8), 'off medio en dias off/on': (48.3, 52.8)}
+todo 34 30
+   viejo {'brier': 0.2697, 'aciertos': '16/30', 'fuertes': '3/11', 'dice off': 27, 'off medio en dias off/on': (58.4, 58.1)}
+   nuevo {'brier': 0.2494, 'aciertos': '15/29', 'fuertes': '2/10', 'dice off': 20, 'off medio en dias off/on': (51.1, 50.0)}
+   A {'brier': 0.2403, 'aciertos': '17/30', 'fuertes': '7/11', 'dice off': 16, 'off medio en dias off/on': (49.6, 48.0)}
+   B {'brier': np.float64(0.2517), 'aciertos': '14/31', 'fuertes': '5/11', 'dice off': np.int64(15), 'off medio en dias off/on': (49.2, 49.7)}
+   C {'brier': np.float64(0.2677), 'aciertos': '14/31', 'fuertes': '4/11', 'dice off': np.int64(19), 'off medio en dias off/on': (48.6, 50.7)}
+14-18 dic 5 4
+   viejo {'brier': 0.2516, 'aciertos': '2/5', 'fuertes': '0/2', 'dice off': 5, 'off medio en dias off/on': (54.6, 51.7)}
+   nuevo {'brier': 0.2853, 'aciertos': '0/4', 'fuertes': '0/2', 'dice off': 3, 'off medio en dias off/on': (49.5, 54.4)}
+   A {'brier': 0.2736, 'aciertos': '0/5', 'fuertes': '0/2', 'dice off': 3, 'off medio en dias off/on': (44.0, 50.7)}
+   B {'brier': np.float64(0.2723), 'aciertos': '0/5', 'fuertes': '0/2', 'dice off': np.int64(3), 'off medio en dias off/on': (44.9, 50.9)}
+   C {'brier': np.float64(0.3256), 'aciertos': '0/5', 'fuertes': '0/2', 'dice off': np.int64(3), 'off medio en dias off/on': (42.6, 56.9)}
+viejo - B [0.018, -0.0246, 0.0629]
+nuevo - B [-0.0022, -0.0238, 0.0185]
+nuevo - C [-0.0183, -0.0385, 0.0029]
+viejo - A [0.0294, -0.0195, 0.0857]
+nuevo - A [0.0092, -0.0092, 0.0262]
+{'n': 190, 'on': {'B': 0.2302, 'C': 0.2312, 'F': 0.2288}, 'off': {'B': 0.2258, 'C': 0.2232, 'F': 0.225}, 'aciertos': {'B': '57/130', 'C': '74/130', 'F': '62/130', 'siempre on': '66/130'}, 'C dice off': {'n': 48, 'off': 21, 'on': 13, 'plano': 14}, 'C dice on': {'n': 142, 'off': 43, 'on': 53, 'plano': 46}}
+último SOFR 2026-12-17

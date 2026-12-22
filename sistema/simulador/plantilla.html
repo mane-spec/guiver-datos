@@ -240,7 +240,16 @@ const NIVEL = {riesgo:"riesgo", vigilar:"vigilar", tranquilo:"tranquilo", apoyo:
 const LIQ = {"on":"apoyo", "vigilar":"vigilar", "riesgo de off":"riesgo", "festivo":"festivo"};
 const top = dias.reduce((a,b) => !a || b.p.off > a.p.off ? b : a, null);
 
+// Festivo de bonos: la bolsa solo abre en Columbus Day (2.º lunes de octubre) y Veterans Day (11-nov, o el viernes/lunes si cae en fin de semana)
+const bolsaAbre = f => { const p = pd(f); return !!p && ((p.m === 10 && p.w === 1 && p.d >= 8 && p.d <= 14) || (p.m === 11 && (p.d === 11 || (p.d === 10 && p.w === 5) || (p.d === 12 && p.w === 1)))); };
+// Subasta que puntúa ese día: la del tipo del factor (TIPS, o el plazo del id: sub_10y_30y); nunca la primera de la lista (podía ser un FRN)
+const subastaDe = (f, id) => { const S_ = (d2.subastas || []).filter(z => z.fecha === f && z.semana === "OBJ" && z.tipo !== "bill" && !/FRN/.test(`${z.tipo} ${z.tenor}`));
+  const tips = z => /TIPS/.test(`${z.tipo} ${z.tenor}`);
+  if (/^tips/.test(id)) return S_.find(tips);
+  const ys = (String(id).match(/\d+(?=y)/g) || []); return S_.find(z => !tips(z) && ys.includes((String(z.tenor).match(/^\d+/) || [])[0])) || S_.find(z => !tips(z)); };
+const deuda = s => /TIPS/.test(`${s.tipo} ${s.tenor}`) ? `bonos ligados a la inflación (TIPS) a ${plazo(s.tenor)}` : /FRN/.test(`${s.tipo} ${s.tenor}`) ? `deuda a tipo variable a ${plazo(s.tenor)}` : `deuda a ${plazo(s.tenor)}`;
 function quePasa(x){
+  if (x.nivel === "festivo" && !bolsaAbre(x.r.fecha)) return "Mercado cerrado: ese día no abren ni la bolsa ni los bonos de EE. UU. La cifra es la de un día cualquiera, no una previsión.";
   if (x.nivel === "festivo") return "Festivo en el mercado de bonos de EE. UU. La bolsa abre, pero no hay subastas ni pagos del Tesoro. Lo normal es un día sin dirección.";
   if (x.nivel === "riesgo") return x === top ? "El día con más riesgo de caídas de la semana: hay un motivo concreto para que el mercado se ponga nervioso." : "Otro día con riesgo de caídas, por un motivo concreto.";
   if (x.porActivo && x.d.texto_activos) return x.d.texto_activos;
@@ -265,7 +274,7 @@ function porQue(x){
   if (dir.includes("actas_repricing_dovish")) out.push(`Antes de las actas de la Fed, el mercado ha pasado a esperar menos subidas (el bono a 2 años ha bajado <b>${num(Math.abs(dA("actas_repricing_dovish")),0)} pb</b> desde la reunión). En el pasado, esos días de actas han tendido a ser alcistas.`);
   (x.d.dispersion || []).forEach(e => {
     if (e.id === "macro1" || e.id === "macro2") { const m = MACRO.find(z => z.fecha === f && z.nivel === e.id) || {}; out.push(`Se publica ${esc(DATO(m.evento || e.evento))}${e.id === "macro1" ? ", uno de los datos que más mueven el mercado" : ""}. Puede mover el día en cualquier dirección.`); }
-    else if (/^sub_|^tips/.test(e.id)) { const s = (d2.subastas || []).find(z => z.fecha === f && z.semana === "OBJ" && z.tipo !== "bill"); out.push(`Hay subasta de deuda a ${esc(plazo(s?.tenor) || "plazo largo")}: prueba cuánto apetito hay por los bonos. Añade movimiento, no dirección.`); }
+    else if (/^sub_|^tips/.test(e.id)) { const s = subastaDe(f, e.id); out.push(`Hay subasta de ${esc(s ? deuda(s) : /^tips/.test(e.id) ? "bonos ligados a la inflación (TIPS)" : "deuda a plazo largo")}: prueba cuánto apetito hay por los bonos. Añade movimiento, no dirección.`); }
     else if (e.id === "megacaps") out.push("Publica resultados una gran tecnológica.");
     else if (e.id === "oferta_acciones") out.push("Debuta en bolsa una oferta de acciones enorme. Añade movimiento al mercado en conjunto, pero no todo por igual: en el pasado, ese día cayeron más las pequeñas compañías (Russell 2000, −1,2 % de media) y los semiconductores (−1,2 %) que el Nasdaq 100 (−0,7 %), y lo recuperaron en unos tres días. El oro no hizo de refugio.");
     else if (e.id === "qra") out.push("El Tesoro anuncia cuánta deuda emitirá el próximo trimestre.");
@@ -308,9 +317,9 @@ function cambiaria(x){
 function agenda(x){
   const f = x.r.fecha, L = [];
   MACRO.filter(m => m.fecha === f).forEach(m => L.push({h:aMadrid(f, m.hora_et), t:cap(DATO(m.evento))}));
-  (d2.subastas || []).filter(s => s.fecha === f && s.semana === "OBJ" && s.tipo !== "bill").forEach(s => L.push({h:aMadrid(f, s.hora_et), t:`Subasta de deuda a ${plazo(s.tenor)}${ok(s.importe_bn) ? ` (${mill(s.importe_bn)})` : ""}`}));
+  (d2.subastas || []).filter(s => s.fecha === f && s.semana === "OBJ" && s.tipo !== "bill").forEach(s => L.push({h:aMadrid(f, s.hora_et), t:`Subasta de ${deuda(s)}${ok(s.importe_bn) ? ` (${mill(s.importe_bn)})` : ""}`}));
   const fl = flujo(f); if (ok(fl) && Math.abs(fl) >= 5) L.push({h:null, t:`El Tesoro ${fl > 0 ? "retira" : "devuelve"} ${mill(fl)} de efectivo`});
-  if (!x.abierto) L.unshift({h:null, t:"Mercado de bonos cerrado; la bolsa abre"});
+  if (!x.abierto) L.unshift({h:null, t:bolsaAbre(f) ? "Mercado de bonos cerrado; la bolsa abre" : "Bolsa y bonos cerrados en EE. UU."});
   L.sort((a,b) => (a.h || "00") < (b.h || "00") ? -1 : 1);
   return L;
 }
@@ -343,14 +352,16 @@ function ctxMove(){
 }
 function ctxTipos(){
   const fw = d3.fedwatch || []; if (!fw.length) return null;
-  const sesgo = String(d3.fedwatch_sesgo || "");
+  const sg_ = d3.fedwatch_sesgo, sesgo = String((sg_ && typeof sg_ === "object" ? sg_.sesgo : sg_) || "").trim().toLowerCase();
   const fresca = fw.find(f => (f.post_fomc === true || f.post_fomc === "n/a") && !/STALE/.test(f.estado || ""));   // P-032
   if (!fresca) return {n:"Expectativas de tipos", st:["sin lectura reciente","neu"], ex:"La fuente no ofrece una lectura posterior a la última reunión de la Fed; no se usa para la previsión.", cmp:""};
   const k = Object.keys(fresca.actual || {}).find(x => /subida/.test(x)), k0 = Object.keys(fresca.semana_anterior || {}).find(x => /subida/.test(x));
   const v = k ? fresca.actual[k] : null, v0 = k0 ? fresca.semana_anterior[k0] : null;
-  const cmp = ok(v) && ok(v0) ? `Subida en diciembre: ${String(v).replace(".", ",")} % (antes ${String(v0).replace(".", ",")} %)` : "";
-  if (sesgo === "hawkish") return {n:"Expectativas de tipos", st:["más subidas","bad"], ex:"El mercado da más probable que la Fed suba los tipos en diciembre que hace una semana. Encarece el dinero y resta apoyo a la bolsa, sobre todo si el IPC sale alto.", cmp};
+  const mesR = MES[(pd(fresca.reunion)?.m || 0) - 1], enMes = mesR ? `en la reunión de ${mesR}` : "en la próxima reunión";
+  const cmp = ok(v) && ok(v0) ? `Subida ${enMes}: ${String(v).replace(".", ",")} % (antes ${String(v0).replace(".", ",")} %)` : "";
+  if (sesgo.startsWith("hawkish")) return {n:"Expectativas de tipos", st:["más subidas","bad"], ex:`El mercado da más probable que la Fed suba los tipos ${enMes} que hace una semana. Encarece el dinero y resta apoyo a la bolsa, sobre todo si el IPC sale alto.`, cmp};
   if (sesgo.startsWith("dovish")) return {n:"Expectativas de tipos", st:["menos subidas","good"], ex:"El mercado espera menos subidas de tipos que hace una semana.", cmp};
+  if (!/^(estable|neutral|sin cambio)/.test(sesgo)) return {n:"Expectativas de tipos", st:["sin confirmar","neu"], ex:"No hay una lectura completa y confirmada de lo que espera el mercado de la Fed; no se usa para la previsión.", cmp};
   return {n:"Expectativas de tipos", st:["sin cambios","neu"], ex:"Las expectativas de tipos apenas han cambiado frente a la semana anterior.", cmp};
 }
 function ctxRegimen(){
@@ -380,10 +391,14 @@ const ev = D.evaluacion || {}, dr = ev.direccion;
 const VER = {acierto:["acertado","ok"], al_reves:["fallado","ko"], neutral:["día lateral","na"], nc:["pendiente","na"], sin_direccion:["sin dirección","na"]};
 const R = {on:"subidas", off:"caídas", neu:"lateral", nc:"pendiente", eq:"—"};
 
+// El titular avisa si algún día llega a «riesgo de off» en liquidez, sin tocar el régimen
+const tensos = dias.filter(x => (x.r.liquidez || {}).estado === "riesgo de off");
+const titular = (RTXT[reg] || cap(reg || "Sin diagnóstico")) + (tensos.length ? `, con riesgo de tensión el ${lista(tensos)}` : "");
+
 let H = `
 <section class="hero">
   <div class="eyebrow">Previsión de liquidez · ${obj[0] ? `${esc(fc(obj[0]))} – ${esc(fc(obj[1]))}` : ""}</div>
-  <h1>${esc(RTXT[reg] || cap(reg || "Sin diagnóstico"))}</h1>
+  <h1>${esc(titular)}</h1>
   <p class="sub">${esc(resumen)}</p>
   <div class="strip" role="group" aria-label="Días de la semana">${dias.map(x => `
     <button class="dbtn" type="button" data-i="${x.i}" aria-pressed="false" aria-label="${esc(fdl(x.r.fecha))}: ${esc(NIVEL[x.nivel])}, ${x.p.off} % de probabilidad de caídas">

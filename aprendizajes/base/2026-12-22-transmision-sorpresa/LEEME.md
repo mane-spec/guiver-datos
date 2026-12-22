@@ -63,3 +63,32 @@ Mario: «la liquidez no da dirección, da sesgo y amplificación (si por macro e
 - **Pares flojos (AUDNZD, EURGBP):** no responden (−0,19 y −0,11, sentido contrario y pequeño). Encaja con usarlos cuando no hay sesgo.
 - Límites: tercios de 18 semanas en el último año; todo son semanas ya vistas; el saldo usa el nivel previsto reconstruido, no el emitido en vivo (que empezó el 22-dic).
 Archivos: comparar.py, resultados_comparar.json, salida_comparar.txt.
+
+## Backtest de la lectura del domingo (Anexo 4, 22-dic 19:35 Madrid)
+
+Mario dijo sí a montarla en la web, con dos condiciones: que no dé el 80 % de los días como neutrales y que se compruebe con los últimos años. `backtest.py`, salida en `salida_backtest.txt`.
+
+**La semana no tiene neutral.** Cuatro estados con los cortes ya fijados (−1,0 / 0 / +0,8). En 2024-2026 (155 semanas), pares de riesgo de lunes a viernes:
+
+| Estado | Semanas | Suben | Media |
+|---|---|---|---|
+| A favor | 51 (33 %) | 34 de 51 | +0,28 % |
+| Algo a favor | 30 (19 %) | 16 de 30 | +0,07 % |
+| Algo en contra | 21 (14 %) | 12 de 21 | −0,10 % |
+| En contra | 53 (34 %) | 26 de 53 | −0,11 % |
+
+Por año, juntando los dos de cada lado: 2024 a favor 14/25 (+0,26 %) y en contra 15/28 (−0,22 %); 2025 16/27 (+0,08 %) y 15/25 (+0,02 %), es decir nada; 2026 20/29 (+0,27 %) y 8/21 (−0,12 %).
+
+**Dónde NO vale.** En 2022-2023 sale al revés (a favor 23/45, −0,01 %; en contra 36/59, +0,18 %). Entonces el SOFR estaba 10 pb por debajo del IORB y sus sorpresas no eran tensión. Partido por régimen: con la mediana de 20 sesiones del SOFR − IORB en −5 pb o más (70 semanas de 2024-26), a favor 27/40 (+0,24 %) frente a en contra 13/30 (−0,06 %); más lejos (189 semanas), 46/86 (+0,07 %) frente a 61/103 (+0,04 %). Regla que se monta: la lectura de la semana solo se enseña como válida con el SOFR cerca del IORB (hoy la mediana es −1 pb). El corte de −5 pb se ha visto mirando: es una condición de uso, no un hallazgo.
+
+**Aviso de tensión por día (domingo).** 2025: probable 46 días (18 %, 31 tensos), vigilar 15 (6 tensos), normal 188 (11 tensos). 2026: probable 33 (14 %, 22 tensos), vigilar 34 (4), normal 173 (11). En 2022-2024 no salta casi nunca (y en 2024 hubo 9 días tensos sin aviso).
+
+**Lado del día (motor, 735 días de 2024-26).** Nunca sale neutral: siempre on u off. Pero «probable» sale poco: v6.9.1 151 días (21 %; 11, 15 y 36 % por año) y acierta 76/151; v6.10 solo 12 días (2 %). El resto son «ligero». Los días acaban on el 53 %.
+
+**Motor y liquidez juntos.** Cuando el lado del motor coincide con la semana de liquidez acierta 194/372 (52,2 %) y cuando discrepan 181/363 (49,9 %); pares del día +0,04 % frente a −0,03 % a favor del motor. Con liquidez fuerte, 52,6 % frente a 48,4 %. Diferencia pequeña y del signo esperado, sin significación.
+
+**Subir los «probable» con la liquidez** (probable si el margen es ≥ 8 o la liquidez fuerte apunta al mismo lado): pasan a 45 % de los días (v6.9.1) y 37 % (v6.10), pero aciertan 50-51 %, igual que los «ligero». NO se monta: sería cambiar la etiqueta sin acertar más.
+
+**La liquidez sola como lado del día:** 51,2 % frente a 53,3 % de decir siempre on. No da el lado del día; da el tamaño de la semana.
+
+**Qué se monta:** semana en cuatro estados (sin neutral) con su condición de uso; aviso de tensión por día; lado del motor por día tal cual, con una marca «la liquidez acompaña / no acompaña». Las probabilidades no cambian.

@@ -35,3 +35,12 @@ Mario: «la liquidez no da dirección, da sesgo y amplificación (si por macro e
 Modelos, todos con lo sabido el domingo, puestos como «inclinación de la semana»: v6.9.1 y v6.10 (media semanal de on − off), sesgo de la semana (0, 1 o 2 condiciones: tensión prevista ≥ 50 % y MOVE del viernes sobre su mediana de 250), nivel previsto (probabilidad máxima de la semana), saldo de sorpresas, y saldo + tensión prevista (suma de rangos).
 Medidas en A y B, pares de riesgo (y cesta): (1) orden: correlación de rangos; (2) tamaño: media en % del tercio más on menos el tercio más off; (3) dirección: semanas que suben en cada tercio; (4) amplificación: regresión pares = a + b·S&P + c·señal (c = sesgo con el mercado descontado) y media de los pares en semanas de S&P al alza y a la baja según la señal.
 No hay criterio de aprobado: es una comparación descriptiva.
+
+## Anexo 4: backtest de la lectura del domingo (22-dic, 19:35 Madrid, antes de calcular)
+Mario: sí a montarla, pero que no dé el 80 % de los días como neutrales y con backtest de los últimos años.
+- **Semana, cuatro estados y ninguno neutral** (cortes ya fijados: −1,0 / 0 / +0,8): a favor, algo a favor, algo en contra, en contra. Por año 2022-2026: cuántas semanas cae cada uno y qué hicieron los pares de riesgo (suben n de N, media en %), la cesta y los flojos.
+- **Día, aviso de tensión** (domingo): probable ≥ 50 %, vigilar 30-50 %, normal. Frecuencia y acierto por año.
+- **Día, lado del motor** (2024-2026, lo que da la repetición): cuántos días sale «probable» (≥ 8 puntos) y cuántos «ligero», con v6.9.1 y v6.10, y cuántas veces acaba el día en ese lado.
+- **Juntos (lo que pidió un revisor):** cuando el lado del motor y la semana de liquidez coinciden frente a cuando discrepan: % de días que acaban en el lado del motor y pares del día.
+- **Lectura diaria propuesta, sin neutral:** lado del motor; «probable» si el margen es ≥ 8 puntos o si la semana de liquidez apunta al mismo lado con fuerza (a favor o en contra); si no, «ligero». Se mide su frecuencia y su acierto frente a la del motor solo.
+Descriptivo. Se dirá lo que no funcione.

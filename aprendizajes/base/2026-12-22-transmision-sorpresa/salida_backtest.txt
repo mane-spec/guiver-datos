@@ -1,0 +1,96 @@
+SEMANA
+2022 52 SOFR−IORB mediano -11.0
+    a favor 11 sem (21 %) · suben 5/11 · media -0.27 % · cesta +nan · flojos +0.18 %
+    algo a favor 8 sem (15 %) · suben 4/8 · media -0.08 % · cesta +nan · flojos +0.13 %
+    algo en contra 18 sem (35 %) · suben 11/18 · media +0.22 % · cesta +nan · flojos +0.19 %
+    en contra 15 sem (29 %) · suben 11/15 · media +0.40 % · cesta +nan · flojos +0.09 %
+    a favor (los dos) 9/19 -0.19 % | en contra (los dos) 22/33 +0.30 %
+2023 52 SOFR−IORB mediano -10.0
+    a favor 15 sem (29 %) · suben 8/15 · media -0.03 % · cesta +0.14 · flojos +0.19 %
+    algo a favor 11 sem (21 %) · suben 6/11 · media +0.31 % · cesta +nan · flojos +0.06 %
+    algo en contra 13 sem (25 %) · suben 5/13 · media -0.06 % · cesta +nan · flojos -0.01 %
+    en contra 13 sem (25 %) · suben 9/13 · media +0.13 % · cesta +nan · flojos -0.01 %
+    a favor (los dos) 14/26 +0.12 % | en contra (los dos) 14/26 +0.03 %
+2024 53 SOFR−IORB mediano -8.0
+    a favor 14 sem (26 %) · suben 9/14 · media +0.50 % · cesta +0.16 · flojos +0.09 %
+    algo a favor 11 sem (21 %) · suben 5/11 · media -0.05 % · cesta +0.03 · flojos +0.03 %
+    algo en contra 10 sem (19 %) · suben 6/10 · media -0.06 % · cesta -0.04 · flojos -0.02 %
+    en contra 18 sem (34 %) · suben 9/18 · media -0.30 % · cesta -0.07 · flojos +0.13 %
+    a favor (los dos) 14/25 +0.26 % | en contra (los dos) 15/28 -0.22 %
+2025 52 SOFR−IORB mediano -6.0
+    a favor 19 sem (37 %) · suben 13/19 · media +0.18 % · cesta +0.07 · flojos +0.03 %
+    algo a favor 8 sem (15 %) · suben 3/8 · media -0.15 % · cesta -0.15 · flojos +0.10 %
+    algo en contra 6 sem (12 %) · suben 2/6 · media -0.33 % · cesta -0.05 · flojos +0.35 %
+    en contra 19 sem (37 %) · suben 13/19 · media +0.13 % · cesta +0.04 · flojos +0.19 %
+    a favor (los dos) 16/27 +0.08 % | en contra (los dos) 15/25 +0.02 %
+2026 50 SOFR−IORB mediano -1.0
+    a favor 18 sem (36 %) · suben 12/18 · media +0.23 % · cesta -0.08 · flojos -0.06 %
+    algo a favor 11 sem (22 %) · suben 8/11 · media +0.35 % · cesta +0.03 · flojos +0.17 %
+    algo en contra 5 sem (10 %) · suben 4/5 · media +0.11 % · cesta -0.11 · flojos +0.24 %
+    en contra 16 sem (32 %) · suben 4/16 · media -0.19 % · cesta -0.04 · flojos +0.12 %
+    a favor (los dos) 20/29 +0.27 % | en contra (los dos) 8/21 -0.12 %
+2024-2026 155 SOFR−IORB mediano -6.0
+    a favor 51 sem (33 %) · suben 34/51 · media +0.28 % · cesta +0.04 · flojos +0.02 %
+    algo a favor 30 sem (19 %) · suben 16/30 · media +0.07 % · cesta -0.02 · flojos +0.10 %
+    algo en contra 21 sem (14 %) · suben 12/21 · media -0.10 % · cesta -0.06 · flojos +0.14 %
+    en contra 53 sem (34 %) · suben 26/53 · media -0.11 % · cesta -0.02 · flojos +0.15 %
+    a favor (los dos) 50/81 +0.20 % | en contra (los dos) 38/74 -0.11 %
+2022-2023 104 SOFR−IORB mediano -10.0
+    a favor 26 sem (25 %) · suben 13/26 · media -0.13 % · cesta +0.14 · flojos +0.18 %
+    algo a favor 19 sem (18 %) · suben 10/19 · media +0.15 % · cesta +nan · flojos +0.09 %
+    algo en contra 31 sem (30 %) · suben 16/31 · media +0.10 % · cesta +nan · flojos +0.11 %
+    en contra 28 sem (27 %) · suben 20/28 · media +0.27 % · cesta +nan · flojos +0.04 %
+    a favor (los dos) 23/45 -0.01 % | en contra (los dos) 36/59 +0.18 %
+
+SEMANA según lo cerca que está el SOFR del IORB (mediana de 20 sesiones)
+   lejos (< −5 pb) 189 a favor 46/86 +0.07 % | en contra 61/103 +0.04 % | años [2022, 2023, 2024, 2025]
+   cerca (≥ −5 pb) 70 a favor 27/40 +0.24 % | en contra 13/30 -0.06 % | años [2024, 2025, 2026]
+
+DÍA: aviso de tensión del domingo
+2022 {'normal': '249 días (100 %), tensos 0', 'vigilar': '0 días (0 %), tensos 0', 'probable': '0 días (0 %), tensos 0'}
+2023 {'normal': '249 días (100 %), tensos 0', 'vigilar': '0 días (0 %), tensos 0', 'probable': '0 días (0 %), tensos 0'}
+2024 {'normal': '249 días (100 %), tensos 9', 'vigilar': '0 días (0 %), tensos 0', 'probable': '1 días (0 %), tensos 1'}
+2025 {'normal': '188 días (76 %), tensos 11', 'vigilar': '15 días (6 %), tensos 6', 'probable': '46 días (18 %), tensos 31'}
+2026 {'normal': '173 días (72 %), tensos 11', 'vigilar': '34 días (14 %), tensos 4', 'probable': '33 días (14 %), tensos 22'}
+
+DÍA: lado del motor
+v691 2024 probable 27/246 (11 %) acierta 12/27 | ligero acierta 103/219 | dice on 89, off 157 | acaban on 0.56
+v691 2025 probable 37/249 (15 %) acierta 19/37 | ligero acierta 113/212 | dice on 105, off 144 | acaban on 0.54
+v691 2026 probable 87/240 (36 %) acierta 45/87 | ligero acierta 83/153 | dice on 164, off 76 | acaban on 0.50
+v691 todo probable 151/735 (21 %) acierta 76/151 | ligero acierta 299/584 | dice on 358, off 377 | acaban on 0.53
+v610 2024 probable 0/246 (0 %) acierta 0/0 | ligero acierta 113/246 | dice on 105, off 141 | acaban on 0.56
+v610 2025 probable 7/249 (3 %) acierta 2/7 | ligero acierta 112/242 | dice on 165, off 84 | acaban on 0.54
+v610 2026 probable 5/240 (2 %) acierta 4/5 | ligero acierta 126/235 | dice on 172, off 68 | acaban on 0.50
+v610 todo probable 12/735 (2 %) acierta 6/12 | ligero acierta 351/723 | dice on 442, off 293 | acaban on 0.53
+
+JUNTOS: lado del motor y semana de liquidez
+v691 coinciden 194/372 = 0.522 | pares del día a favor del motor +0.037 %
+v691 discrepan 181/363 = 0.499 | pares del día a favor del motor -0.029 %
+v691 coinciden y liquidez fuerte 131/249 = 0.526 | pares del día a favor del motor +0.042 %
+v691 discrepan y liquidez fuerte 118/244 = 0.484 | pares del día a favor del motor -0.043 %
+    2024 coinciden 58/110 discrepan 57/136
+    2025 coinciden 58/116 discrepan 74/133
+    2026 coinciden 78/146 discrepan 50/94
+v610 coinciden 202/406 = 0.498 | pares del día a favor del motor +0.031 %
+v610 discrepan 155/329 = 0.471 | pares del día a favor del motor -0.036 %
+v610 coinciden y liquidez fuerte 137/268 = 0.511 | pares del día a favor del motor +0.042 %
+v610 discrepan y liquidez fuerte 105/225 = 0.467 | pares del día a favor del motor -0.042 %
+    2024 coinciden 60/116 discrepan 53/130
+    2025 coinciden 66/150 discrepan 48/99
+    2026 coinciden 76/140 discrepan 54/100
+
+LECTURA DIARIA PROPUESTA (motor v6.9.1; probable si margen ≥ 8 o liquidez fuerte del mismo lado)
+v691 2024 probable 81/246 (33 %) acierta 38/81 = 0.47 | ligero 165 acierta 0.47
+v691 2025 probable 103/249 (41 %) acierta 53/103 = 0.51 | ligero 146 acierta 0.54
+v691 2026 probable 147/240 (61 %) acierta 76/147 = 0.52 | ligero 93 acierta 0.56
+v691 todo probable 331/735 (45 %) acierta 167/331 = 0.50 | ligero 404 acierta 0.51
+v610 2024 probable 61/246 (25 %) acierta 31/61 = 0.51 | ligero 185 acierta 0.44
+v610 2025 probable 114/249 (46 %) acierta 54/114 = 0.47 | ligero 135 acierta 0.44
+v610 2026 probable 100/240 (42 %) acierta 56/100 = 0.56 | ligero 140 acierta 0.53
+v610 todo probable 275/735 (37 %) acierta 141/275 = 0.51 | ligero 460 acierta 0.47
+
+SOLO LIQUIDEZ como lado del día
+2024 todos 137/246 = 0.557 | fuerte 87/146 = 0.596 | siempre on 0.561
+2025 todos 117/249 = 0.470 | fuerte 90/184 = 0.489 | siempre on 0.538
+2026 todos 122/240 = 0.508 | fuerte 80/163 = 0.491 | siempre on 0.500
+todo todos 376/735 = 0.512 | fuerte 257/493 = 0.521 | siempre on 0.533

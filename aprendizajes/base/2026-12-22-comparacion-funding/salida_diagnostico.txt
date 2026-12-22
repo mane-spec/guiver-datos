@@ -1,0 +1,8 @@
+2022-01 fin mes 0/12 cupones≥20 0/28 fin sin cup 0/2 primer día solo 0/10 primer día todos 0/12 nada 0/211 nada+persist 0/0 persist en marcado 0/0
+2023-01 fin mes 0/12 cupones≥20 0/27 fin sin cup 0/3 primer día solo 0/9 primer día todos 0/12 nada 0/213 nada+persist 0/0 persist en marcado 0/0
+2024-01 fin mes 3/12 cupones≥20 7/28 fin sin cup 0/1 primer día solo 1/7 primer día todos 3/12 nada 2/215 nada+persist 0/6 persist en marcado 1/1
+2025-01 fin mes 6/11 cupones≥20 10/25 fin sin cup 0/0 primer día solo 2/9 primer día todos 3/12 nada 30/201 nada+persist 15/41 persist en marcado 6/6
+2025-12 fin mes 9/12 cupones≥20 25/40 fin sin cup 2/3 primer día solo 3/9 primer día todos 5/12 nada 15/205 nada+persist 3/21 persist en marcado 2/2
+2023-01-01 marca informe (np.float64(0.018), '0/0') informe+persist (np.float64(0.0184), '0/0') línea (np.float64(0.0183), '0/0') diaria informe (np.float64(0.0181), '0/0') diaria línea (np.float64(0.0182), '0/0')
+2025-01-01 marca informe (np.float64(0.1437), '3/3') informe+persist (np.float64(0.1371), '6/11') línea (np.float64(0.1374), '7/12') diaria informe (np.float64(0.1135), '16/20') diaria línea (np.float64(0.1138), '17/21')
+2025-12-11 marca informe (np.float64(0.1159), '25/40') informe+persist (np.float64(0.119), '23/54') línea (np.float64(0.1222), '23/59') diaria informe (np.float64(0.1098), '33/71') diaria línea (np.float64(0.1138), '30/69')

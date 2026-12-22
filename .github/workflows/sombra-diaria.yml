@@ -1,0 +1,39 @@
+name: Sombra diaria de la tensión de funding (ensayo en seco, no publica)
+
+on:
+  schedule:
+    - cron: "10 13 * * 1-5"   # 13:10 UTC = 14:10 Madrid en invierno: el SOFR del día anterior ya está publicado (8:00 NY)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: registro
+
+jobs:
+  sombra:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Prueba
+        working-directory: registro
+        run: python3 sombra_diaria.py --selftest
+      - name: Registrar el día (antes de conocer el resultado)
+        working-directory: registro
+        run: python3 sombra_diaria.py --registrar
+      - name: Cerrar los días con etiqueta de D+1 a D+3
+        continue-on-error: true   # el forex H.10 llega con retraso; si falta, se cierra otro día
+        working-directory: registro
+        run: python3 sombra_diaria.py --cerrar
+      - name: Guardar
+        run: |
+          git config user.name "guiver-datos-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add registro/sombra/diario.csv 2>/dev/null || true
+          git commit -m "Sombra diaria: registro $(date -u +%F)" || echo "sin cambios"
+          git pull --rebase -q && git push

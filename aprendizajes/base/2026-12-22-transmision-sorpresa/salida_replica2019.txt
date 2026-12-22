@@ -1,0 +1,19 @@
+<string>:23: RuntimeWarning: Mean of empty slice
+/usr/local/lib/python3.13/site-packages/numpy/_core/_methods.py:142: RuntimeWarning: invalid value encountered in scalar divide
+  ret = ret.dtype.type(ret / rcount)
+datos desde 2006-03-03 00:00:00 2016-12-19 00:00:00 2016-01-04 00:00:00 | días 414 tensos 151
+informe cesta 5/10 = 0.50 | resto 0.43 | media 0.10 / 0.14 | p 0.598
+informe spx 7/10 = 0.70 | resto 0.60 | media -0.10 / 0.10 | p 0.676
+informe audjpy 5/10 = 0.50 | resto 0.50 | media -0.46 / -0.09 | p 0.884
+nivel 50 cesta 20/65 = 0.31 | resto 0.46 | media -0.23 / 0.21 | p 0.964
+nivel 50 spx 38/65 = 0.58 | resto 0.61 | media 0.03 / 0.11 | p 0.605
+nivel 50 audjpy 28/65 = 0.43 | resto 0.51 | media -0.31 / -0.06 | p 0.918
+nivel 30 cesta 38/107 = 0.36 | resto 0.46 | media -0.04 / 0.20 | p 0.896
+nivel 30 spx 67/108 = 0.62 | resto 0.60 | media 0.14 / 0.08 | p 0.397
+nivel 30 audjpy 51/107 = 0.48 | resto 0.51 | media -0.17 / -0.07 | p 0.777
+informe cumplido cesta 14/37 = 0.38 | resto 0.44 | media -0.03 / 0.16 | p 0.780
+informe cumplido spx 23/37 = 0.62 | resto 0.60 | media 0.22 / 0.08 | p 0.308
+informe cumplido audjpy 17/37 = 0.46 | resto 0.50 | media -0.12 / -0.10 | p 0.550
+nivel 50 cumplido cesta 46/112 = 0.41 | resto 0.44 | media 0.04 / 0.18 | p 0.787
+nivel 50 cumplido spx 67/112 = 0.60 | resto 0.61 | media 0.22 / 0.05 | p 0.242
+nivel 50 cumplido audjpy 54/112 = 0.48 | resto 0.51 | media -0.08 / -0.11 | p 0.421

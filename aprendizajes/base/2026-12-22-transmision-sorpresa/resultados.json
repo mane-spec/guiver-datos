@@ -1,0 +1,613 @@
+{
+ "P1 A x → par": {
+  "n": 53,
+  "rho": -0.119,
+  "p": 0.173
+ },
+ "P1 A x → nota": {
+  "n": 53,
+  "rho": 0.01,
+  "p": 0.654
+ },
+ "P1 A x → spx": {
+  "n": 53,
+  "rho": -0.052,
+  "p": 0.288
+ },
+ "P1 A x → flo": {
+  "n": 53,
+  "rho": 0.131,
+  "p": 0.865
+ },
+ "P1 A xs → par": {
+  "n": 53,
+  "rho": -0.051,
+  "p": 0.327
+ },
+ "P1 A xs → nota": {
+  "n": 53,
+  "rho": 0.008,
+  "p": 0.596
+ },
+ "P1 A xs → spx": {
+  "n": 53,
+  "rho": -0.038,
+  "p": 0.404
+ },
+ "P1 A xs → flo": {
+  "n": 53,
+  "rho": 0.113,
+  "p": 0.808
+ },
+ "P1 A tercios pares suben": {
+  "se relaja": "12/18 media 0.14",
+  "medio": "11/17 media 0.26",
+  "se tensa": "7/18 media -0.07"
+ },
+ "P1 B x → par": {
+  "n": 102,
+  "rho": -0.09,
+  "p": 0.188
+ },
+ "P1 B x → nota": {
+  "n": 102,
+  "rho": -0.024,
+  "p": 0.337
+ },
+ "P1 B x → spx": {
+  "n": 102,
+  "rho": -0.057,
+  "p": 0.267
+ },
+ "P1 B x → flo": {
+  "n": 102,
+  "rho": -0.107,
+  "p": 0.109
+ },
+ "P1 B xs → par": {
+  "n": 102,
+  "rho": -0.076,
+  "p": 0.198
+ },
+ "P1 B xs → nota": {
+  "n": 102,
+  "rho": 0.03,
+  "p": 0.614
+ },
+ "P1 B xs → spx": {
+  "n": 102,
+  "rho": -0.033,
+  "p": 0.347
+ },
+ "P1 B xs → flo": {
+  "n": 102,
+  "rho": -0.103,
+  "p": 0.079
+ },
+ "P1 B tercios pares suben": {
+  "se relaja": "19/34 media 0.20",
+  "medio": "20/34 media 0.04",
+  "se tensa": "18/34 media -0.25"
+ },
+ "P1 C x → par": {
+  "n": 104,
+  "rho": 0.178,
+  "p": 0.951
+ },
+ "P1 C x → nota": {
+  "n": 2
+ },
+ "P1 C x → spx": {
+  "n": 104,
+  "rho": -0.051,
+  "p": 0.291
+ },
+ "P1 C x → flo": {
+  "n": 104,
+  "rho": 0.016,
+  "p": 0.592
+ },
+ "P1 C xs → par": {
+  "n": 74,
+  "rho": 0.105,
+  "p": 0.808
+ },
+ "P1 C xs → nota": {
+  "n": 2
+ },
+ "P1 C xs → spx": {
+  "n": 74,
+  "rho": -0.054,
+  "p": 0.301
+ },
+ "P1 C xs → flo": {
+  "n": 74,
+  "rho": -0.052,
+  "p": 0.329
+ },
+ "P1 C tercios pares suben": {
+  "se relaja": "16/35 media -0.18",
+  "medio": "21/34 media 0.24",
+  "se tensa": "21/35 media 0.16"
+ },
+ "P1 A+B x → par": {
+  "n": 155,
+  "rho": -0.076,
+  "p": 0.234
+ },
+ "P1 A+B x → nota": {
+  "n": 155,
+  "rho": -0.015,
+  "p": 0.448
+ },
+ "P1 A+B xs → par": {
+  "n": 155,
+  "rho": -0.049,
+  "p": 0.344
+ },
+ "P1 A+B xs → nota": {
+  "n": 155,
+  "rho": 0.004,
+  "p": 0.519
+ },
+ "S1 A sorpresa → par": {
+  "n": 250,
+  "rho": -0.088,
+  "p": 0.1
+ },
+ "S1 A sorpresa → nota": {
+  "n": 250,
+  "rho": -0.044,
+  "p": 0.213
+ },
+ "S1 A sorpresa → h9": {
+  "n": 248,
+  "rho": -0.114,
+  "p": 0.04
+ },
+ "S1 A sorpresa → par1": {
+  "n": 252,
+  "rho": 0.02,
+  "p": 0.629
+ },
+ "S1 A sorpresa → n1": {
+  "n": 251,
+  "rho": 0.019,
+  "p": 0.612
+ },
+ "S1 A tramos": {
+  "mejor": "n 27 pares -0.00 suben 0.56 nota 0.04",
+  "normal": "n 199 pares 0.00 suben 0.56 nota -0.06",
+  "peor": "n 26 pares -0.02 suben 0.50 nota 0.03"
+ },
+ "S1 B sorpresa → par": {
+  "n": 487,
+  "rho": -0.041,
+  "p": 0.181
+ },
+ "S1 B sorpresa → nota": {
+  "n": 487,
+  "rho": -0.083,
+  "p": 0.078
+ },
+ "S1 B sorpresa → h9": {
+  "n": 290,
+  "rho": -0.105,
+  "p": 0.09
+ },
+ "S1 B sorpresa → par1": {
+  "n": 487,
+  "rho": -0.054,
+  "p": 0.13
+ },
+ "S1 B sorpresa → n1": {
+  "n": 487,
+  "rho": -0.013,
+  "p": 0.405
+ },
+ "S1 B tramos": {
+  "mejor": "n 57 pares 0.11 suben 0.63 nota 0.06",
+  "normal": "n 362 pares -0.05 suben 0.51 nota 0.02",
+  "peor": "n 68 pares -0.04 suben 0.51 nota -0.01"
+ },
+ "S1 C sorpresa → par": {
+  "n": 468,
+  "rho": 0.116,
+  "p": 0.983
+ },
+ "S1 C sorpresa → nota": {
+  "n": 11
+ },
+ "S1 C sorpresa → h9": {
+  "n": 0
+ },
+ "S1 C sorpresa → par1": {
+  "n": 468,
+  "rho": 0.072,
+  "p": 0.921
+ },
+ "S1 C sorpresa → n1": {
+  "n": 9
+ },
+ "S1 C tramos": {
+  "mejor": "n 61 pares -0.28 suben 0.39 nota -0.82",
+  "normal": "n 345 pares 0.05 suben 0.54 nota 0.27",
+  "peor": "n 62 pares 0.06 suben 0.56 nota -0.55"
+ },
+ "S2 A → par": {
+  "n": 53,
+  "rho": -0.296,
+  "p": 0.019
+ },
+ "S2 A → nota": {
+  "n": 53,
+  "rho": -0.047,
+  "p": 0.385
+ },
+ "S2 B → par": {
+  "n": 102,
+  "rho": -0.072,
+  "p": 0.257
+ },
+ "S2 B → nota": {
+  "n": 102,
+  "rho": -0.169,
+  "p": 0.03
+ },
+ "S2 C → par": {
+  "n": 104,
+  "rho": 0.165,
+  "p": 0.971
+ },
+ "S2 C → nota": {
+  "n": 2
+ },
+ "S3 A": {
+  "apalancamiento": "n 2 pares 0.57 suben 2 nota 0.08 nota<0 1",
+  "calendario": "n 8 pares -0.17 suben 2 nota 0.02 nota<0 3",
+  "escasez": "n 14 pares -0.23 suben 6 nota -0.06 nota<0 7",
+  "sin causa": "n 2 pares -0.24 suben 0 nota 0.08 nota<0 0",
+  "normal": "n 209 pares 0.02 suben 120 nota -0.05 nota<0 112"
+ },
+ "S3 B": {
+  "apalancamiento": "n 10 pares 0.17 suben 6 nota 0.13 nota<0 3",
+  "escasez": "n 12 pares 0.16 suben 7 nota 0.10 nota<0 4",
+  "normal": "n 435 pares -0.06 suben 223 nota 0.02 nota<0 188"
+ },
+ "S4 A tensión y yen corto → yen": {
+  "n": [
+   16,
+   37
+  ],
+  "media": [
+   -0.35,
+   0.29
+  ],
+  "sube": [
+   "8/16",
+   "26/37"
+  ],
+  "p": 0.019
+ },
+ "S4 A casillas": {
+  "(False, False)": "n 10 sube 0.50 media -0.02",
+  "(False, True)": "n 17 sube 0.82 media 0.38",
+  "(True, False)": "n 10 sube 0.70 media 0.46",
+  "(True, True)": "n 16 sube 0.50 media -0.35"
+ },
+ "S4 B tensión y yen corto → yen": {
+  "n": [
+   11,
+   91
+  ],
+  "media": [
+   0.18,
+   0.11
+  ],
+  "sube": [
+   "7/11",
+   "55/91"
+  ],
+  "p": 0.594
+ },
+ "S4 B casillas": {
+  "(False, False)": "n 49 sube 0.57 media 0.09",
+  "(False, True)": "n 38 sube 0.68 media 0.22",
+  "(True, False)": "n 4 sube 0.25 media -0.70",
+  "(True, True)": "n 11 sube 0.64 media 0.18"
+ },
+ "S4 C tensión y yen corto → yen": {
+  "n": [
+   0,
+   104
+  ]
+ },
+ "S4 C casillas": {
+  "(False, False)": "n 51 sube 0.61 media 0.14",
+  "(False, True)": "n 53 sube 0.60 media 0.19"
+ },
+ "S5 A tensión prevista → asim": {
+  "n": [
+   26,
+   27
+  ],
+  "media": [
+   0.02,
+   0.36
+  ],
+  "sube": [
+   "15/26",
+   "20/27"
+  ],
+  "p": 0.096
+ },
+ "S5 A tensión prevista → peor": {
+  "n": [
+   26,
+   27
+  ],
+  "media": [
+   -0.77,
+   -0.64
+  ],
+  "sube": [
+   "0/26",
+   "0/27"
+  ],
+  "p": 0.25
+ },
+ "S5 A tensión prevista → par": {
+  "n": [
+   26,
+   27
+  ],
+  "media": [
+   -0.03,
+   0.24
+  ],
+  "sube": [
+   "12/26",
+   "18/27"
+  ],
+  "p": 0.154
+ },
+ "S5 A tensión prevista → nota": {
+  "n": [
+   26,
+   27
+  ],
+  "media": [
+   -0.04,
+   -0.04
+  ],
+  "sube": [
+   "14/26",
+   "13/27"
+  ],
+  "p": 0.538
+ },
+ "S5 A percentil 20 con/sin": [
+  -0.35,
+  -0.48
+ ],
+ "S5 B tensión prevista → asim": {
+  "n": [
+   15,
+   87
+  ],
+  "media": [
+   -0.21,
+   0.07
+  ],
+  "sube": [
+   "10/15",
+   "52/87"
+  ],
+  "p": 0.109
+ },
+ "S5 B tensión prevista → peor": {
+  "n": [
+   15,
+   87
+  ],
+  "media": [
+   -0.92,
+   -0.73
+  ],
+  "sube": [
+   "0/15",
+   "0/87"
+  ],
+  "p": 0.188
+ },
+ "S5 B tensión prevista → par": {
+  "n": [
+   15,
+   87
+  ],
+  "media": [
+   -0.21,
+   0.03
+  ],
+  "sube": [
+   "9/15",
+   "48/87"
+  ],
+  "p": 0.129
+ },
+ "S5 B tensión prevista → nota": {
+  "n": [
+   15,
+   87
+  ],
+  "media": [
+   -0.03,
+   0.02
+  ],
+  "sube": [
+   "6/15",
+   "53/87"
+  ],
+  "p": 0.228
+ },
+ "S5 B percentil 20 con/sin": [
+  -0.73,
+  -0.49
+ ],
+ "S5 C tensión prevista → asim": {
+  "n": [
+   0,
+   104
+  ]
+ },
+ "S5 C tensión prevista → peor": {
+  "n": [
+   0,
+   104
+  ]
+ },
+ "S5 C tensión prevista → par": {
+  "n": [
+   0,
+   104
+  ]
+ },
+ "S5 C tensión prevista → nota": {
+  "n": [
+   0,
+   2
+  ]
+ },
+ "S6 A": {
+  "sin aviso/no tenso": "n 194 pares -0.00 suben 0.56 nota -0.08",
+  "sin aviso/tenso": "n 18 pares -0.23 suben 0.44 nota -0.04",
+  "aviso/no tenso": "n 15 pares 0.35 suben 0.80 nota 0.32",
+  "aviso/tenso": "n 25 pares -0.05 suben 0.44 nota 0.04"
+ },
+ "S6 A falsa alarma → par": {
+  "n": [
+   15,
+   235
+  ],
+  "media": [
+   0.35,
+   -0.02
+  ],
+  "sube": [
+   "12/15",
+   "127/235"
+  ],
+  "p": 0.028
+ },
+ "S6 A falsa alarma → nota": {
+  "n": [
+   15,
+   235
+  ],
+  "media": [
+   0.32,
+   -0.06
+  ],
+  "sube": [
+   "13/15",
+   "105/235"
+  ],
+  "p": 0.004
+ },
+ "S6 A sorpresa → par": {
+  "n": [
+   18,
+   232
+  ],
+  "media": [
+   -0.23,
+   0.02
+  ],
+  "sube": [
+   "8/18",
+   "131/232"
+  ],
+  "p": 0.104
+ },
+ "S6 A sorpresa → nota": {
+  "n": [
+   18,
+   232
+  ],
+  "media": [
+   -0.04,
+   -0.04
+  ],
+  "sube": [
+   "8/18",
+   "110/232"
+  ],
+  "p": 0.49
+ },
+ "S6 B": {
+  "sin aviso/no tenso": "n 424 pares -0.07 suben 0.51 nota 0.01",
+  "sin aviso/tenso": "n 23 pares 0.27 suben 0.70 nota 0.07",
+  "aviso/no tenso": "n 11 pares 0.36 suben 0.64 nota 0.15",
+  "aviso/tenso": "n 29 pares 0.17 suben 0.59 nota 0.02"
+ },
+ "S6 B falsa alarma → par": {
+  "n": [
+   11,
+   476
+  ],
+  "media": [
+   0.36,
+   -0.04
+  ],
+  "sube": [
+   "7/11",
+   "249/476"
+  ],
+  "p": 0.062
+ },
+ "S6 B falsa alarma → nota": {
+  "n": [
+   11,
+   476
+  ],
+  "media": [
+   0.15,
+   0.01
+  ],
+  "sube": [
+   "7/11",
+   "268/476"
+  ],
+  "p": 0.175
+ },
+ "S6 B sorpresa → par": {
+  "n": [
+   23,
+   464
+  ],
+  "media": [
+   0.27,
+   -0.04
+  ],
+  "sube": [
+   "16/23",
+   "240/464"
+  ],
+  "p": 0.955
+ },
+ "S6 B sorpresa → nota": {
+  "n": [
+   23,
+   464
+  ],
+  "media": [
+   0.07,
+   0.02
+  ],
+  "sube": [
+   "15/23",
+   "260/464"
+  ],
+  "p": 0.693
+ }
+}

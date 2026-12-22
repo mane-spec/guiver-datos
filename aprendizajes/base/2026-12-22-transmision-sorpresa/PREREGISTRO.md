@@ -1,0 +1,37 @@
+# Transmisión: cambio previsto y sorpresa (22-dic-2026, escrito antes de calcular)
+Mario pide pensar fuera de la caja para prever risk on y risk off a partir de la tensión, que sí se prevé. Consejo: 5 asesores y 5 revisores. Hasta ahora se medía «hay tensión / no hay» (un solo signo). Aquí se miden variables con dos signos: se tensa = off, se relaja = on.
+
+**Resultado:** (a) 11 pares de riesgo del motor (EURAUD, GBPAUD y EURNZD al revés), en sigmas de 52 semanas (120 días en diario), media del grupo; (b) nota de la cesta del informe (P-026). Grupo flojo de control: AUDNZD, EURGBP.
+**Periodos:** A = desde 15-dic-2025; B = 2024 a 14-dic-2025; C = 2022-23 (financiación holgada, descriptivo). Mismo signo exigido en A y B.
+**p:** giro circular de la variable (respeta rachas), una cola en el sentido dicho. Principal α 0,05; secundarias 0,01.
+
+- **P1 (principal, domingo).** x = nivel medio de SOFR−IORB previsto el domingo para la semana (nivel.py, solo con lo conocido) menos la media de las 5 últimas sesiones conocidas. Se tensa → pares bajan. Correlación de rangos con la semana (apertura del lunes a cierre del viernes). También x sin calendario (menos la media anterior de la misma semana del mes, mínimo 6).
+- **S1 (diaria).** Sorpresa = SOFR−IORB real menos el previsto la víspera, entre la desviación de las 60 sorpresas anteriores. Resultado: cierre de D a cierre de D+3 y cesta de D+1 a D+3; el SOFR sale a las 8:00 de NY de D+1, así que se repite con velas H1 desde las 9:00 de NY (solo desde oct-2024).
+- **S2 (domingo).** Suma de las sorpresas conocidas de la semana → pares de la semana siguiente.
+- **S3 (causa).** Primer día tenso, por este orden: escasez = SRF ≥ 5.000 M$ o TGA +30.000 M$ en 5 sesiones; apalancamiento = volumen del SOFR de 5 sesiones sobre su percentil 75 del año; calendario = el resto con fin/inicio de mes, impuestos o neto ≥ 20.000 M$ ese día o la víspera. Escasez → off; apalancamiento → no off.
+- **S4 (domingo).** Tensión prevista ≥ 50 % × fondos apalancados más cortos en yen que su mediana de 52 semanas (CFTC del martes) → AUDJPY, NZDJPY, CADJPY, GBPJPY bajan.
+- **S5 (domingo).** Tensión prevista ≥ 50 % → peor caída más mejor subida de la semana (en sigmas) más negativa, y percentil 20.
+- **S6 (diaria).** Falsa alarma (aviso ≥ 50 % sin tensión) frente a aviso cumplido, y sorpresa frente a calma: pares y cesta de D+1 a D+3. Falsa alarma → on.
+**Si algo aprueba:** probabilidad walk-forward encogida frente a la frecuencia. **Si no:** no se toca nada del motor.
+Descartado por el consejo: aprender el signo de los 5 últimos episodios (es ruido).
+
+## Anexo (después de ver lo anterior y antes de calcular esto)
+Lo único con el signo escrito de antemano que sale igual en A y B es S6: la alarma que no suena (aviso y no hay tensión) → on. P1, S3, S4 y S5 no aprueban. Para no fiarse de 26 casos:
+1. **Otra definición del aviso:** la marca del propio informe (`inf`), que da más falsas alarmas. Mismo resultado (pares y cesta, D+1 a D+3). Se espera on.
+2. **Años no mirados para esto:** abr-2018 a feb-2020 (IOER), con la etiqueta v2.1, S&P y AUDJPY de la Fed. Se espera on.
+3. **Umbrales** 30, 40, 50 y 60 %; **episodios** (solo la primera falsa alarma de cada racha de 5 sesiones); **mismo calendario** (días de fin de mes, impuestos o neto ≥ 20.000 M$ sin aviso y sin tensión); **operable** desde las 9:00 de NY de D+1.
+4. **Domingo:** S2 (sorpresas de la semana que acaba → semana siguiente) en A+B, por tercios, y probabilidad walk-forward encogida frente a la frecuencia.
+Aprueba si 1 y 2 dan el mismo signo y el conjunto A+B del punto 1 tiene p < 0,01 en la cesta o en los pares. Si no, queda como pista para la sombra.
+
+## Anexo 2 (antes de calcularlo)
+La falsa alarma NO supera el anexo (con la marca del informe 45/94 frente a 54 %; en 2018-20 sale al revés, 20/65 frente a 46 %). Queda S2 (domingo): mismo signo en A y B en pares y cesta (p 0,026 y 0,071), sin llegar a 0,01.
+- **Réplica no mirada:** S2 en 2018-20, semana siguiente, S&P, AUDJPY y suma de lados de la v2.1. Se espera correlación negativa.
+- **Robustez:** sin las 3 semanas extremas de sorpresa; quitando la tendencia de la propia semana (correlación parcial con los pares de la semana que acaba); par por par.
+- **Uso:** p(suben los pares) walk-forward desde 2025, logística de una variable con el signo impuesto y encogida a la mitad, frente a la frecuencia; Brier y calibración.
+Se da por útil el domingo solo si la réplica tiene el signo y el Brier mejora en A y en 2025.
+
+## Anexo 3: comparación con los otros modelos (22-dic, 16:45 Madrid, antes de calcular)
+Mario: «la liquidez no da dirección, da sesgo y amplificación (si por macro es alcista, igual sube, pero menos)». Pide comparar con los otros modelos.
+Modelos, todos con lo sabido el domingo, puestos como «inclinación de la semana»: v6.9.1 y v6.10 (media semanal de on − off), sesgo de la semana (0, 1 o 2 condiciones: tensión prevista ≥ 50 % y MOVE del viernes sobre su mediana de 250), nivel previsto (probabilidad máxima de la semana), saldo de sorpresas, y saldo + tensión prevista (suma de rangos).
+Medidas en A y B, pares de riesgo (y cesta): (1) orden: correlación de rangos; (2) tamaño: media en % del tercio más on menos el tercio más off; (3) dirección: semanas que suben en cada tercio; (4) amplificación: regresión pares = a + b·S&P + c·señal (c = sesgo con el mercado descontado) y media de los pares en semanas de S&P al alza y a la baja según la señal.
+No hay criterio de aprobado: es una comparación descriptiva.

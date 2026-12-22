@@ -1,0 +1,17 @@
+A todas 30/53
+   ('mejor', 'sin tensión') suben 15/20 media 0.39 %
+   ('mejor', 'tensión prevista') suben 7/12 media 0.06 %
+   ('peor de lo previsto', 'sin tensión') suben 3/7 media -0.20 %
+   ('peor de lo previsto', 'tensión prevista') suben 5/14 media -0.08 %
+   mejor suben 22/32 media 0.27 %
+   peor de lo previsto suben 8/21 media -0.12 %
+B todas 57/102
+   ('mejor', 'sin tensión') suben 24/45 media 0.15 %
+   ('mejor', 'tensión prevista') suben 3/4 media 0.31 %
+   ('peor de lo previsto', 'sin tensión') suben 24/42 media -0.01 %
+   ('peor de lo previsto', 'tensión prevista') suben 6/11 media -0.46 %
+   mejor suben 27/49 media 0.16 %
+   peor de lo previsto suben 30/53 media -0.11 %
+sorpresas para la semana del 21-dic {Timestamp('2026-12-11 00:00:00'): -1.04, Timestamp('2026-12-14 00:00:00'): 0.34, Timestamp('2026-12-15 00:00:00'): 0.45, Timestamp('2026-12-16 00:00:00'): -0.34, Timestamp('2026-12-17 00:00:00'): -0.09} saldo -0.68
+percentil 0.37
+SOFR último 2026-12-17 00:00:00 [-2.0, -1.0, 5.0, 3.0, 2.0] [-0.1, -1.6, 4.2, 3.6, 2.2]

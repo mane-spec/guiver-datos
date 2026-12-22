@@ -3,15 +3,15 @@
   "vigente": {
     "orquestador": "O7",
     "arranque": "A2 (copia según copiar_a_T)",
-    "metodo": "v6.9.1 publicado (mismas probabilidades que v6.9); motor 7 v2.1+VIX9D en sombra (prob_m7) desde el corte del 1-ene-2027; criterio de la sombra: intensidad + lado (no RPS), fijado el 19-dic-2026 por el usuario tras el consejo 23",
+    "metodo": "v6.9.1 publicado (mismas probabilidades que v6.9); motor 7 v2.1+VIX9D en sombra (prob_m7) desde el corte del 1-ene-2027; criterio de la sombra: intensidad + lado (no RPS), fijado el 19-dic-2026 por el usuario tras el consejo 23; liquidez on/off por día como salida aparte (22-dic-2026)",
     "contrato": "C5",
     "investigadores": "I3",
     "aprendizaje": "A1.1 (v6.9.1: sin excluir días por causa; factores del día)",
     "prompt_parte1": "P1 v2",
     "prompt_parte2": "P2 v5.1",
     "prompt_parte3": "P3 v6.4 (motor 7 + rezagados de crédito)",
-    "prompt_final": "v1.3 (motor 7: P(día fuerte), reparto histórico, RPS y Brier con laterales)",
-    "plantilla_web": "v6 (sin réplica del motor)",
+    "prompt_final": "v1.4 (sección Liquidez on/off por día)",
+    "plantilla_web": "v6.1 (fila de liquidez on/off)",
     "lote_correcciones": "P-046/P-047/P-048/P-031/P-049 (29-nov-2026)",
     "aprendizajes": "fase 7: catálogo aprendizajes/indice.json + precedentes.py (solo contexto)",
     "motor7": "v1 (18-dic-2026): coeficientes en sistema/motor/motor7_coef.json; calendario en calendario_eventos.json"
@@ -75,6 +75,10 @@
     {
       "fecha": "2026-12-20",
       "cambio": "v6.9.1, correcciones aprobadas por el usuario sin cambiar probabilidades: (1) evaluar usa lo publicado (historial.prob_emitidas) si difiere de datos3 (caso 10-dic: publicado 33/41/26, evaluado 35/31/34); (2) P-065 (acierto de funding y transmisión) entra al repo desde los parches, con una sola definición de día tenso: SOFR − IORB ≥ +5 pb o sube ≥ +2 pb; (3) el aprendizaje ya no saca de la muestra los días fuertes sin causa «liquidez» (decía off 4,8 % cuando fue ~14 %) y anota la causa; (4) los factores de cada día son los efectivos tras P-021, no los de la semana; (5) validar acepta el ajuste manual con motivo; (6) prompts y contrato con la versión real."
+    },
+    {
+      "fecha": "2026-12-22",
+      "cambio": "liquidez on/off por día (aprobado por el usuario, «Sí, con todo»): motor.py añade resultado.dias[].liquidez y resultado.liquidez con una tabla congelada (día marcado × último SOFR conocido tenso; 11/22/47/47 %), la evalúa aparte (evaluacion.liquidez) y la guarda en el historial; sale en el informe final y en la web. Definición única de día tenso: SOFR ≥ IORB y además ≥ +5 pb o subida ≥ +2 pb (cambia P-065, que contaba subidas bajo el IORB). No cambia las probabilidades on/neutral/off."
     }
   ]
 }

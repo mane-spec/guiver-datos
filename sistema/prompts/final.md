@@ -33,6 +33,15 @@ Cinco líneas como máximo:
 - con el motor 7: el día con más probabilidad de día fuerte (resultado.dia_mas_movimiento, con su p_fuerte) y la frase "El lado (on u off) no tiene señal demostrada desde el domingo: el reparto es el histórico"; con v6.9: el día más risk-off y el más risk-on, con su %;
 - la frase "No estamos en crisis de liquidez mientras ___, pero la tesis cambia si ___" de la Parte 3.
 
+## Liquidez on/off por día
+Obligatoria si existe datos3.resultado.liquidez. Es la financiación, no los activos: dilo en una frase al empezar.
+Tabla: Día (AAAA-MM-DD) · Liquidez (dias[].liquidez.estado, literal: on / vigilar / riesgo de off / festivo) · Probabilidad de off (p_off con el signo %) · Por qué (motivo). Con festivo, la probabilidad es "—".
+Debajo, tres líneas:
+- Lo normal: un día cualquiera se tensa el resultado.liquidez.frecuencia_normal % de las veces. Último SOFR conocido, con su fecha y si fue tenso.
+- Si la tensión llega, riesgo de que pase al mercado: "si hay tensión, los activos se inclinan a off en los 3 días siguientes el {transmision.si_hay_tension} % de las veces, frente al {transmision.normal} % normal (provisional, {transmision.casos} casos)", con las cifras de resultado.liquidez.transmision.
+- Qué la cancela: SRF, SOFR y ON RRP; si el SRF absorbe la tensión, no suele pasar al mercado (pocos casos).
+No mezcles esta probabilidad con la de risk-off del Mapa: un día puede tener riesgo de off en liquidez y no en los activos.
+
 ## Mapa de la semana
 Tabla: Día · Prob. on / neutral / off · Con el motor 7: P(día fuerte) % y reparto de neutrales lateral alcista / plano / lateral bajista (dias[].p_fuerte y neutral_reparto), y qué lo mueve (VIX y eventos de dias[].eventos_motor7); con v6.9: hacia dónde y por qué (el factor que inclina el día y si es propio del día o solo del fondo) · Evento dominante · Flujo neto del día (bn) · Dato de EE. UU. y consenso · Qué lo cambiaría (regla de actualización: subasta floja/sólida o dato hawkish/dovish, con el % resultante).
 Las probabilidades son exactas (puntos enteros). Con v6.9, nunca on = off salvo que el motor lo avise; en ese caso explica por qué el día no tiene dirección. Con el motor 7, on y off salen del reparto histórico: no escribas una dirección como si fuera una previsión. Las probabilidades v6.9 (dias[].prob_v69) son solo contraste: como mucho, una línea bajo la tabla.
@@ -76,6 +85,7 @@ Solo contexto: no cambian ninguna probabilidad. Para cada día de OBJ con algo e
 - Pistas: Nasdaq 100, Russell 2000 y AUD/JPY, con su Brier, su base y los días pendientes.
 - Tabla de aciertos de dirección (evaluacion.json → direccion): Día · Emitido on / neu / off · Lo que dijimos · Lo que pasó · Veredicto (acierto / al revés / lateral alcista, lateral bajista o lateral, según direccion.dias[].tramo, con "se inclinó a favor / en contra" si trae inclinacion / pendiente). Nunca se escribe "normal" ni "neutral" para un día lateral. Encima de la tabla, el marcador de direccion.resumen: "Días fuertes acertados a/b · Días laterales acertados c/d" (lateral acertado = se inclinó a favor; los laterales sin inclinación no cuentan). La causa de cada día (P-025: con_causa, causa) es interna: no se escribe en el informe ni en la web; solo se usa en la auditoría y en el aprendizaje, con la tasa de acierto y, si hubo ajuste del analista, el Brier del motor frente al publicado.
 - Aprendizaje acumulado ({CARPETA}aprendizaje.json, P-020): tasa de dirección acumulada, calibración (probabilidad media frente a frecuencia observada), las señales de cambio que haya y lo que falta de muestra para cada juicio.
+- Liquidez on/off (evaluacion.json → liquidez, si trae días): Día · Dijimos (estado y p_off) · Pasó (on / off / pendiente), y su Brier frente a brier_frecuencia (más bajo = mejor). Se juzga aparte de los activos: tensión acertada sin caída del mercado es un acierto.
 - Una línea sobre qué se acertó y qué se falló, con su causa.
 Si no hay evaluación: "Primera semana con el sistema: sin evaluación".
 

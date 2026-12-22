@@ -603,23 +603,31 @@ def evaluar(d3, d3_prev, publicadas=None):
             "intensidad": {k: media(v) for k, v in ints.items()} | {"dias": len(ints["emitido"]), "dias_motor7": len(ints["motor7"])},
             "lado": {k: (round(sum(v) / sum(pesos_lado[k]), 4) if v else None) for k, v in lad.items()} | {"dias": len(lad["emitido"]), "dias_motor7": len(lad["motor7"])},
             "pistas": evaluar_pistas(d3, prev, base_prev),
-            "direccion": evaluar_direccion(filas, prev_dias), "funding": evaluar_funding(d3, d3_prev, filas)}
+            "direccion": evaluar_direccion(filas, prev_dias), "funding": evaluar_funding(d3, d3_prev, filas), "liquidez": evaluar_liquidez(d3, d3_prev)}
 
 # ---------------------------------------------------------------- P-065: acierto de funding y transmisión (solo evaluación)
 # Aprobada por el usuario el 6-dic-2026; vivía solo en parches (registro/parches/P-065.patch del proyecto) y entra al repo en v6.9.1.
 # Separa dos preguntas: ¿acertamos la tensión de funding? y ¿esa tensión se trasladó a los activos? No cambia probabilidades.
-# Definición única (texto = código): día tenso = SOFR − IORB ≥ +5 pb o sube ≥ +2 pb frente a la sesión anterior publicada.
+# Definición única (texto = código): día tenso = SOFR ≥ IORB y además SOFR − IORB ≥ +5 pb o sube ≥ +2 pb frente a la sesión anterior publicada.
 # GC ≥ IORB y el SRF material NO entran en la definición del día tenso (son señales de presión, no el resultado que se mide).
+# 22-dic-2026 (sí del usuario): además, SOFR ≥ IORB. Una subida de +2 pb con el SOFR bajo el IORB (−14 → −10) ya no es tensión.
 FUNDING_TENSO_NIVEL_PB = 5
 FUNDING_TENSO_SUBIDA_PB = 2
 
-def evaluar_funding(d3, d3_prev, filas):
-    ser = [x for x in (d3.get("series") or {}).get("sofr_iorb", []) if x.get("pb") is not None]
+def es_tenso(pb, delta=None):
+    """Única definición de día tenso (= día off de liquidez) de todo el sistema."""
+    return pb >= 0 and (pb >= FUNDING_TENSO_NIVEL_PB or (delta is not None and delta >= FUNDING_TENSO_SUBIDA_PB))
+
+def _tension_observada(serie):
+    ser = sorted((x for x in serie or [] if x.get("pb") is not None), key=lambda x: x["fecha"])
     obs = {}
     for i, x in enumerate(ser):
         dl = x["pb"] - ser[i - 1]["pb"] if i else None
-        obs[x["fecha"]] = {"sofr_iorb_pb": x["pb"], "delta_pb": dl,
-                           "tenso": x["pb"] >= FUNDING_TENSO_NIVEL_PB or (dl is not None and dl >= FUNDING_TENSO_SUBIDA_PB)}
+        obs[x["fecha"]] = {"sofr_iorb_pb": x["pb"], "delta_pb": dl, "tenso": es_tenso(x["pb"], dl)}
+    return obs
+
+def evaluar_funding(d3, d3_prev, filas):
+    obs = _tension_observada((d3.get("series") or {}).get("sofr_iorb"))
     pf = d3_prev.get("presion_funding") or {}
     ventana = set(re.findall(r"\d{4}-\d{2}-\d{2}", str(pf.get("ventana") or ""))) if pf.get("confirmada") else set()
     res = {f["fecha"]: f["resultado"] for f in filas}
@@ -643,9 +651,72 @@ def evaluar_funding(d3, d3_prev, filas):
             "funding": {"acertados": c["acierto"], "previstos": n, "tasa": round(c["acierto"] / n, 3) if n else None, "sorpresas": c["sorpresa"]},
             "transmision": {"dias_tensos": len(tensos), "off": sum(1 for x in tensos if x["activos"] == "off"),
                             "neu": sum(1 for x in tensos if x["activos"] == "neu"), "on": sum(1 for x in tensos if x["activos"] == "on")},
-            "nota": f"Funding tenso = SOFR − IORB ≥ +{FUNDING_TENSO_NIVEL_PB} pb o subida ≥ +{FUNDING_TENSO_SUBIDA_PB} pb en el día (solo SOFR − IORB). "
+            "nota": f"Funding tenso = SOFR ≥ IORB y además SOFR − IORB ≥ +{FUNDING_TENSO_NIVEL_PB} pb o subida ≥ +{FUNDING_TENSO_SUBIDA_PB} pb en el día (solo SOFR − IORB). "
                     "Tensión prevista = día con catalizador de caja con puntos (absorción neta ≥ 20 bn, fin de mes, fin de trimestre o fecha de impuestos) "
                     "o dentro de la ventana de presión de funding confirmada. Transmisión = de los días con funding tenso, cuántos acabaron risk-off (P-065)."}
+
+# ---------------------------------------------------------------- liquidez on/off por día (22-dic-2026, sí del usuario)
+# Salida propia, aparte de on/neutral/off de los activos: NO cambia ninguna probabilidad publicada.
+# Tabla congelada: frecuencia de días tensos en las 250 sesiones hasta el 30-oct-2026, por celda (día marcado × último día conocido
+# tenso), encogida con 10. Estudio estudio-base/aprendizajes/base/2026-12-22-linea-liquidez (Brier 2023–26 0,070 frente a 0,078).
+# No se retoca antes de 10 episodios nuevos.
+LIQ_TABLA = {(False, False): 11, (False, True): 22, (True, False): 47, (True, True): 47}
+LIQ_FRECUENCIA = 20
+LIQ_CUPONES_BN = 20.0
+# Transmisión: lado off de la cesta en 2 de los 3 días siguientes al primer día tenso, frente a días parecidos sin tensión.
+# Solo vale con el SRF sin tope (desde dic-2025). 25 casos: provisional (hipótesis H1b del protocolo de la sombra 2027).
+LIQ_TRANSMISION = {"si_hay_tension": 35, "normal": 18, "casos": 25, "estado": "provisional", "regimen": "SRF sin tope (desde dic-2025)"}
+
+def aplicar_liquidez(d3, res, ruta_datos3=None):
+    """Añade a cada día de OBJ res.dias[].liquidez = {estado, p_off, motivo}. El domingo el último SOFR conocido es el del jueves."""
+    import os
+    d2 = {}
+    if ruta_datos3:
+        r2 = os.path.join(os.path.dirname(os.path.abspath(ruta_datos3)), "datos2.json")
+        if os.path.exists(r2): d2 = _load(r2)
+    obs = _tension_observada((d3.get("series") or {}).get("sofr_iorb"))
+    conocidos = [f for f in obs if f <= str(d3.get("corte") or "9999")]
+    if not conocidos:
+        res["avisos"].append("liquidez on/off no calculada: falta la serie sofr_iorb en datos3")
+        return res
+    ult = max(conocidos); tenso = obs[ult]["tenso"]
+    cupones = {}
+    for l in d2.get("ledger", []):
+        if l.get("semana") == "OBJ" and l.get("familia") not in ("Bills", "CMB") and l.get("nnc_bn") is not None:
+            cupones[l["settlement"]] = cupones.get(l["settlement"], 0) + l["nnc_bn"]
+    entrada = {d.get("fecha"): d for d in d3.get("dias", [])}
+    for x in res["dias"]:
+        f = x["fecha"]
+        if not habil(_d(f)):
+            x["liquidez"] = {"estado": "festivo", "p_off": None, "motivo": "mercado de bonos cerrado"}; continue
+        c = calendario_dia(f); m = []
+        if c["fin_mes"]: m.append("fin de trimestre" if c["fin_trimestre"] else "fin de mes")
+        if c["inicio_mes"]: m.append("primer día del mes")
+        if cupones.get(f, 0) >= LIQ_CUPONES_BN: m.append(f"liquidación neta de cupones de {cupones[f]:.0f}.000 M$")
+        elif not d2 and any(e.get("id") == "settle_neto_absorcion20" for e in entrada.get(f, {}).get("direccion", [])): m.append("absorción neta de al menos 20.000 M$")
+        p = LIQ_TABLA[(bool(m), tenso)]
+        if tenso: m.append(f"el último SOFR conocido ({ult}) fue tenso")
+        x["liquidez"] = {"estado": "riesgo de off" if p >= 30 else "vigilar" if p > LIQ_FRECUENCIA else "on", "p_off": p,
+                         "motivo": " y ".join(m) or "sin catalizador de caja"}
+    res["liquidez"] = {"definicion": "off = SOFR ≥ IORB y además SOFR − IORB ≥ +5 pb o subida ≥ +2 pb en el día", "frecuencia_normal": LIQ_FRECUENCIA,
+                       "ultimo_sofr": {"fecha": ult, **obs[ult]}, "transmision": dict(LIQ_TRANSMISION),
+                       "nota": "p_off = probabilidad de que la financiación se tense ese día. No es la probabilidad de risk-off de los activos."}
+    return res
+
+def evaluar_liquidez(d3, d3_prev):
+    obs = _tension_observada((d3.get("series") or {}).get("sofr_iorb"))
+    dias, b, bf = [], [], []
+    for x in d3_prev.get("resultado", {}).get("dias", []):
+        l = x.get("liquidez") or {}
+        if l.get("p_off") is None: continue
+        o = obs.get(x["fecha"])
+        r = {"fecha": x["fecha"], "estado": l["estado"], "p_off": l["p_off"], "real": "pendiente" if o is None else "off" if o["tenso"] else "on"}
+        if o:
+            r["sofr_iorb_pb"] = o["sofr_iorb_pb"]
+            b.append((l["p_off"] / 100 - o["tenso"]) ** 2); bf.append((LIQ_FRECUENCIA / 100 - o["tenso"]) ** 2)
+        dias.append(r)
+    media = lambda v: round(sum(v) / len(v), 4) if v else None
+    return {"dias": dias, "puntuados": len(b), "brier": media(b), "brier_frecuencia": media(bf)}
 
 # ---------------------------------------------------------------- motor 7 (revisión del 18-dic-2026)
 MOTOR7_PUBLICA = False   # 19-dic-2026, decisión de Mario: v6.9 sigue publicado y el motor 7 va EN SOMBRA (prob_m7). Criterio (cambiado el 19-dic tras el consejo 23): intensidad + lado, no RPS; ver LADO_PESOS
@@ -1204,6 +1275,15 @@ def selftest():
     ev_ = evaluar(d3_, d3p_, {"2026-01-05": {"fecha": "2026-01-05", "on": 33, "neu": 41, "off": 26}})
     assert ev_["dias"][0]["prob_emitida"] == {"on": 33, "neu": 41, "off": 26} and ev_["prob_distinta_de_datos3"] == ["2026-01-05"]
     assert "funding" in ev_ and evaluar(d3_, d3p_)["dias"][0]["prob_emitida"]["on"] == 35
+    # 22-dic-2026: liquidez on/off por día. Una subida bajo el IORB no es tensión; las probabilidades de los activos no cambian
+    assert not es_tenso(-10, 4) and es_tenso(0, 2) and es_tenso(5, 0) and not es_tenso(3, 0)
+    dl_ = {"corte": "2027-01-01", "series": {"sofr_iorb": [{"fecha": "2026-12-29", "pb": 1}, {"fecha": "2026-12-30", "pb": 2}]},
+           "dias": [{"fecha": f"2027-01-0{i}"} for i in (4, 5)] + [{"fecha": "2026-12-31"}, {"fecha": "2027-01-18"}]}
+    antes_ = calcular(dl_); rl_ = aplicar_liquidez(dl_, calcular(dl_))
+    assert [x["liquidez"]["p_off"] for x in rl_["dias"]] == [47, 11, 47, None] and rl_["dias"][0]["liquidez"]["motivo"] == "primer día del mes", rl_["dias"]
+    assert [x["prob"] for x in rl_["dias"]] == [x["prob"] for x in antes_["dias"]]
+    el_ = evaluar_liquidez({"series": {"sofr_iorb": [{"fecha": "2027-01-04", "pb": 6}]}}, {"resultado": rl_})
+    assert el_["puntuados"] == 1 and el_["dias"][0]["real"] == "off" and el_["brier"] < el_["brier_frecuencia"], el_
     # P-030: MOVE ≥ 100 si venía de < 100; ≥ 110 si ya estaba en ≥ 100; 2 de 3 en subastas; TIPS exige MOVE y hawkish
     mv = lambda vals: {"move": [{"fecha": str(i), "valor": v} for i, v in enumerate(vals)]}
     assert condicion_move(mv([95, 96, 97, 98, 99, 101]))["ok"] and not condicion_move(mv([102, 99, 99, 99, 99, 105]))["ok"]
@@ -1720,7 +1800,7 @@ def validar(parte, carpeta, marc):
                     if isinstance(e, dict) and not str(e.get("estado") or "").strip():
                         err.append(f'datos3.dias {dia.get("fecha")}: la dirección {e.get("id")} no lleva estado (P-046)')
             # P-047: datos3.metodo es la versión del método de probabilidades (= la del motor)
-            if d.get("metodo") and d.get("metodo") != METODO:
+            if d.get("metodo") and not str(d["metodo"]).startswith(METODO):
                 av.append(f'datos3.metodo = {d.get("metodo")} ≠ método del motor {METODO}: metodo es la versión del método de probabilidades (la del prompt va en "prompt") (P-047)')
             # P-004: sensibilidad y capa cash deben ser las que calculó el motor (funding_causas.json)
             if os.path.exists(c + "funding_causas.json"):
@@ -1753,6 +1833,10 @@ def validar_final(carpeta, marc):
         p = x["prob"]
         if not re.search(rf'{x["fecha"]}[^\n]*?{p["on"]}\s*/\s*{p["neu"]}\s*/\s*{p["off"]}', t):
             err.append(f'mapa de la semana: la fila de {x["fecha"]} no muestra {p["on"]} / {p["neu"]} / {p["off"]}')
+        lq = x.get("liquidez") or {}
+        if lq.get("p_off") is not None and not re.search(rf'{x["fecha"]}[^\n]*?{lq["estado"]}[^\n]*?{lq["p_off"]}\s*%', t):
+            err.append(f'liquidez on/off: falta la fila de {x["fecha"]} con «{lq["estado"]}» y {lq["p_off"]} %')
+    if res.get("liquidez") and "## Liquidez on/off" not in t: err.append("falta la sección '## Liquidez on/off'")
     if marc["OBJ_LUNES"] not in t: err.append("el título no lleva el lunes de OBJ")
     return {"ok": not err, "errores": err, "avisos": [], "palabras": len(t.split())}
 
@@ -1782,6 +1866,10 @@ def registrar(hist, carpeta, evaluacion=None):
             sem["direccion_rev"] = evaluacion["direccion"]
         if evaluacion.get("funding"):                         # P-065
             sem["funding_rev"] = evaluacion["funding"]
+        if (evaluacion.get("liquidez") or {}).get("dias"):
+            sem["liquidez_rev"] = evaluacion["liquidez"]
+    if res.get("liquidez"):
+        sem["liquidez_emitida"] = [{"fecha": x["fecha"], **x["liquidez"]} for x in res["dias"] if x.get("liquidez")]
     sem["factores_dias"] = _registro_factores(d3, res)
     rez = completar_rezagados(hist, d3.get("evaluacion_rev", {}).get("rezagados", []))
     rez += cerrar_dias_sin_credito(hist, d3.get("evaluacion_rev", {}).get("rezagados", []), sigmas_de_series(d3.get("series")))
@@ -1919,11 +2007,13 @@ if __name__ == "__main__":
         res["reglas_actualizacion"] = reglas_actualizacion(d3)
         res["escenarios_borde"] = escenarios_borde(d3)
         res = aplicar_motor7(d3, res, sys.argv[2])
+        res = aplicar_liquidez(d3, res, sys.argv[2])
         d3["resultado"] = res
         _save(sys.argv[2], d3)
         for d in res["dias"]:
             p = d["prob"]
-            print(f'{d["fecha"]} {d.get("dia","")}: {p["on"]}/{p["neu"]}/{p["off"]}  pts off {d["pts_off"]} on {d["pts_on"]}  {d["modo"]} {d["confianza"]}')
+            print(f'{d["fecha"]} {d.get("dia","")}: {p["on"]}/{p["neu"]}/{p["off"]}  pts off {d["pts_off"]} on {d["pts_on"]}  {d["modo"]} {d["confianza"]}'
+                  + (f'  liquidez {d["liquidez"]["estado"]} ({d["liquidez"]["p_off"] if d["liquidez"]["p_off"] is not None else "—"} % off)' if d.get("liquidez") else ""))
         for a in res["avisos"]: print("AVISO:", a)
     elif cmd == "gli":
         r = gli(_load(sys.argv[2]), sys.argv[3] if len(sys.argv) > 3 else None)

@@ -1,0 +1,184 @@
+{
+ "anunciadas después del domingo": {
+  "emisiones": 1,
+  "de": 668,
+  "días": [
+   "2026-05-22"
+  ]
+ },
+ "último año": {
+  "informe+ayer tenso (diario)": "avisos 95 aciertos 38 falsas 57 sorpresas 5 errores 62",
+  "E≥30": "avisos 68 aciertos 36 falsas 32 sorpresas 7 errores 39",
+  "E≥40": "avisos 50 aciertos 32 falsas 18 sorpresas 11 errores 29",
+  "D≥50": "avisos 41 aciertos 25 falsas 16 sorpresas 18 errores 34",
+  "D≥30": "avisos 79 aciertos 31 falsas 48 sorpresas 12 errores 60",
+  "brier tabla−D": [
+   0.0096,
+   -0.0116,
+   0.0305,
+   0.227
+  ],
+  "brier tablaDiaria−E": [
+   0.0163,
+   -0.0016,
+   0.0358,
+   0.0674
+  ],
+  "errores informe−E30": [
+   0.0394,
+   -0.0039,
+   0.0803,
+   0.0698
+  ],
+  "errores informe−D50": [
+   0.0591,
+   0.0039,
+   0.1146,
+   0.043
+  ],
+  "errores diario−E30": [
+   0.0906,
+   0.0451,
+   0.1339,
+   0.0006
+  ],
+  "primer día de racha": {
+   "informe": "21/26",
+   "D50": "16/26",
+   "D30": "20/26",
+   "E30": "22/26"
+  }
+ },
+ "2025": {
+  "informe+ayer tenso (diario)": "avisos 83 aciertos 35 falsas 48 sorpresas 7 errores 55",
+  "E≥30": "avisos 45 aciertos 31 falsas 14 sorpresas 11 errores 25",
+  "E≥40": "avisos 41 aciertos 29 falsas 12 sorpresas 13 errores 25",
+  "D≥50": "avisos 39 aciertos 28 falsas 11 sorpresas 14 errores 25",
+  "D≥30": "avisos 49 aciertos 32 falsas 17 sorpresas 10 errores 27",
+  "brier tabla−D": [
+   0.049,
+   0.016,
+   0.0829,
+   0.0076
+  ],
+  "brier tablaDiaria−E": [
+   0.0594,
+   0.03,
+   0.0888,
+   0.0006
+  ],
+  "errores informe−E30": [
+   0.1404,
+   0.0819,
+   0.1983,
+   0.0002
+  ],
+  "errores informe−D50": [
+   0.1404,
+   0.0809,
+   0.1992,
+   0.0
+  ],
+  "errores diario−E30": [
+   0.1277,
+   0.0769,
+   0.1795,
+   0.0
+  ],
+  "primer día de racha": {
+   "informe": "8/15",
+   "D50": "7/15",
+   "D30": "8/15",
+   "E30": "7/15"
+  }
+ },
+ "los dos": {
+  "informe+ayer tenso (diario)": "avisos 178 aciertos 73 falsas 105 sorpresas 12 errores 117",
+  "E≥30": "avisos 113 aciertos 67 falsas 46 sorpresas 18 errores 64",
+  "E≥40": "avisos 91 aciertos 61 falsas 30 sorpresas 24 errores 54",
+  "D≥50": "avisos 80 aciertos 53 falsas 27 sorpresas 32 errores 59",
+  "D≥30": "avisos 128 aciertos 63 falsas 65 sorpresas 22 errores 87",
+  "brier tabla−D": [
+   0.0285,
+   0.0092,
+   0.0489,
+   0.009
+  ],
+  "brier tablaDiaria−E": [
+   0.037,
+   0.0201,
+   0.0541,
+   0.0
+  ],
+  "errores informe−E30": [
+   0.0879,
+   0.0509,
+   0.1248,
+   0.0002
+  ],
+  "errores informe−D50": [
+   0.0982,
+   0.0574,
+   0.1379,
+   0.0
+  ],
+  "errores diario−E30": [
+   0.1084,
+   0.0751,
+   0.1417,
+   0.0
+  ],
+  "primer día de racha": {
+   "informe": "29/41",
+   "D50": "23/41",
+   "D30": "28/41",
+   "E30": "29/41"
+  }
+ },
+ "ventana 125 último año": [
+  "avisos 41 aciertos 25 falsas 16 sorpresas 18 errores 34",
+  "avisos 71 aciertos 31 falsas 40 sorpresas 12 errores 52",
+  0.1075,
+  0.0927
+ ],
+ "ventana 125 2025": [
+  "avisos 40 aciertos 29 falsas 11 sorpresas 13 errores 24",
+  "avisos 45 aciertos 31 falsas 14 sorpresas 11 errores 25",
+  0.0914,
+  0.0771
+ ],
+ "ventana 500 último año": [
+  "avisos 35 aciertos 24 falsas 11 sorpresas 19 errores 30",
+  "avisos 54 aciertos 34 falsas 20 sorpresas 9 errores 29",
+  0.1027,
+  0.0878
+ ],
+ "ventana 500 2025": [
+  "avisos 33 aciertos 22 falsas 11 sorpresas 20 errores 31",
+  "avisos 41 aciertos 29 falsas 12 sorpresas 13 errores 25",
+  0.0987,
+  0.0842
+ ],
+ "2019": {
+  "días": 290,
+  "tensos": 125,
+  "informe": "avisos 29 aciertos 25 falsas 4 sorpresas 100 errores 104",
+  "informe+ayer": "avisos 143 aciertos 105 falsas 38 sorpresas 20 errores 58",
+  "D≥50": "avisos 158 aciertos 101 falsas 57 sorpresas 24 errores 81",
+  "D≥30": "avisos 213 aciertos 114 falsas 99 sorpresas 11 errores 110",
+  "E≥50": "avisos 135 aciertos 102 falsas 33 sorpresas 23 errores 56",
+  "E≥30": "avisos 193 aciertos 112 falsas 81 sorpresas 13 errores 94",
+  "brier": {
+   "tab": 0.2582,
+   "D": 0.2025,
+   "E": 0.1541,
+   "F": 0.2974
+  },
+  "tabla−D": [
+   0.0557,
+   -0.0015,
+   0.1143,
+   0.0532
+  ]
+ }
+}

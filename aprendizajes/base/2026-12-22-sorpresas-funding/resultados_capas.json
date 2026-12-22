@@ -1,0 +1,284 @@
+{
+ "crédito (HY +10 pb)": {
+  "días": 746,
+  "estrés": 42,
+  "normal %": 5.6,
+  "desde": "2024-01-31",
+  "empleo, IPC": {
+   "con": [
+    6,
+    68
+   ],
+   "con %": 8.8,
+   "sin %": 5.3,
+   "mitades": [
+    2.4,
+    4.7
+   ],
+   "p una cola": 0.154,
+   "último año con": [
+    2,
+    26
+   ],
+   "último año sin": [
+    12,
+    238
+   ],
+   "aprueba": false
+  },
+  "FOMC o el día después": {
+   "con": [
+    6,
+    48
+   ],
+   "con %": 12.5,
+   "sin %": 5.2,
+   "mitades": [
+    10.9,
+    3.7
+   ],
+   "p una cola": 0.0469,
+   "último año con": [
+    2,
+    17
+   ],
+   "último año sin": [
+    12,
+    247
+   ],
+   "aprueba": false
+  },
+  "MOVE del viernes sobre su mediana": {
+   "con": [
+    21,
+    203
+   ],
+   "con %": 10.3,
+   "sin %": 3.9,
+   "mitades": [
+    7.9,
+    6.1
+   ],
+   "p una cola": 0.002,
+   "último año con": [
+    11,
+    124
+   ],
+   "último año sin": [
+    3,
+    140
+   ],
+   "aprueba": true
+  },
+  "HY +15 pb la semana antes": {
+   "con": [
+    8,
+    103
+   ],
+   "con %": 7.8,
+   "sin %": 5.3,
+   "mitades": [
+    7.1,
+    -0.2
+   ],
+   "p una cola": 0.1907,
+   "último año con": [
+    3,
+    44
+   ],
+   "último año sin": [
+    11,
+    220
+   ],
+   "aprueba": false
+  }
+ },
+ "MOVE (+5 %)": {
+  "días": 1387,
+  "estrés": 187,
+  "normal %": 13.5,
+  "desde": "2021-06-01",
+  "empleo, IPC": {
+   "con": [
+    11,
+    132
+   ],
+   "con %": 8.3,
+   "sin %": 14.0,
+   "mitades": [
+    -7.6,
+    -3.8
+   ],
+   "p una cola": 0.9852,
+   "último año con": [
+    3,
+    26
+   ],
+   "último año sin": [
+    38,
+    230
+   ],
+   "aprueba": false
+  },
+  "FOMC o el día después": {
+   "con": [
+    7,
+    89
+   ],
+   "con %": 7.9,
+   "sin %": 13.9,
+   "mitades": [
+    -5.5,
+    -6.4
+   ],
+   "p una cola": 0.9742,
+   "último año con": [
+    3,
+    17
+   ],
+   "último año sin": [
+    38,
+    239
+   ],
+   "aprueba": false
+  },
+  "MOVE del viernes sobre su mediana": {
+   "con": [
+    78,
+    584
+   ],
+   "con %": 13.4,
+   "sin %": 13.6,
+   "mitades": [
+    -0.8,
+    -0.6
+   ],
+   "p una cola": 0.5516,
+   "último año con": [
+    17,
+    120
+   ],
+   "último año sin": [
+    24,
+    136
+   ],
+   "aprueba": false
+  },
+  "HY +15 pb la semana antes": {
+   "con": [
+    19,
+    104
+   ],
+   "con %": 18.3,
+   "sin %": 13.1,
+   "mitades": [
+    -14.4,
+    7.6
+   ],
+   "p una cola": 0.0846,
+   "último año con": [
+    9,
+    43
+   ],
+   "último año sin": [
+    32,
+    213
+   ],
+   "aprueba": false
+  }
+ },
+ "expectativas (2 años +8 pb)": {
+  "días": 1387,
+  "estrés": 135,
+  "normal %": 9.7,
+  "desde": "2021-06-01",
+  "empleo, IPC": {
+   "con": [
+    31,
+    132
+   ],
+   "con %": 23.5,
+   "sin %": 8.3,
+   "mitades": [
+    18.8,
+    11.6
+   ],
+   "p una cola": 0.0,
+   "último año con": [
+    2,
+    26
+   ],
+   "último año sin": [
+    17,
+    229
+   ],
+   "aprueba": true
+  },
+  "FOMC o el día después": {
+   "con": [
+    12,
+    89
+   ],
+   "con %": 13.5,
+   "sin %": 9.5,
+   "mitades": [
+    -2.0,
+    10.0
+   ],
+   "p una cola": 0.1163,
+   "último año con": [
+    3,
+    17
+   ],
+   "último año sin": [
+    16,
+    238
+   ],
+   "aprueba": false
+  },
+  "MOVE del viernes sobre su mediana": {
+   "con": [
+    75,
+    584
+   ],
+   "con %": 12.8,
+   "sin %": 7.5,
+   "mitades": [
+    1.4,
+    6.4
+   ],
+   "p una cola": 0.0008,
+   "último año con": [
+    14,
+    119
+   ],
+   "último año sin": [
+    5,
+    136
+   ],
+   "aprueba": true
+  },
+  "HY +15 pb la semana antes": {
+   "con": [
+    9,
+    103
+   ],
+   "con %": 8.7,
+   "sin %": 9.8,
+   "mitades": [
+    -13.4,
+    3.5
+   ],
+   "p una cola": 0.6486,
+   "último año con": [
+    6,
+    42
+   ],
+   "último año sin": [
+    13,
+    213
+   ],
+   "aprueba": false
+  }
+ }
+}

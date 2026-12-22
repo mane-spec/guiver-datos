@@ -1,0 +1,293 @@
+{
+ "último año": {
+  "informe": {
+   "avisos": 64,
+   "aciertos": 29,
+   "falsas": 35,
+   "sorpresas": 14,
+   "errores": 49
+  },
+  "D ≥50": {
+   "avisos": 41,
+   "aciertos": 25,
+   "falsas": 16,
+   "sorpresas": 18,
+   "errores": 34
+  },
+  "D ≥40": {
+   "avisos": 54,
+   "aciertos": 26,
+   "falsas": 28,
+   "sorpresas": 17,
+   "errores": 45
+  },
+  "D ≥30": {
+   "avisos": 79,
+   "aciertos": 31,
+   "falsas": 48,
+   "sorpresas": 12,
+   "errores": 60
+  },
+  "informe o D≥50": {
+   "avisos": 80,
+   "aciertos": 33,
+   "falsas": 47,
+   "sorpresas": 10,
+   "errores": 57
+  },
+  "informe y D≥30": {
+   "avisos": 43,
+   "aciertos": 25,
+   "falsas": 18,
+   "sorpresas": 18,
+   "errores": 36
+  },
+  "E ≥50": {
+   "avisos": 41,
+   "aciertos": 28,
+   "falsas": 13,
+   "sorpresas": 15,
+   "errores": 28
+  },
+  "E ≥30": {
+   "avisos": 68,
+   "aciertos": 36,
+   "falsas": 32,
+   "sorpresas": 7,
+   "errores": 39
+  },
+  "nivel ≥ 5": {
+   "avisos": 10,
+   "aciertos": 4,
+   "falsas": 6,
+   "sorpresas": 39,
+   "errores": 45
+  },
+  "nunca": {
+   "avisos": 0,
+   "aciertos": 0,
+   "falsas": 0,
+   "sorpresas": 43,
+   "errores": 43
+  },
+  "p tab": [
+   0.1198,
+   0.752
+  ],
+  "p D": [
+   0.1102,
+   0.825
+  ],
+  "p E": [
+   0.098,
+   0.864
+  ],
+  "p F": [
+   0.1479,
+   0.314
+  ],
+  "tabla − D": [
+   0.0096,
+   -0.0107,
+   0.0302,
+   0.2166
+  ]
+ },
+ "2025": {
+  "informe": {
+   "avisos": 54,
+   "aciertos": 19,
+   "falsas": 35,
+   "sorpresas": 23,
+   "errores": 58
+  },
+  "D ≥50": {
+   "avisos": 39,
+   "aciertos": 28,
+   "falsas": 11,
+   "sorpresas": 14,
+   "errores": 25
+  },
+  "D ≥40": {
+   "avisos": 42,
+   "aciertos": 30,
+   "falsas": 12,
+   "sorpresas": 12,
+   "errores": 24
+  },
+  "D ≥30": {
+   "avisos": 49,
+   "aciertos": 32,
+   "falsas": 17,
+   "sorpresas": 10,
+   "errores": 27
+  },
+  "informe o D≥50": {
+   "avisos": 77,
+   "aciertos": 34,
+   "falsas": 43,
+   "sorpresas": 8,
+   "errores": 51
+  },
+  "informe y D≥30": {
+   "avisos": 19,
+   "aciertos": 14,
+   "falsas": 5,
+   "sorpresas": 28,
+   "errores": 33
+  },
+  "E ≥50": {
+   "avisos": 38,
+   "aciertos": 28,
+   "falsas": 10,
+   "sorpresas": 14,
+   "errores": 24
+  },
+  "E ≥30": {
+   "avisos": 45,
+   "aciertos": 31,
+   "falsas": 14,
+   "sorpresas": 11,
+   "errores": 25
+  },
+  "nivel ≥ 5": {
+   "avisos": 32,
+   "aciertos": 17,
+   "falsas": 15,
+   "sorpresas": 25,
+   "errores": 40
+  },
+  "nunca": {
+   "avisos": 0,
+   "aciertos": 0,
+   "falsas": 0,
+   "sorpresas": 42,
+   "errores": 42
+  },
+  "p tab": [
+   0.142,
+   0.727
+  ],
+  "p D": [
+   0.093,
+   0.894
+  ],
+  "p E": [
+   0.0775,
+   0.927
+  ],
+  "p F": [
+   0.1473,
+   0.866
+  ],
+  "tabla − D": [
+   0.049,
+   0.0161,
+   0.083,
+   0.0062
+  ]
+ },
+ "2024": {
+  "informe": {
+   "avisos": 31,
+   "aciertos": 7,
+   "falsas": 24,
+   "sorpresas": 3,
+   "errores": 27
+  },
+  "D ≥50": {
+   "avisos": 1,
+   "aciertos": 1,
+   "falsas": 0,
+   "sorpresas": 9,
+   "errores": 9
+  },
+  "D ≥40": {
+   "avisos": 1,
+   "aciertos": 1,
+   "falsas": 0,
+   "sorpresas": 9,
+   "errores": 9
+  },
+  "D ≥30": {
+   "avisos": 1,
+   "aciertos": 1,
+   "falsas": 0,
+   "sorpresas": 9,
+   "errores": 9
+  },
+  "informe o D≥50": {
+   "avisos": 31,
+   "aciertos": 7,
+   "falsas": 24,
+   "sorpresas": 3,
+   "errores": 27
+  },
+  "informe y D≥30": {
+   "avisos": 1,
+   "aciertos": 1,
+   "falsas": 0,
+   "sorpresas": 9,
+   "errores": 9
+  },
+  "E ≥50": {
+   "avisos": 3,
+   "aciertos": 2,
+   "falsas": 1,
+   "sorpresas": 8,
+   "errores": 9
+  },
+  "E ≥30": {
+   "avisos": 3,
+   "aciertos": 2,
+   "falsas": 1,
+   "sorpresas": 8,
+   "errores": 9
+  },
+  "nivel ≥ 5": {
+   "avisos": 2,
+   "aciertos": 1,
+   "falsas": 1,
+   "sorpresas": 9,
+   "errores": 10
+  },
+  "nunca": {
+   "avisos": 0,
+   "aciertos": 0,
+   "falsas": 0,
+   "sorpresas": 10,
+   "errores": 10
+  },
+  "p tab": [
+   0.0572,
+   0.797
+  ],
+  "p D": [
+   0.0348,
+   0.931
+  ],
+  "p E": [
+   0.0346,
+   0.918
+  ],
+  "p F": [
+   0.0388,
+   0.731
+  ],
+  "tabla − D": [
+   0.0225,
+   0.0029,
+   0.0404,
+   0.0334
+  ]
+ },
+ "coef": {
+  "cte": -0.61,
+  "r": 0.75,
+  "cupones/10": 0.67,
+  "letras/10": 0.39,
+  "fin": 1.64,
+  "ini": -0.3,
+  "tax": 0.87
+ }
+}

@@ -1,0 +1,78 @@
+A. desviación de la sorpresa diaria (pb) por año: {2022: 0.87, 2023: 0.97, 2024: 2.11, 2025: 3.02, 2026: 1.95}
+
+B. saldo con desviación fija 2,1 pb (sf) frente al de 60 sesiones (sw)
+2022 
+   fija : a favor 6 (12 %) 2/6 -0.64 | algo a favor 16 (31 %) 9/16 -0.01 | algo en contra 25 (48 %) 16/25 +0.32 | en contra 5 (10 %) 4/5 +0.46 
+          fuertes 6+5 de 52 (21 %): dif -1.10 % (error típico 0.44, t -2.5) 
+   móvil: a favor 11 (21 %) 5/11 -0.27 | algo a favor 8 (15 %) 4/8 -0.08 | algo en contra 18 (35 %) 11/18 +0.22 | en contra 15 (29 %) 11/15 +0.40 
+          fuertes 11+15 de 52 (50 %): dif -0.68 % (error típico 0.38, t -1.8)
+2023 
+   fija : a favor 2 (4 %) 2/2 +1.03 | algo a favor 24 (46 %) 12/24 +0.04 | algo en contra 22 (42 %) 13/22 +0.17 | en contra 4 (8 %) 1/4 -0.72 
+          fuertes 2+4: pocos 
+   móvil: a favor 15 (29 %) 8/15 -0.03 | algo a favor 11 (21 %) 6/11 +0.31 | algo en contra 13 (25 %) 5/13 -0.06 | en contra 13 (25 %) 9/13 +0.13 
+          fuertes 15+13 de 52 (54 %): dif -0.15 % (error típico 0.37, t -0.4)
+2024 
+   fija : a favor 8 (15 %) 5/8 +0.24 | algo a favor 17 (32 %) 9/17 +0.25 | algo en contra 16 (30 %) 8/16 -0.26 | en contra 12 (23 %) 7/12 -0.13 
+          fuertes 8+12 de 53 (38 %): dif +0.37 % (error típico 0.34, t +1.1) 
+   móvil: a favor 14 (26 %) 9/14 +0.50 | algo a favor 11 (21 %) 5/11 -0.05 | algo en contra 10 (19 %) 6/10 -0.06 | en contra 18 (34 %) 9/18 -0.30 
+          fuertes 14+18 de 53 (60 %): dif +0.80 % (error típico 0.34, t +2.3)
+2025 
+   fija : a favor 21 (40 %) 15/21 +0.19 | algo a favor 6 (12 %) 0/6 -0.42 | algo en contra 6 (12 %) 3/6 -0.20 | en contra 19 (37 %) 13/19 +0.13 
+          fuertes 21+19 de 52 (77 %): dif +0.05 % (error típico 0.31, t +0.2) 
+   móvil: a favor 19 (37 %) 13/19 +0.18 | algo a favor 8 (15 %) 3/8 -0.15 | algo en contra 6 (12 %) 2/6 -0.33 | en contra 19 (37 %) 13/19 +0.13 
+          fuertes 19+19 de 52 (73 %): dif +0.05 % (error típico 0.32, t +0.1)
+2026 
+   fija : a favor 19 (38 %) 13/19 +0.30 | algo a favor 9 (18 %) 6/9 +0.20 | algo en contra 6 (12 %) 5/6 +0.16 | en contra 16 (32 %) 4/16 -0.19 
+          fuertes 19+16 de 50 (70 %): dif +0.49 % (error típico 0.24, t +2.0) 
+   móvil: a favor 18 (36 %) 12/18 +0.23 | algo a favor 11 (22 %) 8/11 +0.35 | algo en contra 5 (10 %) 4/5 +0.11 | en contra 16 (32 %) 4/16 -0.19 
+          fuertes 18+16 de 50 (68 %): dif +0.42 % (error típico 0.24, t +1.7)
+2022-23 
+   fija : a favor 8 (8 %) 4/8 -0.22 | algo a favor 40 (38 %) 21/40 +0.02 | algo en contra 47 (45 %) 29/47 +0.25 | en contra 9 (9 %) 5/9 -0.06 
+          fuertes 8+9 de 104 (16 %): dif -0.16 % (error típico 0.51, t -0.3) 
+   móvil: a favor 26 (25 %) 13/26 -0.13 | algo a favor 19 (18 %) 10/19 +0.15 | algo en contra 31 (30 %) 16/31 +0.10 | en contra 28 (27 %) 20/28 +0.27 
+          fuertes 26+28 de 104 (52 %): dif -0.40 % (error típico 0.26, t -1.5)
+2024-26 
+   fija : a favor 48 (31 %) 33/48 +0.24 | algo a favor 32 (21 %) 15/32 +0.11 | algo en contra 28 (18 %) 16/28 -0.16 | en contra 47 (30 %) 24/47 -0.05 
+          fuertes 48+47 de 155 (61 %): dif +0.29 % (error típico 0.17, t +1.7) 
+   móvil: a favor 51 (33 %) 34/51 +0.28 | algo a favor 30 (19 %) 16/30 +0.07 | algo en contra 21 (14 %) 12/21 -0.10 | en contra 53 (34 %) 26/53 -0.11 
+          fuertes 51+53 de 155 (67 %): dif +0.40 % (error típico 0.18, t +2.3)
+
+B2. por signo con desviación fija
+   2022 a favor 11/22 -0.18 | en contra 20/30 +0.34
+   2023 a favor 14/26 +0.12 | en contra 14/26 +0.03
+   2024 a favor 14/25 +0.25 | en contra 15/28 -0.21
+   2025 a favor 15/27 +0.05 | en contra 16/25 +0.05
+   2026 a favor 19/28 +0.27 | en contra 9/22 -0.09
+
+C. sin yen (7 pares) y solo yen (4), por signo del saldo móvil
+   2022 sin yen -0.33 vs +0.29 | yen +0.04 vs +0.33 | todos -0.19 vs +0.30
+   2023 sin yen -0.12 vs +0.05 | yen +0.53 vs -0.01 | todos +0.12 vs +0.03
+   2024 sin yen +0.10 vs -0.23 | yen +0.53 vs -0.19 | todos +0.26 vs -0.22
+   2025 sin yen +0.01 vs -0.07 | yen +0.21 vs +0.17 | todos +0.08 vs +0.02
+   2026 sin yen +0.33 vs -0.17 | yen +0.18 vs -0.03 | todos +0.27 vs -0.12
+   2022-23 sin yen -0.21 vs +0.18 | yen +0.32 vs +0.18 | todos -0.01 vs +0.18
+   2024-26 sin yen +0.15 vs -0.16 | yen +0.30 vs -0.02 | todos +0.20 vs -0.11
+
+D. año × régimen (mediana 20 sesiones ≥ −5 pb)
+   2022 lejos 52 a favor -0.19 (19) vs en contra +0.30 (33)
+   2023 lejos 52 a favor +0.12 (26) vs en contra +0.03 (26)
+   2024 lejos 52 a favor +0.26 (25) vs en contra -0.23 (27)
+   2024 cerca 1 a favor +nan (0) vs en contra +0.15 (1)
+   2025 lejos 33 a favor +0.02 (16) vs en contra -0.00 (17)
+   2025 cerca 19 a favor +0.16 (11) vs en contra +0.07 (8)
+   2026 cerca 50 a favor +0.27 (29) vs en contra -0.12 (21)
+
+E. inercia (2024-26): r = a + b·saldo + c·r(-1) + d·bolsa(-1)
+   ['sw'] {'sw': '-0.044 (t -1.8)'}
+   ['sw', 'r1', 's1'] {'sw': '-0.046 (t -1.9)', 'r1': '-0.003 (t -0.0)', 's1': '+0.023 (t +0.6)'}
+   correlación saldo con r(-1): -0.01 con bolsa(-1): 0.07
+
+F. horizonte: media diaria de los pares por día de la semana (%), 2024-26
+   a favor {0: 0.119, 1: 0.022, 2: 0.043, 3: 0.003, 4: -0.03} | lun-mié 0.18 jue-vie -0.03
+   en contra {0: 0.022, 1: -0.041, 2: 0.012, 3: -0.084, 4: -0.12} | lun-mié -0.01 jue-vie -0.2
+
+G. amplificación: bolsa de la semana × liquidez (pares, %)
+   2022-23 bolsa sube a favor +0.42 (21) vs en contra +0.38 (32)
+   2022-23 bolsa baja a favor -0.39 (24) vs en contra -0.05 (27)
+   2024-26 bolsa sube a favor +0.41 (51) vs en contra +0.26 (39)
+   2024-26 bolsa baja a favor -0.14 (30) vs en contra -0.53 (35)

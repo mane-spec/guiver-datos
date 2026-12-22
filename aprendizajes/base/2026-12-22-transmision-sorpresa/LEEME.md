@@ -92,3 +92,23 @@ Por año, juntando los dos de cada lado: 2024 a favor 14/25 (+0,26 %) y en contr
 **La liquidez sola como lado del día:** 51,2 % frente a 53,3 % de decir siempre on. No da el lado del día; da el tamaño de la semana.
 
 **Qué se monta:** semana en cuatro estados (sin neutral) con su condición de uso; aviso de tensión por día; lado del motor por día tal cual, con una marca «la liquidez acompaña / no acompaña». Las probabilidades no cambian.
+
+## Lo que no salió bien: ¿tiene arreglo? (consejo 43 y anexo 5, 22-dic 19:55 Madrid)
+
+Mario pidió buscar arreglo a las dos cosas que fallan y, si no lo hay, la explicación y cómo evitarlo. `anexo5.py`, salida en `salida_anexo5.txt`.
+
+**1. La semana sale al revés en 2022. No tiene arreglo.** Por año, a favor menos en contra (pares de riesgo, % semanal): 2022 −0,49; 2023 +0,09; 2024 +0,48; 2025 +0,06; 2026 +0,39. Dos años separan, dos nada, uno al revés. Lo probado:
+- *¿Era el yen?* No. Sin los cuatro pares del yen, 2022 sale igual de al revés (−0,33 % frente a +0,29 %).
+- *¿Era el régimen (SOFR lejos del IORB)?* No. 2024 tenía el SOFR 8 pb por debajo, «apagado» según el corte de −5 pb, y fue el mejor año. Ese corte, que se había montado como condición de uso, queda RETIRADO: era «funciona donde ya vimos que funciona».
+- *¿Era inercia de la semana anterior?* No. Con la semana previa de los pares y de la bolsa descontadas, el coeficiente no cambia (t −1,8 y −1,9).
+- *¿Eran sorpresas diminutas infladas?* En parte. La sorpresa diaria tenía 0,9 pb de desviación en 2022-23 frente a 2 o 3 pb después. Con una desviación fija de 2,1 pb, los estados fuertes pasan del 52 % al 16 % de las semanas de 2022-23 y el daño de −0,40 % a −0,16 %; en 2024-26 se queda en +0,29 % (antes +0,40 %). No llegó al listón fijado antes de calcular (menos del 15 % y no peor que −0,10 %), y las 11 semanas fuertes de 2022 siguen al revés (t −2,5). Se aplica como límite de daño, no como arreglo: el registro no deja que la desviación baje de 2,1 pb.
+- La amplificación (bolsa baja: −0,14 % a favor frente a −0,53 % en contra en 2024-26) tampoco aparece en 2022-23 (−0,39 % frente a −0,05 %).
+- Peso de la prueba: la diferencia entre estados fuertes en 2024-26 es +0,40 % con error típico 0,18 (t 2,3). Con unas 187 pruebas hechas, eso es una pista, no una demostración.
+
+**Explicación más probable.** En 2022 mandaba otra cosa (la Fed subiendo 75 pb por reunión) y la financiación en dólares no era la restricción. La señal solo puede aportar cuando la financiación es lo que aprieta, y eso no se sabe decir de antemano con una regla que no esté elegida mirando.
+
+**Cómo evitarlo:** (a) la web dice por año lo que pasó, sin condición inventada; (b) regla de revisión fijada hoy: con 30 semanas nuevas en estado fuerte desde el 28-dic-2026, si los pares no rinden más a favor que en contra, la semana de liquidez se retira de la web; se mira una vez, no cada semana; (c) no se añaden más filtros a esta señal.
+
+**Pista nueva (vista mirando, no montada):** en 2024-26 la diferencia está repartida así: con liquidez a favor, los pares ganan de lunes a miércoles (+0,18 %) y nada jueves y viernes (−0,03 %); en contra, nada al principio (−0,01 %) y pierden jueves y viernes (−0,20 %).
+
+**2. El lado de cada día (50-53 %). No tiene arreglo.** Los cinco asesores coinciden: la liquidez es una variable lenta y el lado del día lo deciden las noticias; tras unas 130 variables probadas, otra que «pase» sería casualidad. Evitarlo: no probar más variables de lado; la web avisa de que «probable» se cumplió 76 de 151 días y enseña lo que sí se prevé (días de tensión y, cuando esté, probabilidad de día fuerte del motor 7). La etiqueta «risk on / off probable» no se toca: la pidió Mario.

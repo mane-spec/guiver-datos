@@ -44,3 +44,16 @@ Mario: sí a montarla, pero que no dé el 80 % de los días como neutrales y con
 - **Juntos (lo que pidió un revisor):** cuando el lado del motor y la semana de liquidez coinciden frente a cuando discrepan: % de días que acaban en el lado del motor y pares del día.
 - **Lectura diaria propuesta, sin neutral:** lado del motor; «probable» si el margen es ≥ 8 puntos o si la semana de liquidez apunta al mismo lado con fuerza (a favor o en contra); si no, «ligero». Se mide su frecuencia y su acierto frente a la del motor solo.
 Descriptivo. Se dirá lo que no funcione.
+
+## Anexo 5: lo que no salió bien (22-dic, 19:55 Madrid, consejo 43, antes de calcular)
+Mario: buscar arreglo a (1) 2022-23 al revés y (2) el lado del día al 50-53 %; si no lo hay, explicación y cómo evitarlo.
+Consejo: el corte de −5 pb es «funciona donde ya vimos que funciona»; el mecanismo solo existe con el SOFR cerca del coste marginal; en 2022-23 la sorpresa es ruido inflado al dividir por una desviación diminuta; puede ser carry del yen; puede ser inercia; el lado diario no tiene arreglo.
+Comprobaciones (pruebas 181-187), todas descriptivas salvo la B:
+- A. Desviación de la sorpresa diaria en pb, por año.
+- **B (el arreglo candidato).** Saldo en pb con desviación FIJA de 2,1 pb (es lo que ya usa el registro en vivo) y los mismos cortes. Se adopta si en 2022-23 los estados fuertes (a favor / en contra) son menos del 15 % de las semanas y la diferencia a favor − en contra entre fuertes no es peor que −0,10 %, Y en 2024-26 la diferencia entre fuertes sigue siendo ≥ +0,25 %. Si no, no hay arreglo y queda la explicación.
+- C. Los 7 pares sin yen y los 4 del yen por separado, por año.
+- D. Año × régimen (−5 pb): ¿2024 estaba «apagado»?
+- E. Inercia: saldo → pares con la semana anterior de los pares y de la bolsa descontadas (2024-26).
+- F. Horizonte: en qué días de la semana está la diferencia (lunes-miércoles frente a jueves-viernes).
+- G. Amplificación en 2022-23 (bolsa sube / baja × liquidez).
+- H. Error típico de la diferencia principal.

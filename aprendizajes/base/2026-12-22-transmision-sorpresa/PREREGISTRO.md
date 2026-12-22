@@ -57,3 +57,14 @@ Comprobaciones (pruebas 181-187), todas descriptivas salvo la B:
 - F. Horizonte: en qué días de la semana está la diferencia (lunes-miércoles frente a jueves-viernes).
 - G. Amplificación en 2022-23 (bolsa sube / baja × liquidez).
 - H. Error típico de la diferencia principal.
+
+## Anexo 6: el ciclo de tipos de la Fed como primera capa (22-dic, 20:05 Madrid, antes de calcular)
+Mario corrige la explicación de 2022: la política de tipos de la Fed es lo primero que manda en la liquidez, no algo aparte. Se replantea el sesgo de la semana con el ciclo delante. Definiciones fijadas antes de mirar, todas conocidas el domingo:
+- **C1, tipo oficial:** cambio del IORB en las 13 semanas anteriores: sube / igual / baja.
+- **C2, 2 años:** cambio del bono a 2 años en 65 sesiones hasta el viernes: sube (≥ +25 pb) / plano / baja (≤ −25 pb).
+- **C3, lo que descuenta el mercado** (FedWatch no tiene histórico; sustituto declarado): 2 años menos IORB: por encima = descuenta subidas; por debajo = descuenta bajadas.
+Pruebas (188-193): (1) cada ciclo solo: pares de riesgo por estado, en 2022-23 y 2024-26; (2) el saldo dentro de cada estado del ciclo: ¿el «al revés» está en las semanas de subidas?; (3) reglas con el ciclo delante, medidas por el rendimiento con signo (lado × pares) por año:
+- **R1:** si el ciclo marca (sube → off, baja → on) manda el ciclo; si está plano/igual, manda el saldo.
+- **R2:** el saldo solo se usa cuando la Fed no está subiendo; si está subiendo, lado off.
+- **R3:** suma: ciclo (−1 sube, +1 baja, 0) + saldo (signo); empate → saldo.
+Se calculan con C1, C2 y C3. Se adopta una regla solo si 2022 deja de salir al revés (rendimiento con signo ≥ 0), 2024-26 conserva al menos +0,20 % semanal de diferencia (hoy +0,31 % por signo) y ningún año queda por debajo de −0,15 %. Con 9 combinaciones, lo que salga es una pista elegida entre varias y se dirá así.

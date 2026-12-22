@@ -1,0 +1,68 @@
+saldo (a favor − en contra) por año × 2 años (C2)
+   2022 sube -0.50 (t -1.7; 19+33)
+   2023 baja +0.83 (t +1.3; 9+5)
+   2023 plano +0.16 (t +0.3; 6+11)
+   2023 sube -0.31 (t -0.9; 11+10)
+   2024 baja +1.14 (t +2.7; 14+11)
+   2024 plano -0.08 (t -0.2; 4+8)
+   2024 sube -0.09 (t -0.2; 7+9)
+   2025 baja +0.37 (t +0.8; 9+13)
+   2025 plano -0.35 (t -1.2; 15+11)
+   2025 sube (3+1) pocos
+   2026 plano +0.05 (t +0.2; 10+6)
+   2026 sube +0.50 (t +2.1; 19+15)
+por año × lo que descuenta el mercado (C3)
+   2022 baja (1+1) pocos
+   2022 sube -0.57 (t -1.9; 18+32)
+   2023 baja +0.23 (t +0.9; 25+24)
+   2023 sube (1+2) pocos
+   2024 baja +0.48 (t +1.9; 25+28)
+   2025 baja +0.06 (t +0.2; 27+25)
+   2026 baja +0.02 (t +0.1; 7+3)
+   2026 sube +0.41 (t +1.9; 22+18)
+por año × tipo oficial (C1)
+   2022 igual (0+11) pocos
+   2022 sube -0.43 (t -1.4; 19+22)
+   2023 igual -0.26 (t -0.4; 4+4)
+   2023 sube +0.15 (t +0.5; 22+22)
+   2024 baja -0.43 (t -1.3; 5+10)
+   2024 igual +0.77 (t +2.4; 20+18)
+   2025 baja +0.18 (t +0.6; 16+11)
+   2025 igual -0.06 (t -0.2; 11+14)
+   2026 baja -0.04 (t -0.2; 8+3)
+   2026 igual +0.46 (t +1.7; 15+11)
+   2026 sube +0.24 (t +0.6; 6+7)
+TOTAL 2022-26 por C2: {'baja': '+0.78 (t +2.8; 32+29)', 'plano': '-0.06 (t -0.4; 35+36)', 'sube': '-0.12 (t -0.8; 59+68)'}
+TOTAL por C3: {'baja': '+0.28 (t +2.0; 85+81)', 'sube': '-0.21 (t -1.1; 41+52)'}
+aprieta (tipo oficial sube Y 2 años sube): {2022: np.int64(41), 2023: np.int64(20), 2026: np.int64(13)} | saldo: -0.27 (t -1.3; 36+38) | resto: +0.26 (t +1.9; 90+95)
+   resto 2022 (0+11) pocos
+   resto 2023 +0.34 (t +0.9; 15+17)
+   resto 2024 +0.48 (t +1.9; 25+28)
+   resto 2025 +0.06 (t +0.2; 27+25)
+   resto 2026 +0.38 (t +1.7; 23+14)
+   aprieta 2022 -0.43 (t -1.4; 19+22) pares media 0.04
+   aprieta 2023 -0.23 (t -0.7; 11+9) pares media -0.2
+   aprieta 2026 +0.24 (t +0.6; 6+7) pares media -0.24
+pares, media: aprieta -0.07 74 | resto 0.13
+
+VENTANA 50 sesiones. aprieta: {2022: np.int64(35), 2023: np.int64(19), 2026: np.int64(9)} | saldo aprieta -0.38 (t -1.5; 28+35) | resto +0.25 (t +2.0; 98+98) | pares: aprieta -0.0 resto 0.1
+   resto 2022 -0.42 (t -0.9; 3+14)
+   resto 2023 +0.38 (t +1.1; 18+15)
+   resto 2024 +0.48 (t +1.9; 25+28)
+   resto 2025 +0.06 (t +0.2; 27+25)
+   resto 2026 +0.38 (t +1.9; 25+16)
+   aprieta 2022 -0.49 (t -1.4; 16+19)
+   aprieta 2023 -0.44 (t -0.9; 8+11)
+   aprieta 2026 +0.17 (t +0.3; 4+5)
+   cuatro estados, la Fed no aprieta (2022-26): {'a favor': '59 sem, 39/59, +0.25', 'algo a favor': '39 sem, 22/39, +0.18', 'algo en contra': '37 sem, 20/37, -0.02', 'en contra': '61 sem, 34/61, -0.04'}
+   la Fed aprieta: pares 32/63 -0.00 | resto 115/196 +0.10
+
+VENTANA 40 sesiones. aprieta: {2022: np.int64(30), 2023: np.int64(14), 2026: np.int64(6)} | saldo aprieta -0.42 (t -1.5; 23+27) | resto +0.23 (t +1.9; 103+106) | pares: aprieta 0.03 resto 0.08
+   resto 2022 -0.49 (t -0.9; 5+17)
+   resto 2023 +0.33 (t +1.2; 20+18)
+   resto 2024 +0.48 (t +1.9; 25+28)
+   resto 2025 +0.06 (t +0.2; 27+25)
+   resto 2026 +0.40 (t +1.8; 26+18)
+   aprieta 2022 -0.48 (t -1.3; 14+16)
+   aprieta 2023 -0.63 (t -1.0; 6+8)
+   aprieta 2026 +0.35 (t +0.9; 3+3)

@@ -112,3 +112,25 @@ Mario pidió buscar arreglo a las dos cosas que fallan y, si no lo hay, la expli
 **Pista nueva (vista mirando, no montada):** en 2024-26 la diferencia está repartida así: con liquidez a favor, los pares ganan de lunes a miércoles (+0,18 %) y nada jueves y viernes (−0,03 %); en contra, nada al principio (−0,01 %) y pierden jueves y viernes (−0,20 %).
 
 **2. El lado de cada día (50-53 %). No tiene arreglo.** Los cinco asesores coinciden: la liquidez es una variable lenta y el lado del día lo deciden las noticias; tras unas 130 variables probadas, otra que «pase» sería casualidad. Evitarlo: no probar más variables de lado; la web avisa de que «probable» se cumplió 76 de 151 días y enseña lo que sí se prevé (días de tensión y, cuando esté, probabilidad de día fuerte del motor 7). La etiqueta «risk on / off probable» no se toca: la pidió Mario.
+
+## El ciclo de tipos de la Fed como primera capa (anexo 6, 22-dic 20:05 Madrid)
+
+Mario corrigió la explicación de 2022: la política de tipos de la Fed no es algo aparte de la liquidez, es lo primero que manda en ella. Se replanteó con el ciclo delante. `anexo6.py`, salidas `salida_anexo6.txt` y `salida_anexo6b.txt`.
+
+**Tenía razón: el «al revés» está en las semanas en que la Fed aprieta.** «Aprieta» = el tipo oficial (IORB) ha subido y el bono a 2 años ha subido 25 pb o más en las últimas 50 sesiones. Son 63 semanas de 259: 35 de 2022, 19 de 2023 y 9 de finales de 2026.
+
+| | Semanas | Saldo a favor − en contra (pares, % semanal) |
+|---|---|---|
+| La Fed aprieta | 63 | −0,38 (t −1,5): 2022 −0,49; 2023 −0,44; 2026 +0,17 |
+| La Fed no aprieta | 196 | +0,25 (t +2,0): 2023 +0,38; 2024 +0,48; 2025 +0,06; 2026 +0,38 |
+
+Quedan 17 semanas de principios de 2022 (antes de la primera subida, con el 2 años ya disparado) que siguen al revés. Con ventanas de 40 y 65 sesiones sale lo mismo.
+
+Otras lecturas del mismo cálculo:
+- Con el 2 años **bajando** 25 pb o más, el saldo separa +0,78 % (t 2,8; 61 semanas) y con el mismo signo en 2023, 2024 y 2025. Con el 2 años plano, nada.
+- Cuando el mercado descuenta bajadas (2 años por debajo del tipo oficial): +0,28 % en 2022-23 y +0,28 % en 2024-26.
+- El ciclo solo, como lado de la semana, da poco: con la Fed apretando los pares hacen 0,00 % (32 de 63 suben) frente a +0,10 % el resto.
+
+**Honestidad.** De las 9 reglas fijadas antes de calcular (R1-R3 con tres medidas del ciclo) ninguna útil cumplió el listón; la definición «tipo oficial Y 2 años subiendo» se formó después de ver que cada medida por separado no bastaba. Es una pista con sentido económico y estable al cambiar la ventana, no una prueba. FedWatch no tiene histórico: se usó el 2 años como sustituto.
+
+**Montado (lectura del domingo v1.2):** primero el ciclo. Si la Fed aprieta, el saldo no se usa y la semana sale «algo en contra» por el ciclo. Si no aprieta, manda el saldo, con la tabla de 2022-2026 sin apretar: a favor 39/59 (+0,25 %); algo a favor 22/39 (+0,18 %); algo en contra 20/37 (−0,02 %); en contra 34/61 (−0,04 %). Sigue la regla de revisión de 30 semanas fuertes nuevas.

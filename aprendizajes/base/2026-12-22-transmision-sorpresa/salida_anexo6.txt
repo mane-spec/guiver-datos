@@ -1,0 +1,37 @@
+1. EL CICLO SOLO: pares de riesgo por estado (semanas, suben, media %)
+   C1 2022-23 {'igual': '19 sem, 12/19, +0.31', 'sube': '85 sem, 47/85, +0.05'}
+   C1 2024-26 {'baja': '53 sem, 33/53, +0.09', 'igual': '89 sem, 52/89, +0.08', 'sube': '13 sem, 3/13, -0.24'}
+   C1 por año {2022: {'sube': np.int64(41), 'igual': np.int64(11)}, 2023: {'sube': np.int64(44), 'igual': np.int64(8)}, 2024: {'igual': np.int64(38), 'baja': np.int64(15)}, 2025: {'baja': np.int64(27), 'igual': np.int64(25)}, 2026: {'igual': np.int64(26), 'sube': np.int64(13), 'baja': np.int64(11)}}
+   C2 2022-23 {'baja': '14 sem, 8/14, +0.13', 'plano': '17 sem, 11/17, +0.32', 'sube': '73 sem, 40/73, +0.04'}
+   C2 2024-26 {'baja': '47 sem, 26/47, -0.03', 'plano': '54 sem, 38/54, +0.19', 'sube': '54 sem, 24/54, -0.01'}
+   C2 por año {2022: {'sube': np.int64(52)}, 2023: {'sube': np.int64(21), 'plano': np.int64(17), 'baja': np.int64(14)}, 2024: {'baja': np.int64(25), 'sube': np.int64(16), 'plano': np.int64(12)}, 2025: {'plano': np.int64(26), 'baja': np.int64(22), 'sube': np.int64(4)}, 2026: {'sube': np.int64(34), 'plano': np.int64(16)}}
+   C3 2022-23 {'baja': '51 sem, 27/51, +0.08', 'sube': '53 sem, 32/53, +0.12'}
+   C3 2024-26 {'baja': '115 sem, 69/115, +0.07', 'sube': '40 sem, 19/40, +0.00'}
+   C3 por año {2022: {'sube': np.int64(50), 'baja': np.int64(2)}, 2023: {'baja': np.int64(49), 'sube': np.int64(3)}, 2024: {'baja': np.int64(53)}, 2025: {'baja': np.int64(52)}, 2026: {'sube': np.int64(40), 'baja': np.int64(10)}}
+
+2. EL SALDO DENTRO DE CADA ESTADO DEL CICLO: a favor (saldo < 0) frente a en contra
+   C1 2022-23 {'igual': '+0.01 (4) vs +0.39 (15) → -0.37', 'sube': '-0.02 (41) vs +0.11 (44) → -0.13'}
+   C1 2024-26 {'baja': '+0.13 (29) vs +0.04 (24) → +0.09', 'igual': '+0.29 (46) vs -0.15 (43) → +0.45', 'sube': '-0.11 (6) vs -0.35 (7) → +0.24'}
+   C1 todo {'baja': '+0.13 (29) vs +0.04 (24) → +0.09', 'igual': '+0.27 (50) vs -0.01 (58) → +0.29', 'sube': '-0.03 (47) vs +0.05 (51) → -0.08'}
+   C2 2022-23 {'baja': '+0.43 (9) vs -0.40 (5) → +0.83', 'plano': '+0.42 (6) vs +0.26 (11) → +0.16', 'sube': '-0.23 (30) vs +0.23 (43) → -0.47'}
+   C2 2024-26 {'baja': '+0.35 (23) vs -0.40 (24) → +0.76', 'plano': '+0.14 (29) vs +0.25 (25) → -0.11', 'sube': '+0.15 (29) vs -0.18 (25) → +0.33'}
+   C2 todo {'baja': '+0.38 (32) vs -0.40 (29) → +0.78', 'plano': '+0.19 (35) vs +0.25 (36) → -0.06', 'sube': '-0.05 (59) vs +0.08 (68) → -0.12'}
+   C3 2022-23 {'baja': '+0.21 (26) vs -0.07 (25) → +0.28', 'sube': '-0.33 (19) vs +0.37 (34) → -0.70'}
+   C3 2024-26 {'baja': '+0.21 (59) vs -0.07 (56) → +0.28', 'sube': '+0.19 (22) vs -0.23 (18) → +0.41'}
+   C3 todo {'baja': '+0.21 (85) vs -0.07 (81) → +0.28', 'sube': '-0.05 (41) vs +0.16 (52) → -0.21'}
+
+3. REGLAS con el ciclo delante: rendimiento con signo (lado × pares, % semanal) por año, y diferencia on − off
+   saldo solo  con signo por año {2022: -0.26, 2023: 0.04, 2024: 0.24, 2025: 0.03, 2026: 0.21} | on−off 2024-26 +0.31 | on−off 2022 -0.50 | dice on 126/259 | no cumple
+   siempre on  con signo por año {2022: 0.12, 2023: 0.07, 2024: 0.01, 2025: 0.05, 2026: 0.11} | on−off 2024-26 +nan | on−off 2022 +nan | dice on 259/259 | no cumple
+   C1 solo     con signo por año {2022: 0.06, 2023: -0.03, 2024: 0.01, 2025: 0.05, 2026: 0.23} | on−off 2024-26 +0.32 | on−off 2022 +0.39 | dice on 161/259 | CUMPLE
+   C1 R1       con signo por año {2022: -0.12, 2023: -0.07, 2024: 0.23, 2025: 0.01, 2026: 0.3} | on−off 2024-26 +0.36 | on−off 2022 +nan | dice on 103/259 | no cumple
+   C1 R2       con signo por año {2022: -0.12, 2023: -0.07, 2024: 0.24, 2025: 0.03, 2026: 0.24} | on−off 2024-26 +0.34 | on−off 2022 +nan | dice on 79/259 | no cumple
+   C1 R3       con signo por año {2022: -0.26, 2023: 0.04, 2024: 0.24, 2025: 0.03, 2026: 0.21} | on−off 2024-26 +0.31 | on−off 2022 -0.50 | dice on 126/259 | no cumple
+   C2 solo     con signo por año {2022: -0.12, 2023: 0.2, 2024: -0.06, 2025: 0.06, 2026: 0.18} | on−off 2024-26 +0.09 | on−off 2022 +nan | dice on 132/259 | no cumple
+   C2 R1       con signo por año {2022: -0.12, 2023: 0.09, 2024: -0.07, 2025: -0.07, 2026: 0.08} | on−off 2024-26 -0.04 | on−off 2022 +nan | dice on 96/259 | no cumple
+   C2 R2       con signo por año {2022: -0.12, 2023: 0.17, 2024: 0.22, 2025: 0.0, 2026: 0.08} | on−off 2024-26 +0.27 | on−off 2022 +nan | dice on 67/259 | no cumple
+   C2 R3       con signo por año {2022: -0.26, 2023: 0.04, 2024: 0.24, 2025: 0.03, 2026: 0.21} | on−off 2024-26 +0.31 | on−off 2022 -0.50 | dice on 126/259 | no cumple
+   C3 solo     con signo por año {2022: -0.16, 2023: 0.11, 2024: 0.01, 2025: 0.05, 2026: 0.11} | on−off 2024-26 +0.07 | on−off 2022 -0.63 | dice on 166/259 | no cumple
+   C3 R1       con signo por año {2022: -0.16, 2023: 0.11, 2024: 0.01, 2025: 0.05, 2026: 0.11} | on−off 2024-26 +0.07 | on−off 2022 -0.63 | dice on 166/259 | no cumple
+   C3 R2       con signo por año {2022: -0.11, 2023: 0.13, 2024: 0.24, 2025: 0.03, 2026: 0.04} | on−off 2024-26 +0.25 | on−off 2022 +0.14 | dice on 85/259 | no cumple
+   C3 R3       con signo por año {2022: -0.26, 2023: 0.04, 2024: 0.24, 2025: 0.03, 2026: 0.21} | on−off 2024-26 +0.31 | on−off 2022 -0.50 | dice on 126/259 | no cumple

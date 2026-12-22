@@ -828,11 +828,14 @@ def aplicar_sesgo_semana(d3, res):
 # en cuatro estados y ninguno neutral; (2) cada día: aviso de tensión de financiación (liquidez.nivel); (3) cada día: el lado del motor
 # (riesgo) y si la liquidez de la semana lo acompaña. NO cambia ninguna probabilidad ni etiqueta. En prueba y SIN demostrar.
 # Backtest (estudio-base, 2026-12-22-transmision-sorpresa, anexo 4), pares de riesgo de lunes a viernes, 155 semanas de 2024-2026.
-# En 2022-2023, con el SOFR unos 10 pb por debajo del IORB, salió al revés: por eso la semana solo vale con el SOFR cerca del IORB.
+# NO está demostrada (consejo 43, anexo 5): separa en 2024 y 2026, nada en 2023 y 2025, y en 2022 salió AL REVÉS (también sin los pares del yen).
+# No se encontró arreglo: ni el régimen (2024 funcionó con el SOFR 8 pb bajo el IORB) ni quitar el yen ni la inercia lo explican. Lo único que
+# limita el daño es no dejar que la desviación baje de 2,1 pb (registro/saldo_semana.py). Se juzga solo con semanas nuevas: LECTURA_REVISION.
 LECTURA_TABLA = {                    # estado: (lado, qué pares, semanas que subieron, semanas, media en %)
     "a favor": ("on", "cruces de riesgo, lado on", 34, 51, 0.28), "algo a favor": ("on", "ligera inclinación a on: cruces flojos o riesgo con poco tamaño", 16, 30, 0.07),
     "algo en contra": ("off", "ligera inclinación a off: cruces flojos o riesgo con poco tamaño", 12, 21, -0.10), "en contra": ("off", "cruces de riesgo, lado off", 26, 53, -0.11)}
-LECTURA_REGIMEN_PB = -5.0            # mediana de 20 sesiones de SOFR − IORB a partir de la cual vale la lectura de la semana
+LECTURA_POR_ANIO = {"2022": -0.49, "2023": 0.09, "2024": 0.48, "2025": 0.06, "2026": 0.39}   # a favor − en contra (por signo), % semanal de los pares
+LECTURA_REVISION = {"desde": "2026-12-28", "semanas_fuertes": 30, "regla": "con 30 semanas nuevas en estado fuerte (a favor o en contra), si los pares no rinden más a favor que en contra, la semana de liquidez se retira de la web"}
 LECTURA_AVISO = ((50, "tensión probable"), (30, "vigilar"), (0, "normal"))
 
 def aplicar_lectura_domingo(d3, res, ruta_datos3=None, registro=None):
@@ -843,7 +846,7 @@ def aplicar_lectura_domingo(d3, res, ruta_datos3=None, registro=None):
         for x in res["dias"]:
             n, r = (x.get("liquidez") or {}).get("nivel") or {}, x.get("riesgo") or {}
             dias.append({"fecha": x["fecha"], "tension_p": n.get("p"), "tension": next((t for u, t in LECTURA_AVISO if n.get("p") is not None and n["p"] >= u), None),
-                         "lado": r.get("lado"), "estado": r.get("estado")})
+                         "lado": r.get("lado"), "estado": r.get("estado"), "fuerte_p": x.get("p_fuerte_m7", x.get("p_fuerte"))})
         sem = None
         try:
             aqui = os.path.dirname(os.path.abspath(__file__))
@@ -856,7 +859,7 @@ def aplicar_lectura_domingo(d3, res, ruta_datos3=None, registro=None):
             if not f: raise ValueError("el registro no tiene sorpresas de la semana anterior")
             lado, pares, sube, n, media = LECTURA_TABLA[f["lectura"]]
             sem = {"estado": f["lectura"], "lado": lado, "saldo": f["saldo"], "saldo_pb": f["saldo_pb"], "sesiones": f["sesiones"], "pares": pares,
-                   "casos": {"sube": sube, "semanas": n, "media_pct": media}, "mediana_pb": None, "valida": None}
+                   "casos": {"sube": sube, "semanas": n, "media_pct": media}, "mediana_pb": None}
             corte = str(d3.get("corte") or "9999"); largo = {}
             if ruta_datos3:
                 import nivel_funding as nf
@@ -864,15 +867,15 @@ def aplicar_lectura_domingo(d3, res, ruta_datos3=None, registro=None):
             largo.update({x["fecha"]: x["pb"] for x in (d3.get("series") or {}).get("sofr_iorb") or [] if x.get("pb") is not None and x["fecha"] <= corte})
             if len(largo) >= 5:          # con el paquete son 20 sesiones; sin él, las que traiga datos3 (unas 8)
                 import statistics
-                sem["mediana_pb"] = round(statistics.median(largo[k] for k in sorted(largo)[-20:]), 1); sem["valida"] = sem["mediana_pb"] >= LECTURA_REGIMEN_PB
+                sem["mediana_pb"] = round(statistics.median(largo[k] for k in sorted(largo)[-20:]), 1)      # solo informa: no decide nada
         except Exception as e:
             res["avisos"].append(f"lectura del domingo: semana de liquidez no calculada ({e})")
         for x in dias:
             x["acompana"] = (x["lado"] == sem["lado"]) if sem and x["lado"] else None
         res["lectura_domingo"] = {"semana": sem, "dias": dias, "tabla": {k: {"sube": v[2], "semanas": v[3], "media_pct": v[4]} for k, v in LECTURA_TABLA.items()},
-            "regimen_pb": LECTURA_REGIMEN_PB, "pares_riesgo": SESGO_PARES_RIESGO, "pares_flojos": SESGO_PARES_FLOJOS,
+            "por_anio": LECTURA_POR_ANIO, "revision": LECTURA_REVISION, "pares_riesgo": SESGO_PARES_RIESGO, "pares_flojos": SESGO_PARES_FLOJOS,
             "nota": "En prueba y sin demostrar. La liquidez no da la dirección: da sesgo y tamaño. Semana: saldo de sorpresas de funding de la semana que acaba "
-                    "(negativo = mejor de lo previsto = a favor). Solo vale con el SOFR cerca del IORB. No cambia ninguna probabilidad."}
+                    "(negativo = mejor de lo previsto = a favor). Separó en 2024 y 2026, nada en 2023 y 2025, al revés en 2022. El lado de cada día no tiene señal demostrada. No cambia ninguna probabilidad."}
     except Exception as e:
         res["avisos"].append(f"lectura del domingo no calculada: {e}")
     return res
@@ -1566,9 +1569,9 @@ def selftest():
                                              {"fecha": "2027-01-05", "liquidez": {"nivel": {"p": 12}}, "riesgo": {"lado": "off", "estado": "risk off probable"}}]}
                 return aplicar_lectura_domingo({"corte": "2027-01-01", "series": {"sofr_iorb": [{"fecha": f"2026-12-{i:02d}", "pb": pb} for i in range(1, 25)]}}, r_, None, reg)
             l_ = lec_(-1)["lectura_domingo"]
-            assert l_["semana"]["estado"] == "a favor" and l_["semana"]["saldo"] == round(-3.5 / 2.1, 2) and l_["semana"]["valida"] is True, l_
+            assert l_["semana"]["estado"] == "a favor" and l_["semana"]["saldo"] == round(-3.5 / 2.1, 2) and l_["semana"]["mediana_pb"] == -1 and "valida" not in l_["semana"], l_
             assert [(x["tension"], x["acompana"]) for x in l_["dias"]] == [("tensión probable", True), ("normal", False)], l_
-            assert lec_(-10)["lectura_domingo"]["semana"]["valida"] is False
+            assert lec_(-10)["lectura_domingo"]["revision"]["semanas_fuertes"] == 30
             v_ = lec_(-1, os.path.join(t_, "no")); assert v_["lectura_domingo"]["semana"] is None and v_["avisos"] and v_["lectura_domingo"]["dias"][0]["acompana"] is None
     assert ses_(50, 80)["sesgo_semana"]["estado"] == "semana inclinada a off" and not ses_(50, 80)["avisos"]
     for v in ((50, None), (50, 80, "2026-12-18")): assert "sesgo_semana" not in ses_(*v) and ses_(*v)["avisos"]
@@ -2196,7 +2199,7 @@ def registrar(hist, carpeta, evaluacion=None):
     if res.get("sesgo_semana"):
         sem["sesgo_semana_emitido"] = {k: res["sesgo_semana"][k] for k in ("estado", "p_on", "p_off", "tension", "move")}
     if (res.get("lectura_domingo") or {}).get("semana"):
-        sem["lectura_domingo_emitida"] = {k: res["lectura_domingo"]["semana"][k] for k in ("estado", "lado", "saldo", "sesiones", "mediana_pb", "valida")}
+        sem["lectura_domingo_emitida"] = {k: res["lectura_domingo"]["semana"][k] for k in ("estado", "lado", "saldo", "sesiones", "mediana_pb")}
     sem["factores_dias"] = _registro_factores(d3, res)
     rez = completar_rezagados(hist, d3.get("evaluacion_rev", {}).get("rezagados", []))
     rez += cerrar_dias_sin_credito(hist, d3.get("evaluacion_rev", {}).get("rezagados", []), sigmas_de_series(d3.get("series")))

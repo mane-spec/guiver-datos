@@ -11,13 +11,13 @@
     "prompt_parte2": "P2 v5.1",
     "prompt_parte3": "P3 v6.4 (motor 7 + rezagados de crédito; textos al día con la v6.10)",
     "prompt_final": "v1.7 (transmisión sin diferencia apreciable; contagio en sombra)",
-    "plantilla_web": "v6.6 (lectura del domingo en tres pasos, añadida arriba; lo demás igual)",
+    "plantilla_web": "v6.7 (lectura del domingo: sin la condición del SOFR cerca del IORB, con lo que falló dicho y regla de revisión)",
     "lote_correcciones": "P-046/P-047/P-048/P-031/P-049 (29-nov-2026)",
     "aprendizajes": "fase 7: catálogo aprendizajes/indice.json + precedentes.py (solo contexto)",
     "nivel_funding": "v1 en prueba (22-dic-2026): SOFR − IORB previsto por día, al lado de la línea on/off; no cambia probabilidades",
     "motor7": "v1 (18-dic-2026): coeficientes en sistema/motor/motor7_coef.json; calendario en calendario_eventos.json",
     "sesgo_semana": "v1 en prueba (22-dic-2026): tensión prevista ≥ 50 % y MOVE sobre 75,0; no cambia probabilidades",
-    "lectura_domingo": "v1 en prueba (22-dic-2026): semana de liquidez en cuatro estados (saldo de sorpresas), aviso de tensión por día y lado del motor; no cambia probabilidades"
+    "lectura_domingo": "v1.1 en prueba (22-dic-2026): semana de liquidez en cuatro estados (saldo de sorpresas), aviso de tensión por día y lado del motor; no cambia probabilidades"
   },
   "copiar_a_T": {
     "sistema/manifiesto.json": "manifiesto.json",
@@ -124,6 +124,10 @@
     {
       "fecha": "2026-12-22",
       "cambio": "añadida en prueba resultado.lectura_domingo (sí del usuario, con la condición de que no dé neutrales y de comprobarla hacia atrás): junta sin mezclar la semana de liquidez (saldo de sorpresas de funding, cuatro estados y ninguno neutral), el aviso de tensión por día y el lado del motor con la marca «acompaña / no acompaña». Arriba en la web; no cambia ninguna probabilidad ni etiqueta ni quita nada. Backtest 2024-2026 (155 semanas, pares de riesgo): a favor 34/51 (+0,28 %), algo a favor 16/30 (+0,07 %), algo en contra 12/21 (−0,10 %), en contra 26/53 (−0,11 %); 2025 sin diferencia; en 2022-2023, con el SOFR 10 pb bajo el IORB, al revés: por eso solo se da por válida con la mediana de SOFR − IORB en −5 pb o más. El lado del día no mejora (52 % si acompaña, 50 % si no). Estudio 2026-12-22-transmision-sorpresa, anexo 4."
+    },
+    {
+      "fecha": "2026-12-22",
+      "cambio": "lectura del domingo v1.1 (consejo 43, anexo 5 del estudio 2026-12-22-transmision-sorpresa): fuera la condición «solo vale con el SOFR cerca del IORB» (corte de −5 pb elegido mirando; 2024 funcionó con el SOFR 8 pb por debajo). No se encontró arreglo para 2022 (al revés también sin los pares del yen y sin inercia). La web dice por año lo que pasó y la regla de revisión con semanas nuevas (30 semanas en estado fuerte). El registro no deja que la desviación de la sorpresa baje de 2,1 pb (en 2022-23 era 0,9 pb y los estados fuertes pasan del 52 % al 16 % de las semanas). El lado del día no tiene arreglo: la web avisa de que «probable» se cumplió 76 de 151 días y enseña, si está, la probabilidad de día fuerte del motor 7. No cambia ninguna probabilidad."
     }
   ]
 }

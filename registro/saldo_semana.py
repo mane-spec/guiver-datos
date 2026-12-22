@@ -14,7 +14,7 @@ AQUI = os.path.dirname(os.path.abspath(__file__))
 NIVEL, SALIDA = os.path.join(AQUI, "sombra", "nivel.csv"), os.path.join(AQUI, "sombra", "saldo.csv")
 CAMPOS = ["semana", "hecho_utc", "sesiones", "saldo_pb", "sigma_pb", "saldo", "lectura", "tension_prevista_max"]
 SIGMA_PB = 2.1                  # desviación de la sorpresa diaria en el último año (mediana de ventanas de 60 sesiones, dic-2025 a dic-2026)
-MIN_VIVO = 60                   # con 60 sorpresas propias, la desviación sale del registro
+MIN_VIVO = 60                   # con 60 sorpresas propias, la desviación sale del registro, con SIGMA_PB como mínimo
 A_FAVOR, EN_CONTRA = -1.0, 0.8  # tercios de 2024-2026, fijados el 22-dic-2026
 
 def leer(r): return list(csv.DictReader(open(r, encoding="utf-8"))) if os.path.exists(r) else []
@@ -34,7 +34,8 @@ def saldo(lunes, filas):
     v = [x for f, x in s.items() if a <= f <= b]
     if not v: return None
     ant = [x for f, x in sorted(s.items()) if f < a][-MIN_VIVO:]
-    sg = round(statistics.stdev(ant), 2) if len(ant) >= MIN_VIVO else SIGMA_PB
+    # la desviación nunca baja de SIGMA_PB: con el SOFR pegado al suelo (2022-23, sorpresas de 0,9 pb) dividir por la suya inflaba ruido (consejo 43)
+    sg = max(round(statistics.stdev(ant), 2), SIGMA_PB) if len(ant) >= MIN_VIVO else SIGMA_PB
     z = round(sum(v) / sg, 2); fin = (lunes + timedelta(days=4)).isoformat()
     p = [int(r["p"]) for r in filas if r["modo"] == "domingo" and lunes.isoformat() <= r["fecha"] <= fin and r["p"] != ""]
     return {"semana": lunes.isoformat(), "sesiones": len(v), "saldo_pb": round(sum(v), 1), "sigma_pb": sg, "saldo": z, "lectura": lectura(z),
@@ -56,6 +57,8 @@ def selftest():
          fila("2027-01-05", "mañana", "0.0", ""),               # sin cerrar: vacío, no cero
          fila("2027-01-12", "domingo", "4.0", "", "62"), fila("2027-01-13", "domingo", "1.0", "", "20")]
     r = saldo(L, F); assert r["sesiones"] == 3 and r["saldo_pb"] == 3.2 and r["saldo"] == round(3.2 / SIGMA_PB, 2) and r["lectura"] == "en contra", r
+    G = [fila(f"2026-{m:02d}-{d:02d}", "mañana", "0.0", str(0.1 * (d % 3))) for m in (9, 10, 11) for d in range(1, 29)]
+    assert saldo(L, G + F)["sigma_pb"] == SIGMA_PB          # sorpresas diminutas: manda el mínimo
     assert r["tension_prevista_max"] == 62 and saldo(date(2027, 2, 1), F) is None
     assert [lectura(z) for z in (-1.0, -0.99, 0.0, 0.79, 0.8)] == ["a favor", "algo a favor", "algo en contra", "algo en contra", "en contra"]
     print("saldo_semana selftest OK")

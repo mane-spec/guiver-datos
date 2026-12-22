@@ -1,0 +1,477 @@
+{
+ "desde dic-25": {
+  "1 dirección riesgo · previsto": {
+   "n": [
+    26,
+    27
+   ],
+   "con": -0.03,
+   "sin": 0.24,
+   "sube con/sin %": [
+    46,
+    67
+   ],
+   "p dos colas": 0.176
+  },
+  "2 cesta · previsto": {
+   "n": [
+    25,
+    27
+   ],
+   "con": -0.03,
+   "sin": 0.05,
+   "sube con/sin %": [
+    48,
+    70
+   ],
+   "p dos colas": 0.409
+  },
+  "3 tamaño riesgo − flojos · previsto": {
+   "n": [
+    26,
+    27
+   ],
+   "con": -0.12,
+   "sin": 0.1,
+   "sube con/sin %": [
+    42,
+    52
+   ],
+   "p dos colas": 0.07
+  },
+  "4 tramo D a D+2 · previsto": {
+   "n": [
+    26,
+    27
+   ],
+   "con": -0.12,
+   "sin": 0.25,
+   "sube con/sin %": [
+    50,
+    70
+   ],
+   "p dos colas": 0.125
+  },
+  "1 dirección riesgo · real": {
+   "n": [
+    28,
+    25
+   ],
+   "con": -0.04,
+   "sin": 0.27,
+   "sube con/sin %": [
+    50,
+    64
+   ],
+   "p dos colas": 0.119
+  },
+  "2 cesta · real": {
+   "n": [
+    27,
+    25
+   ],
+   "con": -0.06,
+   "sin": 0.09,
+   "sube con/sin %": [
+    48,
+    72
+   ],
+   "p dos colas": 0.132
+  },
+  "3 tamaño riesgo − flojos · real": {
+   "n": [
+    28,
+    25
+   ],
+   "con": -0.03,
+   "sin": 0.0,
+   "sube con/sin %": [
+    46,
+    48
+   ],
+   "p dos colas": 0.815
+  },
+  "4 tramo D a D+2 · real": {
+   "n": [
+    28,
+    25
+   ],
+   "con": -0.16,
+   "sin": 0.35,
+   "sube con/sin %": [
+    46,
+    72
+   ],
+   "p dos colas": 0.046
+  },
+  "5 con MOVE alto": {
+   "n": [
+    11,
+    42
+   ],
+   "con": -0.21,
+   "sin": 0.19,
+   "sube con/sin %": [
+    27,
+    64
+   ],
+   "p dos colas": 0.097
+  },
+  "MOVE alto solo (descriptivo)": {
+   "n": [
+    25,
+    28
+   ],
+   "con": -0.11,
+   "sin": 0.3,
+   "sube con/sin %": [
+    40,
+    71
+   ],
+   "p dos colas": 0.039
+  },
+  "Spearman días esperados–riesgo": -0.15,
+  "pares, media % con / sin (previsto)": {
+   "AUDJPY": [
+    0.1,
+    0.29
+   ],
+   "NZDJPY": [
+    -0.22,
+    0.35
+   ],
+   "CADJPY": [
+    0.08,
+    0.03
+   ],
+   "GBPJPY": [
+    0.01,
+    0.19
+   ],
+   "AUDUSD": [
+    -0.07,
+    0.23
+   ],
+   "NZDUSD": [
+    -0.39,
+    0.29
+   ],
+   "AUDCHF": [
+    0.32,
+    0.42
+   ],
+   "NZDCHF": [
+    -0.02,
+    0.44
+   ],
+   "EURAUD": [
+    -0.18,
+    -0.15
+   ],
+   "GBPAUD": [
+    -0.06,
+    -0.05
+   ],
+   "EURNZD": [
+    0.2,
+    -0.14
+   ],
+   "EURGBP": [
+    -0.06,
+    -0.06
+   ],
+   "EURCHF": [
+    0.16,
+    0.25
+   ],
+   "AUDNZD": [
+    0.4,
+    0.05
+   ],
+   "GBPCAD": [
+    -0.06,
+    0.18
+   ],
+   "EURCAD": [
+    -0.17,
+    0.08
+   ],
+   "GBPCHF": [
+    0.26,
+    0.34
+   ]
+  }
+ },
+ "2025": {
+  "1 dirección riesgo · previsto": {
+   "n": [
+    14,
+    36
+   ],
+   "con": -0.25,
+   "sin": 0.11,
+   "sube con/sin %": [
+    57,
+    58
+   ],
+   "p dos colas": 0.124
+  },
+  "2 cesta · previsto": {
+   "n": [
+    14,
+    36
+   ],
+   "con": 0.09,
+   "sin": 0.06,
+   "sube con/sin %": [
+    64,
+    64
+   ],
+   "p dos colas": 0.777
+  },
+  "3 tamaño riesgo − flojos · previsto": {
+   "n": [
+    14,
+    36
+   ],
+   "con": 0.13,
+   "sin": -0.1,
+   "sube con/sin %": [
+    50,
+    39
+   ],
+   "p dos colas": 0.051
+  },
+  "4 tramo D a D+2 · previsto": {
+   "n": [
+    14,
+    36
+   ],
+   "con": 0.29,
+   "sin": 0.29,
+   "sube con/sin %": [
+    64,
+    72
+   ],
+   "p dos colas": 0.988
+  },
+  "1 dirección riesgo · real": {
+   "n": [
+    20,
+    30
+   ],
+   "con": -0.02,
+   "sin": 0.04,
+   "sube con/sin %": [
+    65,
+    53
+   ],
+   "p dos colas": 0.79
+  },
+  "2 cesta · real": {
+   "n": [
+    20,
+    30
+   ],
+   "con": 0.14,
+   "sin": 0.02,
+   "sube con/sin %": [
+    75,
+    57
+   ],
+   "p dos colas": 0.242
+  },
+  "3 tamaño riesgo − flojos · real": {
+   "n": [
+    20,
+    30
+   ],
+   "con": 0.06,
+   "sin": -0.1,
+   "sube con/sin %": [
+    50,
+    37
+   ],
+   "p dos colas": 0.149
+  },
+  "4 tramo D a D+2 · real": {
+   "n": [
+    20,
+    30
+   ],
+   "con": 0.32,
+   "sin": 0.05,
+   "sube con/sin %": [
+    75,
+    57
+   ],
+   "p dos colas": 0.32
+  },
+  "5 con MOVE alto": {
+   "n": 0,
+   "nota": "sin casos"
+  },
+  "MOVE alto solo (descriptivo)": {
+   "n": [
+    10,
+    40
+   ],
+   "con": 0.24,
+   "sin": -0.04,
+   "sube con/sin %": [
+    50,
+    60
+   ],
+   "p dos colas": 0.279
+  },
+  "Spearman días esperados–riesgo": -0.05,
+  "pares, media % con / sin (previsto)": {
+   "AUDJPY": [
+    -0.26,
+    0.36
+   ],
+   "NZDJPY": [
+    -0.28,
+    0.31
+   ],
+   "CADJPY": [
+    0.09,
+    0.14
+   ],
+   "GBPJPY": [
+    -0.03,
+    0.28
+   ],
+   "AUDUSD": [
+    -0.28,
+    0.4
+   ],
+   "NZDUSD": [
+    -0.35,
+    0.35
+   ],
+   "AUDCHF": [
+    -0.41,
+    0.12
+   ],
+   "NZDCHF": [
+    -0.35,
+    0.12
+   ],
+   "EURAUD": [
+    0.45,
+    0.07
+   ],
+   "GBPAUD": [
+    0.27,
+    0.0
+   ],
+   "EURNZD": [
+    0.52,
+    0.12
+   ],
+   "EURGBP": [
+    0.23,
+    0.13
+   ],
+   "EURCHF": [
+    -0.0,
+    0.13
+   ],
+   "AUDNZD": [
+    0.11,
+    0.13
+   ],
+   "GBPCAD": [
+    -0.1,
+    0.14
+   ],
+   "EURCAD": [
+    0.07,
+    0.22
+   ],
+   "GBPCHF": [
+    -0.16,
+    0.09
+   ]
+  }
+ },
+ "MOVE alto 2022": {
+  "n": [
+   48,
+   4
+  ],
+  "con": 0.1,
+  "sin": 0.07,
+  "sube %": [
+   58,
+   75
+  ],
+  "p giro": 0.49
+ },
+ "MOVE alto 2023": {
+  "n": [
+   13,
+   39
+  ],
+  "con": 0.08,
+  "sin": 0.04,
+  "sube %": [
+   62,
+   49
+  ],
+  "p giro": 0.569
+ },
+ "MOVE alto 2024": {
+  "n": [
+   6,
+   47
+  ],
+  "con": -0.28,
+  "sin": 0.02,
+  "sube %": [
+   50,
+   55
+  ],
+  "p giro": 0.135
+ },
+ "MOVE alto 2022–2024": {
+  "n": [
+   67,
+   90
+  ],
+  "con": 0.06,
+  "sin": 0.03,
+  "sube %": [
+   58,
+   53
+  ],
+  "p giro": 0.609
+ },
+ "MOVE alto 2025": {
+  "n": [
+   10,
+   42
+  ],
+  "con": 0.24,
+  "sin": -0.04,
+  "sube %": [
+   50,
+   60
+  ],
+  "p giro": 0.863
+ },
+ "MOVE alto desde dic-25": {
+  "n": [
+   25,
+   28
+  ],
+  "con": -0.11,
+  "sin": 0.3,
+  "sube %": [
+   40,
+   71
+  ],
+  "p giro": 0.019
+ }
+}

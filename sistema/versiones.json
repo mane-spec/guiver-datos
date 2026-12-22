@@ -98,7 +98,7 @@
     },
     {
       "fecha": "2026-12-22",
-      "cambio": "transmisión de la liquidez a on y a off por día (resultado.dias[].transmision), frente a lo normal; tabla con barras en la web, y los días sin motivo fuerte dicen «ligero on/off» en vez de «tranquilo». Sustituye en la web y en el informe a las filas de risk on/off, liquidez y al 35/18 de contagio. No cambia probabilidades."
+      "cambio": "transmisión de la liquidez a on y a off por día (resultado.dias[].transmision), frente a lo normal; tabla con barras en la web, y los días sin motivo fuerte dicen «ligero on/off» en vez de «tranquilo». Se añade; las filas de risk on/off y liquidez siguen. No cambia probabilidades."
     }
   ]
 }

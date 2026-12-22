@@ -6,7 +6,7 @@ Cada día hábil, a las 14:10 de Madrid (el SOFR de D sale a las 8:00 de Nueva Y
                tensión prevista por calendario, si es primer día de episodio (SOFR ≥ IORB tras un día sin ello), causa
                (10 años +3 pb = balance) y la probabilidad de lado off de la hipótesis H1 del régimen actual.
   --cerrar     rellena el resultado cuando ya hay etiqueta de la cesta (v2.1, registro.etiquetas) para D+1, D+2 y D+3:
-               clases y «lado off» = 2 de 3 días off o lateral bajista.
+               clases y «lado off» = 2 de 3 días off o lateral bajista. Aparte, la clase de D+1 y NZDJPY de D a D+1, D+2 y D+3.
 No publica nada: es solo registro. Un dato que falta se deja vacío, nunca 0.
 Fuentes: NY Fed (API pública de tipos y operaciones) y FRED (API oficial con FRED_API_KEY), con User-Agent de bot.
 """
@@ -29,7 +29,9 @@ H1B = {"primer_dia": 0.35, "normal": 0.18}   # añadido 22-dic-2026: regla del m
 FOMC = {"2026-12-09"}
 CAMPOS = ["fecha", "registrado_utc", "regimen", "sofr", "tgcr", "sofr_p99", "iorb", "sofr_iorb_pb", "tgcr_iorb_pb", "p99_iorb_pb",
           "cambio_pb", "tension", "primer_dia", "r1", "r2_tenso", "r2b", "control", "srf_bn", "on_rrp_bn", "tga_bn", "tga_fecha", "prevista", "motivo_prevista", "dgs10_cambio_pb", "causa", "fomc",
-          "p_lado_off", "p_lado_off_h1b", "h1c_cancelacion", "clases_D1_D3", "lado_off", "off_fuerte", "on_fuerte", "cerrado_utc"]
+          "p_lado_off", "p_lado_off_h1b", "h1c_cancelacion", "clases_D1_D3", "lado_off", "off_fuerte", "on_fuerte", "cerrado_utc",
+          # añadido 22-dic-2026 (estudio 2026-12-22-tension-a-on): el día siguiente aparte y NZDJPY. Solo se anotan.
+          "clase_D1", "lado_D1", "nzdjpy_D1_pct", "nzdjpy_D2_pct", "nzdjpy_D3_pct"]
 
 def _get(url, t=90):
     return urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": UA}), timeout=t).read().decode()
@@ -147,6 +149,19 @@ def registrar():
         filas.append({k: fila.get(k, "") for k in CAMPOS}); previo[d] = fila; print("registrado", d, tension, primer, p)
     escribir(filas)
 
+def anotar_siguiente(filas, et, nzdjpy):
+    """Rellena, en todos los días (con y sin tensión, para poder comparar), la clase de D+1 y el cambio de NZDJPY desde D.
+    NZDJPY sale del H.10 (mediodía de Nueva York), así que D+1 incluye horas anteriores a la publicación del SOFR."""
+    dias, dn = sorted(et), sorted(nzdjpy)
+    for r in filas:
+        d = r["fecha"]; sig = [x for x in dias if x > d][:1]
+        if sig and not r.get("clase_D1"):
+            c = et[sig[0]]; r["clase_D1"] = c
+            r["lado_D1"] = "on" if c in ("on", "lateral alcista") else "off" if c in ("off", "lateral bajista") else "plano"
+        if d in nzdjpy:
+            for k, x in enumerate([x for x in dn if x > d][:3], 1):
+                if r.get(f"nzdjpy_D{k}_pct") in (None, ""): r[f"nzdjpy_D{k}_pct"] = round((nzdjpy[x] / nzdjpy[d] - 1) * 100, 3)
+
 def cerrar():
     R.descargar(date.today().isoformat())
     et = {e["fecha"]: e["clase"] for e in R.etiquetas()}; dias = sorted(et)
@@ -160,6 +175,8 @@ def cerrar():
         r["lado_off"] = "sí" if sum(x in ("off", "lateral bajista") for x in c) >= 2 else "no"
         r["off_fuerte"] = "sí" if "off" in c else "no"; r["on_fuerte"] = "sí" if "on" in c else "no"
         r["cerrado_utc"] = ahora; print("cerrado", r["fecha"], r["clases_D1_D3"])
+    nz, jp = R.leer_fred("DEXUSNZ"), R.leer_fred("DEXJPUS")
+    anotar_siguiente(filas, et, {d: nz[d] * jp[d] for d in nz if d in jp})
     escribir(filas)
 
 def selftest():
@@ -168,6 +185,9 @@ def selftest():
     assert _prevista("2026-12-22")[0] == "no"
     assert "impuestos" in _prevista("2026-12-15")[1]
     assert _pb(3.92, 3.90) == 2.0 and _pb(None, 3.9) == ""
+    f = [{"fecha": "2026-12-17"}, {"fecha": "2026-12-18"}]
+    anotar_siguiente(f, {"2026-12-17": "on", "2026-12-18": "lateral bajista"}, {"2026-12-17": 100.0, "2026-12-18": 99.0})
+    assert f[0]["lado_D1"] == "off" and f[0]["nzdjpy_D1_pct"] == -1.0 and "nzdjpy_D2_pct" not in f[0] and "clase_D1" not in f[1]
     print("selftest OK")
 
 if __name__ == "__main__":

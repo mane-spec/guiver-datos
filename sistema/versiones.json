@@ -9,7 +9,7 @@
     "aprendizaje": "A1.1 (v6.9.1: sin excluir días por causa; factores del día)",
     "prompt_parte1": "P1 v2.1 (mínimo de SRF material: 5 bn)",
     "prompt_parte2": "P2 v5.1",
-    "prompt_parte3": "P3 v6.4 (motor 7 + rezagados de crédito)",
+    "prompt_parte3": "P3 v6.4 (motor 7 + rezagados de crédito; textos al día con la v6.10)",
     "prompt_final": "v1.7 (transmisión sin diferencia apreciable; contagio en sombra)",
     "plantilla_web": "v6.5 (transmisión sin diferencia apreciable; contagio en sombra)",
     "lote_correcciones": "P-046/P-047/P-048/P-031/P-049 (29-nov-2026)",
@@ -115,6 +115,10 @@
     {
       "fecha": "2026-12-22",
       "cambio": "contagio de la liquidez EN SOMBRA (sí del usuario): la v6.10 se publica sin él y la versión con contagio va en dias[].prob_v610_contagio, evaluada al lado de la v6.10 y la v6.9.1. Fuera el 35 % frente al 18 % de transmisión: salía de la etiqueta de los estudios; con la cesta del informe es 33 % frente a 31 % (24 casos). Solo cambia cortes desde el 31-dic-2026. Repetición de 53 semanas: Brier de lado 0,254 sin contagio y 0,256 con él."
+    },
+    {
+      "fecha": "2026-12-22",
+      "cambio": "ensayo de la v6.10 con dos semanas reales movidas a enero: la web decía «método v6.9», la Parte 3 daba la v6.9.1 como publicada y los días sin factores decían «on = off» con 21/60/19. Además, la evaluación de funding (P-065) habría contado como sorpresa toda tensión bien prevista, porque la v6.10 quita esos factores de la traza: ahora van en dias[].catalizadores_caja. No cambia ninguna probabilidad."
     }
   ]
 }

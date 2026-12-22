@@ -1,4 +1,4 @@
-DIAGNÓSTICO DE LIQUIDEZ GLOBAL — PARTE 3 DE 3 (P3 v6.4 · método v6.9.1, ver sistema/versiones.json; evaluación con P-025 y P-026 desde el 8-nov-2026)
+DIAGNÓSTICO DE LIQUIDEZ GLOBAL — PARTE 3 DE 3 (P3 v6.4 · método v6.10 desde el corte del 31-dic-2026, ver sistema/versiones.json; evaluación con P-025 y P-026 desde el 8-nov-2026)
 MOVE, fails, crédito, banca, FedWatch, XEURBI, GLI, validación final y probabilidades diarias
 
 Cambios del método frente a v6, aprobados por el usuario el 29-oct-2026. Todo lo demás del método v6 (pesos, umbrales, regla de grupo, topes, fórmula y tabla de control) sigue igual:
@@ -370,7 +370,7 @@ Reglas:
 
 9. PROBABILIDADES DIARIAS DE OBJ (método v6, calculadas por motor.py)
 
-Motor 7 EN SOMBRA (decisión del usuario del 19-dic-2026): las probabilidades publicadas siguen siendo las de v6.9 (pasos 1–4 de abajo, sin cambios). Desde el corte del 1-ene-2027, `motor.py prob` calcula además el motor 7 v2.1+VIX9D y lo guarda en dias[].prob_m7 (con p_fuerte_m7); NO se publica ni se menciona como previsión en el informe. Cada semana la evaluación puntúa los dos por separado en intensidad (evaluacion.intensidad: Brier binario de P(on)+P(off) frente a «hubo día fuerte»; referencias base y 30/40/30) y en lado (evaluacion.lado: Brier de on/(on+off) frente al lado real en todos los días clasificados —fuerte peso 2, lateral peso 1, plano por el signo de la nota de la cesta peso 0,5—; referencias 50/50 y 58/42). Criterio fijado el 19-dic-2026 por el usuario tras el consejo 23 (sustituye al RPS, que premiaba los neutrales): a los 40 días solo se descarta; si ningún motor gana al 50/50 en el lado, el informe dice «sin lado demostrado» y publica solo la intensidad. Más bajo = mejor. Si el motor avisa "motor 7 no aplicado", no pasa nada: v6.9 se publica igual.
+Motor 7 EN SOMBRA (decisión del usuario del 19-dic-2026): las probabilidades publicadas son las del método por factores (pasos 1–4 de abajo, sin cambios), que desde el corte del 31-dic-2026 `motor.py prob` publica como v6.10: los factores de liquidez se escriben igual, pero no suman a off. Copia siempre resultado.dias[].prob. Desde el corte del 1-ene-2027, `motor.py prob` calcula además el motor 7 v2.1+VIX9D y lo guarda en dias[].prob_m7 (con p_fuerte_m7); NO se publica ni se menciona como previsión en el informe. Cada semana la evaluación puntúa los dos por separado en intensidad (evaluacion.intensidad: Brier binario de P(on)+P(off) frente a «hubo día fuerte»; referencias base y 30/40/30) y en lado (evaluacion.lado: Brier de on/(on+off) frente al lado real en todos los días clasificados —fuerte peso 2, lateral peso 1, plano por el signo de la nota de la cesta peso 0,5—; referencias 50/50 y 58/42). Criterio fijado el 19-dic-2026 por el usuario tras el consejo 23 (sustituye al RPS, que premiaba los neutrales): a los 40 días solo se descarta; si ningún motor gana al 50/50 en el lado, el informe dice «sin lado demostrado» y publica solo la intensidad. Más bajo = mejor. Si el motor avisa "motor 7 no aplicado", no pasa nada: el método por factores se publica igual.
 
 9.0 Evaluación de la semana anterior
 **Datos.** Para cada día de REV recoge en datos3.json → evaluacion_rev.dias:
@@ -570,7 +570,7 @@ Corte: __ · REV: __ · OBJ: __ · Cierres de mercado en OBJ: __
 Puentes: Parte 1 utilizable/reconstruido · Parte 2 utilizable/reconstruido · Captura GLI: sí (fecha) / no
 Calendario OBJ: completo a fecha de corte / parcial (falta: __)
 Confianza general: alta / media / baja
-Método de probabilidades: v6.9.1 (motor.py) · base __/__/__ · modo normal / tensión · sensibilidad a settlements activa / inactiva
+Método de probabilidades: {el de resultado.motor_publicado} (motor.py) · base __/__/__ · modo normal / tensión · sensibilidad a settlements activa / inactiva
 
 Estado final preliminar:
 normalización / estrés incipiente / estrés sistémico / crisis de liquidez
@@ -628,7 +628,7 @@ Frase final preliminar:
 "No estamos en crisis de liquidez mientras ___, pero la tesis cambia si ___."
 
 Cierre fijo:
-"Probabilidades calculadas solo para OBJ con el método v6.9.1 (motor.py) y la información disponible al corte. No reutilizar en informes posteriores, salvo para medir aciertos."
+"Probabilidades calculadas solo para OBJ con el método {el de resultado.motor_publicado} (motor.py) y la información disponible al corte. No reutilizar en informes posteriores, salvo para medir aciertos."
 
 **datos3.json.** Debe tener el esquema del CONTRATO §7, con:
 - capas, régimen, fondo, días, reglas de actualización (subastas y macro), modo de tensión, sensibilidad_settlement y confianza;

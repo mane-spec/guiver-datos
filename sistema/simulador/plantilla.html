@@ -459,7 +459,7 @@ H += `
       <tr><td>ON RRP</td><td class="num">${rrpL ? num(rrpL.aceptado_bn,3) + " bn · " + esc(fc(rrpL.fecha)) : "—"}</td></tr>
       <tr><td>Reservas</td><td class="num">${resv.length ? num(resv[resv.length-1].bn,1) + " bn · " + esc(fc(resv[resv.length-1].fecha)) : "—"}</td></tr>
       <tr><td>TGA</td><td class="num">${tga ? num(tga.cierre_bn,1) + " bn · " + esc(fc(tga.fecha)) : "—"}</td></tr>
-      <tr><td>Modo de probabilidades</td><td class="num">${esc(res.modo || "—")} · base ${esc((res.base || []).join("/"))} · método ${esc(res.metodo || "—")}</td></tr>
+      <tr><td>Modo de probabilidades</td><td class="num">${esc(res.modo || "—")} · base ${esc((res.base || []).join("/"))} · método ${esc(res.motor_publicado || res.metodo || "—")}</td></tr>
     </tbody></table></div>
     <div class="ckey"><span><i style="background:var(--accent)"></i>SOFR − IORB</span><span><i style="background:var(--up)"></i>TGCR − IORB</span><span class="mute">pb por día</span></div><div class="chart" id="chF"></div>
     <div class="ckey"><span><i style="background:var(--risk)"></i>Tesoro retira ≥ 20 bn</span><span><i style="background:var(--up)"></i>devuelve ≥ 20 bn</span><span class="mute">flujo neto por día, bn</span></div><div class="chart" id="chN"></div>
@@ -470,7 +470,7 @@ H += `
   ${FINAL ? `<details><summary>Informe completo <span>documento de la semana</span></summary><div class="xb md" id="mdFinal"></div></details>` : ""}
   ${ANEX.map(([k,t]) => `<details><summary>${esc(t)} <span>anexo</span></summary><div class="xb md" data-k="${k}"></div></details>`).join("")}
 </section>
-<footer>Guiver Research · Probabilidades calculadas solo para la semana objetivo con el método ${esc(res.metodo || "v6")} y la información disponible al corte del ${esc(fc(d3.corte))}. No es una recomendación de inversión.</footer>`;
+<footer>Guiver Research · Probabilidades calculadas solo para la semana objetivo con el método ${esc(res.motor_publicado || res.metodo || "v6")} y la información disponible al corte del ${esc(fc(d3.corte))}. No es una recomendación de inversión.</footer>`;
 app.innerHTML = H;
 wrapTables($("#mdTb") || document.createElement("div"));
 $$(".expert details").forEach(d => d.addEventListener("toggle", () => { const b = $(".md[data-k], #mdFinal", d); if (d.open && b && !b.dataset.done) { b.innerHTML = md(b.id === "mdFinal" ? FINAL : inf[b.dataset.k]); wrapTables(b); b.dataset.done = 1; } if (d.open) { chartFunding(); chartNeto(); } }));

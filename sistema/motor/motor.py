@@ -420,7 +420,8 @@ def calcular(d3):
         pr = probabilidades(p_off, p_on, tension, conf, base)
         if v610: pr = {**pr, **_reparto_v610(pr, dia.get("empuje_contagio") or 0.0)}
         if pr["empate_sin_direccion"]:
-            avisos.append(f'{dia.get("fecha")}: on = off sin ninguna inclinación en el cálculo: explicar en el informe por qué el día no tiene dirección')
+            avisos.append(f'{dia.get("fecha")}: ' + ("los factores no inclinan el día a ningún lado: la diferencia entre on y off sale solo del reparto histórico; dilo así en el informe" if v610 else
+                          "on = off sin ninguna inclinación en el cálculo: explicar en el informe por qué el día no tiene dirección"))
         if not tension and pr["off"] >= 55 and d_off == 0:
             avisos.append(f'{dia.get("fecha")}: risk-off ≥55 % sin tensión ni dirección del Paso 2: revisar puntos')
         out_dias.append({"fecha": dia.get("fecha"), "dia": dia.get("dia"),
@@ -666,7 +667,9 @@ def ventana_presion(d3):
     return set(re.findall(r"\d{4}-\d{2}-\d{2}", str(pf.get("ventana") or ""))) if pf.get("confirmada") else set()
 
 def catalizadores_caja(r):
-    """Catalizadores de caja con puntos en la traza de un día de resultado: la señal de tensión del informe (P-065)."""
+    """Catalizadores de caja con puntos en la traza de un día de resultado: la señal de tensión del informe (P-065).
+    La v6.10 quita de la traza los factores de liquidez; por eso los lleva aparte en dias[].catalizadores_caja."""
+    if r.get("catalizadores_caja") is not None: return list(r["catalizadores_caja"])
     return [t["id"] for t in r.get("traza_direccion", []) if t.get("id") in CATALIZADORES_CAJA and t.get("pts", 0) > 0]
 
 def evaluar_funding(d3, d3_prev, filas):
@@ -856,6 +859,8 @@ def aplicar_riesgo(res):
         m = p["on"] - p["off"]
         if m: lado, mot = ("on" if m > 0 else "off"), f"el motor da {abs(m)} punto{'s' if abs(m) > 1 else ''} más a {'on' if m > 0 else 'off'}"
         else: lado, mot = "on", f"el motor empata; por defecto, el {RIESGO_HISTORICO_ON} % de los días acaban on"
+        if m and res.get("motor_publicado") == V610 and (x.get("calculo") or {}).get("empate_sin_direccion"):
+            mot = f"los factores no inclinan el día a ningún lado; {'el punto' if abs(m) == 1 else f'los {abs(m)} puntos'} de más a {lado} {'sale' if abs(m) == 1 else 'salen'} del reparto histórico"
         x["riesgo"] = {"estado": f"risk {lado} probable" if abs(m) >= RIESGO_CLARO_PTS else f"ligero risk {lado}", "lado": lado, "margen_pts": abs(m),
                        "motivo": mot}
     res["riesgo"] = {"umbral_claro_pts": RIESGO_CLARO_PTS, "historico_on": RIESGO_HISTORICO_ON,
@@ -880,10 +885,11 @@ def aplicar_v610(d3, res, ruta_datos3=None):
     n = calcular(d3)
     for x in n["dias"]:
         v = antes[x["fecha"]]; x["prob_v691"] = dict(v["prob"]); x["prob_v610_contagio"] = dict(sombra[x["fecha"]])
+        x["catalizadores_caja"] = catalizadores_caja(v)     # la tensión prevista (P-065) se sigue evaluando igual
         if "liquidez" in v: x["liquidez"] = v["liquidez"]
     if not srf: n["avisos"].append("v6.10: sin dato de SRF en datos1; el contagio en sombra se calcula sin mirar si la Fed lo absorbe")
     n["liquidez"] = res.get("liquidez"); n["motor_publicado"] = V610; n["srf_absorbe"] = absorbe
-    n["nota_v610"] = "v6.10: la liquidez no inclina el día y el lado va encogido hacia el histórico. De contraste, sin publicar: la v6.9.1 (prob_v691) y la v6.10 con contagio (prob_v610_contagio)."
+    n["nota_v610"] = "v6.10: la tensión de liquidez no empuja a off y el lado va encogido hacia el histórico. De contraste, sin publicar: la v6.9.1 (prob_v691) y la v6.10 con contagio (prob_v610_contagio)."
     return n
 
 def evaluar_v610(filas, d3_prev):
@@ -937,7 +943,7 @@ def aplicar_motor7(d3, res, ruta_datos3=None):
     cand = [d3.get("paquete_series")] + ([os.path.join(os.path.dirname(os.path.abspath(ruta_datos3)), "datos_api", "series.csv")] if ruta_datos3 else [])
     serie = next((c for c in cand if c and os.path.exists(c)), None)
     if not os.path.exists(ruta_m7) or not serie:
-        res["avisos"].append("motor 7 no aplicado (" + ("falta motor7.py" if not os.path.exists(ruta_m7) else "sin paquete: datos_api/series.csv") + "): se publican las probabilidades v6.9")
+        res["avisos"].append("motor 7 no aplicado (" + ("falta motor7.py" if not os.path.exists(ruta_m7) else "sin paquete: datos_api/series.csv") + f"): se publican las probabilidades {res['motor_publicado']}")
         res.setdefault("motor_publicado", METODO)
         return res
     spec = importlib.util.spec_from_file_location("motor7", ruta_m7); m7 = importlib.util.module_from_spec(spec); spec.loader.exec_module(m7)
@@ -1515,7 +1521,9 @@ def selftest():
     assert va_["dias"][0]["prob"]["off"] >= va_["dias"][0]["prob"]["on"] + 15 and vb_[0]["prob_v691"] == va_["dias"][0]["prob"], vb_
     assert vb_[0]["prob"]["off"] <= vb_[0]["prob"]["on"] and vb_[1]["prob"] == vb_[2]["prob"] and vb_[1]["prob_v610_contagio"]["off"] > vb_[1]["prob"]["off"] and vb_[2]["prob_v610_contagio"] == vb_[2]["prob"] and all(sum(x["prob"].values()) == 100 for x in vb_), vb_
     assert [x["prob"] for x in calcular(dv_)["dias"]] == [x["prob"] for x in vb_]
+    assert aplicar_riesgo({"motor_publicado": V610, "dias": [vb_[2]]})["dias"][0]["riesgo"]["motivo"].startswith("los factores no inclinan el día")
     assert aplicar_v610({"corte": "2026-12-20"}, {"x": 1}) == {"x": 1}
+    assert catalizadores_caja(vb_[0]) == catalizadores_caja(va_["dias"][0]) == ["fin_mes"] and not catalizadores_caja(vb_[1]), vb_
     e6_ = evaluar_v610([{"fecha": "2027-01-04", "resultado": "on", "lado_real": "on", "peso_lado": 1.0}], {"resultado": {"dias": vb_}})
     assert e6_["v6.10"]["dias"] == 1 and e6_["v6.10"]["brier"] < e6_["v6.9.1"]["brier"], e6_
     # P-030: MOVE ≥ 100 si venía de < 100; ≥ 110 si ya estaba en ≥ 100; 2 de 3 en subastas; TIPS exige MOVE y hawkish

@@ -24,11 +24,12 @@ DIARIO = os.path.join(AQUI, "sombra", "diario.csv")
 # reservas, SLR), se cambia REGIMEN a mano con fecha y motivo, y H1 se suspende.
 REGIMEN = "SRF sin tope (desde 11-dic-2025)"
 H1 = {"primer_dia": 0.30, "normal": 0.13}
+H1B = {"primer_dia": 0.35, "normal": 0.18}   # añadido 22-dic-2026: regla del motor (P-065 con SOFR ≥ IORB)
 # Reuniones del FOMC (día de la decisión). 2027: copiar de federalreserve.gov/monetarypolicy/fomccalendars.htm antes de fin de enero.
 FOMC = {"2026-12-09"}
 CAMPOS = ["fecha", "registrado_utc", "regimen", "sofr", "tgcr", "sofr_p99", "iorb", "sofr_iorb_pb", "tgcr_iorb_pb", "p99_iorb_pb",
-          "tension", "primer_dia", "srf_bn", "on_rrp_bn", "prevista", "motivo_prevista", "dgs10_cambio_pb", "causa", "fomc",
-          "p_lado_off", "clases_D1_D3", "lado_off", "off_fuerte", "on_fuerte", "cerrado_utc"]
+          "cambio_pb", "tension", "primer_dia", "r1", "r2_tenso", "r2b", "control", "srf_bn", "on_rrp_bn", "tga_bn", "tga_fecha", "prevista", "motivo_prevista", "dgs10_cambio_pb", "causa", "fomc",
+          "p_lado_off", "p_lado_off_h1b", "h1c_cancelacion", "clases_D1_D3", "lado_off", "off_fuerte", "on_fuerte", "cerrado_utc"]
 
 def _get(url, t=90):
     return urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": UA}), timeout=t).read().decode()
@@ -60,6 +61,19 @@ def _nyfed():
             ops.setdefault(d, {"Repo": 0.0, "Reverse Repo": 0.0})[t] += float(acc) / 1e9
     return tipos, ops
 
+def _tga():
+    """Saldo de cierre de la TGA (fiscaldata, Daily Treasury Statement), en miles de millones. El de D sale por la tarde de D+1."""
+    a = (date.today() - timedelta(days=21)).isoformat(); out = {}
+    u = ("https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/accounting/dts/operating_cash_balance"
+         f"?filter=record_date:gte:{a}&page[size]=200")
+    try:
+        for r in json.loads(_get(u)).get("data", []):
+            if "Closing Balance" in (r.get("account_type") or "") and r.get("open_today_bal") not in (None, "", "null"):
+                out[r["record_date"]] = round(float(r["open_today_bal"]) / 1000, 1)
+    except Exception as e:
+        print("TGA no disponible:", e)
+    return out
+
 def _prevista(d):
     """Calendario de tensión prevista que se conoce de antemano (sin cupones: la API antigua de fiscaldata está congelada)."""
     f = date.fromisoformat(d); motivos = []
@@ -85,7 +99,7 @@ def _pb(x, y): return "" if x in (None, "") or y in (None, "") else round((float
 
 def registrar():
     filas = leer(); hechas = {r["fecha"] for r in filas}
-    tipos, ops = _nyfed(); iorb = _fred("IORB"); d10 = _fred("DGS10")
+    tipos, ops = _nyfed(); iorb = _fred("IORB"); d10 = _fred("DGS10"); tga = _tga()
     ahora = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M")
     previo = {r["fecha"]: r for r in filas}
     for d in sorted(tipos):
@@ -95,16 +109,33 @@ def registrar():
         sp = _pb(sofr, io); tension = "" if sp == "" else ("sí" if sp >= 0 else "no")
         ant = [r for r in sorted(previo.values(), key=lambda r: r["fecha"]) if r["fecha"] < d]
         primer = "" if tension == "" or not ant else ("sí" if tension == "sí" and ant[-1]["tension"] == "no" else "no")
+        sp_ant = ant[-1]["sofr_iorb_pb"] if ant else ""
+        cambio = "" if sp == "" or sp_ant in ("", None) else round(sp - float(sp_ant), 1)
+        r2 = "" if sp == "" or cambio == "" else ("sí" if sp >= 5 or cambio >= 2 else "no")   # P-065
+        # R2b como en el estudio del 22-dic (regla.py): condición = SOFR ≥ IORB y P-065; bandera = primer día de la condición
+        c_hoy = "" if r2 == "" else (r2 == "sí" and sp >= 0)
+        c_ant = "" if not ant or ant[-1].get("r2_tenso", "") == "" else (ant[-1]["r2_tenso"] == "sí" and float(ant[-1]["sofr_iorb_pb"]) >= 0)
+        r2b = "" if c_hoy == "" or c_ant == "" else ("sí" if c_hoy and not c_ant else "no")
         dd = sorted(k for k in d10 if k <= d); c10 = round((d10[dd[-1]] - d10[dd[-2]]) * 100, 1) if len(dd) >= 2 and dd[-1] == d else ""
         fomc = "sí" if d in FOMC or (ant and ant[-1]["fecha"] in FOMC) else "no"
         prev, motivo = _prevista(d)
         p = "" if primer == "" else (H1["primer_dia"] if primer == "sí" and fomc == "no" else H1["normal"])
-        o = ops.get(d, {})
+        o = ops.get(d, {}); srf = round(o["Repo"], 3) if o else ""
+        tgp = _pb(tg, io)
+        r1 = "" if tension == "" else ("sí" if tension == "sí" and ((tgp != "" and tgp >= 0) or (srf != "" and srf >= 1)) else "no")
+        # control común: día sin ninguna de las tres condiciones (T0, R1, R2b como condición, no solo su primer día)
+        control = "" if tension == "" or c_hoy == "" else ("sí" if tension == "no" and r1 == "no" and not c_hoy else "no")
+        p2 = "" if r2b == "" else (H1B["primer_dia"] if r2b == "sí" and fomc == "no" else H1B["normal"])
+        h1c = "" if srf == "" else ("sí" if srf >= 1 and (primer == "sí" or r2b == "sí") else "no")
+        tf = sorted(k for k in tga if k <= d)
         fila = {"fecha": d, "registrado_utc": ahora, "regimen": REGIMEN, "sofr": sofr, "tgcr": tg, "sofr_p99": p99, "iorb": io,
-                "sofr_iorb_pb": sp, "tgcr_iorb_pb": _pb(tg, io), "p99_iorb_pb": _pb(p99, io), "tension": tension, "primer_dia": primer,
-                "srf_bn": round(o["Repo"], 3) if o else "", "on_rrp_bn": round(o["Reverse Repo"], 1) if o else "",
+                "sofr_iorb_pb": sp, "tgcr_iorb_pb": tgp, "p99_iorb_pb": _pb(p99, io), "cambio_pb": cambio, "tension": tension, "primer_dia": primer,
+                "r1": r1, "r2_tenso": r2, "r2b": r2b, "control": control,
+                "srf_bn": srf, "on_rrp_bn": round(o["Reverse Repo"], 1) if o else "",
+                "tga_bn": tga[tf[-1]] if tf else "", "tga_fecha": tf[-1] if tf else "",
                 "prevista": prev, "motivo_prevista": motivo, "dgs10_cambio_pb": c10,
-                "causa": "" if c10 == "" else ("balance" if c10 >= 3 else "cantidad"), "fomc": fomc, "p_lado_off": p}
+                "causa": "" if c10 == "" else ("balance" if c10 >= 3 else "cantidad"), "fomc": fomc, "p_lado_off": p,
+                "p_lado_off_h1b": p2, "h1c_cancelacion": h1c}
         filas.append({k: fila.get(k, "") for k in CAMPOS}); previo[d] = fila; print("registrado", d, tension, primer, p)
     escribir(filas)
 

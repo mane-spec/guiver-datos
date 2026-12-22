@@ -348,7 +348,38 @@ def escenarios_borde(d3, margen=5.0):
             out[dia.get("fecha")] = {"id": e["id"], "neto_bn": n, "estado": e.get("estado"), "sin_factor": p}
     return out
 
+# ---------------------------------------------------------------- v6.10: la liquidez entra solo como contagio (candidata, 22-dic-2026)
+# Se añade sobre la v6.9.1, que se sigue calculando y guardando en dias[].prob_v691. Tres pasos:
+#  1) los puntos de liquidez (funding, absorción neta, fin de mes o trimestre, tax date) dejan de empujar a off por sí solos;
+#  2) el reparto on/off se encoge a la mitad hacia el histórico (54 % on);
+#  3) la liquidez vuelve como contagio en las 3 sesiones siguientes a la tensión, con lo medido del 11-dic-2025 al 23-oct-2026
+#     (51 días: 53 % off frente al 45 %). Si el último SRF es ≥ 5 bn, la Fed la está absorbiendo y no empuja a off (pocos casos).
+# Prueba 2-nov a 11-dic-2026: Brier de lado 0,273 → 0,256 (moneda 0,250); de 3 clases 0,649 → 0,570. No prevé el lado: corrige el exceso de off.
+V610 = "v6.10"
+FECHA_V610 = "2026-12-31"      # cortes anteriores se repiten con la v6.9.1
+V610_ENCOGE, V610_OFF_HISTORICO = 0.5, 0.46
+V610_CONTAGIO, V610_ABSORBE, V610_SRF_BN = 0.235, -0.061, 5.0
+V610_FONDO_FUERA = tuple(k for k, v in FONDO.items() if v[0] == "funding")
+V610_DIA_FUERA = ("settle_neto_absorcion20", "fin_mes", "fin_trimestre", "tax_date")
+
+def _sin_liquidez(d3):
+    i_ = lambda x: x["id"] if isinstance(x, dict) else x
+    return {**d3, "fondo": [f for f in d3.get("fondo", []) if i_(f) not in V610_FONDO_FUERA],
+            "modo_tension": {**(d3.get("modo_tension") or {}), "por_funding": False, "forzar": False},
+            "dias": [{**d, "direccion": [e for e in d.get("direccion", []) if i_(e) not in V610_DIA_FUERA]} for d in d3.get("dias", [])]}
+
+def _reparto_v610(p, empuje):
+    """Mismo total de días con movimiento; cambia cuánto va a on y cuánto a off."""
+    m = p["on"] + p["off"]
+    if m <= 0 or p["on"] <= 0 or p["off"] <= 0: return p
+    h = math.log(V610_OFF_HISTORICO / (1 - V610_OFF_HISTORICO))
+    z = h + V610_ENCOGE * (math.log(p["off"] / p["on"]) - h) + empuje
+    off = round(m / (1 + math.exp(-z)))
+    return {"on": m - off, "neu": p["neu"], "off": off}
+
 def calcular(d3):
+    v610 = d3.get("probabilidades") == V610
+    if v610: d3 = _sin_liquidez(d3)
     fondo_ok, gli_fuera = filtrar_gli(d3)
     if gli_fuera:
         d3 = {**d3, "fondo": fondo_ok}
@@ -385,6 +416,7 @@ def calcular(d3):
         p_off = disp + d_off + fd["off"]
         p_on = disp + d_on + fd["on"]
         pr = probabilidades(p_off, p_on, tension, conf, base)
+        if v610: pr = {**pr, **_reparto_v610(pr, dia.get("empuje_contagio") or 0.0)}
         if pr["empate_sin_direccion"]:
             avisos.append(f'{dia.get("fecha")}: on = off sin ninguna inclinación en el cálculo: explicar en el informe por qué el día no tiene dirección')
         if not tension and pr["off"] >= 55 and d_off == 0:
@@ -603,7 +635,7 @@ def evaluar(d3, d3_prev, publicadas=None):
             "intensidad": {k: media(v) for k, v in ints.items()} | {"dias": len(ints["emitido"]), "dias_motor7": len(ints["motor7"])},
             "lado": {k: (round(sum(v) / sum(pesos_lado[k]), 4) if v else None) for k, v in lad.items()} | {"dias": len(lad["emitido"]), "dias_motor7": len(lad["motor7"])},
             "pistas": evaluar_pistas(d3, prev, base_prev),
-            "direccion": evaluar_direccion(filas, prev_dias), "funding": evaluar_funding(d3, d3_prev, filas), "liquidez": evaluar_liquidez(d3, d3_prev), "riesgo": evaluar_riesgo(filas, d3_prev)}
+            "direccion": evaluar_direccion(filas, prev_dias), "funding": evaluar_funding(d3, d3_prev, filas), "liquidez": evaluar_liquidez(d3, d3_prev), "riesgo": evaluar_riesgo(filas, d3_prev), "v610": evaluar_v610(filas, d3_prev)}
 
 # ---------------------------------------------------------------- P-065: acierto de funding y transmisión (solo evaluación)
 # Aprobada por el usuario el 6-dic-2026; vivía solo en parches (registro/parches/P-065.patch del proyecto) y entra al repo en v6.9.1.
@@ -717,8 +749,8 @@ def bolsa_abierta(f):
     return habil(d) or (d.month == 10 and d.weekday() == 0 and 8 <= d.day <= 14) or \
         (d.month == 11 and (d.day == 11 or (d.day == 10 and d.weekday() == 4) or (d.day == 12 and d.weekday() == 0)))
 
-def aplicar_riesgo(res):
-    """Añade a cada día de OBJ res.dias[].riesgo = {estado, lado, margen_pts, motivo, contagio_off}."""
+def contagio_semana(res):
+    """{fecha: (probabilidad de contagio, día de origen)} para las 3 sesiones siguientes a un día tenso o con riesgo de off."""
     from datetime import timedelta
     def siguientes(f):
         d, out = _d(f), []
@@ -736,6 +768,11 @@ def aplicar_riesgo(res):
     for x in res["dias"]:
         l = x.get("liquidez") or {}
         if l.get("estado") == "riesgo de off": marca(x["fecha"], l["p_off"] / 100)
+    return contagio
+
+def aplicar_riesgo(res):
+    """Añade a cada día de OBJ res.dias[].riesgo = {estado, lado, margen_pts, motivo, contagio_off}."""
+    tr, contagio = LIQ_TRANSMISION, contagio_semana(res)
     for x in res["dias"]:
         f, p = x["fecha"], x["prob"]
         if not bolsa_abierta(f):
@@ -749,6 +786,38 @@ def aplicar_riesgo(res):
     res["riesgo"] = {"umbral_claro_pts": RIESGO_CLARO_PTS, "historico_on": RIESGO_HISTORICO_ON, "contagio_normal": tr["normal"],
                      "nota": "Sesgo del día: el lado hacia el que se inclinan las probabilidades publicadas. No es una previsión demostrada: del 26-oct al 11-dic el motor acertó el lado en 11 de 21 días."}
     return res
+
+def aplicar_v610(d3, res, ruta_datos3=None):
+    """Publica la v6.10 y guarda la v6.9.1 en dias[].prob_v691. Deja en d3 lo necesario para repetir el cálculo."""
+    import os
+    if str(d3.get("corte", "")) < FECHA_V610: return res
+    srf = []
+    if ruta_datos3:
+        r1 = os.path.join(os.path.dirname(os.path.abspath(ruta_datos3)), "datos1.json")
+        if os.path.exists(r1): srf = sorted((x["fecha"], x["aceptado_bn"]) for x in _load(r1).get("srf", []) if x.get("aceptado_bn") is not None)
+    absorbe = bool(srf) and srf[-1][1] >= V610_SRF_BN
+    contagio, antes = contagio_semana(res), {x["fecha"]: x for x in res["dias"]}
+    d3["probabilidades"] = V610
+    for d in d3["dias"]: d["empuje_contagio"] = (V610_ABSORBE if absorbe else V610_CONTAGIO) if d["fecha"] in contagio else 0.0
+    n = calcular(d3)
+    for x in n["dias"]:
+        v = antes[x["fecha"]]; x["prob_v691"] = dict(v["prob"])
+        if "liquidez" in v: x["liquidez"] = v["liquidez"]
+    if not srf: n["avisos"].append("v6.10: sin dato de SRF en datos1; el contagio se aplica sin mirar si la Fed lo absorbe")
+    n["liquidez"] = res.get("liquidez"); n["motor_publicado"] = V610; n["srf_absorbe"] = absorbe
+    n["nota_v610"] = "v6.10: la liquidez solo entra como contagio y el lado va encogido hacia el histórico. La v6.9.1 queda en prob_v691."
+    return n
+
+def evaluar_v610(filas, d3_prev):
+    """v6.10 publicada frente a la v6.9.1 guardada, con los mismos días: Brier de lado (con laterales) y de 3 clases."""
+    fl, r = {f["fecha"]: f for f in filas}, {"v6.10": ([], [], []), "v6.9.1": ([], [], [])}
+    for x in d3_prev.get("resultado", {}).get("dias", []):
+        f = fl.get(x["fecha"])
+        if not f or not x.get("prob_v691"): continue
+        for k, p in (("v6.10", x["prob"]), ("v6.9.1", x["prob_v691"])):
+            if f["resultado"] in ("on", "neu", "off"): r[k][0].append(brier(p, f["resultado"]))
+            if f.get("lado_real"): r[k][1].append(f["peso_lado"] * brier_lado(p, f["lado_real"])); r[k][2].append(f["peso_lado"])
+    return {k: {"brier": round(sum(a) / len(a), 4) if a else None, "brier_lado": round(sum(b) / sum(w), 4) if w else None, "dias": len(a), "dias_lado": len(b)} for k, (a, b, w) in r.items()}
 
 def evaluar_riesgo(filas, d3_prev):
     """¿Acabó el día en el lado que dijimos? Cuentan los laterales. Referencia: decir siempre on."""
@@ -791,7 +860,7 @@ def aplicar_motor7(d3, res, ruta_datos3=None):
     serie = next((c for c in cand if c and os.path.exists(c)), None)
     if not os.path.exists(ruta_m7) or not serie:
         res["avisos"].append("motor 7 no aplicado (" + ("falta motor7.py" if not os.path.exists(ruta_m7) else "sin paquete: datos_api/series.csv") + "): se publican las probabilidades v6.9")
-        res["motor_publicado"] = METODO
+        res.setdefault("motor_publicado", METODO)
         return res
     spec = importlib.util.spec_from_file_location("motor7", ruta_m7); m7 = importlib.util.module_from_spec(spec); spec.loader.exec_module(m7)
     r7 = m7.prob(serie, str(d3["corte"]), d3)
@@ -1348,6 +1417,17 @@ def selftest():
     assert bolsa_abierta("2027-10-11") and not bolsa_abierta("2026-12-25")
     er_ = evaluar_riesgo([{"fecha": "2027-01-15", "lado_real": "off"}, {"fecha": "2027-01-19", "lado_real": "on"}], {"resultado": {"dias": rr_}})
     assert (er_["puntuados"], er_["aciertos"], er_["aciertos_siempre_on"]) == (2, 1, 1), er_
+    # 22-dic-2026: v6.10. La liquidez no empuja a off por sí sola; el contagio sí, un poco; el total de movimiento no cambia con el reparto
+    dv_ = {"corte": "2027-01-01", "base": [20, 60, 20], "modo_tension": {"por_funding": True}, "fondo": [{"id": "sofr_ge_iorb"}, {"id": "gc_ge_iorb"}, {"id": "srf_material"}],
+           "series": {"sofr_iorb": [{"fecha": "2026-12-29", "pb": 1}, {"fecha": "2026-12-30", "pb": 2}]},
+           "dias": [{"fecha": "2027-01-04", "direccion": [{"id": "fin_mes"}]}, {"fecha": "2027-01-05"}, {"fecha": "2027-01-11"}]}
+    va_ = calcular(dv_); vb_ = aplicar_v610(dv_, aplicar_liquidez(dv_, va_))["dias"]
+    assert va_["dias"][0]["prob"]["off"] >= va_["dias"][0]["prob"]["on"] + 15 and vb_[0]["prob_v691"] == va_["dias"][0]["prob"], vb_
+    assert vb_[0]["prob"]["off"] <= vb_[0]["prob"]["on"] and vb_[1]["prob"]["off"] > vb_[2]["prob"]["off"] and all(sum(x["prob"].values()) == 100 for x in vb_), vb_
+    assert [x["prob"] for x in calcular(dv_)["dias"]] == [x["prob"] for x in vb_]
+    assert aplicar_v610({"corte": "2026-12-20"}, {"x": 1}) == {"x": 1}
+    e6_ = evaluar_v610([{"fecha": "2027-01-04", "resultado": "on", "lado_real": "on", "peso_lado": 1.0}], {"resultado": {"dias": vb_}})
+    assert e6_["v6.10"]["dias"] == 1 and e6_["v6.10"]["brier"] < e6_["v6.9.1"]["brier"], e6_
     # P-030: MOVE ≥ 100 si venía de < 100; ≥ 110 si ya estaba en ≥ 100; 2 de 3 en subastas; TIPS exige MOVE y hawkish
     mv = lambda vals: {"move": [{"fecha": str(i), "valor": v} for i, v in enumerate(vals)]}
     assert condicion_move(mv([95, 96, 97, 98, 99, 101]))["ok"] and not condicion_move(mv([102, 99, 99, 99, 99, 105]))["ok"]
@@ -1935,6 +2015,8 @@ def registrar(hist, carpeta, evaluacion=None):
             sem["funding_rev"] = evaluacion["funding"]
         if (evaluacion.get("liquidez") or {}).get("dias"):
             sem["liquidez_rev"] = evaluacion["liquidez"]
+        if ((evaluacion.get("v610") or {}).get("v6.10") or {}).get("dias"):
+            sem["v610_rev"] = evaluacion["v610"]
         if (evaluacion.get("riesgo") or {}).get("dias"):
             sem["riesgo_rev"] = evaluacion["riesgo"]
     if res.get("liquidez"):
@@ -2073,12 +2155,12 @@ if __name__ == "__main__":
         limpio, fuera = filtrar_gli(d3)
         if fuera:
             d3["fondo"], d3["fondo_descartado"] = limpio, fuera
-        res = calcular(d3)
+        d3.pop("probabilidades", None)      # siempre se parte de la v6.9.1
+        res = aplicar_v610(d3, aplicar_liquidez(d3, calcular(d3), sys.argv[2]), sys.argv[2])
         res["si_modo_tension"] = sensibilidad_tension(d3)
         res["reglas_actualizacion"] = reglas_actualizacion(d3)
         res["escenarios_borde"] = escenarios_borde(d3)
         res = aplicar_motor7(d3, res, sys.argv[2])
-        res = aplicar_liquidez(d3, res, sys.argv[2])
         res = aplicar_riesgo(res)
         d3["resultado"] = res
         _save(sys.argv[2], d3)

@@ -3,7 +3,7 @@
   "vigente": {
     "orquestador": "O7",
     "arranque": "A2 (copia según copiar_a_T)",
-    "metodo": "v6.9.1 publicado (mismas probabilidades que v6.9); motor 7 v2.1+VIX9D en sombra (prob_m7) desde el corte del 1-ene-2027; criterio de la sombra: intensidad + lado (no RPS), fijado el 19-dic-2026 por el usuario tras el consejo 23; liquidez on/off por día como salida aparte (22-dic-2026)",
+    "metodo": "v6.10 publicado (sobre la v6.9.1, que queda como contraste); motor 7 v2.1+VIX9D en sombra; liquidez on/off y risk on/off por día",
     "contrato": "C5",
     "investigadores": "I3",
     "aprendizaje": "A1.1 (v6.9.1: sin excluir días por causa; factores del día)",
@@ -91,6 +91,10 @@
     {
       "fecha": "2026-12-22",
       "cambio": "risk on / risk off por día: resultado.dias[].riesgo pone nombre al lado hacia el que se inclinan las probabilidades publicadas (claro desde 8 puntos), con el posible contagio de la liquidez; sale en el informe y en la web y se evalúa aparte. No cambia probabilidades."
+    },
+    {
+      "fecha": "2026-12-22",
+      "cambio": "v6.10 (probabilidades nuevas, cortes desde el 31-dic-2026): los puntos de liquidez dejan de empujar a off, el reparto on/off se encoge a la mitad hacia el histórico y la liquidez entra solo como contagio en las 3 sesiones siguientes. La v6.9.1 se sigue calculando (prob_v691) y se comparan cada semana. 2-nov a 11-dic: Brier de lado 0,273 → 0,244 (moneda 0,250); 3 clases 0,649 → 0,568."
     }
   ]
 }

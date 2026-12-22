@@ -52,6 +52,8 @@ Tabla: Día · Prob. on / neutral / off · Con el motor 7: P(día fuerte) % y re
 Las probabilidades son exactas (puntos enteros). Con v6.9, nunca on = off salvo que el motor lo avise; en ese caso explica por qué el día no tiene dirección. Con el motor 7, on y off salen del reparto histórico: no escribas una dirección como si fuera una previsión. Las probabilidades v6.9 (dias[].prob_v69) son solo contraste: como mucho, una línea bajo la tabla.
 Debajo, solo con v6.9, una línea: "Si se activara el modo tensión: …" con los cambios de resultado.si_modo_tension que muevan algún día 10 puntos o más.
 
+Con resultado.motor_publicado = v6.10, vale todo lo dicho para v6.9, y además: la liquidez no inclina el día por sí sola; solo inclina como contagio en las 3 sesiones siguientes (riesgo.contagio_off). Bajo la tabla, una línea con las probabilidades v6.9.1 (dias[].prob_v691) como contraste.
+
 ## Funding: ¿hay liquidez para financiar posiciones?
 - SOFR − IORB, TGCR/BGCR, SRF, ON RRP y reservas, con fecha.
 - ¿Hay presión de funding confirmada? Sí o no, y por qué.
@@ -91,6 +93,7 @@ Solo contexto: no cambian ninguna probabilidad. Para cada día de OBJ con algo e
 - Tabla de aciertos de dirección (evaluacion.json → direccion): Día · Emitido on / neu / off · Lo que dijimos · Lo que pasó · Veredicto (acierto / al revés / lateral alcista, lateral bajista o lateral, según direccion.dias[].tramo, con "se inclinó a favor / en contra" si trae inclinacion / pendiente). Nunca se escribe "normal" ni "neutral" para un día lateral. Encima de la tabla, el marcador de direccion.resumen: "Días fuertes acertados a/b · Días laterales acertados c/d" (lateral acertado = se inclinó a favor; los laterales sin inclinación no cuentan). La causa de cada día (P-025: con_causa, causa) es interna: no se escribe en el informe ni en la web; solo se usa en la auditoría y en el aprendizaje, con la tasa de acierto y, si hubo ajuste del analista, el Brier del motor frente al publicado.
 - Aprendizaje acumulado ({CARPETA}aprendizaje.json, P-020): tasa de dirección acumulada, calibración (probabilidad media frente a frecuencia observada), las señales de cambio que haya y lo que falta de muestra para cada juicio.
 - Risk on / risk off (evaluacion.json → riesgo, si trae días): Día · Dijimos · Pasó (on / off / pendiente), y aciertos frente a los que habría tenido decir siempre on. Los laterales cuentan por su lado.
+- Probabilidades nuevas frente a las anteriores (evaluacion.json → v610, si trae días): una línea con el Brier de lado y el de 3 clases de v6.10 y v6.9.1.
 - Liquidez on/off (evaluacion.json → liquidez, si trae días): Día · Dijimos (estado y p_off) · Pasó (on / off / pendiente), y su Brier frente a brier_frecuencia (más bajo = mejor). Se juzga aparte de los activos: tensión acertada sin caída del mercado es un acierto.
 - Una línea sobre qué se acertó y qué se falló, con su causa.
 Si no hay evaluación: "Primera semana con el sistema: sin evaluación".

@@ -401,11 +401,26 @@ const sesgoSemana = s => !s ? "" : `<div class="liq"><h3>Tus pares esta semana (
     <p class="sub"><span class="lv ${s.p_on >= 60 ? "apoyo" : s.p_on <= 45 ? "vigilar" : "tranquilo"}" style="padding:2px 8px;border-radius:10px;font-weight:600">${esc(cap(s.estado))}</span> ${s.p_on} % on · ${s.p_off} % off</p>
     <p class="strip-note">Probabilidad de que los pares de riesgo (AUD, NZD, CAD y GBP contra yen; AUD y NZD contra dólar y franco) suban o bajen, en conjunto, de lunes a viernes. ${s.tension.si ? `Hay tensión de liquidez probable el ${s.tension.dias.map(d => esc(fc(d.fecha))).join(", ")}` : "No hay ningún día con tensión de liquidez probable"} y el MOVE está ${s.move.alto ? "por encima" : "en o por debajo"} de lo normal (${num(s.move.valor,1)} frente a ${num(s.move.normal,1)}). En ${s.casos.semanas} semanas parecidas subieron ${s.casos.sube}. No está demostrado y no cambia lo de abajo.</p></div>`;
 
+// Lectura del domingo en tres pasos (en prueba): solo muestra lo que calculó el motor. Añadida al lado; no sustituye nada
+const LEC = {"a favor":"apoyo", "algo a favor":"apoyo", "algo en contra":"vigilar", "en contra":"riesgo"};
+const LTEN = {"tensión probable":["tensión","riesgo"], "vigilar":["vigilar","vigilar"], "normal":["normal","apoyo"]};
+const lecturaDomingo = L => { if (!L) return ""; const s = L.semana, d = L.dias || [], pc = v => (v > 0 ? "+" : v < 0 ? "−" : "") + num(Math.abs(v), 2) + " %";
+  const fila = (h, f) => `<div class="liq-r">${d.map(f).join("")}</div>`;
+  return `<div class="liq lec"><h3>Lectura del domingo en tres pasos (en prueba)</h3>
+    <p class="sub"><b>1 · La semana.</b> ${s ? `<span class="lv ${LEC[s.estado] || "festivo"}" style="padding:2px 8px;border-radius:10px;font-weight:600">Liquidez ${esc(s.estado)}</span> ${esc(cap(s.pares))}.` : "Sin dato esta semana: falta el registro de sorpresas de financiación."}</p>
+    ${s ? `<p class="strip-note">La financiación salió ${s.saldo < 0 ? "mejor" : "peor"} de lo previsto la semana que acaba (saldo ${num(s.saldo, 2)}, ${s.sesiones} ${s.sesiones === 1 ? "sesión" : "sesiones"}). En ${s.casos.semanas} semanas así de 2024 a 2026 los pares de riesgo subieron ${s.casos.sube} y dejaron ${pc(s.casos.media_pct)} de media. No da la dirección: da sesgo y tamaño. ${s.valida === false ? `<b>Ojo: hoy no vale.</b> El SOFR está lejos del IORB (mediana ${num(s.mediana_pb, 1)} pb) y en esas épocas esta lectura no funcionó.` : s.valida ? `Vale porque el SOFR está cerca del IORB (mediana ${num(s.mediana_pb, 1)} pb).` : "No se ha podido comprobar si el SOFR está cerca del IORB."}</p>` : ""}
+    <p class="sub" style="margin-top:10px"><b>2 · Los días: aviso de tensión de financiación.</b></p>
+    ${fila("", x => { const g = LTEN[x.tension] || ["—","festivo"]; return `<div class="liq-d"><span class="mute" style="font-size:11px">${esc(fc(x.fecha))}</span><span class="lv ${g[1]}">${esc(g[0])}</span><span class="pc">${ok(x.tension_p) ? x.tension_p + "%" : "—"}</span></div>`; })}
+    <p class="sub" style="margin-top:10px"><b>3 · Los días: lado del motor${s ? " y si la liquidez lo acompaña" : ""}.</b></p>
+    ${fila("", x => { const g = RG[x.estado] || ["—","festivo"]; return `<div class="liq-d"><span class="lv ${g[1]}">${esc(g[0])}</span><span class="mute" style="font-size:11px">${x.acompana === true ? "acompaña" : x.acompana === false ? "no acompaña" : "—"}</span></div>`; })}
+    <p class="strip-note">Cada día sale on u off, nunca neutral. «Acompaña» es que el lado del día coincide con la liquidez de la semana: en 2024-2026 el lado se cumplió el 52 % de esos días y el 50 % de los demás, así que es un matiz, no una señal. Nada de esto cambia las probabilidades de abajo.</p></div>`; };
+
 let H = `
 <section class="hero">
   <div class="eyebrow">Previsión de liquidez · ${obj[0] ? `${esc(fc(obj[0]))} – ${esc(fc(obj[1]))}` : ""}</div>
   <h1>${esc(titular)}</h1>
   <p class="sub">${esc(resumen)}</p>
+  ${lecturaDomingo(res.lectura_domingo)}
   ${sesgoSemana(res.sesgo_semana)}
   <div class="strip" role="group" aria-label="Días de la semana">${dias.map(x => `
     <button class="dbtn" type="button" data-i="${x.i}" aria-pressed="false" aria-label="${esc(fdl(x.r.fecha))}: ${esc(NIVEL[x.nivel])}, ${x.p.off} % de probabilidad de caídas">

@@ -25,7 +25,8 @@ def sorpresas(filas):
             if r["modo"] == "mañana" and r["sofr_iorb_pb"] != "" and r["pb_previsto"] != ""}
 
 def lectura(z):
-    return "a favor" if z <= A_FAVOR else "en contra" if z >= EN_CONTRA else "neutra"
+    """Cuatro estados y ninguno neutral (22-dic-2026, petición del usuario): entre los cortes, el signo del saldo da el lado."""
+    return "a favor" if z <= A_FAVOR else "algo a favor" if z < 0 else "algo en contra" if z < EN_CONTRA else "en contra"
 
 def saldo(lunes, filas):
     """Fila de la semana que empieza en `lunes`, o None si no hay ninguna sorpresa conocida el domingo."""
@@ -56,7 +57,7 @@ def selftest():
          fila("2027-01-12", "domingo", "4.0", "", "62"), fila("2027-01-13", "domingo", "1.0", "", "20")]
     r = saldo(L, F); assert r["sesiones"] == 3 and r["saldo_pb"] == 3.2 and r["saldo"] == round(3.2 / SIGMA_PB, 2) and r["lectura"] == "en contra", r
     assert r["tension_prevista_max"] == 62 and saldo(date(2027, 2, 1), F) is None
-    assert lectura(-1.0) == "a favor" and lectura(0.0) == "neutra" and lectura(0.8) == "en contra"
+    assert [lectura(z) for z in (-1.0, -0.99, 0.0, 0.79, 0.8)] == ["a favor", "algo a favor", "algo en contra", "algo en contra", "en contra"]
     print("saldo_semana selftest OK")
 
 if __name__ == "__main__":

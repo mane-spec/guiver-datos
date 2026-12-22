@@ -11,12 +11,13 @@
     "prompt_parte2": "P2 v5.1",
     "prompt_parte3": "P3 v6.4 (motor 7 + rezagados de crédito; textos al día con la v6.10)",
     "prompt_final": "v1.7 (transmisión sin diferencia apreciable; contagio en sombra)",
-    "plantilla_web": "v6.5 (transmisión sin diferencia apreciable; contagio en sombra)",
+    "plantilla_web": "v6.6 (lectura del domingo en tres pasos, añadida arriba; lo demás igual)",
     "lote_correcciones": "P-046/P-047/P-048/P-031/P-049 (29-nov-2026)",
     "aprendizajes": "fase 7: catálogo aprendizajes/indice.json + precedentes.py (solo contexto)",
     "nivel_funding": "v1 en prueba (22-dic-2026): SOFR − IORB previsto por día, al lado de la línea on/off; no cambia probabilidades",
     "motor7": "v1 (18-dic-2026): coeficientes en sistema/motor/motor7_coef.json; calendario en calendario_eventos.json",
-    "sesgo_semana": "v1 en prueba (22-dic-2026): tensión prevista ≥ 50 % y MOVE sobre 75,0; no cambia probabilidades"
+    "sesgo_semana": "v1 en prueba (22-dic-2026): tensión prevista ≥ 50 % y MOVE sobre 75,0; no cambia probabilidades",
+    "lectura_domingo": "v1 en prueba (22-dic-2026): semana de liquidez en cuatro estados (saldo de sorpresas), aviso de tensión por día y lado del motor; no cambia probabilidades"
   },
   "copiar_a_T": {
     "sistema/manifiesto.json": "manifiesto.json",
@@ -119,6 +120,10 @@
     {
       "fecha": "2026-12-22",
       "cambio": "ensayo de la v6.10 con dos semanas reales movidas a enero: la web decía «método v6.9», la Parte 3 daba la v6.9.1 como publicada y los días sin factores decían «on = off» con 21/60/19. Además, la evaluación de funding (P-065) habría contado como sorpresa toda tensión bien prevista, porque la v6.10 quita esos factores de la traza: ahora van en dias[].catalizadores_caja. No cambia ninguna probabilidad."
+    },
+    {
+      "fecha": "2026-12-22",
+      "cambio": "añadida en prueba resultado.lectura_domingo (sí del usuario, con la condición de que no dé neutrales y de comprobarla hacia atrás): junta sin mezclar la semana de liquidez (saldo de sorpresas de funding, cuatro estados y ninguno neutral), el aviso de tensión por día y el lado del motor con la marca «acompaña / no acompaña». Arriba en la web; no cambia ninguna probabilidad ni etiqueta ni quita nada. Backtest 2024-2026 (155 semanas, pares de riesgo): a favor 34/51 (+0,28 %), algo a favor 16/30 (+0,07 %), algo en contra 12/21 (−0,10 %), en contra 26/53 (−0,11 %); 2025 sin diferencia; en 2022-2023, con el SOFR 10 pb bajo el IORB, al revés: por eso solo se da por válida con la mediana de SOFR − IORB en −5 pb o más. El lado del día no mejora (52 % si acompaña, 50 % si no). Estudio 2026-12-22-transmision-sorpresa, anexo 4."
     }
   ]
 }

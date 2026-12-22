@@ -831,10 +831,31 @@ def aplicar_sesgo_semana(d3, res):
 # NO está demostrada (consejo 43, anexo 5): separa en 2024 y 2026, nada en 2023 y 2025, y en 2022 salió AL REVÉS (también sin los pares del yen).
 # No se encontró arreglo: ni el régimen (2024 funcionó con el SOFR 8 pb bajo el IORB) ni quitar el yen ni la inercia lo explican. Lo único que
 # limita el daño es no dejar que la desviación baje de 2,1 pb (registro/saldo_semana.py). Se juzga solo con semanas nuevas: LECTURA_REVISION.
-LECTURA_TABLA = {                    # estado: (lado, qué pares, semanas que subieron, semanas, media en %)
-    "a favor": ("on", "cruces de riesgo, lado on", 34, 51, 0.28), "algo a favor": ("on", "ligera inclinación a on: cruces flojos o riesgo con poco tamaño", 16, 30, 0.07),
-    "algo en contra": ("off", "ligera inclinación a off: cruces flojos o riesgo con poco tamaño", 12, 21, -0.10), "en contra": ("off", "cruces de riesgo, lado off", 26, 53, -0.11)}
-LECTURA_POR_ANIO = {"2022": -0.49, "2023": 0.09, "2024": 0.48, "2025": 0.06, "2026": 0.39}   # a favor − en contra (por signo), % semanal de los pares
+# PRIMERA CAPA, el ciclo de tipos de la Fed (corrección del usuario, 22-dic: «es lo primero que manda en la liquidez»; anexo 6). «La Fed aprieta» =
+# el IORB ha subido Y el bono a 2 años ha subido 25 pb o más en las últimas 50 sesiones. En esas semanas (63 de 259: 2022, 2023 y finales de 2026)
+# el saldo salió AL REVÉS (−0,38 %) y no se usa: manda el ciclo, ligera inclinación a off (pares 32/63, 0,00 % frente a 115/196, +0,10 %).
+# En el resto el saldo separa +0,25 % (t 2,0): 2023 +0,38, 2024 +0,48, 2025 +0,06, 2026 +0,38; quedan 17 semanas de principios de 2022 al revés.
+# La combinación «tipo oficial y 2 años» se eligió después de ver que cada uno por separado no bastaba: es una pista, no una prueba.
+LECTURA_TABLA = {                    # estado: (lado, qué pares, semanas que subieron, semanas, media en %), 2022-2026 sin la Fed apretando
+    "a favor": ("on", "cruces de riesgo, lado on", 39, 59, 0.25), "algo a favor": ("on", "ligera inclinación a on: cruces flojos o riesgo con poco tamaño", 22, 39, 0.18),
+    "algo en contra": ("off", "ligera inclinación a off: cruces flojos o riesgo con poco tamaño", 20, 37, -0.02), "en contra": ("off", "cruces de riesgo, lado off", 34, 61, -0.04)}
+LECTURA_CICLO_SESIONES, LECTURA_CICLO_PB = 50, 25
+LECTURA_CICLO_APRIETA = ("off", "ligera inclinación a off por el ciclo de la Fed: cruces flojos o riesgo con poco tamaño", 32, 63, 0.0)
+
+def ciclo_fed(ruta_series, corte):
+    """{aprieta, tipo_oficial, dos_anios_pb, sesiones} con el IORB y el 2 años del paquete semanal hasta `corte`, o None si no alcanzan."""
+    import csv, os
+    if not ruta_series or not os.path.exists(ruta_series): return None
+    v = {"IORB": {}, "DGS2": {}}
+    for x in csv.DictReader(open(ruta_series, encoding="utf-8")):
+        if x["serie"] in v and x["valor"] not in ("", None) and x["fecha"] <= corte: v[x["serie"]][x["fecha"]] = float(x["valor"])
+    io, y2 = [v["IORB"][k] for k in sorted(v["IORB"])], [v["DGS2"][k] for k in sorted(v["DGS2"])]
+    n = LECTURA_CICLO_SESIONES
+    if len(io) <= n or len(y2) <= n: return None
+    d2 = round((y2[-1] - y2[-1 - n]) * 100)
+    return {"aprieta": io[-1] > io[-1 - n] and d2 >= LECTURA_CICLO_PB, "tipo_oficial": "sube" if io[-1] > io[-1 - n] else "baja" if io[-1] < io[-1 - n] else "igual",
+            "dos_anios_pb": d2, "sesiones": n}
+LECTURA_POR_ANIO = {"2022": -0.42, "2023": 0.38, "2024": 0.48, "2025": 0.06, "2026": 0.38}   # a favor − en contra (por signo), % semanal de los pares, sin la Fed apretando
 LECTURA_REVISION = {"desde": "2026-12-28", "semanas_fuertes": 30, "regla": "con 30 semanas nuevas en estado fuerte (a favor o en contra), si los pares no rinden más a favor que en contra, la semana de liquidez se retira de la web"}
 LECTURA_AVISO = ((50, "tensión probable"), (30, "vigilar"), (0, "normal"))
 
@@ -870,12 +891,25 @@ def aplicar_lectura_domingo(d3, res, ruta_datos3=None, registro=None):
                 sem["mediana_pb"] = round(statistics.median(largo[k] for k in sorted(largo)[-20:]), 1)      # solo informa: no decide nada
         except Exception as e:
             res["avisos"].append(f"lectura del domingo: semana de liquidez no calculada ({e})")
+        ciclo = None
+        try:
+            ciclo = ciclo_fed(os.path.join(os.path.dirname(os.path.abspath(ruta_datos3)), "datos_api", "series.csv") if ruta_datos3 else None, str(d3.get("corte") or "9999"))
+            if ciclo is None: res["avisos"].append("lectura del domingo: ciclo de la Fed no calculado (faltan el IORB o el 2 años del paquete)")
+        except Exception as e:
+            res["avisos"].append(f"lectura del domingo: ciclo de la Fed no calculado ({e})")
+        # el sesgo de la semana: si la Fed aprieta manda el ciclo; si no, el saldo
+        if ciclo and ciclo["aprieta"]:
+            lado, pares, sube, n, media = LECTURA_CICLO_APRIETA
+            sesgo = {"estado": "algo en contra", "lado": lado, "pares": pares, "manda": "ciclo", "casos": {"sube": sube, "semanas": n, "media_pct": media}}
+        elif sem:
+            sesgo = {"estado": sem["estado"], "lado": sem["lado"], "pares": sem["pares"], "manda": "financiación", "casos": sem["casos"]}
+        else: sesgo = None
         for x in dias:
-            x["acompana"] = (x["lado"] == sem["lado"]) if sem and x["lado"] else None
-        res["lectura_domingo"] = {"semana": sem, "dias": dias, "tabla": {k: {"sube": v[2], "semanas": v[3], "media_pct": v[4]} for k, v in LECTURA_TABLA.items()},
+            x["acompana"] = (x["lado"] == sesgo["lado"]) if sesgo and x["lado"] else None
+        res["lectura_domingo"] = {"ciclo": ciclo, "sesgo": sesgo, "semana": sem, "dias": dias, "tabla": {k: {"sube": v[2], "semanas": v[3], "media_pct": v[4]} for k, v in LECTURA_TABLA.items()},
             "por_anio": LECTURA_POR_ANIO, "revision": LECTURA_REVISION, "pares_riesgo": SESGO_PARES_RIESGO, "pares_flojos": SESGO_PARES_FLOJOS,
             "nota": "En prueba y sin demostrar. La liquidez no da la dirección: da sesgo y tamaño. Semana: saldo de sorpresas de funding de la semana que acaba "
-                    "(negativo = mejor de lo previsto = a favor). Separó en 2024 y 2026, nada en 2023 y 2025, al revés en 2022. El lado de cada día no tiene señal demostrada. No cambia ninguna probabilidad."}
+                    "(negativo = mejor de lo previsto = a favor). Primera capa: el ciclo de la Fed; si aprieta (tipo oficial y 2 años subiendo), el saldo no se usa porque salió al revés. Sin apretar separó en 2023, 2024 y 2026, nada en 2025. El lado de cada día no tiene señal demostrada. No cambia ninguna probabilidad."}
     except Exception as e:
         res["avisos"].append(f"lectura del domingo no calculada: {e}")
     return res
@@ -1571,7 +1605,13 @@ def selftest():
             l_ = lec_(-1)["lectura_domingo"]
             assert l_["semana"]["estado"] == "a favor" and l_["semana"]["saldo"] == round(-3.5 / 2.1, 2) and l_["semana"]["mediana_pb"] == -1 and "valida" not in l_["semana"], l_
             assert [(x["tension"], x["acompana"]) for x in l_["dias"]] == [("tensión probable", True), ("normal", False)], l_
-            assert lec_(-10)["lectura_domingo"]["revision"]["semanas_fuertes"] == 30
+            assert lec_(-10)["lectura_domingo"]["revision"]["semanas_fuertes"] == 30 and l_["sesgo"]["manda"] == "financiación" and l_["ciclo"] is None
+            def cic_(io0, io1, y0, y1):          # ciclo de la Fed: aprieta solo si suben el tipo oficial y el 2 años (≥ 25 pb)
+                with open(os.path.join(t_, "series.csv"), "w", encoding="utf-8") as h_:
+                    h_.write("serie,fecha,valor\n" + "".join(f"IORB,2026-{1 + i // 28:02d}-{1 + i % 28:02d},{io0 if i < 5 else io1}\nDGS2,2026-{1 + i // 28:02d}-{1 + i % 28:02d},{y0 if i < 5 else y1}\n" for i in range(55)))
+                return ciclo_fed(os.path.join(t_, "series.csv"), "2026-12-31")
+            assert [cic_(*v)["aprieta"] for v in ((3.65, 3.9, 4.0, 4.3), (3.65, 3.65, 4.0, 4.3), (3.65, 3.9, 4.0, 4.2), (3.9, 3.65, 4.0, 3.5))] == [True, False, False, False]
+            assert cic_(3.9, 3.65, 4.0, 3.5) == {"aprieta": False, "tipo_oficial": "baja", "dos_anios_pb": -50, "sesiones": 50} and ciclo_fed(None, "x") is None
             v_ = lec_(-1, os.path.join(t_, "no")); assert v_["lectura_domingo"]["semana"] is None and v_["avisos"] and v_["lectura_domingo"]["dias"][0]["acompana"] is None
     assert ses_(50, 80)["sesgo_semana"]["estado"] == "semana inclinada a off" and not ses_(50, 80)["avisos"]
     for v in ((50, None), (50, 80, "2026-12-18")): assert "sesgo_semana" not in ses_(*v) and ses_(*v)["avisos"]
@@ -2198,8 +2238,9 @@ def registrar(hist, carpeta, evaluacion=None):
         sem["riesgo_emitido"] = [{"fecha": x["fecha"], **x["riesgo"]} for x in res["dias"] if x.get("riesgo")]
     if res.get("sesgo_semana"):
         sem["sesgo_semana_emitido"] = {k: res["sesgo_semana"][k] for k in ("estado", "p_on", "p_off", "tension", "move")}
-    if (res.get("lectura_domingo") or {}).get("semana"):
-        sem["lectura_domingo_emitida"] = {k: res["lectura_domingo"]["semana"][k] for k in ("estado", "lado", "saldo", "sesiones", "mediana_pb")}
+    if (res.get("lectura_domingo") or {}).get("sesgo"):
+        sem["lectura_domingo_emitida"] = {"sesgo": res["lectura_domingo"]["sesgo"], "ciclo": res["lectura_domingo"]["ciclo"],
+            "semana": res["lectura_domingo"]["semana"] and {k: res["lectura_domingo"]["semana"][k] for k in ("estado", "lado", "saldo", "sesiones", "mediana_pb")}}
     sem["factores_dias"] = _registro_factores(d3, res)
     rez = completar_rezagados(hist, d3.get("evaluacion_rev", {}).get("rezagados", []))
     rez += cerrar_dias_sin_credito(hist, d3.get("evaluacion_rev", {}).get("rezagados", []), sigmas_de_series(d3.get("series")))
@@ -2347,8 +2388,8 @@ if __name__ == "__main__":
             print(f'{d["fecha"]} {d.get("dia","")}: {p["on"]}/{p["neu"]}/{p["off"]}  pts off {d["pts_off"]} on {d["pts_on"]}  {d["modo"]} {d["confianza"]}'
                   + (f'  liquidez {d["liquidez"]["estado"]} ({d["liquidez"]["p_off"] if d["liquidez"]["p_off"] is not None else "—"} % off)' if d.get("liquidez") else "")
                   + (f'  → {d["riesgo"]["estado"]}' if d.get("riesgo") else ""))
-        if (res.get("lectura_domingo") or {}).get("semana"):
-            print(f'lectura del domingo (en prueba): liquidez {res["lectura_domingo"]["semana"]["estado"]} (saldo {res["lectura_domingo"]["semana"]["saldo"]})')
+        if (res.get("lectura_domingo") or {}).get("sesgo"):
+            print(f'lectura del domingo (en prueba): liquidez {res["lectura_domingo"]["sesgo"]["estado"]} (manda {res["lectura_domingo"]["sesgo"]["manda"]})')
         if res.get("sesgo_semana"):
             print(f'sesgo de la semana (en prueba): {res["sesgo_semana"]["estado"]} ({res["sesgo_semana"]["p_on"]} % on / {res["sesgo_semana"]["p_off"]} % off)')
         for a in res["avisos"]: print("AVISO:", a)

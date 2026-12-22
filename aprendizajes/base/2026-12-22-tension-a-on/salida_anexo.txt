@@ -1,0 +1,115 @@
+HY -1 0 alivio (23, 'baja 43 igual 0 sube 57 media 1.4 pb') | control (56, 'baja 38 igual 14 sube 48 media 0.9 pb')
+HY 0 1 alivio (23, 'baja 57 igual 4 sube 39 media -2.0 pb') | control (56, 'baja 41 igual 11 sube 48 media 0.6 pb')
+HY 1 3 alivio (23, 'baja 48 igual 13 sube 39 media -2.0 pb') | control (56, 'baja 36 igual 11 sube 54 media 2.5 pb')
+HY 0 3 alivio (23, 'baja 74 igual 0 sube 26 media -3.9 pb') | control (56, 'baja 38 igual 4 sube 59 media 3.1 pb')
+pico D+2..4
+   on_lat {'T': (34, 44, 28, 16, np.float64(0.0561)), 'A': (8, 38, 27, 11, np.float64(0.6944)), 'B': (26, 46, 29, 18, np.float64(0.0517))}
+   off_lat {'T': (34, 24, 24, 0, np.float64(1.0)), 'A': (8, 25, 22, 3, np.float64(1.0)), 'B': (26, 23, 24, -1, np.float64(1.0))}
+   on {'T': (34, 35, 22, 13, np.float64(0.0974)), 'A': (8, 12, 18, -5, np.float64(1.0)), 'B': (26, 42, 24, 19, np.float64(0.0357))}
+   off {'T': (34, 24, 17, 7, np.float64(0.3472)), 'A': (8, 38, 10, 28, np.float64(0.0341)), 'B': (26, 19, 19, 0, np.float64(1.0))}
+   S&P {'T': (34, 59, 56, 3, np.float64(0.8692)), 'A': (8, 50, 55, -5, np.float64(1.0)), 'B': (26, 62, 56, 5, np.float64(0.6895))}
+   Nasdaq {'T': (34, 56, 55, 1, np.float64(1.0)), 'A': (8, 38, 53, -15, np.float64(0.4991)), 'B': (26, 62, 56, 5, np.float64(0.6867))}
+   AUDJPY {'T': (34, 56, 55, 1, np.float64(1.0)), 'A': (8, 62, 62, 0, np.float64(1.0)), 'B': (26, 54, 52, 2, np.float64(1.0))}
+B tension 68 ambos suben 46 ambos bajan 15
+B normal 1204 ambos suben 34 ambos bajan 26
+A tension 22 ambos suben 18 ambos bajan 59
+A normal 56 ambos suben 34 ambos bajan 21
+SRF usado
+   on_lat {'T': (21, 24, 28, -4, np.float64(0.8075)), 'A': (4, 50, 27, 23, np.float64(0.5779)), 'B': (17, 18, 28, -11, np.float64(0.4278))}
+   off_lat {'T': (21, 38, 20, 18, np.float64(0.0563)), 'A': (4, 25, 15, 10, np.float64(1.0)), 'B': (17, 41, 22, 20, np.float64(0.0772))}
+   on {'T': (21, 29, 22, 6, np.float64(0.5988)), 'A': (4, 50, 17, 33, np.float64(0.1403)), 'B': (17, 24, 24, 0, np.float64(1.0))}
+   off {'T': (21, 38, 16, 22, np.float64(0.0104)), 'A': (4, 25, 8, 17, np.float64(0.3016)), 'B': (17, 41, 18, 24, np.float64(0.023))}
+   S&P {'T': (21, 48, 57, -9, np.float64(0.51)), 'A': (4, 50, 54, -4, np.float64(1.0)), 'B': (17, 47, 57, -10, np.float64(0.466))}
+   Nasdaq {'T': (21, 57, 56, 1, np.float64(1.0)), 'A': (4, 75, 52, 23, np.float64(0.6281)), 'B': (17, 53, 57, -4, np.float64(0.8112))}
+   AUDJPY {'T': (21, 38, 56, -18, np.float64(0.1202)), 'A': (4, 75, 62, 12, np.float64(1.0)), 'B': (17, 29, 55, -25, np.float64(0.0502))}
+sin SRF
+   on_lat {'T': (68, 31, 28, 3, np.float64(0.5948)), 'A': (18, 39, 27, 12, np.float64(0.2875)), 'B': (50, 28, 28, 0, np.float64(1.0))}
+   off_lat {'T': (68, 25, 20, 5, np.float64(0.2782)), 'A': (18, 28, 15, 13, np.float64(0.1766)), 'B': (50, 24, 22, 2, np.float64(0.7299))}
+   on {'T': (68, 22, 22, 0, np.float64(1.0)), 'A': (18, 22, 17, 5, np.float64(0.7562)), 'B': (50, 22, 23, -1, np.float64(0.8629))}
+   off {'T': (68, 18, 15, 3, np.float64(0.595)), 'A': (18, 11, 8, 3, np.float64(1.0)), 'B': (50, 20, 17, 3, np.float64(0.7111))}
+   S&P {'T': (68, 56, 57, -1, np.float64(0.9043)), 'A': (18, 61, 54, 7, np.float64(0.6476)), 'B': (50, 54, 58, -4, np.float64(0.6716))}
+   Nasdaq {'T': (68, 57, 56, 2, np.float64(0.8063)), 'A': (18, 67, 52, 15, np.float64(0.2425)), 'B': (50, 54, 57, -3, np.float64(0.675))}
+   AUDJPY {'T': (68, 47, 57, -9, np.float64(0.1386)), 'A': (18, 56, 62, -7, np.float64(0.6267)), 'B': (50, 44, 54, -10, np.float64(0.1555))}
+1-2 dias
+   on_lat {'T': (48, 33, 28, 5, np.float64(0.4223)), 'A': (12, 42, 27, 15, np.float64(0.3281)), 'B': (36, 31, 28, 2, np.float64(0.849))}
+   off_lat {'T': (48, 25, 20, 5, np.float64(0.4719)), 'A': (12, 25, 15, 10, np.float64(0.4112)), 'B': (36, 25, 22, 3, np.float64(0.6884))}
+   on {'T': (48, 19, 22, -4, np.float64(0.6153)), 'A': (12, 25, 17, 8, np.float64(0.7057)), 'B': (36, 17, 24, -7, np.float64(0.3335))}
+   off {'T': (48, 21, 15, 5, np.float64(0.3078)), 'A': (12, 8, 8, 0, np.float64(1.0)), 'B': (36, 25, 18, 7, np.float64(0.2735))}
+   S&P {'T': (48, 52, 56, -4, np.float64(0.6662)), 'A': (12, 50, 54, -4, np.float64(1.0)), 'B': (36, 53, 57, -4, np.float64(0.7332))}
+   Nasdaq {'T': (48, 56, 55, 1, np.float64(0.8846)), 'A': (12, 58, 52, 6, np.float64(0.779)), 'B': (36, 56, 56, -1, np.float64(1.0))}
+   AUDJPY {'T': (48, 54, 57, -3, np.float64(0.7739)), 'A': (12, 67, 62, 4, np.float64(1.0)), 'B': (36, 50, 55, -5, np.float64(0.6104))}
+3+ dias
+   on_lat {'T': (41, 24, 28, -3, np.float64(0.7235)), 'A': (10, 40, 27, 13, np.float64(0.481)), 'B': (31, 19, 28, -9, np.float64(0.3239))}
+   off_lat {'T': (41, 32, 20, 12, np.float64(0.0742)), 'A': (10, 30, 15, 15, np.float64(0.1702)), 'B': (31, 32, 21, 11, np.float64(0.1878))}
+   on {'T': (41, 29, 21, 8, np.float64(0.2499)), 'A': (10, 30, 17, 13, np.float64(0.3931)), 'B': (31, 29, 23, 6, np.float64(0.5127))}
+   off {'T': (41, 24, 15, 9, np.float64(0.1205)), 'A': (10, 20, 8, 12, np.float64(0.1964)), 'B': (31, 26, 17, 9, np.float64(0.2359))}
+   S&P {'T': (41, 56, 57, -1, np.float64(0.8771)), 'A': (10, 70, 54, 16, np.float64(0.3569)), 'B': (31, 52, 58, -7, np.float64(0.4715))}
+   Nasdaq {'T': (41, 59, 56, 2, np.float64(0.8745)), 'A': (10, 80, 52, 28, np.float64(0.1124)), 'B': (31, 52, 58, -6, np.float64(0.585))}
+   AUDJPY {'T': (41, 34, 56, -22, np.float64(0.0066)), 'A': (10, 50, 62, -12, np.float64(0.5067)), 'B': (31, 29, 54, -25, np.float64(0.0075))}
+inicio de mes
+   on_lat {'T': (38, 42, 28, 14, np.float64(0.071)), 'A': (12, 58, 27, 31, np.float64(0.0229)), 'B': (26, 35, 28, 6, np.float64(0.5126))}
+   off_lat {'T': (38, 34, 20, 15, np.float64(0.0295)), 'A': (12, 25, 15, 10, np.float64(0.408)), 'B': (26, 38, 22, 17, np.float64(0.0506))}
+   on {'T': (38, 29, 22, 7, np.float64(0.3286)), 'A': (12, 33, 17, 16, np.float64(0.2434)), 'B': (26, 27, 24, 2, np.float64(0.8141))}
+   off {'T': (38, 24, 15, 9, np.float64(0.1629)), 'A': (12, 8, 8, 0, np.float64(1.0)), 'B': (26, 31, 17, 13, np.float64(0.1169))}
+   S&P {'T': (38, 58, 56, 2, np.float64(0.8798)), 'A': (12, 67, 54, 13, np.float64(0.3952)), 'B': (26, 54, 57, -3, np.float64(0.845))}
+   Nasdaq {'T': (38, 55, 55, 1, np.float64(1.0)), 'A': (12, 67, 52, 15, np.float64(0.3928)), 'B': (26, 50, 56, -6, np.float64(0.5628))}
+   AUDJPY {'T': (38, 45, 58, -13, np.float64(0.1356)), 'A': (12, 67, 62, 4, np.float64(1.0)), 'B': (26, 35, 55, -21, np.float64(0.0464))}
+resto
+   on_lat {'T': (51, 20, 28, -8, np.float64(0.2163)), 'A': (10, 20, 27, -7, np.float64(0.7386)), 'B': (41, 20, 28, -9, np.float64(0.2271))}
+   off_lat {'T': (51, 24, 20, 3, np.float64(0.5989)), 'A': (10, 30, 15, 15, np.float64(0.1793)), 'B': (41, 22, 22, 0, np.float64(1.0))}
+   on {'T': (51, 20, 22, -2, np.float64(0.861)), 'A': (10, 20, 17, 3, np.float64(1.0)), 'B': (41, 20, 23, -3, np.float64(0.7176))}
+   off {'T': (51, 22, 16, 6, np.float64(0.3375)), 'A': (10, 20, 8, 12, np.float64(0.205)), 'B': (41, 22, 17, 4, np.float64(0.5348))}
+   S&P {'T': (51, 51, 57, -6, np.float64(0.3883)), 'A': (10, 50, 54, -4, np.float64(1.0)), 'B': (41, 51, 58, -7, np.float64(0.4197))}
+   Nasdaq {'T': (51, 59, 56, 2, np.float64(0.7808)), 'A': (10, 70, 52, 18, np.float64(0.3506)), 'B': (41, 56, 58, -1, np.float64(0.8786))}
+   AUDJPY {'T': (51, 45, 56, -10, np.float64(0.1584)), 'A': (10, 50, 62, -12, np.float64(0.5188)), 'B': (41, 44, 54, -10, np.float64(0.2086))}
+10a bajando
+   on_lat {'T': (39, 31, 28, 3, np.float64(0.719)), 'A': (13, 38, 27, 11, np.float64(0.5331)), 'B': (26, 27, 28, -1, np.float64(1.0))}
+   off_lat {'T': (39, 33, 19, 14, np.float64(0.0398)), 'A': (13, 31, 15, 16, np.float64(0.1174)), 'B': (26, 35, 21, 13, np.float64(0.1451))}
+   on {'T': (39, 26, 22, 4, np.float64(0.5613)), 'A': (13, 23, 17, 6, np.float64(0.7144)), 'B': (26, 27, 24, 3, np.float64(0.8186))}
+   off {'T': (39, 31, 14, 16, np.float64(0.0058)), 'A': (13, 15, 8, 7, np.float64(0.6131)), 'B': (26, 38, 17, 21, np.float64(0.007))}
+   S&P {'T': (39, 51, 56, -5, np.float64(0.636)), 'A': (13, 62, 54, 8, np.float64(0.5929)), 'B': (26, 46, 58, -12, np.float64(0.3158))}
+   Nasdaq {'T': (39, 59, 55, 4, np.float64(0.7442)), 'A': (13, 69, 52, 17, np.float64(0.2749)), 'B': (26, 54, 57, -3, np.float64(0.8436))}
+   AUDJPY {'T': (39, 46, 57, -11, np.float64(0.1914)), 'A': (13, 69, 62, 7, np.float64(0.7899)), 'B': (26, 35, 55, -20, np.float64(0.0432))}
+10a subiendo
+   on_lat {'T': (50, 28, 28, 0, np.float64(1.0)), 'A': (9, 44, 27, 17, np.float64(0.2603)), 'B': (41, 24, 28, -4, np.float64(0.6081))}
+   off_lat {'T': (50, 24, 20, 4, np.float64(0.5883)), 'A': (9, 22, 15, 7, np.float64(0.6264)), 'B': (41, 24, 22, 3, np.float64(0.7071))}
+   on {'T': (50, 22, 22, 0, np.float64(1.0)), 'A': (9, 33, 17, 16, np.float64(0.3714)), 'B': (41, 20, 23, -4, np.float64(0.7127))}
+   off {'T': (50, 16, 16, 0, np.float64(1.0)), 'A': (9, 11, 8, 3, np.float64(1.0)), 'B': (41, 17, 18, -1, np.float64(1.0))}
+   S&P {'T': (50, 56, 57, -1, np.float64(1.0)), 'A': (9, 56, 54, 2, np.float64(1.0)), 'B': (41, 56, 58, -1, np.float64(0.8745))}
+   Nasdaq {'T': (50, 56, 56, 0, np.float64(1.0)), 'A': (9, 67, 52, 15, np.float64(0.5077)), 'B': (41, 54, 57, -3, np.float64(0.7453))}
+   AUDJPY {'T': (50, 44, 56, -12, np.float64(0.1185)), 'A': (9, 44, 62, -18, np.float64(0.3058)), 'B': (41, 44, 54, -10, np.float64(0.2114))}
+        fecha                                               clases  S&P  AUDJPY
+0  2018-04-18            lateral bajista / lateral bajista / plano  0.0     0.0
+1  2018-05-01            plano / lateral bajista / lateral alcista  1.0     1.0
+2  2018-05-16               lateral alcista / lateral bajista / on  1.0     1.0
+3  2018-06-04               lateral bajista / on / lateral bajista  1.0     1.0
+4  2018-07-02                                      plano / on / on  1.0     1.0
+5  2018-09-04  lateral bajista / lateral bajista / lateral bajista  0.0     0.0
+6  2018-10-01                        lateral bajista / plano / off  0.0     0.0
+7  2018-11-05                         lateral alcista / on / plano  1.0     1.0
+8  2018-11-26            plano / lateral alcista / lateral alcista  1.0     1.0
+9  2018-12-07                      plano / plano / lateral alcista  1.0     1.0
+10 2019-02-01                      plano / plano / lateral bajista  1.0     0.0
+11 2019-02-19  lateral bajista / lateral alcista / lateral alcista  1.0     0.0
+12 2019-03-18                                plano / plano / plano  1.0     0.0
+13 2019-08-14  lateral alcista / lateral alcista / lateral alcista  1.0     1.0
+14 2019-08-28               on / lateral bajista / lateral bajista  1.0     1.0
+15 2019-12-02                                     off / on / plano  1.0     0.0
+16 2020-01-16                      plano / lateral bajista / plano  1.0     0.0
+17 2020-03-05              lateral bajista / off / lateral alcista  0.0     0.0
+18 2020-03-13                          off / lateral alcista / off  0.0     0.0
+19 2020-07-16                                   plano / on / plano  1.0     1.0
+20 2024-10-02            plano / lateral alcista / lateral bajista  0.0     0.0
+21 2025-01-02               lateral alcista / on / lateral bajista  1.0     1.0
+22 2025-07-01               lateral alcista / on / lateral bajista  1.0     1.0
+23 2025-09-26                      plano / plano / lateral bajista  1.0     0.0
+24 2025-10-01                         plano / lateral alcista / on  1.0     1.0
+25 2025-10-20                         lateral alcista / plano / on  1.0     1.0
+26 2026-02-19                           lateral alcista / off / on  1.0     1.0
+27 2026-03-17  lateral bajista / lateral bajista / lateral bajista  0.0     0.0
+28 2026-04-16                                plano / plano / plano  1.0     1.0
+29 2026-07-01              off / lateral alcista / lateral bajista  1.0     1.0
+30 2026-08-03            lateral alcista / plano / lateral alcista  1.0     1.0
+31 2026-08-18            lateral bajista / plano / lateral alcista  0.0     1.0
+32 2026-09-01            lateral bajista / lateral bajista / plano  1.0     0.0
+33 2026-12-04  lateral bajista / lateral alcista / lateral alcista  0.0     1.0

@@ -1,0 +1,12 @@
+S&P nov24-10dic25 n13/155 antes sube 46/57 med -0.04/+0.05 p0.576 | D+1 sube 62/54 med +0.12/+0.03 p0.598 | D+2 sube 69/61 med +0.46/+0.30 p0.588 | D+3 sube 77/60 med +0.40/+0.29 p0.273
+S&P A n22/56 antes sube 50/55 med +0.02/+0.09 p0.666 | D+1 sube 36/54 med -0.12/+0.04 p0.129 | D+2 sube 36/50 med -0.07/+0.02 p0.283 | D+3 sube 64/59 med +0.19/+0.15 p0.685
+Nasdaq nov24-10dic25 n13/155 antes sube 54/60 med +0.03/+0.07 p0.778 | D+1 sube 54/57 med +0.16/+0.17 p1.000 | D+2 sube 77/62 med +0.40/+0.43 p0.388 | D+3 sube 69/61 med +0.60/+0.40 p0.592
+Nasdaq A n22/56 antes sube 55/57 med +0.04/+0.11 p0.829 | D+1 sube 45/54 med -0.14/+0.08 p0.514 | D+2 sube 50/52 med -0.05/+0.03 p1.000 | D+3 sube 50/48 med -0.08/-0.06 p1.000
+AUDJPY nov24-10dic25 n13/155 antes sube 46/52 med -0.04/+0.02 p0.779 | D+1 sube 62/51 med +0.16/+0.01 p0.580 | D+2 sube 69/48 med +0.26/-0.04 p0.169 | D+3 sube 62/51 med +0.09/+0.03 p0.587
+AUDJPY A n22/56 antes sube 45/50 med -0.01/+0.00 p0.832 | D+1 sube 55/61 med +0.01/+0.08 p0.661 | D+2 sube 55/61 med +0.08/+0.20 p0.648 | D+3 sube 55/57 med +0.19/+0.20 p0.832
+NZDJPY nov24-10dic25 n13/155 antes sube 46/50 med -0.01/-0.01 p1.000 | D+1 sube 54/47 med +0.03/-0.04 p0.779 | D+2 sube 77/44 med +0.20/-0.12 p0.023 | D+3 sube 46/50 med -0.00/-0.03 p1.000
+NZDJPY A n22/56 antes sube 41/54 med -0.09/+0.03 p0.289 | D+1 sube 36/52 med -0.06/+0.01 p0.199 | D+2 sube 36/61 med -0.10/+0.08 p0.026 | D+3 sube 41/52 med -0.21/+0.05 p0.393
+GBPAUD nov24-10dic25 n13/155 antes sube 62/59 med +0.09/+0.06 p1.000 | D+1 sube 31/50 med -0.04/+0.00 p0.180 | D+2 sube 31/52 med -0.12/+0.02 p0.168 | D+3 sube 54/55 med +0.09/+0.10 p1.000
+GBPAUD A n22/56 antes sube 41/57 med -0.09/+0.04 p0.145 | D+1 sube 45/43 med -0.01/-0.04 p0.830 | D+2 sube 55/41 med +0.04/-0.06 p0.284 | D+3 sube 36/45 med -0.24/-0.09 p0.530
+AUDNZD nov24-10dic25 n13/155 antes sube 46/54 med -0.01/+0.04 p0.782 | D+1 sube 46/45 med -0.01/-0.02 p1.000 | D+2 sube 69/45 med +0.10/-0.02 p0.091 | D+3 sube 38/51 med -0.03/+0.02 p0.423
+AUDNZD A n22/56 antes sube 64/45 med +0.06/-0.03 p0.088 | D+1 sube 32/48 med -0.06/-0.00 p0.143 | D+2 sube 45/46 med -0.00/-0.06 p1.000 | D+3 sube 68/46 med +0.22/-0.07 p0.054

@@ -54,8 +54,16 @@ def _nyfed():
     js = json.loads(_get(f"{NY}/rates/all/search.json?startDate={a}&endDate={b}"))
     for r in js.get("refRates", []):
         if r.get("type") in ("SOFR", "TGCR"): tipos.setdefault(r["effectiveDate"], {})[r["type"]] = (r.get("percentRate"), r.get("percentPercentile99"))
-    js = json.loads(_get(f"{NY}/rp/all/all/results/search.json?startDate={a}&endDate={b}", 180))
-    for o in (js.get("repo") or {}).get("operations", []):
+    ayer = (date.today() - timedelta(days=1)).isoformat(); lista = []
+    for u in (f"{NY}/rp/all/all/results/lastTwoWeeks.json", f"{NY}/rp/all/all/results/search.json?startDate={a}&endDate={ayer}",
+              f"{NY}/rp/results/search.json?startDate={a}&endDate={ayer}"):
+        try:
+            lista = (json.loads(_get(u, 180)).get("repo") or {}).get("operations", [])
+            if lista: break
+        except Exception as e:
+            print("operaciones NY Fed:", u.split("/api")[1][:60], e)
+    if not lista: print("sin operaciones de la NY Fed: SRF y ON RRP quedan vacíos")
+    for o in lista:
         d = o.get("operationDate"); t = o.get("operationType"); acc = o.get("totalAmtAccepted")
         if d and t in ("Repo", "Reverse Repo") and acc is not None:
             ops.setdefault(d, {"Repo": 0.0, "Reverse Repo": 0.0})[t] += float(acc) / 1e9

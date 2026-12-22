@@ -35,15 +35,19 @@ Cinco líneas como máximo:
 
 ## Risk on / risk off por día
 Obligatoria si existe datos3.resultado.riesgo. Es hacia dónde se inclina el mercado cada día. Una frase al empezar: es el sesgo del día, no una previsión demostrada.
-Tabla: Día (AAAA-MM-DD) · Sesgo (dias[].riesgo.estado, literal: risk on probable / ligero risk on / ligero risk off / risk off probable / cerrado) · Prob. on / neutral / off · Por qué (riesgo.motivo y, si el día tiene factor propio, cuál) · Contagio de la liquidez (contagio_off con %, frente al resultado.riesgo.contagio_normal % normal; "—" si es null).
+Tabla: Día (AAAA-MM-DD) · Sesgo (dias[].riesgo.estado, literal: risk on probable / ligero risk on / ligero risk off / risk off probable / cerrado) · Prob. on / neutral / off · Por qué (riesgo.motivo y, si el día tiene factor propio, cuál).
 Con "cerrado", pon "—" en las demás columnas. No añadas ni cambies etiquetas.
+
+## Transmisión de la liquidez por día
+Obligatoria si existe datos3.resultado.transmision. Es la probabilidad de que cada día acabe hacia on o hacia off (laterales incluidos) según la tensión de liquidez de los días anteriores.
+Tabla: Día (AAAA-MM-DD) · Hacia on (transmision.on con %) · Hacia off (transmision.off con %) · Frente a lo normal (resultado.transmision.media; di "más off de lo normal" si destaca es true, "en lo normal" si no). Con transmision null, "cerrado".
+Debajo, dos líneas: qué pasa si la tensión llega (si_llega_tension) y si no llega (si_no), con sus cifras; y "provisional, {episodios} episodios; el domingo es orientativa y la señal fuerte llega cuando la tensión se confirma". Si resultado.srf_absorbe es true, añade que el SRF está absorbiendo la tensión: anula el off, pero no lo convierte en on.
 
 ## Liquidez on/off por día
 Obligatoria si existe datos3.resultado.liquidez. Es la financiación, no los activos: dilo en una frase al empezar.
 Tabla: Día (AAAA-MM-DD) · Liquidez (dias[].liquidez.estado, literal: on / vigilar / riesgo de off / festivo) · Probabilidad de off (p_off con el signo %) · Por qué (motivo). Con festivo, la probabilidad es "—".
-Debajo, tres líneas:
+Debajo, dos líneas:
 - Lo normal: un día cualquiera se tensa el resultado.liquidez.frecuencia_normal % de las veces. Último SOFR conocido, con su fecha y si fue tenso.
-- Si la tensión llega, riesgo de que pase al mercado: "si hay tensión, los activos se inclinan a off en los 3 días siguientes el {transmision.si_hay_tension} % de las veces, frente al {transmision.normal} % normal (provisional, {transmision.casos} casos)", con las cifras de resultado.liquidez.transmision.
 - Qué la cancela: SRF, SOFR y ON RRP; si el SRF absorbe la tensión, no suele pasar al mercado (pocos casos).
 No mezcles esta probabilidad con la de risk-off del Mapa: un día puede tener riesgo de off en liquidez y no en los activos.
 
@@ -52,7 +56,7 @@ Tabla: Día · Prob. on / neutral / off · Con el motor 7: P(día fuerte) % y re
 Las probabilidades son exactas (puntos enteros). Con v6.9, nunca on = off salvo que el motor lo avise; en ese caso explica por qué el día no tiene dirección. Con el motor 7, on y off salen del reparto histórico: no escribas una dirección como si fuera una previsión. Las probabilidades v6.9 (dias[].prob_v69) son solo contraste: como mucho, una línea bajo la tabla.
 Debajo, solo con v6.9, una línea: "Si se activara el modo tensión: …" con los cambios de resultado.si_modo_tension que muevan algún día 10 puntos o más.
 
-Con resultado.motor_publicado = v6.10, vale todo lo dicho para v6.9, y además: la liquidez no inclina el día por sí sola; solo inclina como contagio en las 3 sesiones siguientes (riesgo.contagio_off). Bajo la tabla, una línea con las probabilidades v6.9.1 (dias[].prob_v691) como contraste.
+Con resultado.motor_publicado = v6.10, vale todo lo dicho para v6.9, y además: la liquidez no inclina el día por sí sola; solo inclina como contagio en las 3 sesiones siguientes. Bajo la tabla, una línea con las probabilidades v6.9.1 (dias[].prob_v691) como contraste.
 
 ## Funding: ¿hay liquidez para financiar posiciones?
 - SOFR − IORB, TGCR/BGCR, SRF, ON RRP y reservas, con fecha.
@@ -94,6 +98,7 @@ Solo contexto: no cambian ninguna probabilidad. Para cada día de OBJ con algo e
 - Aprendizaje acumulado ({CARPETA}aprendizaje.json, P-020): tasa de dirección acumulada, calibración (probabilidad media frente a frecuencia observada), las señales de cambio que haya y lo que falta de muestra para cada juicio.
 - Risk on / risk off (evaluacion.json → riesgo, si trae días): Día · Dijimos · Pasó (on / off / pendiente), y aciertos frente a los que habría tenido decir siempre on. Los laterales cuentan por su lado.
 - Probabilidades nuevas frente a las anteriores (evaluacion.json → v610, si trae días): una línea con el Brier de lado y el de 3 clases de v6.10 y v6.9.1.
+- Transmisión (evaluacion.json → transmision, si trae días): una línea con su Brier frente a brier_media (más bajo = mejor).
 - Liquidez on/off (evaluacion.json → liquidez, si trae días): Día · Dijimos (estado y p_off) · Pasó (on / off / pendiente), y su Brier frente a brier_frecuencia (más bajo = mejor). Se juzga aparte de los activos: tensión acertada sin caída del mercado es un acierto.
 - Una línea sobre qué se acertó y qué se falló, con su causa.
 Si no hay evaluación: "Primera semana con el sistema: sin evaluación".

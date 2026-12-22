@@ -10,8 +10,8 @@
     "prompt_parte1": "P1 v2.1 (mínimo de SRF material: 5 bn)",
     "prompt_parte2": "P2 v5.1",
     "prompt_parte3": "P3 v6.4 (motor 7 + rezagados de crédito)",
-    "prompt_final": "v1.5 (secciones Risk on / risk off y Liquidez on/off por día)",
-    "plantilla_web": "v6.3 (fila risk on / risk off)",
+    "prompt_final": "v1.6 (Transmisión de la liquidez por día)",
+    "plantilla_web": "v6.4 (transmisión on/off con barras)",
     "lote_correcciones": "P-046/P-047/P-048/P-031/P-049 (29-nov-2026)",
     "aprendizajes": "fase 7: catálogo aprendizajes/indice.json + precedentes.py (solo contexto)",
     "motor7": "v1 (18-dic-2026): coeficientes en sistema/motor/motor7_coef.json; calendario en calendario_eventos.json"
@@ -95,6 +95,10 @@
     {
       "fecha": "2026-12-22",
       "cambio": "v6.10 (probabilidades nuevas, cortes desde el 31-dic-2026): los puntos de liquidez dejan de empujar a off, el reparto on/off se encoge a la mitad hacia el histórico y la liquidez entra solo como contagio en las 3 sesiones siguientes. La v6.9.1 se sigue calculando (prob_v691) y se comparan cada semana. 2-nov a 11-dic: Brier de lado 0,273 → 0,244 (moneda 0,250); 3 clases 0,649 → 0,568."
+    },
+    {
+      "fecha": "2026-12-22",
+      "cambio": "transmisión de la liquidez a on y a off por día (resultado.dias[].transmision), frente a lo normal; tabla con barras en la web, y los días sin motivo fuerte dicen «ligero on/off» en vez de «tranquilo». Sustituye en la web y en el informe a las filas de risk on/off, liquidez y al 35/18 de contagio. No cambia probabilidades."
     }
   ]
 }

@@ -635,7 +635,7 @@ def evaluar(d3, d3_prev, publicadas=None):
             "intensidad": {k: media(v) for k, v in ints.items()} | {"dias": len(ints["emitido"]), "dias_motor7": len(ints["motor7"])},
             "lado": {k: (round(sum(v) / sum(pesos_lado[k]), 4) if v else None) for k, v in lad.items()} | {"dias": len(lad["emitido"]), "dias_motor7": len(lad["motor7"])},
             "pistas": evaluar_pistas(d3, prev, base_prev),
-            "direccion": evaluar_direccion(filas, prev_dias), "funding": evaluar_funding(d3, d3_prev, filas), "liquidez": evaluar_liquidez(d3, d3_prev), "riesgo": evaluar_riesgo(filas, d3_prev), "v610": evaluar_v610(filas, d3_prev)}
+            "direccion": evaluar_direccion(filas, prev_dias), "funding": evaluar_funding(d3, d3_prev, filas), "liquidez": evaluar_liquidez(d3, d3_prev), "riesgo": evaluar_riesgo(filas, d3_prev), "v610": evaluar_v610(filas, d3_prev), "transmision": evaluar_transmision(filas, d3_prev)}
 
 # ---------------------------------------------------------------- P-065: acierto de funding y transmisión (solo evaluación)
 # Aprobada por el usuario el 6-dic-2026; vivía solo en parches (registro/parches/P-065.patch del proyecto) y entra al repo en v6.9.1.
@@ -742,6 +742,61 @@ def aplicar_liquidez(d3, res, ruta_datos3=None):
 RIESGO_CLARO_PTS = 8        # mismo umbral que usa la web para «vigilar» y «a favor»
 RIESGO_HISTORICO_ON = 54
 RIESGO_VENTANA = 3          # sesiones tras el día tenso en que se midió la transmisión (H1b)
+
+# Transmisión de la liquidez a on y a off, día por día (22-dic-2026, petición del usuario). No cambia probabilidades del mercado.
+# Lado del día con la cesta v2.1 (laterales incluidos; el resto es plano), desde el 11-dic-2025 (SRF sin tope). Encogido con 20 días.
+#   normal = fuera de las 3 sesiones siguientes a un día tenso (158 días) · tension = dentro (77 días, 21 episodios) ·
+#   absorbe = dentro y con SRF ≥ 5 bn el último día tenso (15 días, 6 episodios): la Fed anula el off, pero no lo convierte en on.
+# Ojo: hasta dic-2025 era al revés (tras la tensión, 43 % on y 26 % off). Y el domingo la mezcla no mejora a la media (Brier 0,2246 frente a
+# 0,2244): lo que distingue es saber que la tensión ha llegado. Estudio: estudio-base, 2026-12-22-transmision-on-off.
+TRANSMITE = {"normal": {"on": 41, "off": 29}, "tension": {"on": 32, "off": 42}, "absorbe": {"on": 32, "off": 28}}
+TRANSMITE_MEDIA = {"on": 37, "off": 34}     # un día cualquiera desde dic-2025
+TRANSMITE_AVISO = 4                          # puntos de off sobre la media para destacar el día
+
+def _sesiones_antes(f, n):
+    d, out = _d(f), []
+    while len(out) < n:
+        d -= dt.timedelta(days=1)
+        if habil(d): out.append(d.isoformat())
+    return out
+
+def aplicar_transmision(d3, res):
+    """Añade a cada día de OBJ res.dias[].transmision = {on, off, en_ventana, destaca, si_se_tensa, si_no}."""
+    if not res.get("liquidez"): return res
+    obs = _tension_observada((d3.get("series") or {}).get("sofr_iorb"))
+    ult = res["liquidez"]["ultimo_sofr"]["fecha"]; prev = {x["fecha"]: (x.get("liquidez") or {}).get("p_off") for x in res["dias"]}
+    frec = LIQ_TABLA[(False, bool(res["liquidez"]["ultimo_sofr"].get("tenso")))]
+    llega = TRANSMITE["absorbe" if res.get("srf_absorbe") else "tension"]
+    for x in res["dias"]:
+        f = x["fecha"]
+        if not bolsa_abierta(f): x["transmision"] = None; continue
+        conocida, no = False, 1.0
+        for g in _sesiones_antes(f, 3):
+            if g <= ult:
+                if (obs.get(g) or {}).get("tenso"): conocida = True
+            else: no *= 1 - (prev.get(g) if prev.get(g) is not None else frec) / 100      # el viernes de REV aún no tiene SOFR
+        w = 1.0 if conocida else 1 - no
+        a, b = TRANSMITE["normal"], TRANSMITE["tension"]
+        # la absorción del SRF solo vale para la tensión ya conocida; la que se prevé se trata como tensión normal
+        t = llega if conocida else {k: round(a[k] + w * (b[k] - a[k])) for k in ("on", "off")}
+        x["transmision"] = {"on": t["on"], "off": t["off"], "en_ventana": round(100 * w), "tension_conocida": conocida,
+                            "hacia": "off" if t["off"] >= t["on"] else "on", "destaca": t["off"] - TRANSMITE_MEDIA["off"] >= TRANSMITE_AVISO}
+    res["transmision"] = {"media": dict(TRANSMITE_MEDIA), "si_llega_tension": dict(TRANSMITE["tension"]), "si_no": dict(TRANSMITE["normal"]), "si_srf_absorbe": dict(TRANSMITE["absorbe"]),
+                          "estado": "provisional", "dias_medidos": 77, "episodios": 21, "ventana_sesiones": 3,
+                          "nota": "Probabilidad de que el día acabe hacia on o hacia off (laterales incluidos); lo que falta hasta 100 es un día plano. El domingo es orientativa: cuando distingue es al saber que la tensión ha llegado."}
+    return res
+
+def evaluar_transmision(filas, d3_prev):
+    real = {f["fecha"]: f for f in filas}; dias, b, m = [], [], []
+    for x in d3_prev.get("resultado", {}).get("dias", []):
+        t, f = x.get("transmision"), real.get(x["fecha"])
+        if not t: continue
+        o = None if not f or f["resultado"] == "nc" or (f["resultado"] == "neu" and not f.get("lado_real")) else ("plano" if f.get("peso_lado") == LADO_PESOS["plano"] else f.get("lado_real"))
+        dias.append({"fecha": x["fecha"], "on": t["on"], "off": t["off"], "destaca": t["destaca"], "real": o or "pendiente"})
+        if o:
+            for k in ("on", "off"): b.append((t[k] / 100 - (o == k)) ** 2); m.append((TRANSMITE_MEDIA[k] / 100 - (o == k)) ** 2)
+    media = lambda v: round(sum(v) / len(v), 4) if v else None
+    return {"dias": dias, "puntuados": len(b) // 2, "brier": media(b), "brier_media": media(m)}
 
 def bolsa_abierta(f):
     """La bolsa solo abre en festivo de bonos en Columbus Day y Veterans Day."""
@@ -1426,6 +1481,15 @@ def selftest():
     assert vb_[0]["prob"]["off"] <= vb_[0]["prob"]["on"] and vb_[1]["prob"]["off"] > vb_[2]["prob"]["off"] and all(sum(x["prob"].values()) == 100 for x in vb_), vb_
     assert [x["prob"] for x in calcular(dv_)["dias"]] == [x["prob"] for x in vb_]
     assert aplicar_v610({"corte": "2026-12-20"}, {"x": 1}) == {"x": 1}
+    # 22-dic-2026: transmisión a on y a off por día; una tensión conocida destaca y la semana sin tensión no
+    def tr_(pb, dias, srf=False):
+        z = {"corte": "2027-01-15", "series": {"sofr_iorb": [{"fecha": "2027-01-13", "pb": 0}, {"fecha": "2027-01-14", "pb": pb}]}, "dias": [{"fecha": f} for f in dias]}
+        q = aplicar_liquidez(z, calcular(z)); q["srf_absorbe"] = srf
+        return [x["transmision"] for x in aplicar_transmision(z, q)["dias"]]
+    tt_ = tr_(6, ["2027-01-18", "2027-01-19", "2027-01-20", "2027-01-21"])
+    assert tt_[0] is None and (tt_[1]["on"], tt_[1]["off"], tt_[1]["destaca"]) == (32, 42, True) and tt_[3]["tension_conocida"] is False, tt_
+    assert tr_(6, ["2027-01-19"], True)[0]["off"] == 28
+    assert tr_(0, ["2027-01-19"])[0] == {"on": 40, "off": 30, "en_ventana": 11, "tension_conocida": False, "hacia": "on", "destaca": False}
     e6_ = evaluar_v610([{"fecha": "2027-01-04", "resultado": "on", "lado_real": "on", "peso_lado": 1.0}], {"resultado": {"dias": vb_}})
     assert e6_["v6.10"]["dias"] == 1 and e6_["v6.10"]["brier"] < e6_["v6.9.1"]["brier"], e6_
     # P-030: MOVE ≥ 100 si venía de < 100; ≥ 110 si ya estaba en ≥ 100; 2 de 3 en subastas; TIPS exige MOVE y hawkish
@@ -1980,8 +2044,11 @@ def validar_final(carpeta, marc):
         lq = x.get("liquidez") or {}
         if lq.get("p_off") is not None and not re.search(rf'{x["fecha"]}[^\n]*?{lq["estado"]}[^\n]*?{lq["p_off"]}\s*%', t):
             err.append(f'liquidez on/off: falta la fila de {x["fecha"]} con «{lq["estado"]}» y {lq["p_off"]} %')
+        tm = x.get("transmision")
+        if tm and not re.search(rf'{x["fecha"]}[^\n]*?{tm["on"]}\s*%[^\n]*?{tm["off"]}\s*%', t): err.append(f'transmisión: falta la fila de {x["fecha"]} con on {tm["on"]} % y off {tm["off"]} %')
         rg = (x.get("riesgo") or {}).get("estado")
         if rg and not re.search(rf'{x["fecha"]}[^\n]*?{rg}', t): err.append(f'risk on/off: falta la fila de {x["fecha"]} con «{rg}»')
+    if res.get("transmision") and "## Transmisión de la liquidez" not in t: err.append("falta la sección '## Transmisión de la liquidez por día'")
     if res.get("riesgo") and "## Risk on / risk off" not in t: err.append("falta la sección '## Risk on / risk off por día'")
     if res.get("liquidez") and "## Liquidez on/off" not in t: err.append("falta la sección '## Liquidez on/off'")
     if marc["OBJ_LUNES"] not in t: err.append("el título no lleva el lunes de OBJ")
@@ -2017,6 +2084,8 @@ def registrar(hist, carpeta, evaluacion=None):
             sem["liquidez_rev"] = evaluacion["liquidez"]
         if ((evaluacion.get("v610") or {}).get("v6.10") or {}).get("dias"):
             sem["v610_rev"] = evaluacion["v610"]
+        if (evaluacion.get("transmision") or {}).get("dias"):
+            sem["transmision_rev"] = evaluacion["transmision"]
         if (evaluacion.get("riesgo") or {}).get("dias"):
             sem["riesgo_rev"] = evaluacion["riesgo"]
     if res.get("liquidez"):
@@ -2162,13 +2231,15 @@ if __name__ == "__main__":
         res["escenarios_borde"] = escenarios_borde(d3)
         res = aplicar_motor7(d3, res, sys.argv[2])
         res = aplicar_riesgo(res)
+        res = aplicar_transmision(d3, res)
         d3["resultado"] = res
         _save(sys.argv[2], d3)
         for d in res["dias"]:
             p = d["prob"]
             print(f'{d["fecha"]} {d.get("dia","")}: {p["on"]}/{p["neu"]}/{p["off"]}  pts off {d["pts_off"]} on {d["pts_on"]}  {d["modo"]} {d["confianza"]}'
                   + (f'  liquidez {d["liquidez"]["estado"]} ({d["liquidez"]["p_off"] if d["liquidez"]["p_off"] is not None else "—"} % off)' if d.get("liquidez") else "")
-                  + (f'  → {d["riesgo"]["estado"]}' if d.get("riesgo") else ""))
+                  + (f'  → {d["riesgo"]["estado"]}' if d.get("riesgo") else "")
+                  + (f'  transmite on {d["transmision"]["on"]} / off {d["transmision"]["off"]}{" *" if d["transmision"]["destaca"] else ""}' if d.get("transmision") else ""))
         for a in res["avisos"]: print("AVISO:", a)
     elif cmd == "gli":
         r = gli(_load(sys.argv[2]), sys.argv[3] if len(sys.argv) > 3 else None)

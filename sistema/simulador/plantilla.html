@@ -61,6 +61,9 @@ h2{font-size:21px;line-height:1.25;margin-bottom:10px}
 .strip-note{font-size:12.5px;color:var(--mute);margin-top:8px}
 .dbtn .pa{display:flex;flex-direction:column;align-items:center;gap:1px;margin-top:2px;font-size:10.5px;line-height:1.2;color:var(--watch);text-align:center}
 .liq{margin-top:14px}.liq h3{font-size:13px;margin:0 0 6px}.liq-r{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}.liq-d{display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center}.liq-d .lv{font-size:10.5px;font-weight:600;padding:2px 6px;border-radius:10px}.liq-d .pc{font-family:var(--mono);font-size:15px}
+.tra{margin-top:18px}.tra h3{font-size:15px;margin:0 0 8px}.tra-g{display:grid;grid-template-columns:38px 58px 1fr 1fr;gap:10px;align-items:center;padding:7px 6px;border-radius:6px}.tra-g.av{background:var(--risk-soft)}
+.tra-h{font-size:11px;color:var(--mute);line-height:1.2}.tra-d{font-size:13px;text-transform:capitalize}.tra-s,.tra-b b{font-family:var(--mono);font-size:14px;font-weight:500}.tra-s.al{color:var(--risk);font-weight:700}.tra-c{font-size:12.5px;color:var(--mute);grid-column:2/-1}
+.tra-b{display:flex;align-items:center;gap:7px}.tra-t{position:relative;flex:1;height:10px;background:var(--calm-soft);border-radius:3px}.tra-t i{position:absolute;inset:0 auto 0 0;border-radius:3px;opacity:.38}.tra-t i.f{opacity:1}.tra-t i.off{background:var(--b-off)}.tra-t i.on{background:var(--b-on)}.tra-t u{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--ink)}.tra-b b.off{color:var(--risk);font-weight:700}.tra-b b.on{color:var(--up);font-weight:700}
 .dbtn .pa b{font-family:var(--mono);font-weight:600}
 
 /* nivel 2: el día */
@@ -238,6 +241,9 @@ const dias = (res.dias || []).map((r, i) => {
 });
 const NIVEL = {riesgo:"riesgo", vigilar:"vigilar", tranquilo:"tranquilo", apoyo:"a favor", festivo:"festivo"};
 const RG = {"risk on probable":["risk on","apoyo"], "ligero risk on":["ligero on","apoyo"], "ligero risk off":["ligero off","vigilar"], "risk off probable":["risk off","riesgo"], "cerrado":["cerrado","festivo"]};
+const TR = res.transmision || null;
+// Con el sesgo del motor, un día sin motivo fuerte dice hacia dónde se inclina en vez de «tranquilo»
+const chip = x => { const g = x.nivel === "tranquilo" && RG[(x.r.riesgo || {}).estado]; return g ? {t:g[0], c:g[1]} : {t:NIVEL[x.nivel], c:x.nivel}; };
 const LIQ = {"on":"apoyo", "vigilar":"vigilar", "riesgo de off":"riesgo", "festivo":"festivo"};
 const top = dias.reduce((a,b) => !a || b.p.off > a.p.off ? b : a, null);
 
@@ -257,6 +263,8 @@ function quePasa(x){
   if (x.soloActivos) { const n = x.act.filter(a => a.off >= 33).map(a => a.activo.replace(/ \(.*\)/, "")); return `El mercado en conjunto no tiene una dirección clara, pero el riesgo de caídas sube solo en ${n.length > 1 ? n.slice(0, -1).join(", ") + " y " + n.slice(-1) : n[0]}.`; }
   if (x.nivel === "vigilar") return "Algo de presión hacia caídas, pero sin un motivo claro ese día.";
   if (x.nivel === "apoyo") return "Día con viento a favor: hay motivos para subidas.";
+  const lado = (x.r.riesgo || {}).lado, z = x.r.transmision;
+  if (lado) return `Sin un motivo propio fuerte: se inclina un poco a ${lado === "off" ? "caídas" : "subidas"}.${z && z.destaca ? ` La liquidez añade riesgo off: ${z.off} % frente al ${TR.media.off} % normal.` : ""}`;
   return "Día tranquilo. Sin un motivo concreto, lo normal es un día sin grandes movimientos.";
 }
 function porQue(x){
@@ -378,6 +386,7 @@ const lista = a => a.map(x => DOW[pd(x.r.fecha).w]).join(a.length > 2 ? ", " : "
 const resumen = riesgos.length ? `El riesgo de caídas se concentra el ${lista(riesgos)}, los días en que el Tesoro retira efectivo del sistema. El resto de la semana, sin motivo claro, debería ser tranquilo.`
   : vig.length ? (() => { const g = vig.filter(x => !x.soloActivos), sa = vig.filter(x => x.soloActivos);
       return `No hay días de riesgo claro${g.length ? `; vigilar el ${lista(g)}` : ""}${sa.length ? `${g.length ? ", y" : ";"} el ${lista(sa)}, solo en algunos activos (${[...new Set(sa.flatMap(x => x.act.filter(a => a.off >= 33).map(a => a.corto)))].join(", ")})` : ""}.`; })()
+  : dias.some(x => (x.r.transmision || {}).destaca) ? `La liquidez puede empujar a caídas el ${lista(dias.filter(x => (x.r.transmision || {}).destaca))}, algo más de lo normal.`
   : "Semana sin días de riesgo claro: sin motivos concretos, lo normal son días sin grandes movimientos.";
 $("#topT").textContent = obj[0] ? `Semana del ${fc(obj[0])} al ${fc(obj[1])}` : "Liquidez global";
 
@@ -404,13 +413,17 @@ let H = `
   <div class="strip" role="group" aria-label="Días de la semana">${dias.map(x => `
     <button class="dbtn" type="button" data-i="${x.i}" aria-pressed="false" aria-label="${esc(fdl(x.r.fecha))}: ${esc(NIVEL[x.nivel])}, ${x.p.off} % de probabilidad de caídas">
       <span class="dw">${esc(dw(x.r.fecha))}</span><span class="dd">${pd(x.r.fecha)?.d}</span>
-      <span class="lv ${x.nivel}">${esc(NIVEL[x.nivel])}</span>
+      <span class="lv ${chip(x).c}">${esc(chip(x).t)}</span>
       <span class="pc ${x.soloActivos ? "" : x.nivel}">${x.p.off}%</span><span class="pl">caídas</span>
       ${x.act.length ? `<span class="pa">${x.act.filter(a => a.off >= 33 && !a.mercado).map(a => `<span><b>${a.off}%</b> ${esc(a.corto)}</span>`).join("")}</span>` : ""}
     </button>`).join("")}</div>
   <p class="strip-note">Probabilidad de un día de caídas del mercado en conjunto (S&amp;P 500). En amarillo, la probabilidad <b>solo en esos activos</b>, los días en que un evento les afecta más. Toca un día para ver por qué.</p>
-  ${dias.some(x => x.r.riesgo) ? `<div class="liq"><h3>Risk on / risk off</h3><div class="liq-r">${dias.map(x => { const g = RG[(x.r.riesgo || {}).estado] || ["—","festivo"]; return `<div class="liq-d"><span class="lv ${g[1]}">${esc(g[0])}</span></div>`; }).join("")}</div><p class="strip-note">Hacia dónde se inclina el mercado cada día. «Ligero» es menos de ${res.riesgo?.umbral_claro_pts ?? 8} puntos de diferencia entre subidas y caídas. Es un sesgo, no una previsión segura.</p></div>` : ""}
-  ${dias.some(x => x.r.liquidez) ? `<div class="liq"><h3>Liquidez</h3><div class="liq-r">${dias.map(x => { const l = x.r.liquidez || {}; return `<div class="liq-d"><span class="lv ${LIQ[l.estado] || "festivo"}">${esc(l.estado === "riesgo de off" ? "riesgo off" : l.estado || "—")}</span><span class="pc">${ok(l.p_off) ? l.p_off + "%" : "—"}</span></div>`; }).join("")}</div><p class="strip-note">Probabilidad de que la financiación se tense ese día (lo normal es ${res.liquidez?.frecuencia_normal ?? "—"} %). No es la probabilidad de que caiga el mercado, que es la cifra de arriba.</p></div>` : ""}
+  ${TR ? `<div class="tra"><h3>¿Hacia dónde puede empujar la liquidez cada día?</h3>
+    <div class="tra-g"><span></span><span class="tra-h">Se tensa</span><span class="tra-h">Hacia caídas (off)</span><span class="tra-h">Hacia subidas (on)</span></div>
+    ${dias.map(x => { const z = x.r.transmision, l = x.r.liquidez || {}; if (!z) return `<div class="tra-g"><b class="tra-d">${esc(dw(x.r.fecha))}</b><span class="tra-c">cerrado</span></div>`;
+      const b = k => `<span class="tra-b"><span class="tra-t"><i class="${k}${z.hacia === k ? " f" : ""}" style="width:${z[k]}%"></i><u style="left:${TR.media[k]}%"></u></span><b class="${z.hacia === k ? k : ""}">${z[k]}%</b></span>`;
+      return `<div class="tra-g${z.destaca ? " av" : ""}"><b class="tra-d">${esc(dw(x.r.fecha))}</b><span class="tra-s${l.p_off >= 30 ? " al" : ""}">${ok(l.p_off) ? l.p_off + "%" : "—"}</span>${b("off")}${b("on")}</div>`; }).join("")}
+    <p class="strip-note">La raya negra es lo normal: ${TR.media.off} % off y ${TR.media.on} % on. En rojo, los días con más riesgo off de lo normal. <b>Si la tensión llega de verdad, el off sube al ${TR.si_llega_tension.off} % y el on baja al ${TR.si_llega_tension.on} %</b> en los 3 días siguientes; sin tensión, off ${TR.si_no.off} % y on ${TR.si_no.on} %. Provisional: ${TR.episodios} episodios. El domingo es orientativo: la señal fuerte llega cuando la tensión se confirma.</p></div>` : ""}
 </section>
 <section id="dia" aria-live="polite"></section>
 <section>
@@ -475,12 +488,13 @@ function pintarDia(i){
   $$(".dbtn").forEach(b => b.setAttribute("aria-pressed", +b.dataset.i === i));
   const A = amplifica(x), C = cambiaria(x), G = agenda(x);
   $("#dia").innerHTML = `<article class="day">
-    <div class="day-h"><h2>${esc(cap(fdl(x.r.fecha)))}</h2><span class="lv ${x.nivel}">${esc(NIVEL[x.nivel])}</span></div>
+    <div class="day-h"><h2>${esc(cap(fdl(x.r.fecha)))}</h2><span class="lv ${chip(x).c}">${esc(chip(x).t)}</span></div>
     <div class="pbar" aria-hidden="true"><span style="width:${x.p.off}%;background:var(--b-off)"></span><span style="width:${x.p.neu}%;background:var(--b-neu)"></span><span style="width:${x.p.on}%;background:var(--b-on)"></span></div>
     <div class="pkey"><div class="k-off"><b>${x.p.off}%</b>caídas</div><div><b>${x.p.neu}%</b>normal</div><div class="k-on"><b>${x.p.on}%</b>subidas</div></div>
     ${x.act.length ? `<div class="blk act"><h3>${x.soloActivos ? "Solo en estos activos" : "Por activo"}</h3><ul class="chg">${x.act.map(a => `<li><span><strong class="an">${esc(a.activo)}</strong><span class="am">${esc(a.motivo)}</span></span><b class="${a.off >= 33 ? "up" : ""}">${a.off} % caídas</b></li>`).join("")}</ul>${x.act.find(a => a.sin_efecto) ? `<p class="note">${esc(x.act.find(a => a.sin_efecto).sin_efecto)}</p>` : ""}<p class="note">${x.soloActivos ? `Solo afecta a estos activos; para el resto del mercado vale la cifra de arriba (${x.p.off} %).` : "El resto del mercado sigue la cifra de arriba."} Cálculo de cada activo: mitad la probabilidad del día, mitad lo que pasó en el histórico de este evento.</p></div>` : ""}
-    ${x.r.riesgo && x.r.riesgo.lado ? `<div class="blk"><h3>Sesgo: ${esc(x.r.riesgo.estado)}</h3><p>${esc(cap(x.r.riesgo.motivo))}.</p>${ok(x.r.riesgo.contagio_off) ? `<p class="note">Puede llegar tensión de la liquidez de los días anteriores: ${x.r.riesgo.contagio_off} % de que el mercado se incline a caídas, frente al ${res.riesgo.contagio_normal} % normal. Provisional.</p>` : ""}</div>` : ""}
-    ${x.r.liquidez && ok(x.r.liquidez.p_off) ? `<div class="blk"><h3>Liquidez: ${esc(x.r.liquidez.estado)} · ${x.r.liquidez.p_off} % de tensión</h3><p>${esc(cap(x.r.liquidez.motivo))}.</p>${res.liquidez?.transmision ? `<p class="note">Si la tensión llega, el mercado se inclina a caídas en los 3 días siguientes el ${res.liquidez.transmision.si_hay_tension} % de las veces, frente al ${res.liquidez.transmision.normal} % normal. Provisional: ${res.liquidez.transmision.casos} casos.</p>` : ""}</div>` : ""}
+    ${x.r.riesgo && x.r.riesgo.lado ? `<div class="blk"><h3>Sesgo: ${esc(x.r.riesgo.estado)}</h3><p>${esc(cap(x.r.riesgo.motivo))}.</p></div>` : ""}
+    ${x.r.liquidez && ok(x.r.liquidez.p_off) ? `<div class="blk"><h3>Liquidez: ${esc(x.r.liquidez.estado)} · ${x.r.liquidez.p_off} % de tensión</h3><p>${esc(cap(x.r.liquidez.motivo))}.</p></div>` : ""}
+    ${TR && x.r.transmision ? `<div class="blk"><h3>Transmisión al mercado</h3><p>Hacia caídas (off) <b>${x.r.transmision.off} %</b> (normal ${TR.media.off} %) · hacia subidas (on) <b>${x.r.transmision.on} %</b> (normal ${TR.media.on} %). El resto, día plano.</p><p class="note">${x.r.transmision.tension_conocida ? "La tensión ya ha llegado en los días anteriores." : `Hay un ${x.r.transmision.en_ventana} % de que este día venga detrás de una tensión.`}</p></div>` : ""}
     <div class="blk"><h3>Qué puede pasar</h3><p class="lead">${esc(quePasa(x))}</p></div>
     <div class="blk"><h3>Por qué</h3><ul>${porQue(x).map(t => `<li>${t}</li>`).join("")}</ul></div>
     <div class="blk"><h3>Qué lo amplifica</h3>${A.out.length ? `<ul>${A.out.map(t => `<li>${esc(t)}</li>`).join("")}</ul>` : `<p>Nada lo amplifica ese día.</p>`}${A.contra.length ? `<p class="note">A favor: ${esc(A.contra.join(" "))}</p>` : ""}</div>

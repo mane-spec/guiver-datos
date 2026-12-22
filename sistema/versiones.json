@@ -14,6 +14,7 @@
     "plantilla_web": "v6.3 (fila risk on / risk off)",
     "lote_correcciones": "P-046/P-047/P-048/P-031/P-049 (29-nov-2026)",
     "aprendizajes": "fase 7: catálogo aprendizajes/indice.json + precedentes.py (solo contexto)",
+    "nivel_funding": "v1 en prueba (22-dic-2026): SOFR − IORB previsto por día, al lado de la línea on/off; no cambia probabilidades",
     "motor7": "v1 (18-dic-2026): coeficientes en sistema/motor/motor7_coef.json; calendario en calendario_eventos.json"
   },
   "copiar_a_T": {
@@ -29,6 +30,8 @@
     "sistema/simulador/plantilla.html": "plantilla.html",
     "sistema/simulador/build.py": "build.py",
     "sistema/precedentes.py": "precedentes.py",
+    "sistema/motor/nivel_funding.py": "nivel_funding.py",
+    "sistema/motor/nivel_funding_coef.json": "nivel_funding_coef.json",
     "sistema/motor/motor7.py": "motor7.py",
     "sistema/motor/motor7_coef.json": "motor7_coef.json",
     "sistema/motor/calendario_eventos.json": "calendario_eventos.json"
@@ -99,6 +102,10 @@
     {
       "fecha": "2026-12-22",
       "cambio": "la línea de liquidez on/off usa la señal de tensión del informe (P-065: catalizador de caja con puntos o ventana de presión confirmada) en vez de su marca propia, que contaba el primer día del mes y no las letras. Tabla congelada 11/24/57 %. 2-nov a 17-dic: Brier 0,167 → 0,146, avisos 7 de 11 → 8 de 12. No cambia on/neutral/off: el contagio de la v6.10 conserva su marca (dias[].liquidez.contagia)."
+    },
+    {
+      "fecha": "2026-12-22",
+      "cambio": "añadido en prueba nivel_funding.py: SOFR − IORB previsto por día y su probabilidad de tensión (dias[].liquidez.nivel), al lado de la línea on/off. No cambia p_off, estado, marcas ni on/neutral/off. Estudio 2026-12-22-sorpresas-funding."
     }
   ]
 }

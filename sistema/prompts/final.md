@@ -41,9 +41,10 @@ Con "cerrado", pon "—" en las demás columnas. No añadas ni cambies etiquetas
 ## Liquidez on/off por día
 Obligatoria si existe datos3.resultado.liquidez. Es la financiación, no los activos: dilo en una frase al empezar.
 Tabla: Día (AAAA-MM-DD) · Liquidez (dias[].liquidez.estado, literal: on / vigilar / riesgo de off / festivo) · Probabilidad de off (p_off con el signo %) · Por qué (motivo). Con festivo, la probabilidad es "—".
-Debajo, tres líneas:
+Debajo, estas líneas:
 - Lo normal: un día cualquiera se tensa el resultado.liquidez.frecuencia_normal % de las veces. Último SOFR conocido, con su fecha y si fue tenso.
 - Si la tensión llega, riesgo de que pase al mercado: "si hay tensión, los activos se inclinan a off en los 3 días siguientes el {transmision.si_hay_tension} % de las veces, frente al {transmision.normal} % normal (provisional, {transmision.casos} casos)", con las cifras de resultado.liquidez.transmision.
+- Si los días traen liquidez.nivel (añadido en prueba, al lado de la tabla y sin cambiarla): una línea con los días en aviso "probable" y en "vigilar", cada uno con su p en % y el SOFR − IORB previsto (pb). Si contradice a la tabla, dilo.
 - Qué la cancela: SRF, SOFR y ON RRP; si el SRF absorbe la tensión, no suele pasar al mercado (pocos casos).
 No mezcles esta probabilidad con la de risk-off del Mapa: un día puede tener riesgo de off en liquidez y no en los activos.
 

@@ -747,6 +747,40 @@ def aplicar_liquidez(d3, res, ruta_datos3=None):
                        "nota": "p_off = probabilidad de que la financiación se tense ese día. No es la probabilidad de risk-off de los activos."}
     return res
 
+# ---------------------------------------------------------------- nivel previsto de SOFR − IORB (22-dic-2026, añadido al lado)
+def aplicar_nivel(d3, res, ruta_datos3=None):
+    """Añade dias[].liquidez.nivel = {pb, p, aviso}: SOFR − IORB previsto y probabilidad de tensión según lo cerca que está del IORB y
+    lo que liquida cada día (cupones y letras por separado). NO cambia estado, p_off ni ninguna probabilidad. Si falta algo, no añade nada."""
+    import os
+    try:
+        import nivel_funding as nf
+        if not ruta_datos3 or not res.get("liquidez"): return res
+        d2 = _load(os.path.join(os.path.dirname(os.path.abspath(ruta_datos3)), "datos2.json"))
+        corte = str(d3.get("corte") or "9999")
+        serie = sorted((x for x in (d3.get("series") or {}).get("sofr_iorb") or [] if x.get("pb") is not None and x["fecha"] <= corte), key=lambda x: x["fecha"])
+        # la mediana necesita 20 sesiones y datos3 trae unas 8: el resto sale del paquete semanal (W/datos_api/), si está
+        largo = dict(nf.serie_paquete(os.path.join(os.path.dirname(os.path.abspath(ruta_datos3)), "datos_api", "series.csv"), serie[-1]["fecha"]))
+        largo.update({x["fecha"]: x["pb"] for x in serie})
+        neto = {}
+        for l in d2.get("ledger", []):
+            if l.get("nnc_bn") is None: continue
+            k = "letras_bn" if l.get("familia") in ("Bills", "CMB") else "cupones_bn"
+            neto.setdefault(l["settlement"], {}).setdefault(k, 0); neto[l["settlement"]][k] += l["nnc_bn"]
+        d, fin, dias = _d(serie[-1]["fecha"]) + dt.timedelta(days=1), _d(max(x["fecha"] for x in res["dias"])), []
+        while d <= fin:
+            if habil(d):
+                f = d.isoformat(); c = calendario_dia(f)
+                dias.append({"fecha": f, **neto.get(f, {}), "fin_mes": c["fin_mes"], "inicio_mes": c["inicio_mes"], "impuestos": c["tax_date"]})
+            d += dt.timedelta(days=1)
+        prev = {x["fecha"]: x for x in nf.prever([largo[f] for f in sorted(largo)], dias)}
+        for x in res["dias"]:
+            if x["fecha"] in prev and x.get("liquidez") and x["liquidez"].get("p_off") is not None:
+                x["liquidez"]["nivel"] = {k: prev[x["fecha"]][k] for k in ("pb", "p", "aviso")}
+        res["liquidez"]["nivel_nota"] = "En prueba: SOFR − IORB previsto con el último dato publicado y lo que liquida cada día. No sustituye a p_off."
+    except Exception as e:
+        res["avisos"].append(f"nivel previsto de funding no calculado: {e}")
+    return res
+
 # ---------------------------------------------------------------- risk on / risk off por día (22-dic-2026, petición del usuario)
 # Solo pone nombre al lado hacia el que ya se inclinan las probabilidades publicadas; NO las cambia. Un día nunca queda «neutral»:
 # si on = off manda el posible contagio de la tensión de liquidez y, si no lo hay, el histórico (el 54 % de los días acaban on, 2006–26).
@@ -2179,7 +2213,7 @@ if __name__ == "__main__":
         res["reglas_actualizacion"] = reglas_actualizacion(d3)
         res["escenarios_borde"] = escenarios_borde(d3)
         res = aplicar_motor7(d3, res, sys.argv[2])
-        res = aplicar_riesgo(res)
+        res = aplicar_nivel(d3, aplicar_riesgo(res), sys.argv[2])
         d3["resultado"] = res
         _save(sys.argv[2], d3)
         for d in res["dias"]:

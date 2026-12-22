@@ -658,15 +658,23 @@ def _tension_observada(serie):
         obs[x["fecha"]] = {"sofr_iorb_pb": x["pb"], "delta_pb": dl, "tenso": es_tenso(x["pb"], dl)}
     return obs
 
+def ventana_presion(d3):
+    """Días de la ventana de presión de funding confirmada que declara la Parte 3."""
+    pf = d3.get("presion_funding") or {}
+    return set(re.findall(r"\d{4}-\d{2}-\d{2}", str(pf.get("ventana") or ""))) if pf.get("confirmada") else set()
+
+def catalizadores_caja(r):
+    """Catalizadores de caja con puntos en la traza de un día de resultado: la señal de tensión del informe (P-065)."""
+    return [t["id"] for t in r.get("traza_direccion", []) if t.get("id") in CATALIZADORES_CAJA and t.get("pts", 0) > 0]
+
 def evaluar_funding(d3, d3_prev, filas):
     obs = _tension_observada((d3.get("series") or {}).get("sofr_iorb"))
-    pf = d3_prev.get("presion_funding") or {}
-    ventana = set(re.findall(r"\d{4}-\d{2}-\d{2}", str(pf.get("ventana") or ""))) if pf.get("confirmada") else set()
+    ventana = ventana_presion(d3_prev)
     res = {f["fecha"]: f["resultado"] for f in filas}
     dias, c = [], {"acierto": 0, "fallo": 0, "sorpresa": 0, "calma": 0, "pendiente": 0}
     for r in d3_prev.get("resultado", {}).get("dias", []):
         f = r["fecha"]
-        cat = [t["id"] for t in r.get("traza_direccion", []) if t.get("id") in CATALIZADORES_CAJA and t.get("pts", 0) > 0]
+        cat = catalizadores_caja(r)
         prevista = bool(cat) or f in ventana
         o = obs.get(f)
         v = ("pendiente" if o is None else "acierto" if prevista and o["tenso"] else "fallo" if prevista
@@ -689,10 +697,15 @@ def evaluar_funding(d3, d3_prev, filas):
 
 # ---------------------------------------------------------------- liquidez on/off por día (22-dic-2026, sí del usuario)
 # Salida propia, aparte de on/neutral/off de los activos: NO cambia ninguna probabilidad publicada.
-# Tabla congelada: frecuencia de días tensos en las 250 sesiones hasta el 30-oct-2026, por celda (día marcado × último día conocido
-# tenso), encogida con 10. Estudio estudio-base/aprendizajes/base/2026-12-22-linea-liquidez (Brier 2023–26 0,070 frente a 0,078).
+# Día marcado = la señal de tensión del informe (P-065): catalizador de caja con puntos (absorción neta ≥ 20 bn de todas las familias,
+# fin de mes o trimestre, impuestos) o ventana de presión confirmada. Sustituye el 22-dic-2026 (sí del usuario) a la marca propia de la
+# línea, que contaba el primer día del mes (3 tensos de 9) y no las letras. Estudio: 2026-12-22-comparacion-funding.
+# Tabla congelada: frecuencia de días tensos en las 250 sesiones hasta el 30-oct-2026, encogida con 10: marcado 23 de 34; sin marca,
+# según si el último SOFR conocido fue tenso (8 de 32) o no (20 de 184). Marcado y tenso solo tiene 4 casos: usa la de marcado.
 # No se retoca antes de 10 episodios nuevos.
-LIQ_TABLA = {(False, False): 11, (False, True): 22, (True, False): 47, (True, True): 47}
+LIQ_TABLA = {(False, False): 11, (False, True): 24, (True, False): 57, (True, True): 57}
+LIQ_CONTAGIO = 47           # v6.10: el contagio conserva la marca con la que se midió, para no mover on/neutral/off
+LIQ_NOMBRE = {"settle_neto_absorcion20": "absorción neta de al menos 20.000 M$", "fin_mes": "fin de mes", "fin_trimestre": "fin de trimestre", "tax_date": "fecha de impuestos"}
 LIQ_FRECUENCIA = 20
 LIQ_CUPONES_BN = 20.0
 # Transmisión: lado off de la cesta en 2 de los 3 días siguientes al primer día tenso, frente a días parecidos sin tensión.
@@ -716,20 +729,19 @@ def aplicar_liquidez(d3, res, ruta_datos3=None):
     for l in d2.get("ledger", []):
         if l.get("semana") == "OBJ" and l.get("familia") not in ("Bills", "CMB") and l.get("nnc_bn") is not None:
             cupones[l["settlement"]] = cupones.get(l["settlement"], 0) + l["nnc_bn"]
-    entrada = {d.get("fecha"): d for d in d3.get("dias", [])}
+    entrada = {d.get("fecha"): d for d in d3.get("dias", [])}; ventana = ventana_presion(d3)
     for x in res["dias"]:
         f = x["fecha"]
         if not habil(_d(f)):
             x["liquidez"] = {"estado": "festivo", "p_off": None, "motivo": "mercado de bonos cerrado"}; continue
-        c = calendario_dia(f); m = []
-        if c["fin_mes"]: m.append("fin de trimestre" if c["fin_trimestre"] else "fin de mes")
-        if c["inicio_mes"]: m.append("primer día del mes")
-        if cupones.get(f, 0) >= LIQ_CUPONES_BN: m.append(f"liquidación neta de cupones de {cupones[f]:.0f}.000 M$")
-        elif not d2 and any(e.get("id") == "settle_neto_absorcion20" for e in entrada.get(f, {}).get("direccion", [])): m.append("absorción neta de al menos 20.000 M$")
+        m = [LIQ_NOMBRE[i] for i in catalizadores_caja(x)]
+        if f in ventana: m.append("ventana de presión de funding")
+        c = calendario_dia(f)       # marca con la que se midió el contagio de la v6.10
+        antigua = c["fin_mes"] or c["inicio_mes"] or cupones.get(f, 0) >= LIQ_CUPONES_BN or (not d2 and any(e.get("id") == "settle_neto_absorcion20" for e in entrada.get(f, {}).get("direccion", [])))
         p = LIQ_TABLA[(bool(m), tenso)]
         if tenso: m.append(f"el último SOFR conocido ({ult}) fue tenso")
         x["liquidez"] = {"estado": "riesgo de off" if p >= 30 else "vigilar" if p > LIQ_FRECUENCIA else "on", "p_off": p,
-                         "motivo": " y ".join(m) or "sin catalizador de caja"}
+                         "motivo": " y ".join(m) or "sin catalizador de caja", "contagia": bool(antigua)}
     res["liquidez"] = {"definicion": "off = SOFR ≥ IORB y además SOFR − IORB ≥ +5 pb o subida ≥ +2 pb en el día", "frecuencia_normal": LIQ_FRECUENCIA,
                        "ultimo_sofr": {"fecha": ult, **obs[ult]}, "transmision": dict(LIQ_TRANSMISION),
                        "nota": "p_off = probabilidad de que la financiación se tense ese día. No es la probabilidad de risk-off de los activos."}
@@ -767,7 +779,7 @@ def contagio_semana(res):
     if u.get("tenso"): marca(u["fecha"], 1)
     for x in res["dias"]:
         l = x.get("liquidez") or {}
-        if l.get("estado") == "riesgo de off": marca(x["fecha"], l["p_off"] / 100)
+        if l.get("contagia"): marca(x["fecha"], LIQ_CONTAGIO / 100)
     return contagio
 
 def aplicar_riesgo(res):
@@ -1404,13 +1416,19 @@ def selftest():
     dl_ = {"corte": "2027-01-01", "series": {"sofr_iorb": [{"fecha": "2026-12-29", "pb": 1}, {"fecha": "2026-12-30", "pb": 2}]},
            "dias": [{"fecha": f"2027-01-0{i}"} for i in (4, 5)] + [{"fecha": "2026-12-31"}, {"fecha": "2027-01-18"}]}
     antes_ = calcular(dl_); rl_ = aplicar_liquidez(dl_, calcular(dl_))
-    assert [x["liquidez"]["p_off"] for x in rl_["dias"]] == [47, 11, 47, None] and rl_["dias"][0]["liquidez"]["motivo"] == "primer día del mes", rl_["dias"]
+    assert [x["liquidez"]["p_off"] for x in rl_["dias"]] == [11, 11, 11, None] and [x["liquidez"].get("contagia") for x in rl_["dias"][:3]] == [True, False, True], rl_["dias"]
+    # la marca es la señal del informe (P-065): catalizador de caja con puntos o ventana de presión confirmada; un catalizador a 0 no marca
+    rm_ = aplicar_liquidez({"corte": "2027-01-01", "series": {"sofr_iorb": [{"fecha": "2026-12-29", "pb": 1}, {"fecha": "2026-12-30", "pb": 6}]},
+        "presion_funding": {"confirmada": True, "ventana": "fin de mes; 2027-01-05"}, "dias": []}, {"avisos": [], "dias": [
+        {"fecha": "2027-01-04", "traza_direccion": [{"id": "settle_neto_absorcion20", "pts": 2}]}, {"fecha": "2027-01-05"},
+        {"fecha": "2027-01-06", "traza_direccion": [{"id": "settle_neto_absorcion20", "pts": 0}]}]})
+    assert [x["liquidez"]["p_off"] for x in rm_["dias"]] == [57, 57, 24] and [x["liquidez"]["estado"] for x in rm_["dias"]] == ["riesgo de off", "riesgo de off", "vigilar"], rm_
     assert [x["prob"] for x in rl_["dias"]] == [x["prob"] for x in antes_["dias"]]
-    el_ = evaluar_liquidez({"series": {"sofr_iorb": [{"fecha": "2027-01-04", "pb": 6}]}}, {"resultado": rl_})
+    el_ = evaluar_liquidez({"series": {"sofr_iorb": [{"fecha": "2027-01-04", "pb": 6}]}}, {"resultado": rm_})
     assert el_["puntuados"] == 1 and el_["dias"][0]["real"] == "off" and el_["brier"] < el_["brier_frecuencia"], el_
     # 22-dic-2026: risk on / risk off por día. Nunca «neutral», no toca probabilidades, y el contagio solo desempata
     rr_ = aplicar_riesgo({"liquidez": {"ultimo_sofr": {"fecha": "2027-01-14", "tenso": False}}, "dias": [{"fecha": f, "prob": dict(zip(("on", "neu", "off"), p)), "liquidez": l} for f, p, l in (
-        ("2027-01-15", (24, 44, 32), {"estado": "riesgo de off", "p_off": 47}), ("2027-01-18", (20, 60, 20), {"estado": "festivo", "p_off": None}),
+        ("2027-01-15", (24, 44, 32), {"estado": "riesgo de off", "p_off": 47, "contagia": True}), ("2027-01-18", (20, 60, 20), {"estado": "festivo", "p_off": None}),
         ("2027-01-19", (20, 60, 20), {"estado": "on", "p_off": 11}), ("2027-01-20", (24, 55, 21), {"estado": "on", "p_off": 11}), ("2027-01-25", (20, 60, 20), {"estado": "on", "p_off": 11}))]})["dias"]
     assert [x["riesgo"]["estado"] for x in rr_] == ["risk off probable", "cerrado", "ligero risk off", "ligero risk on", "ligero risk on"], rr_
     assert [x["riesgo"]["contagio_off"] for x in rr_] == [None, None, 26, 26, None] and rr_[0]["prob"] == {"on": 24, "neu": 44, "off": 32}, rr_

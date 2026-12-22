@@ -95,6 +95,10 @@
     {
       "fecha": "2026-12-22",
       "cambio": "v6.10 (probabilidades nuevas, cortes desde el 31-dic-2026): los puntos de liquidez dejan de empujar a off, el reparto on/off se encoge a la mitad hacia el histórico y la liquidez entra solo como contagio en las 3 sesiones siguientes. La v6.9.1 se sigue calculando (prob_v691) y se comparan cada semana. 2-nov a 11-dic: Brier de lado 0,273 → 0,244 (moneda 0,250); 3 clases 0,649 → 0,568."
+    },
+    {
+      "fecha": "2026-12-22",
+      "cambio": "la línea de liquidez on/off usa la señal de tensión del informe (P-065: catalizador de caja con puntos o ventana de presión confirmada) en vez de su marca propia, que contaba el primer día del mes y no las letras. Tabla congelada 11/24/57 %. 2-nov a 17-dic: Brier 0,167 → 0,146, avisos 7 de 11 → 8 de 12. No cambia on/neutral/off: el contagio de la v6.10 conserva su marca (dias[].liquidez.contagia)."
     }
   ]
 }

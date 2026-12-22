@@ -1,0 +1,5 @@
+v6.9.1 lado 0.2727 aciertos 14/25 | claros ≥8: 9/15 | 3 clases 0.6486 26 28
+v6.10 lado 0.2435 aciertos 15/25 | claros ≥8: 3/3 | 3 clases 0.568 26 28
+mejora 3 clases 0.081 [0.035 0.124] {45: -0.017, 46: 0.134, 47: 0.042, 48: 0.054, 49: 0.186, 50: 0.06}
+etiqueta v6.10 con desempate 16 / 26 siempre on 11 | real off con lado 15
+{'v6.9.1': np.float64(34.6), 'v6.10': np.float64(27.0)} off fuerte real % 14.3

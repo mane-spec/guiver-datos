@@ -1,0 +1,119 @@
+{
+ "medida": {
+  "ajuste|resto": {
+   "n": 163,
+   "off": 0.448,
+   "off_fuerte": 0.055,
+   "on_fuerte": 0.067
+  },
+  "ajuste|absorbe": {
+   "n": 3,
+   "off": 0.333,
+   "off_fuerte": 0.0,
+   "on_fuerte": 0.0
+  },
+  "ajuste|contagio": {
+   "n": 51,
+   "off": 0.529,
+   "off_fuerte": 0.039,
+   "on_fuerte": 0.059
+  },
+  "antes|resto": {
+   "n": 559,
+   "off": 0.429,
+   "off_fuerte": 0.055,
+   "on_fuerte": 0.088
+  },
+  "antes|absorbe": {
+   "n": 8,
+   "off": 0.375,
+   "off_fuerte": 0.25,
+   "on_fuerte": 0.0
+  },
+  "antes|contagio": {
+   "n": 165,
+   "off": 0.461,
+   "off_fuerte": 0.079,
+   "on_fuerte": 0.127
+  },
+  "ajuste|día marcado": {
+   "n": 36,
+   "off": 0.528,
+   "off_fuerte": 0.0,
+   "on_fuerte": 0.056
+  },
+  "antes|día marcado": {
+   "n": 105,
+   "off": 0.457,
+   "off_fuerte": 0.095,
+   "on_fuerte": 0.095
+  }
+ },
+ "desplazamiento": {
+  "": 0.0,
+  "contagio": 0.2351012416388824,
+  "absorbe": -0.0606157622054283
+ },
+ "resultado": {
+  "v691": {
+   "brier_lado": 0.2727,
+   "aciertos": "14/25",
+   "mejora_vs_v691_90%": [
+    0.0,
+    0.0
+   ],
+   "brier_3clases": 0.6486,
+   "off_medio_dado_lado": 0.59
+  },
+  "recal": {
+   "brier_lado": 0.2586,
+   "aciertos": "12/24",
+   "mejora_vs_v691_90%": [
+    -0.018,
+    0.05
+   ],
+   "brier_3clases": 0.6287,
+   "off_medio_dado_lado": 0.53
+  },
+  "C0": {
+   "brier_lado": 0.2577,
+   "aciertos": "8/22",
+   "mejora_vs_v691_90%": [
+    -0.034,
+    0.074
+   ],
+   "brier_3clases": 0.5707,
+   "off_medio_dado_lado": 0.49
+  },
+  "C1": {
+   "brier_lado": 0.256,
+   "aciertos": "10/23",
+   "mejora_vs_v691_90%": [
+    -0.034,
+    0.077
+   ],
+   "brier_3clases": 0.5702,
+   "off_medio_dado_lado": 0.49
+  },
+  "moneda": {
+   "brier_lado": 0.25,
+   "aciertos": "0/0",
+   "mejora_vs_v691_90%": [
+    -0.028,
+    0.078
+   ],
+   "brier_3clases": null,
+   "off_medio_dado_lado": 0.5
+  },
+  "on54": {
+   "brier_lado": 0.254,
+   "aciertos": "11/26",
+   "mejora_vs_v691_90%": [
+    -0.045,
+    0.088
+   ],
+   "brier_3clases": null,
+   "off_medio_dado_lado": 0.46
+  }
+ }
+}

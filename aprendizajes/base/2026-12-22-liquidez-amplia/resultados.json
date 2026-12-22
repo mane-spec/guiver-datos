@@ -1,0 +1,457 @@
+{
+ "A": {
+  "Funding": {
+   "n": 7,
+   "acierto": 2,
+   "a medias": 5,
+   "fallo": 0,
+   "secuencia": "E E M M E E M M"
+  },
+  "Cash/settlements": {
+   "n": 7,
+   "acierto": 5,
+   "a medias": 2,
+   "fallo": 0,
+   "secuencia": "E E E E E E M E"
+  },
+  "MOVE": {
+   "n": 7,
+   "acierto": 4,
+   "a medias": 3,
+   "fallo": 0,
+   "secuencia": "C C M M C C C C"
+  },
+  "Fails": {
+   "n": 7,
+   "acierto": 1,
+   "a medias": 5,
+   "fallo": 1,
+   "secuencia": "C M C C M C E M"
+  },
+  "Crédito": {
+   "n": 7,
+   "acierto": 1,
+   "a medias": 1,
+   "fallo": 5,
+   "secuencia": "C E C E E C E M"
+  },
+  "FedWatch": {
+   "n": 6,
+   "acierto": 0,
+   "a medias": 6,
+   "fallo": 0,
+   "secuencia": "M M E M M M E"
+  },
+  "XEURBI": {
+   "n": 6,
+   "acierto": 6,
+   "a medias": 0,
+   "fallo": 0,
+   "secuencia": "C C C C C C C"
+  },
+  "Auctions/duration": {
+   "n": 4,
+   "acierto": 0,
+   "a medias": 4,
+   "fallo": 0,
+   "secuencia": "E M M M C"
+  },
+  "Banca": {
+   "n": 3,
+   "acierto": 3,
+   "a medias": 0,
+   "fallo": 0,
+   "secuencia": "C C C C"
+  }
+ },
+ "B": {
+  "conj": {
+   "dias": 32,
+   "estres": 10,
+   "v69": {
+    "auc": 0.72,
+    "avisos": 16,
+    "aciertos": 8,
+    "sorpresas": 2
+   },
+   "v610": {
+    "auc": 0.37,
+    "avisos": 3,
+    "aciertos": 0,
+    "sorpresas": 10
+   },
+   "lin": {
+    "auc": 0.79,
+    "avisos": 11,
+    "aciertos": 7,
+    "sorpresas": 3
+   },
+   "p065": {
+    "auc": 0.81,
+    "avisos": 12,
+    "aciertos": 8,
+    "sorpresas": 2
+   }
+  },
+  "fun": {
+   "dias": 32,
+   "estres": 10,
+   "v69": {
+    "auc": 0.72,
+    "avisos": 16,
+    "aciertos": 8,
+    "sorpresas": 2
+   },
+   "v610": {
+    "auc": 0.37,
+    "avisos": 3,
+    "aciertos": 0,
+    "sorpresas": 10
+   },
+   "lin": {
+    "auc": 0.79,
+    "avisos": 11,
+    "aciertos": 7,
+    "sorpresas": 3
+   },
+   "p065": {
+    "auc": 0.81,
+    "avisos": 12,
+    "aciertos": 8,
+    "sorpresas": 2
+   }
+  },
+  "cre": {
+   "dias": 32,
+   "estres": 6,
+   "v69": {
+    "auc": 0.34,
+    "avisos": 16,
+    "aciertos": 2,
+    "sorpresas": 4
+   },
+   "v610": {
+    "auc": 0.65,
+    "avisos": 3,
+    "aciertos": 1,
+    "sorpresas": 5
+   },
+   "lin": {
+    "auc": 0.34,
+    "avisos": 11,
+    "aciertos": 1,
+    "sorpresas": 5
+   },
+   "p065": {
+    "auc": 0.37,
+    "avisos": 12,
+    "aciertos": 1,
+    "sorpresas": 5
+   }
+  },
+  "mov": {
+   "dias": 32,
+   "estres": 0,
+   "v69": {
+    "auc": null,
+    "avisos": 16,
+    "aciertos": 0,
+    "sorpresas": 0
+   },
+   "v610": {
+    "auc": null,
+    "avisos": 3,
+    "aciertos": 0,
+    "sorpresas": 0
+   },
+   "lin": {
+    "auc": null,
+    "avisos": 11,
+    "aciertos": 0,
+    "sorpresas": 0
+   },
+   "p065": {
+    "auc": null,
+    "avisos": 12,
+    "aciertos": 0,
+    "sorpresas": 0
+   }
+  },
+  "exp": {
+   "dias": 32,
+   "estres": 6,
+   "v69": {
+    "auc": 0.89,
+    "avisos": 16,
+    "aciertos": 6,
+    "sorpresas": 0
+   },
+   "v610": {
+    "auc": 0.62,
+    "avisos": 3,
+    "aciertos": 2,
+    "sorpresas": 4
+   },
+   "lin": {
+    "auc": 0.7,
+    "avisos": 11,
+    "aciertos": 3,
+    "sorpresas": 3
+   },
+   "p065": {
+    "auc": 0.68,
+    "avisos": 12,
+    "aciertos": 4,
+    "sorpresas": 2
+   }
+  }
+ },
+ "B_capa": {
+  "Funding": [
+   [
+    "2026-11-02",
+    "estrés",
+    2,
+    5
+   ],
+   [
+    "2026-11-09",
+    "estrés",
+    0,
+    4
+   ],
+   [
+    "2026-11-16",
+    "mixta",
+    1,
+    5
+   ],
+   [
+    "2026-11-23",
+    "mixta",
+    3,
+    4
+   ],
+   [
+    "2026-11-30",
+    "estrés",
+    3,
+    5
+   ],
+   [
+    "2026-12-07",
+    "estrés",
+    0,
+    5
+   ],
+   [
+    "2026-12-14",
+    "mixta",
+    1,
+    4
+   ]
+  ],
+  "Crédito": [
+   [
+    "2026-11-02",
+    "calma",
+    0,
+    5
+   ],
+   [
+    "2026-11-09",
+    "estrés",
+    0,
+    4
+   ],
+   [
+    "2026-11-16",
+    "calma",
+    4,
+    5
+   ],
+   [
+    "2026-11-23",
+    "estrés",
+    0,
+    4
+   ],
+   [
+    "2026-11-30",
+    "estrés",
+    0,
+    5
+   ],
+   [
+    "2026-12-07",
+    "calma",
+    2,
+    5
+   ],
+   [
+    "2026-12-14",
+    "estrés",
+    0,
+    4
+   ]
+  ],
+  "MOVE": [
+   [
+    "2026-11-02",
+    "calma",
+    0,
+    5
+   ],
+   [
+    "2026-11-09",
+    "calma",
+    0,
+    4
+   ],
+   [
+    "2026-11-16",
+    "mixta",
+    0,
+    5
+   ],
+   [
+    "2026-11-23",
+    "mixta",
+    0,
+    4
+   ],
+   [
+    "2026-11-30",
+    "calma",
+    0,
+    5
+   ],
+   [
+    "2026-12-07",
+    "calma",
+    0,
+    5
+   ],
+   [
+    "2026-12-14",
+    "calma",
+    0,
+    4
+   ]
+  ],
+  "FedWatch": [
+   [
+    "2026-11-02",
+    "mixta",
+    0,
+    5
+   ],
+   [
+    "2026-11-09",
+    "mixta",
+    3,
+    4
+   ],
+   [
+    "2026-11-16",
+    "estrés",
+    0,
+    5
+   ],
+   [
+    "2026-11-23",
+    "mixta",
+    0,
+    4
+   ],
+   [
+    "2026-11-30",
+    "mixta",
+    3,
+    5
+   ],
+   [
+    "2026-12-07",
+    "mixta",
+    0,
+    5
+   ],
+   [
+    "2026-12-14",
+    "estrés",
+    0,
+    4
+   ]
+  ]
+ },
+ "C": {
+  "crédito +15 pb": {
+   "semanas": 155,
+   "normal": 14,
+   "tras semana de estrés": [
+    9,
+    2,
+    22
+   ],
+   "tras semana sin estrés": 15
+  },
+  "crédito −10 pb": {
+   "semanas": 155,
+   "normal": 23,
+   "tras semana de estrés": [
+    26,
+    9,
+    35
+   ],
+   "tras semana sin estrés": 22
+  },
+  "MOVE +10 %": {
+   "semanas": 309,
+   "normal": 14,
+   "tras semana de estrés": [
+    19,
+    8,
+    42
+   ],
+   "tras semana sin estrés": 13
+  },
+  "2 años +10 pb": {
+   "semanas": 310,
+   "normal": 23,
+   "tras semana de estrés": [
+    25,
+    18,
+    71
+   ],
+   "tras semana sin estrés": 22
+  },
+  "funding, algún día tenso (2024–)": {
+   "semanas": 153,
+   "normal": 35,
+   "tras semana de estrés": [
+    58,
+    31,
+    53
+   ],
+   "tras semana sin estrés": 23
+  },
+  "crédito +15 pb → funding": [
+   59,
+   13,
+   22,
+   32
+  ],
+  "MOVE +10 % → funding": [
+   44,
+   7,
+   16,
+   35
+  ],
+  "2 años +10 pb → funding": [
+   27,
+   8,
+   30,
+   38
+  ]
+ }
+}

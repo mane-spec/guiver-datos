@@ -3,15 +3,15 @@
   "vigente": {
     "orquestador": "O7",
     "arranque": "A2 (copia según copiar_a_T)",
-    "metodo": "v6.10 publicado (sobre la v6.9.1, que queda como contraste); motor 7 v2.1+VIX9D en sombra; liquidez on/off y risk on/off por día",
+    "metodo": "v6.10 publicado, sin contagio (sobre la v6.9.1, que queda como contraste); v6.10 con contagio y motor 7 v2.1+VIX9D en sombra; liquidez on/off y risk on/off por día",
     "contrato": "C5",
     "investigadores": "I3",
     "aprendizaje": "A1.1 (v6.9.1: sin excluir días por causa; factores del día)",
     "prompt_parte1": "P1 v2.1 (mínimo de SRF material: 5 bn)",
     "prompt_parte2": "P2 v5.1",
     "prompt_parte3": "P3 v6.4 (motor 7 + rezagados de crédito)",
-    "prompt_final": "v1.6 (sección Sesgo de la semana, en prueba)",
-    "plantilla_web": "v6.4 (sesgo de la semana, en prueba)",
+    "prompt_final": "v1.7 (transmisión sin diferencia apreciable; contagio en sombra)",
+    "plantilla_web": "v6.5 (transmisión sin diferencia apreciable; contagio en sombra)",
     "lote_correcciones": "P-046/P-047/P-048/P-031/P-049 (29-nov-2026)",
     "aprendizajes": "fase 7: catálogo aprendizajes/indice.json + precedentes.py (solo contexto)",
     "nivel_funding": "v1 en prueba (22-dic-2026): SOFR − IORB previsto por día, al lado de la línea on/off; no cambia probabilidades",
@@ -111,6 +111,10 @@
     {
       "fecha": "2026-12-22",
       "cambio": "añadido en prueba resultado.sesgo_semana (on / mixta / off para los pares de riesgo, de lunes a viernes), con su sección en el informe final y su línea arriba en la web. No cambia ninguna probabilidad por día. Sin demostrar: 53 semanas, p 0,10. Estudio 2026-12-22-transmision-domingo."
+    },
+    {
+      "fecha": "2026-12-22",
+      "cambio": "contagio de la liquidez EN SOMBRA (sí del usuario): la v6.10 se publica sin él y la versión con contagio va en dias[].prob_v610_contagio, evaluada al lado de la v6.10 y la v6.9.1. Fuera el 35 % frente al 18 % de transmisión: salía de la etiqueta de los estudios; con la cesta del informe es 33 % frente a 31 % (24 casos). Solo cambia cortes desde el 31-dic-2026. Repetición de 53 semanas: Brier de lado 0,254 sin contagio y 0,256 con él."
     }
   ]
 }

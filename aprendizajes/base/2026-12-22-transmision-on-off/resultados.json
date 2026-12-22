@@ -1,0 +1,106 @@
+{
+ "desde dic-2025 | normal": {
+  "dias": 158,
+  "episodios": null,
+  "on": 41,
+  "on_encogida": 41,
+  "off": 29,
+  "off_encogida": 29,
+  "fuertes on/off": [
+   8,
+   6
+  ]
+ },
+ "desde dic-2025 | tension": {
+  "dias": 77,
+  "episodios": 21,
+  "on": 30,
+  "on_encogida": 32,
+  "on_90%": [
+   23.0,
+   36.0
+  ],
+  "off": 45,
+  "off_encogida": 42,
+  "off_90%": [
+   38.0,
+   53.0
+  ],
+  "fuertes on/off": [
+   6,
+   6
+  ]
+ },
+ "desde dic-2025 | absorbe": {
+  "dias": 15,
+  "episodios": 6,
+  "on": 20,
+  "on_encogida": 32,
+  "on_90%": [
+   6.0,
+   40.0
+  ],
+  "off": 27,
+  "off_encogida": 28,
+  "off_90%": [
+   7.0,
+   50.0
+  ],
+  "fuertes on/off": [
+   7,
+   7
+  ]
+ },
+ "2019 a dic-2025 | normal": {
+  "dias": 1422,
+  "episodios": null,
+  "on": 34,
+  "on_encogida": 34,
+  "off": 29,
+  "off_encogida": 29,
+  "fuertes on/off": [
+   8,
+   6
+  ]
+ },
+ "2019 a dic-2025 | tension": {
+  "dias": 220,
+  "episodios": 34,
+  "on": 43,
+  "on_encogida": 42,
+  "on_90%": [
+   37.0,
+   49.0
+  ],
+  "off": 26,
+  "off_encogida": 26,
+  "off_90%": [
+   19.0,
+   31.0
+  ],
+  "fuertes on/off": [
+   14,
+   8
+  ]
+ },
+ "2019 a dic-2025 | absorbe": {
+  "dias": 84,
+  "episodios": 14,
+  "on": 38,
+  "on_encogida": 37,
+  "on_90%": [
+   30.0,
+   47.0
+  ],
+  "off": 31,
+  "off_encogida": 31,
+  "off_90%": [
+   21.0,
+   42.0
+  ],
+  "fuertes on/off": [
+   10,
+   11
+  ]
+ }
+}

@@ -1,0 +1,99 @@
+fecha,on,off,on_lat,off_lat,aj_sube,clases,bolsa,cal,causa,srf_D,definicion
+2025-12-05,False,False,True,False,True,lateral alcista / lateral alcista / plano,alcista,False,cantidad,0.002,R1 presión del informe
+2025-12-12,False,False,False,True,False,plano / lateral bajista / lateral bajista,alcista,False,balance,0.001,R1 presión del informe
+2025-12-22,False,False,False,False,True,plano / plano / lateral alcista,alcista,False,cantidad,0.0,R1 presión del informe
+2025-12-26,False,False,False,True,False,lateral bajista / plano / lateral bajista,alcista,True,cantidad,17.251,R1 presión del informe
+2026-01-26,False,False,True,False,True,lateral alcista / lateral alcista / lateral bajista,alcista,False,cantidad,0.001,R1 presión del informe
+2026-01-30,False,False,False,False,True,lateral alcista / plano / plano,alcista,True,cantidad,0.0,R1 presión del informe
+2026-02-17,False,False,True,False,True,lateral alcista / plano / lateral alcista,alcista,True,cantidad,30.5,R1 presión del informe
+2026-02-24,True,False,False,True,True,on / lateral bajista / lateral bajista,alcista,False,cantidad,0.0,R1 presión del informe
+2026-03-16,False,False,False,True,False,plano / lateral bajista / lateral bajista,alcista,True,cantidad,0.0,R1 presión del informe
+2026-03-31,False,False,True,False,True,lateral alcista / plano / lateral alcista,bajista,True,cantidad,0.001,R1 presión del informe
+2026-04-15,False,False,False,False,False,plano / plano / plano,alcista,True,balance,10.463,R1 presión del informe
+2026-04-24,False,False,False,False,True,lateral alcista / plano / plano,alcista,False,cantidad,0.0,R1 presión del informe
+2026-06-15,False,False,False,False,False,plano / lateral bajista / lateral alcista,alcista,True,cantidad,0.001,R1 presión del informe
+2026-08-31,False,False,False,True,False,plano / lateral bajista / lateral bajista,alcista,True,cantidad,0.002,R1 presión del informe
+2026-09-30,True,False,True,False,True,lateral bajista / on / lateral alcista,alcista,True,balance,1.2,R1 presión del informe
+2026-10-23,False,False,True,False,True,lateral alcista / lateral alcista / plano,alcista,False,balance,0.0,R1 presión del informe
+2026-11-16,False,False,False,True,False,lateral bajista / lateral bajista / lateral bajista,alcista,False,cantidad,0.002,R1 presión del informe
+2026-11-23,True,False,False,False,True,plano / lateral bajista / on,bajista,False,cantidad,0.0,R1 presión del informe
+2025-12-08,False,False,False,False,True,lateral alcista / plano / plano,alcista,False,balance,0.0,R2 tenso P-065
+2025-12-15,False,False,False,True,False,lateral bajista / lateral bajista / lateral alcista,alcista,True,cantidad,16.801,R2 tenso P-065
+2025-12-22,False,False,False,False,True,plano / plano / lateral alcista,alcista,False,cantidad,0.0,R2 tenso P-065
+2025-12-26,False,False,False,True,False,lateral bajista / plano / lateral bajista,alcista,True,cantidad,17.251,R2 tenso P-065
+2026-01-15,True,False,False,True,True,lateral bajista / lateral bajista / on,alcista,True,cantidad,0.0,R2 tenso P-065
+2026-01-30,False,False,False,False,True,lateral alcista / plano / plano,alcista,True,cantidad,0.0,R2 tenso P-065
+2026-02-10,False,True,False,True,False,lateral bajista / off / plano,alcista,False,cantidad,0.1,R2 tenso P-065
+2026-02-17,False,False,True,False,True,lateral alcista / plano / lateral alcista,alcista,True,cantidad,30.5,R2 tenso P-065
+2026-03-02,False,True,False,True,False,off / lateral alcista / lateral bajista,alcista,True,balance,9.0,R2 tenso P-065
+2026-03-16,False,False,False,True,False,plano / lateral bajista / lateral bajista,alcista,True,cantidad,0.0,R2 tenso P-065
+2026-03-31,False,False,True,False,True,lateral alcista / plano / lateral alcista,bajista,True,cantidad,0.001,R2 tenso P-065
+2026-04-10,False,False,True,False,True,lateral alcista / lateral alcista / lateral alcista,alcista,False,cantidad,0.0,R2 tenso P-065
+2026-05-22,False,False,True,False,True,lateral alcista / plano / lateral alcista,alcista,False,cantidad,0.3,R2 tenso P-065
+2026-06-01,False,False,False,False,True,lateral alcista / lateral bajista / plano,alcista,True,cantidad,0.0,R2 tenso P-065
+2026-06-12,True,False,False,False,True,on / plano / lateral bajista,alcista,False,balance,0.0,R2 tenso P-065
+2026-06-25,True,False,True,False,True,plano / on / on,alcista,False,cantidad,0.002,R2 tenso P-065
+2026-06-30,False,True,False,True,True,lateral bajista / off / lateral alcista,alcista,True,balance,0.0,R2 tenso P-065
+2026-07-10,False,False,True,False,True,plano / lateral alcista / lateral alcista,alcista,False,cantidad,0.0,R2 tenso P-065
+2026-07-21,False,False,False,False,True,plano / lateral bajista / plano,alcista,False,balance,0.0,R2 tenso P-065
+2026-07-23,False,False,False,False,True,plano / plano / plano,alcista,False,balance,0.007,R2 tenso P-065
+2026-08-17,False,False,False,True,False,lateral bajista / lateral bajista / plano,alcista,True,balance,0.001,R2 tenso P-065
+2026-08-21,False,False,False,False,True,lateral bajista / lateral alcista / plano,alcista,False,balance,0.0,R2 tenso P-065
+2026-08-31,False,False,False,True,False,plano / lateral bajista / lateral bajista,alcista,True,cantidad,0.002,R2 tenso P-065
+2026-09-15,True,False,True,False,True,plano / on / lateral alcista,alcista,True,balance,0.102,R2 tenso P-065
+2026-09-22,False,False,False,True,False,lateral bajista / plano / lateral bajista,alcista,False,cantidad,0.003,R2 tenso P-065
+2026-09-25,False,False,False,True,False,lateral bajista / lateral bajista / plano,alcista,True,cantidad,0.0,R2 tenso P-065
+2026-09-30,True,False,True,False,True,lateral bajista / on / lateral alcista,alcista,True,balance,1.2,R2 tenso P-065
+2026-10-13,False,False,False,True,False,lateral bajista / plano / lateral bajista,alcista,False,cantidad,0.0,R2 tenso P-065
+2026-10-22,False,False,True,False,True,plano / lateral alcista / lateral alcista,alcista,False,cantidad,0.001,R2 tenso P-065
+2026-10-27,False,True,False,True,False,plano / lateral bajista / off,alcista,False,cantidad,0.004,R2 tenso P-065
+2026-10-30,True,False,True,False,True,lateral bajista / lateral alcista / on,alcista,True,cantidad,0.0,R2 tenso P-065
+2026-11-16,False,False,False,True,False,lateral bajista / lateral bajista / lateral bajista,alcista,False,cantidad,0.002,R2 tenso P-065
+2026-11-24,True,False,False,False,False,lateral bajista / on / plano,bajista,False,cantidad,0.002,R2 tenso P-065
+2025-12-08,False,False,False,False,True,lateral alcista / plano / plano,alcista,False,balance,0.0,R2b tenso P-065 con SOFR>=IORB (hallado al revisar casos)
+2025-12-15,False,False,False,True,False,lateral bajista / lateral bajista / lateral alcista,alcista,True,cantidad,16.801,R2b tenso P-065 con SOFR>=IORB (hallado al revisar casos)
+2025-12-22,False,False,False,False,True,plano / plano / lateral alcista,alcista,False,cantidad,0.0,R2b tenso P-065 con SOFR>=IORB (hallado al revisar casos)
+2025-12-26,False,False,False,True,False,lateral bajista / plano / lateral bajista,alcista,True,cantidad,17.251,R2b tenso P-065 con SOFR>=IORB (hallado al revisar casos)
+2026-01-15,True,False,False,True,True,lateral bajista / lateral bajista / on,alcista,True,cantidad,0.0,R2b tenso P-065 con SOFR>=IORB (hallado al revisar casos)
+2026-01-30,False,False,False,False,True,lateral alcista / plano / plano,alcista,True,cantidad,0.0,R2b tenso P-065 con SOFR>=IORB (hallado al revisar casos)
+2026-02-10,False,True,False,True,False,lateral bajista / off / plano,alcista,False,cantidad,0.1,R2b tenso P-065 con SOFR>=IORB (hallado al revisar casos)
+2026-02-17,False,False,True,False,True,lateral alcista / plano / lateral alcista,alcista,True,cantidad,30.5,R2b tenso P-065 con SOFR>=IORB (hallado al revisar casos)
+2026-03-02,False,True,False,True,False,off / lateral alcista / lateral bajista,alcista,True,balance,9.0,R2b tenso P-065 con SOFR>=IORB (hallado al revisar casos)
+2026-03-16,False,False,False,True,False,plano / lateral bajista / lateral bajista,alcista,True,cantidad,0.0,R2b tenso P-065 con SOFR>=IORB (hallado al revisar casos)
+2026-03-31,False,False,True,False,True,lateral alcista / plano / lateral alcista,bajista,True,cantidad,0.001,R2b tenso P-065 con SOFR>=IORB (hallado al revisar casos)
+2026-04-14,False,False,False,False,True,lateral alcista / plano / plano,alcista,False,cantidad,0.002,R2b tenso P-065 con SOFR>=IORB (hallado al revisar casos)
+2026-06-01,False,False,False,False,True,lateral alcista / lateral bajista / plano,alcista,True,cantidad,0.0,R2b tenso P-065 con SOFR>=IORB (hallado al revisar casos)
+2026-06-12,True,False,False,False,True,on / plano / lateral bajista,alcista,False,balance,0.0,R2b tenso P-065 con SOFR>=IORB (hallado al revisar casos)
+2026-06-30,False,True,False,True,True,lateral bajista / off / lateral alcista,alcista,True,balance,0.0,R2b tenso P-065 con SOFR>=IORB (hallado al revisar casos)
+2026-08-17,False,False,False,True,False,lateral bajista / lateral bajista / plano,alcista,True,balance,0.001,R2b tenso P-065 con SOFR>=IORB (hallado al revisar casos)
+2026-08-21,False,False,False,False,True,lateral bajista / lateral alcista / plano,alcista,False,balance,0.0,R2b tenso P-065 con SOFR>=IORB (hallado al revisar casos)
+2026-08-31,False,False,False,True,False,plano / lateral bajista / lateral bajista,alcista,True,cantidad,0.002,R2b tenso P-065 con SOFR>=IORB (hallado al revisar casos)
+2026-09-25,False,False,False,True,False,lateral bajista / lateral bajista / plano,alcista,True,cantidad,0.0,R2b tenso P-065 con SOFR>=IORB (hallado al revisar casos)
+2026-09-30,True,False,True,False,True,lateral bajista / on / lateral alcista,alcista,True,balance,1.2,R2b tenso P-065 con SOFR>=IORB (hallado al revisar casos)
+2026-10-22,False,False,True,False,True,plano / lateral alcista / lateral alcista,alcista,False,cantidad,0.001,R2b tenso P-065 con SOFR>=IORB (hallado al revisar casos)
+2026-10-27,False,True,False,True,False,plano / lateral bajista / off,alcista,False,cantidad,0.004,R2b tenso P-065 con SOFR>=IORB (hallado al revisar casos)
+2026-10-30,True,False,True,False,True,lateral bajista / lateral alcista / on,alcista,True,cantidad,0.0,R2b tenso P-065 con SOFR>=IORB (hallado al revisar casos)
+2026-11-16,False,False,False,True,False,lateral bajista / lateral bajista / lateral bajista,alcista,False,cantidad,0.002,R2b tenso P-065 con SOFR>=IORB (hallado al revisar casos)
+2026-11-24,True,False,False,False,False,lateral bajista / on / plano,bajista,False,cantidad,0.002,R2b tenso P-065 con SOFR>=IORB (hallado al revisar casos)
+2026-01-13,False,False,False,True,False,lateral bajista / lateral alcista / lateral bajista,alcista,False,cantidad,0.102,T0 SOFR>=IORB (referencia)
+2026-01-15,True,False,False,True,True,lateral bajista / lateral bajista / on,alcista,True,cantidad,0.0,T0 SOFR>=IORB (referencia)
+2026-01-23,False,False,True,False,False,lateral bajista / lateral alcista / lateral alcista,alcista,False,cantidad,0.0,T0 SOFR>=IORB (referencia)
+2026-02-10,False,True,False,True,False,lateral bajista / off / plano,alcista,False,cantidad,0.1,T0 SOFR>=IORB (referencia)
+2026-03-12,False,True,False,False,True,off / lateral alcista / plano,alcista,False,balance,0.006,T0 SOFR>=IORB (referencia)
+2026-03-26,False,True,False,True,False,lateral bajista / off / lateral alcista,bajista,False,balance,0.002,T0 SOFR>=IORB (referencia)
+2026-03-31,False,False,True,False,True,lateral alcista / plano / lateral alcista,bajista,True,cantidad,0.001,T0 SOFR>=IORB (referencia)
+2026-04-14,False,False,False,False,True,lateral alcista / plano / plano,alcista,False,cantidad,0.002,T0 SOFR>=IORB (referencia)
+2026-04-23,False,False,True,False,True,lateral alcista / lateral alcista / plano,alcista,False,balance,0.0,T0 SOFR>=IORB (referencia)
+2026-06-01,False,False,False,False,True,lateral alcista / lateral bajista / plano,alcista,True,cantidad,0.0,T0 SOFR>=IORB (referencia)
+2026-06-12,True,False,False,False,True,on / plano / lateral bajista,alcista,False,balance,0.0,T0 SOFR>=IORB (referencia)
+2026-06-30,False,True,False,True,True,lateral bajista / off / lateral alcista,alcista,True,balance,0.0,T0 SOFR>=IORB (referencia)
+2026-07-28,False,False,False,True,False,lateral bajista / lateral bajista / plano,alcista,False,cantidad,0.009,T0 SOFR>=IORB (referencia)
+2026-08-06,False,False,False,False,True,plano / lateral alcista / plano,alcista,False,balance,0.0,T0 SOFR>=IORB (referencia)
+2026-08-17,False,False,False,True,False,lateral bajista / lateral bajista / plano,alcista,True,balance,0.001,T0 SOFR>=IORB (referencia)
+2026-08-21,False,False,False,False,True,lateral bajista / lateral alcista / plano,alcista,False,balance,0.0,T0 SOFR>=IORB (referencia)
+2026-08-28,False,False,False,False,False,plano / plano / lateral bajista,alcista,True,balance,0.001,T0 SOFR>=IORB (referencia)
+2026-09-25,False,False,False,True,False,lateral bajista / lateral bajista / plano,alcista,True,cantidad,0.0,T0 SOFR>=IORB (referencia)
+2026-09-30,True,False,True,False,True,lateral bajista / on / lateral alcista,alcista,True,balance,1.2,T0 SOFR>=IORB (referencia)
+2026-10-06,False,False,False,True,True,lateral bajista / lateral bajista / lateral alcista,alcista,False,cantidad,0.0,T0 SOFR>=IORB (referencia)
+2026-10-22,False,False,True,False,True,plano / lateral alcista / lateral alcista,alcista,False,cantidad,0.001,T0 SOFR>=IORB (referencia)
+2026-11-12,False,True,False,True,False,plano / off / lateral bajista,alcista,False,balance,0.001,T0 SOFR>=IORB (referencia)

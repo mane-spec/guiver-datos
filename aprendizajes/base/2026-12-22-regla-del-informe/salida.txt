@@ -1,0 +1,218 @@
+{
+ "A dic25-dic26 | R1 presión del informe": {
+  "on_lat": {
+   "n": 18,
+   "obs_%": 33,
+   "normal_%": 32,
+   "dif": 1,
+   "p": 1.0,
+   "encogida_%": 33
+  },
+  "off_lat": {
+   "n": 18,
+   "obs_%": 33,
+   "normal_%": 27,
+   "dif": 6,
+   "p": 0.587,
+   "encogida_%": 30
+  },
+  "con SRF": {
+   "on_lat": {
+    "n": 4,
+    "obs_%": 50,
+    "normal_%": 28,
+    "dif": 22,
+    "p": 0.586,
+    "encogida_%": 31
+   },
+   "off_lat": {
+    "n": 4,
+    "obs_%": 25,
+    "normal_%": 33,
+    "dif": -8,
+    "p": 1.0,
+    "encogida_%": 32
+   }
+  },
+  "sin SRF": {
+   "on_lat": {
+    "n": 14,
+    "obs_%": 29,
+    "normal_%": 33,
+    "dif": -5,
+    "p": 0.789,
+    "encogida_%": 31
+   },
+   "off_lat": {
+    "n": 14,
+    "obs_%": 36,
+    "normal_%": 25,
+    "dif": 11,
+    "p": 0.536,
+    "encogida_%": 29
+   }
+  }
+ },
+ "A dic25-dic26 | R2 tenso P-065": {
+  "on_lat": {
+   "n": 33,
+   "obs_%": 30,
+   "normal_%": 30,
+   "dif": 0,
+   "p": 1.0,
+   "encogida_%": 30
+  },
+  "off_lat": {
+   "n": 33,
+   "obs_%": 42,
+   "normal_%": 20,
+   "dif": 23,
+   "p": 0.002,
+   "encogida_%": 34
+  }
+ },
+ "A dic25-dic26 | R2b tenso P-065 con SOFR>=IORB (hallado al revisar casos)": {
+  "on_lat": {
+   "n": 25,
+   "obs_%": 20,
+   "normal_%": 34,
+   "dif": -14,
+   "p": 0.204,
+   "encogida_%": 26
+  },
+  "off_lat": {
+   "n": 25,
+   "obs_%": 48,
+   "normal_%": 18,
+   "dif": 30,
+   "p": 0.0,
+   "encogida_%": 35
+  }
+ },
+ "A dic25-dic26 | T0 SOFR>=IORB (referencia)": {
+  "on_lat": {
+   "n": 22,
+   "obs_%": 23,
+   "normal_%": 37,
+   "dif": -14,
+   "p": 0.185,
+   "encogida_%": 30
+  },
+  "off_lat": {
+   "n": 22,
+   "obs_%": 45,
+   "normal_%": 13,
+   "dif": 33,
+   "p": 0.0,
+   "encogida_%": 30
+  }
+ },
+ "B 2019-nov25 | R1 presión del informe": {
+  "on_lat": {
+   "n": 41,
+   "obs_%": 32,
+   "normal_%": 30,
+   "dif": 2,
+   "p": 0.868,
+   "encogida_%": 31
+  },
+  "off_lat": {
+   "n": 41,
+   "obs_%": 15,
+   "normal_%": 23,
+   "dif": -8,
+   "p": 0.262,
+   "encogida_%": 17
+  },
+  "con SRF": {
+   "on_lat": {
+    "n": 17,
+    "obs_%": 41,
+    "normal_%": 31,
+    "dif": 10,
+    "p": 0.43,
+    "encogida_%": 36
+   },
+   "off_lat": {
+    "n": 17,
+    "obs_%": 12,
+    "normal_%": 23,
+    "dif": -12,
+    "p": 0.38,
+    "encogida_%": 18
+   }
+  },
+  "sin SRF": {
+   "on_lat": {
+    "n": 24,
+    "obs_%": 25,
+    "normal_%": 29,
+    "dif": -4,
+    "p": 0.671,
+    "encogida_%": 27
+   },
+   "off_lat": {
+    "n": 24,
+    "obs_%": 17,
+    "normal_%": 22,
+    "dif": -5,
+    "p": 0.623,
+    "encogida_%": 19
+   }
+  }
+ },
+ "B 2019-nov25 | R2 tenso P-065": {
+  "on_lat": {
+   "n": 116,
+   "obs_%": 35,
+   "normal_%": 30,
+   "dif": 6,
+   "p": 0.188,
+   "encogida_%": 34
+  },
+  "off_lat": {
+   "n": 116,
+   "obs_%": 21,
+   "normal_%": 22,
+   "dif": -2,
+   "p": 0.667,
+   "encogida_%": 21
+  }
+ },
+ "B 2019-nov25 | R2b tenso P-065 con SOFR>=IORB (hallado al revisar casos)": {
+  "on_lat": {
+   "n": 57,
+   "obs_%": 44,
+   "normal_%": 30,
+   "dif": 14,
+   "p": 0.032,
+   "encogida_%": 40
+  },
+  "off_lat": {
+   "n": 57,
+   "obs_%": 18,
+   "normal_%": 23,
+   "dif": -5,
+   "p": 0.352,
+   "encogida_%": 19
+  }
+ },
+ "B 2019-nov25 | T0 SOFR>=IORB (referencia)": {
+  "on_lat": {
+   "n": 50,
+   "obs_%": 36,
+   "normal_%": 30,
+   "dif": 6,
+   "p": 0.352,
+   "encogida_%": 34
+  },
+  "off_lat": {
+   "n": 50,
+   "obs_%": 16,
+   "normal_%": 24,
+   "dif": -8,
+   "p": 0.242,
+   "encogida_%": 18
+  }
+ }
+}

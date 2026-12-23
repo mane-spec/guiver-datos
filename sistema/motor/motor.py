@@ -797,8 +797,22 @@ SESGO_MOVE_CADUCA = 90               # días naturales tras los que se avisa de 
 SESGO_P_TENSION = 50
 SESGO_TABLA = {                      # condiciones que se cumplen: (estado, % on encogido, semanas que subió el grupo, casos)
     2: ("semana inclinada a off", 41, 3, 11), 1: ("semana mixta", 55, 16, 29), 0: ("semana inclinada a on", 73, 11, 13)}
-SESGO_PARES_RIESGO = ["AUDJPY", "NZDJPY", "CADJPY", "GBPJPY", "AUDUSD", "NZDUSD", "AUDCHF", "NZDCHF", "EURAUD (al revés)", "GBPAUD (al revés)", "EURNZD (al revés)"]
-SESGO_PARES_FLOJOS = ["AUDNZD", "EURGBP"]
+# GUÍA ÚNICA DE PARES (23-dic-2026, sí del usuario: «vamos a ponerlo entonces en el sistema de aquí y en GitHub»; estudio
+# claude/estudio-2026-12-23-nuevo-vs-anterior del proyecto, antes.py y par_a_par.csv). Medido par a par en 2021-26 (301 semanas, 21 pares), como
+# opera el usuario: TP = stop = 90 % del ATR diario de 14 sesiones, 11 ventanas de entrada y salida, lo que se toca antes. «Sirve» = comprar el
+# lado de riesgo del par rinde más con «a favor» que con «en contra» en 2021-23 y en 2024-26, y con claridad (p < 0,10); «un poco» = mismo signo
+# en las dos mitades pero flojo; «no» = signo distinto en alguna mitad. Las dos frases flojas apenas separan en ningún par: lo que cuenta son las
+# fuertes. AUDNZD no entró en esa medida; sigue en «no» por la prueba 211 (no responde a la lectura). Es un cálculo hacia atrás, sin horquilla y
+# con pocas semanas fuertes antes de 2025 (32). Es la única lista de pares del sistema: sesgo de la semana, lectura, trading bias, registro y web.
+# «(al revés)» = comprar riesgo es vender el par. No cambia ninguna probabilidad ni los estados guardados.
+GUIA_PARES = {"sirve": ["NZDJPY", "AUDJPY", "CADJPY", "GBPJPY", "EURJPY", "NZDUSD", "AUDUSD", "NZDCHF", "AUDCHF", "GBPCHF"],
+              "un_poco": ["GBPUSD", "USDCAD (al revés)", "GBPCAD (al revés)", "GBPAUD (al revés)", "EURNZD (al revés)"],
+              "no": ["EURGBP", "EURCAD", "GBPNZD", "USDCHF", "NZDCAD", "EURAUD", "AUDNZD"],
+              "con_frase_floja": "con viento flojo, a favor o en contra, el viento no ayuda en ningún par: manda tu análisis",
+              "nota": "Calculado hacia atrás (2021-26, con TP y stop del 90 % del ATR diario), sin contar la horquilla y con pocas semanas de viento fuerte antes de 2025. Es una pista, no una previsión."}
+GUIA_PARES_VERSION = "v1 (23-dic-2026)"
+SESGO_PARES_RIESGO = GUIA_PARES["sirve"]          # antes: los 11 pares con los que se midió; desde el 23-dic, los pares donde el viento sirve
+SESGO_PARES_FLOJOS = GUIA_PARES["no"]             # antes: AUDNZD y EURGBP; desde el 23-dic, todos los pares donde el viento no dice nada
 
 def aplicar_sesgo_semana(d3, res):
     """Añade resultado.sesgo_semana. Si falta el nivel previsto o el MOVE de la última semana, no lo calcula y deja un aviso."""
@@ -838,10 +852,10 @@ def aplicar_sesgo_semana(d3, res):
 # En el resto el saldo separa +0,25 % (t 2,0): 2023 +0,38, 2024 +0,48, 2025 +0,06, 2026 +0,38; quedan 17 semanas de principios de 2022 al revés.
 # La combinación «tipo oficial y 2 años» se eligió después de ver que cada uno por separado no bastaba: es una pista, no una prueba.
 LECTURA_TABLA = {                    # estado: (lado, qué pares, semanas que subieron, semanas, media en %), 2022-2026 sin la Fed apretando
-    "a favor": ("on", "cruces de riesgo, lado on", 39, 59, 0.25), "algo a favor": ("on", "ligera inclinación a on: cruces flojos o riesgo con poco tamaño", 22, 39, 0.18),
-    "algo en contra": ("off", "ligera inclinación a off: cruces flojos o riesgo con poco tamaño", 20, 37, -0.02), "en contra": ("off", "cruces de riesgo, lado off", 34, 61, -0.04)}
+    "a favor": ("on", "viento fuerte a favor de comprar riesgo: si tu análisis va a favor del riesgo, elige pares donde el viento sirve", 39, 59, 0.25), "algo a favor": ("on", "viento flojo a favor: no ayuda, manda tu análisis", 22, 39, 0.18),
+    "algo en contra": ("off", "viento flojo en contra: no ayuda, manda tu análisis", 20, 37, -0.02), "en contra": ("off", "viento fuerte en contra de comprar riesgo: si tu análisis va risk-off, elige pares donde el viento sirve", 34, 61, -0.04)}
 LECTURA_CICLO_SESIONES, LECTURA_CICLO_PB = 50, 25
-LECTURA_CICLO_APRIETA = ("off", "ligera inclinación a off por el ciclo de la Fed: cruces flojos o riesgo con poco tamaño", 32, 63, 0.0)
+LECTURA_CICLO_APRIETA = ("off", "viento flojo en contra por el ciclo de la Fed: no ayuda, manda tu análisis", 32, 63, 0.0)
 
 def ciclo_fed(ruta_series, corte):
     """{aprieta, tipo_oficial, dos_anios_pb, sesiones} con el IORB y el 2 años del paquete semanal hasta `corte`, o None si no alcanzan."""
@@ -900,8 +914,11 @@ def graduar_por_tension(sesgo, dias):
 # Condición de uso (pruebas 202-205): con el ON RRP por encima de 500.000 M (2022-23) el saldo no separó (+0,06 frente a +0,33 con RRP bajo).
 LECTURA_PROB_LADO = {"a favor": {"dias_on": 64, "semanas_al_alza": 72, "semanas": 32}, "algo a favor": {"dias_on": 61, "semanas_al_alza": 56, "semanas": 48},
                      "algo en contra": {"dias_on": 52, "semanas_al_alza": 50, "semanas": 30}, "en contra": {"dias_on": 51, "semanas_al_alza": 51, "semanas": 45}, "general": {"dias_on": 57, "semanas_al_alza": 57}}
-LECTURA_QUE_PARES = {"a favor": "NZD y AUD contra yen, franco y dólar (NZDJPY, AUDJPY, NZDCHF, AUDCHF, NZDUSD, AUDUSD)", "algo a favor": "los mismos, con menos tamaño",
-                     "algo en contra": "menos tamaño o cruces flojos (AUDNZD, EURGBP); los cruces con franco no son flojos", "en contra": "menos tamaño o cruces flojos (AUDNZD, EURGBP); los cruces con franco no son flojos; ir corto paga swap"}
+_sirve, _no = ", ".join(GUIA_PARES["sirve"]), ", ".join(GUIA_PARES["no"])
+LECTURA_QUE_PARES = {"a favor": f"viento fuerte: si tu análisis va a favor del riesgo, elige entre {_sirve}; en {_no} el viento no dice nada",
+                     "algo a favor": "viento flojo: no ayuda en ningún par, manda tu análisis",
+                     "algo en contra": "viento flojo: no ayuda en ningún par, manda tu análisis",
+                     "en contra": f"viento fuerte: si tu análisis va risk-off, elige entre {_sirve}, por el lado de vender riesgo (ir corto paga swap); en {_no} el viento no dice nada"}
 LECTURA_FIJA = {"cambios_si_se_recalculara": 57, "semanas": 155, "a_favor_lun_mie_pct": 0.29, "a_favor_jue_vie_pct": 0.05, "en_contra_lun_mie_pct": 0.15, "en_contra_jue_vie_pct": -0.16}
 LECTURA_CONDICION = "El saldo solo está comprobado con el ON RRP por debajo de 500.000 M (hoy está casi a cero). En 2022-23, con 2 billones aparcados, no separó."
 LECTURA_POR_ANIO = {"2022": -0.42, "2023": 0.38, "2024": 0.48, "2025": 0.06, "2026": 0.38}   # a favor − en contra (por signo), % semanal de los pares, sin la Fed apretando
@@ -959,7 +976,7 @@ def aplicar_lectura_domingo(d3, res, ruta_datos3=None, registro=None):
         res["lectura_domingo"] = {"ciclo": ciclo, "sesgo": sesgo, "semana": sem, "dias": dias, "tabla": {k: {"sube": v[2], "semanas": v[3], "media_pct": v[4]} for k, v in LECTURA_TABLA.items()},
             "por_anio": LECTURA_POR_ANIO, "tension": LECTURA_TENSION, "revision": LECTURA_REVISION, "pares_riesgo": SESGO_PARES_RIESGO, "pares_flojos": SESGO_PARES_FLOJOS,
             "prob_lado": {"estado": LECTURA_PROB_LADO.get(sesgo["estado"]) if sesgo else None, "general": LECTURA_PROB_LADO["general"], "tabla": {k: v for k, v in LECTURA_PROB_LADO.items() if k != "general"}},
-            "que_pares": LECTURA_QUE_PARES.get(sesgo["estado"]) if sesgo else None, "fija": LECTURA_FIJA, "condicion": LECTURA_CONDICION,
+            "que_pares": LECTURA_QUE_PARES.get(sesgo["estado"]) if sesgo else None, "guia_pares": GUIA_PARES, "fija": LECTURA_FIJA, "condicion": LECTURA_CONDICION,
             "nota": "En prueba y sin demostrar. La liquidez no da la dirección: da sesgo y tamaño. Semana: saldo de sorpresas de funding de la semana que acaba "
                     "(negativo = mejor de lo previsto = a favor). Primera capa: el ciclo de la Fed; si aprieta (tipo oficial y 2 años subiendo), el saldo no se usa porque salió al revés. Sin apretar separó en 2023, 2024 y 2026, nada en 2025. Las dos capas van juntas: si además se prevé tensión de financiación, la lectura a favor queda amortiguada y la lectura en contra, reforzada (sesgo de grado, sin demostrar). El sesgo sale el domingo y vale toda la semana: no se recalcula a mitad. El lado de cada día no tiene señal demostrada. No cambia ninguna probabilidad."}
     except Exception as e:
@@ -1033,7 +1050,8 @@ def aplicar_trading_bias(d3, res, ruta_datos3=None):
                           "casos": TRADING_BIAS_DOLAR[a].get(ed)})
         filas += [{"activo": a, "sesgo": "sin sesgo propio", "origen": "ninguna regla comprobada", "casos": None} for a in TRADING_BIAS_SIN]
         res["trading_bias"] = {"version": "v2 en prueba", "fijo": True, "riesgo": {"estado": est, "lectura": sesgo and sesgo["estado"], "lado": sesgo and sesgo["lado"],
-                                                                                 "sentido_registro": sesgo and TRADING_BIAS_SENTIDO.get(sesgo.get("estado")), "funding_previsto": fund},
+                                                                                 "sentido_registro": sesgo and TRADING_BIAS_SENTIDO.get(sesgo.get("estado")), "funding_previsto": fund,
+                                                                                 "que_pares": sesgo and LECTURA_QUE_PARES.get(sesgo.get("estado")), "guia_pares": GUIA_PARES},
                                "dolar": {"dos_anios_pb": d2, "sesiones": TRADING_BIAS_SESIONES, "estado": ed}, "filas": filas, "nota": TRADING_BIAS_NOTA}
     except Exception as e:
         res["avisos"].append(f"trading bias no calculado: {e}")
@@ -1757,6 +1775,10 @@ def selftest():
             c_ = ciclo_fed(os.path.join(t_, "series.csv"), "2026-12-31"); assert c_["aprieta"] and c_["tipo_oficial"] == "sube", c_   # con días naturales salía «igual»
             assert l_["prob_lado"]["estado"] == LECTURA_PROB_LADO["algo a favor"] and l_["que_pares"] == LECTURA_QUE_PARES["algo a favor"] and l_["fija"]["semanas"] == 155 and "ON RRP" in l_["condicion"]   # v1.4
             assert set(LECTURA_PROB_LADO) - {"general"} == set(LECTURA_TABLA) == set(LECTURA_QUE_PARES)
+            assert l_["guia_pares"] is GUIA_PARES and l_["pares_riesgo"] == GUIA_PARES["sirve"] and l_["pares_flojos"] == GUIA_PARES["no"] and tb_["riesgo"]["guia_pares"] is GUIA_PARES   # una sola guía de pares
+            _g = [p.split(" ")[0] for k in ("sirve", "un_poco", "no") for p in GUIA_PARES[k]]; assert len(_g) == len(set(_g)) == 22 and "EURJPY" in GUIA_PARES["sirve"] and "EURGBP" in GUIA_PARES["no"]
+            assert "manda tu análisis" in LECTURA_QUE_PARES["algo a favor"] == LECTURA_QUE_PARES["algo en contra"] and all(p in LECTURA_QUE_PARES["en contra"] for p in GUIA_PARES["sirve"]) and tb_["riesgo"]["que_pares"] == LECTURA_QUE_PARES["algo a favor"]
+            assert not any(t in str([LECTURA_TABLA, LECTURA_CICLO_APRIETA, LECTURA_QUE_PARES]) for t in ("cruces flojos", "poco tamaño"))
             v_ = lec_(-1, os.path.join(t_, "no")); assert v_["lectura_domingo"]["prob_lado"]["estado"] is None and v_["lectura_domingo"]["que_pares"] is None
             v_ = lec_(-1, os.path.join(t_, "no")); assert v_["lectura_domingo"]["semana"] is None and v_["avisos"] and v_["lectura_domingo"]["dias"][0]["acompana"] is None
     assert ses_(50, 80)["sesgo_semana"]["estado"] == "semana inclinada a off" and not ses_(50, 80)["avisos"]

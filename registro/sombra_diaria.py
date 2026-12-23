@@ -27,9 +27,10 @@ H1 = {"primer_dia": 0.30, "normal": 0.13}
 H1B = {"primer_dia": 0.35, "normal": 0.18}   # añadido 22-dic-2026: regla del motor (P-065 con SOFR ≥ IORB)
 # Reuniones del FOMC (día de la decisión). 2027 copiado el 23-dic-2026 de federalreserve.gov/monetarypolicy/fomccalendars.htm;
 # son fechas provisionales (la Fed confirma cada una en la reunión anterior): repasar la lista si cambia alguna.
-# La del 26-27 de octubre figura como «Monetary Policy Strategy Meeting». Para 2028 la página solo da el 25-26 de enero.
+# La reunión del 26-27 de octubre de 2027 NO está en la lista: es solo de estrategia y no anuncia decisión de tipos
+# (nota de la Fed del 12-nov-2026). Para 2028 la página solo da el 25-26 de enero.
 FOMC = {"2026-12-09",
-        "2027-01-27", "2027-03-17", "2027-04-28", "2027-06-09", "2027-07-28", "2027-09-15", "2027-10-27", "2027-11-17"}
+        "2027-01-27", "2027-03-17", "2027-04-28", "2027-06-09", "2027-07-28", "2027-09-15", "2027-11-17"}
 CAMPOS = ["fecha", "registrado_utc", "regimen", "sofr", "tgcr", "sofr_p99", "iorb", "sofr_iorb_pb", "tgcr_iorb_pb", "p99_iorb_pb",
           "cambio_pb", "tension", "primer_dia", "r1", "r2_tenso", "r2b", "control", "srf_bn", "on_rrp_bn", "tga_bn", "tga_fecha", "prevista", "motivo_prevista", "dgs10_cambio_pb", "causa", "fomc",
           "p_lado_off", "p_lado_off_h1b", "h1c_cancelacion", "clases_D1_D3", "lado_off", "off_fuerte", "on_fuerte", "cerrado_utc",

@@ -41,7 +41,7 @@ FASE 1A — MODO inicio
 2. Carpeta de la semana en el proyecto: SP = semanas/<OBJ_LUNES>/. En MODO_PRUEBA = sí usa SP = pruebas/<OBJ_LUNES>/, para no mezclar archivos de prueba con los reales, y en el resto del documento lee "semanas/<OBJ>/" como SP.
    W = T/semanas/<OBJ_LUNES>/ (créala, con W/notas/parte1/, parte2/, parte3/). Construye T/marcadores.json = marcadores de fechas.json + CARPETA = W (ruta absoluta con barra final) · MOTOR = T/motor.py · HISTORIAL = T/historial.json · BASE_VIGENTE = historial.base_vigente como "on/neu/off" · FECHA_RECALIBRACION = historial.fecha_recalibracion · SKILL_RESEARCHER.
 2b. Paquete de la semana (P-039): si existe T/guiver-datos/paquete/<REV_VIERNES>/manifiesto.json (REV_VIERNES de fechas.json), copia esa carpeta a W/datos_api/ y DATOS_API = W/datos_api/ (ruta absoluta). Si no existe (o PAQUETE = "no disponible"): DATOS_API = "no disponible". No lo añadas a T/marcadores.json. Tras el paso 5, anota en incidencias "paquete de datos: <fuentes_ok>/<fuentes_total> fuentes OK, corte <REV_VIERNES>" o "paquete de datos ausente para <REV_VIERNES>; todo con WebFetch".
-3. Semana anterior: descarga, si existen, semanas/<REV_LUNES>/datos3.json y puente3.txt a T/anterior/. PUENTE3_ANTERIOR y DATOS3_ANTERIOR = sus rutas, o "no disponible".
+3. Semana anterior: descarga, si existen, semanas/<REV_LUNES>/datos3.json, puente3.txt y sesgos.json a T/anterior/ (sesgos.json, desde el 23-dic-2026: trading bias y avisos de tesis de la semana anterior; si no existe, no pasa nada). PUENTE3_ANTERIOR y DATOS3_ANTERIOR = sus rutas, o "no disponible".
 4. Captura del GLI: busca en el proyecto una imagen con "gli" en el nombre y fecha posterior al viernes de REV; si existe, descárgala a W/gli_captura.png y CAPTURA_GLI = esa ruta; si no, "no disponible".
 5. python3 T/motor.py estado init W/estado.json T/marcadores.json <MODO_PRUEBA>
 6. Sube W/estado.json a semanas/<OBJ_LUNES>/estado.json y registro/semana_en_curso.json = {"obj_lunes": …, "estado": "en curso", "modo_prueba": …}.
@@ -112,7 +112,7 @@ e2) final (documento final de la semana; nunca se omite):
    - python3 T/motor.py rellenar T/final.md T/marcadores.json W/prompt_final.md
    - Lanza un agente redactor nuevo (general-purpose, primer plano) con: INSTRUCCIONES OPERATIVAS + "Lee íntegros T/contrato.md y W/prompt_final.md (rutas absolutas) y cúmplelos. No investigues: todo sale de los archivos de W."
    - python3 T/motor.py validar_final W T/marcadores.json → si hay errores, un ciclo de corrección con el mismo agente (SendMessage) o uno nuevo con la lista de errores; valida otra vez. Lo que siga fallando va a incidencias.
-   - Sube W/informe_final.md a semanas/<OBJ>/informe_final.md y estado.json.
+   - Sube W/informe_final.md a semanas/<OBJ>/informe_final.md, W/sesgos.json (si el redactor lo escribió) a semanas/<OBJ>/sesgos.json y estado.json.
 
 f) simulador: python3 T/build.py --historial T/historial.json --semana W --plantilla T/plantilla.html --salida T/simulador.html --motor T/motor.py --pdf W/informe_final.pdf. Sube T/simulador.html a semanas/<OBJ>/simulador.html. (El PDF no se puede guardar en el proyecto: se entrega en el aviso. El simulador lleva el informe final como primera pestaña y el botón "Imprimir / guardar PDF".)
 

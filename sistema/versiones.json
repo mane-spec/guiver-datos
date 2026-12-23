@@ -11,13 +11,13 @@
     "prompt_parte2": "P2 v5.1",
     "prompt_parte3": "P3 v6.4 (motor 7 + rezagados de crédito; textos al día con la v6.10)",
     "prompt_final": "v1.7 (transmisión sin diferencia apreciable; contagio en sombra)",
-    "plantilla_web": "v6.8 (lectura del domingo: el ciclo de la Fed como primera capa)",
+    "plantilla_web": "v6.9 (lectura del domingo: el ciclo de la Fed delante y la tensión prevista gradúa)",
     "lote_correcciones": "P-046/P-047/P-048/P-031/P-049 (29-nov-2026)",
     "aprendizajes": "fase 7: catálogo aprendizajes/indice.json + precedentes.py (solo contexto)",
     "nivel_funding": "v1 en prueba (22-dic-2026): SOFR − IORB previsto por día, al lado de la línea on/off; no cambia probabilidades",
     "motor7": "v1 (18-dic-2026): coeficientes en sistema/motor/motor7_coef.json; calendario en calendario_eventos.json",
     "sesgo_semana": "v1 en prueba (22-dic-2026): tensión prevista ≥ 50 % y MOVE sobre 75,0; no cambia probabilidades",
-    "lectura_domingo": "v1.2 en prueba (ciclo de la Fed delante) (22-dic-2026): semana de liquidez en cuatro estados (saldo de sorpresas), aviso de tensión por día y lado del motor; no cambia probabilidades"
+    "lectura_domingo": "v1.3 en prueba (ciclo de la Fed delante; la tensión prevista amortigua o refuerza) (23-dic-2026): semana de liquidez en cuatro estados (saldo de sorpresas), aviso de tensión por día y lado del motor; no cambia probabilidades"
   },
   "copiar_a_T": {
     "sistema/manifiesto.json": "manifiesto.json",
@@ -132,6 +132,10 @@
     {
       "fecha": "2026-12-22",
       "cambio": "lectura del domingo v1.2 (corrección del usuario: la política de tipos de la Fed es lo primero que manda en la liquidez; anexo 6 del estudio 2026-12-22-transmision-sorpresa): primera capa = ciclo de la Fed. «Aprieta» si el IORB y el 2 años (≥ 25 pb) han subido en 50 sesiones; entonces el saldo de sorpresas no se usa (ahí salió al revés: −0,38 %, 63 semanas de 2022, 2023 y 2026) y manda el ciclo, ligera inclinación a off. Sin apretar, el saldo separa +0,25 % (t 2,0; 196 semanas): 2023 +0,38, 2024 +0,48, 2025 +0,06, 2026 +0,38; quedan 17 semanas de principios de 2022 al revés. La combinación se eligió mirando: pista, no prueba. No cambia ninguna probabilidad."
+    },
+    {
+      "fecha": "2026-12-23",
+      "cambio": "lectura del domingo v1.3 (corrección del usuario: el interruptor «o ciclo o financiación» es reduccionista; consejo 45, estudio 2026-12-23-fed-y-liquidez, preregistrado): las dos capas van juntas. La dirección la sigue poniendo el ciclo de la Fed y, sin apretar, el saldo de sorpresas; la tensión de financiación prevista el domingo (algún día con p ≥ 50 %) gradúa un escalón: a favor → algo a favor (amortiguado); algo en contra o Fed apretando → en contra (reforzado). Sin la Fed apretando, con tensión prevista los pares dejaron −0,10 % (38 semanas) frente a +0,14 % (158); con la bolsa al alza suben menos (+0,18 frente a +0,37) y a la baja caen más (−0,48 frente a −0,20); réplica 2018-20 con AUD/JPY −0,27 % frente a +0,16 %. Sesgo de grado, no prueba (p 0,09 y 0,12; relajando en 2022-26 casi no se nota). «Fed aprieta + tensión» solo tiene 3 semanas de finales de 2026: marcada sin historia. No cambia ninguna probabilidad."
     }
   ]
 }

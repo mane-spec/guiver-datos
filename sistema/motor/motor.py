@@ -855,6 +855,33 @@ def ciclo_fed(ruta_series, corte):
     d2 = round((y2[-1] - y2[-1 - n]) * 100)
     return {"aprieta": io[-1] > io[-1 - n] and d2 >= LECTURA_CICLO_PB, "tipo_oficial": "sube" if io[-1] > io[-1 - n] else "baja" if io[-1] < io[-1 - n] else "igual",
             "dos_anios_pb": d2, "sesiones": n}
+# LAS DOS CAPAS JUNTAS (v1.3, 23-dic-2026; corrección del usuario: «el interruptor es reduccionista: si la Fed aprieta y encima hay tensión, es aún mayor;
+# si la Fed relaja pero la liquidez aprieta, el movimiento es menos fuerte»; consejo 45, estudio 2026-12-23-fed-y-liquidez, preregistrado).
+# La dirección la sigue poniendo lo de arriba (ciclo delante, luego saldo). La tensión de financiación PREVISTA el domingo (algún día con p ≥ 50 %)
+# gradúa: a favor → «algo a favor» (amortiguado); en contra o Fed apretando → «en contra» (reforzado). Medido con los 11 pares de riesgo:
+# sin la Fed apretando, con tensión −0,10 % (38 semanas) frente a +0,14 % (158); con la bolsa al alza suben menos (+0,18 frente a +0,37) y a la baja
+# caen más (−0,48 frente a −0,20). Réplica 2018-20 (AUD/JPY): −0,27 % frente a +0,16 %, mismo signo. Es un sesgo de grado, NO una prueba: ninguna
+# diferencia es concluyente por sí sola (p 0,09 y 0,12) y relajando en 2022-26 casi no se nota (+0,01 frente a +0,07). La casilla «Fed aprieta + tensión»
+# solo tiene 3 semanas (finales de 2026; las tres bajaron, −0,17 % de media): va marcada como sin historia que la respalde.
+LECTURA_TENSION_P = 50
+LECTURA_TENSION = {"sin_apretar": {"con": {"media_pct": -0.10, "sube": 21, "semanas": 38}, "sin": {"media_pct": 0.14, "sube": 94, "semanas": 158}},
+                   "bolsa_al_alza": {"con": 0.18, "sin": 0.37}, "bolsa_a_la_baja": {"con": -0.48, "sin": -0.20},
+                   "fed_aprieta": {"con": {"media_pct": -0.17, "sube": 0, "semanas": 3}, "sin": {"media_pct": 0.0, "sube": 32, "semanas": 60}},
+                   "replica_2018_20_audjpy": {"con": -0.27, "sin": 0.16}}
+LECTURA_GRADO = {"a favor": "algo a favor", "algo en contra": "en contra"}      # un escalón hacia «en contra»; los otros dos estados no cambian de nombre
+
+def graduar_por_tension(sesgo, dias):
+    """Añade a `sesgo` estado_base, tension_prevista y grado; con tensión prevista mueve el estado un escalón (LECTURA_GRADO). No toca el lado."""
+    if not sesgo: return sesgo
+    tp = [x["tension_p"] for x in dias if x.get("tension_p") is not None]
+    sesgo["estado_base"], sesgo["tension_prevista"], sesgo["grado"] = sesgo["estado"], (max(tp) >= LECTURA_TENSION_P) if tp else None, None
+    if sesgo["tension_prevista"]:
+        sesgo["grado"] = "amortiguado" if sesgo["lado"] == "on" else "reforzado"
+        nuevo = LECTURA_GRADO.get(sesgo["estado"])
+        if nuevo:
+            sesgo["estado"] = nuevo
+            sesgo["pares"] = LECTURA_TABLA[nuevo][1] + (" (la Fed aprieta y además se prevé tensión: sin historia que lo respalde, 3 semanas)" if sesgo["manda"] == "ciclo" else "")
+    return sesgo
 LECTURA_POR_ANIO = {"2022": -0.42, "2023": 0.38, "2024": 0.48, "2025": 0.06, "2026": 0.38}   # a favor − en contra (por signo), % semanal de los pares, sin la Fed apretando
 LECTURA_REVISION = {"desde": "2026-12-28", "semanas_fuertes": 30, "regla": "con 30 semanas nuevas en estado fuerte (a favor o en contra), si los pares no rinden más a favor que en contra, la semana de liquidez se retira de la web"}
 LECTURA_AVISO = ((50, "tensión probable"), (30, "vigilar"), (0, "normal"))
@@ -904,12 +931,13 @@ def aplicar_lectura_domingo(d3, res, ruta_datos3=None, registro=None):
         elif sem:
             sesgo = {"estado": sem["estado"], "lado": sem["lado"], "pares": sem["pares"], "manda": "financiación", "casos": sem["casos"]}
         else: sesgo = None
+        sesgo = graduar_por_tension(sesgo, dias)          # las dos capas juntas: la tensión prevista amortigua o refuerza
         for x in dias:
             x["acompana"] = (x["lado"] == sesgo["lado"]) if sesgo and x["lado"] else None
         res["lectura_domingo"] = {"ciclo": ciclo, "sesgo": sesgo, "semana": sem, "dias": dias, "tabla": {k: {"sube": v[2], "semanas": v[3], "media_pct": v[4]} for k, v in LECTURA_TABLA.items()},
-            "por_anio": LECTURA_POR_ANIO, "revision": LECTURA_REVISION, "pares_riesgo": SESGO_PARES_RIESGO, "pares_flojos": SESGO_PARES_FLOJOS,
+            "por_anio": LECTURA_POR_ANIO, "tension": LECTURA_TENSION, "revision": LECTURA_REVISION, "pares_riesgo": SESGO_PARES_RIESGO, "pares_flojos": SESGO_PARES_FLOJOS,
             "nota": "En prueba y sin demostrar. La liquidez no da la dirección: da sesgo y tamaño. Semana: saldo de sorpresas de funding de la semana que acaba "
-                    "(negativo = mejor de lo previsto = a favor). Primera capa: el ciclo de la Fed; si aprieta (tipo oficial y 2 años subiendo), el saldo no se usa porque salió al revés. Sin apretar separó en 2023, 2024 y 2026, nada en 2025. El lado de cada día no tiene señal demostrada. No cambia ninguna probabilidad."}
+                    "(negativo = mejor de lo previsto = a favor). Primera capa: el ciclo de la Fed; si aprieta (tipo oficial y 2 años subiendo), el saldo no se usa porque salió al revés. Sin apretar separó en 2023, 2024 y 2026, nada en 2025. Las dos capas van juntas: si además se prevé tensión de financiación, la lectura a favor queda amortiguada y la lectura en contra, reforzada (sesgo de grado, sin demostrar). El lado de cada día no tiene señal demostrada. No cambia ninguna probabilidad."}
     except Exception as e:
         res["avisos"].append(f"lectura del domingo no calculada: {e}")
     return res
@@ -1606,6 +1634,11 @@ def selftest():
             assert l_["semana"]["estado"] == "a favor" and l_["semana"]["saldo"] == round(-3.5 / 2.1, 2) and l_["semana"]["mediana_pb"] == -1 and "valida" not in l_["semana"], l_
             assert [(x["tension"], x["acompana"]) for x in l_["dias"]] == [("tensión probable", True), ("normal", False)], l_
             assert lec_(-10)["lectura_domingo"]["revision"]["semanas_fuertes"] == 30 and l_["sesgo"]["manda"] == "financiación" and l_["ciclo"] is None
+            assert (l_["sesgo"]["estado_base"], l_["sesgo"]["estado"], l_["sesgo"]["grado"], l_["sesgo"]["lado"]) == ("a favor", "algo a favor", "amortiguado", "on"), l_["sesgo"]   # tensión prevista (62 %): un escalón
+            g_ = lambda e, lado, manda, ps: graduar_por_tension({"estado": e, "lado": lado, "manda": manda, "pares": "x"}, [{"tension_p": q} for q in ps])
+            assert [(g_(e, l, "financiación", [10, 55])["estado"], g_(e, l, "financiación", [10, 55])["grado"]) for e, l in (("a favor", "on"), ("algo a favor", "on"), ("algo en contra", "off"), ("en contra", "off"))] == [("algo a favor", "amortiguado"), ("algo a favor", "amortiguado"), ("en contra", "reforzado"), ("en contra", "reforzado")]
+            assert g_("a favor", "on", "financiación", [10, 49])["estado"] == "a favor" and g_("a favor", "on", "financiación", [10, 49])["grado"] is None and g_("a favor", "on", "financiación", [None])["tension_prevista"] is None
+            assert g_("algo en contra", "off", "ciclo", [70])["estado"] == "en contra" and "sin historia" in g_("algo en contra", "off", "ciclo", [70])["pares"] and graduar_por_tension(None, []) is None
             def cic_(io0, io1, y0, y1):          # ciclo de la Fed: aprieta solo si suben el tipo oficial y el 2 años (≥ 25 pb)
                 with open(os.path.join(t_, "series.csv"), "w", encoding="utf-8") as h_:
                     h_.write("serie,fecha,valor\n" + "".join(f"IORB,2026-{1 + i // 28:02d}-{1 + i % 28:02d},{io0 if i < 5 else io1}\nDGS2,2026-{1 + i // 28:02d}-{1 + i % 28:02d},{y0 if i < 5 else y1}\n" for i in range(55)))

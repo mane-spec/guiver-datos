@@ -35,6 +35,9 @@ jobs:
       - name: Lectura del domingo, fija para la semana (en prueba, no publica; una fila por semana que no se reescribe)
         continue-on-error: true
         run: python3 registro/lectura_semana.py --selftest && python3 registro/lectura_semana.py
+      - name: Aviso si el viento cambia a mitad de semana (solo informa; el sesgo del domingo no se toca)
+        continue-on-error: true
+        run: python3 registro/aviso_entre_semana.py --selftest && python3 registro/aviso_entre_semana.py
       - name: Cerrar los días con etiqueta de D+1 a D+3
         continue-on-error: true   # el forex H.10 llega con retraso; si falta, se cierra otro día
         working-directory: registro
@@ -47,5 +50,6 @@ jobs:
           git config user.name "guiver-datos-bot"
           git config user.email "actions@users.noreply.github.com"
           git add registro/sombra/*.csv 2>/dev/null || true
+          git add registro/sombra/aviso_entre_semana.md 2>/dev/null || true
           git commit -m "Sombra diaria: registro $(date -u +%F)" || echo "sin cambios"
           git pull --rebase -q && git push

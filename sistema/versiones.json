@@ -1,23 +1,24 @@
 {
   "nota": "Fase 3 (1-dic-2026): ÚNICO sitio donde se anotan las versiones del sistema. Los archivos ya no llevan número en el nombre; los demás documentos remiten aquí. Al cambiar una pieza: sube su versión aquí, añade una línea a «historial» y actualiza la huella en manifiesto.json.",
   "vigente": {
-    "orquestador": "O7",
+    "orquestador": "O7 (+ baja y sube sesgos.json, 23-dic-2026)",
     "arranque": "A2 (copia según copiar_a_T)",
     "metodo": "v6.10 publicado, sin contagio (sobre la v6.9.1, que queda como contraste); v6.10 con contagio y motor 7 v2.1+VIX9D en sombra; liquidez on/off y risk on/off por día",
     "contrato": "C5",
     "investigadores": "I3",
     "aprendizaje": "A1.1 (v6.9.1: sin excluir días por causa; factores del día)",
     "prompt_parte1": "P1 v2.1 (mínimo de SRF material: 5 bn)",
-    "prompt_parte2": "P2 v5.1",
-    "prompt_parte3": "P3 v6.4 (motor 7 + rezagados de crédito; textos al día con la v6.10; trading bias de riesgo desde el motor)",
-    "prompt_final": "v1.7 (transmisión sin diferencia apreciable; contagio en sombra; trading bias de riesgo desde el motor)",
+    "prompt_parte2": "P2 v5.1 (+ recompras anunciadas al lado del neto, 23-dic-2026)",
+    "prompt_parte3": "P3 v6.4 (motor 7 + rezagados de crédito; textos al día con la v6.10; + datos publicados, avisos de tesis y capa cash sin muestra, 23-dic-2026; trading bias de riesgo desde el motor)",
+    "prompt_final": "v1.7 (transmisión sin diferencia apreciable; contagio en sombra; + sesgos.json, 23-dic-2026; trading bias de riesgo desde el motor)",
     "plantilla_web": "v6.10 (lectura del domingo fija toda la semana, con qué pares y probabilidad de lado)",
     "lote_correcciones": "P-046/P-047/P-048/P-031/P-049 (29-nov-2026)",
     "aprendizajes": "fase 7: catálogo aprendizajes/indice.json + precedentes.py (solo contexto)",
     "nivel_funding": "v1 en prueba (22-dic-2026): SOFR − IORB previsto por día, al lado de la línea on/off; no cambia probabilidades",
     "motor7": "v1 (18-dic-2026): coeficientes en sistema/motor/motor7_coef.json; calendario en calendario_eventos.json",
     "sesgo_semana": "v1 en prueba (22-dic-2026): tensión prevista ≥ 50 % y MOVE sobre 75,0; no cambia probabilidades",
-    "lectura_domingo": "v1.4 en prueba (ciclo de la Fed delante; la tensión prevista gradúa; fija toda la semana, con qué pares y probabilidad de lado) (23-dic-2026): semana de liquidez en cuatro estados (saldo de sorpresas), aviso de tensión por día y lado del motor; no cambia probabilidades",
+    "lectura_domingo": "v1.4.1 en prueba (ciclo de la Fed en sesiones para las dos series) (ciclo de la Fed delante; la tensión prevista gradúa; fija toda la semana, con qué pares y probabilidad de lado) (23-dic-2026): semana de liquidez en cuatro estados (saldo de sorpresas), aviso de tensión por día y lado del motor; no cambia probabilidades",
+    "evaluacion_apartados": "v1 (23-dic-2026): escenarios por dato, trading bias y avisos de tesis se guardan y se cuentan en la evaluación; no cambia probabilidades",
     "trading_bias": "v1 en prueba (23-dic-2026): sesgo fijo del domingo; riesgo = lado de la lectura (viento a favor / sin viento, nunca bajista por capas de estrés); pista del 2 años a 20 sesiones para dólar y EUR/USD; no cambia probabilidades"
   },
   "copiar_a_T": {
@@ -144,7 +145,11 @@
     },
     {
       "fecha": "2026-12-23",
-      "cambio": "trading bias fijo del domingo v1 en prueba (RAMA trading-bias-fijo, pendiente del sí del usuario; él: «falla más que una escopeta de feria»; consejo 50; pruebas 219-226 preregistradas, 259 semanas de 2022-26): motor.py añade resultado.trading_bias y trading_bias_emitido en el historial; para Nasdaq, Russell, AUD/JPY y NZD/JPY el sesgo sale del lado de la lectura del domingo («viento a favor» / «sin viento», nunca bajista: las capas de estrés no anticipan bolsa floja, +0,02 % t 0,0); pista del 2 años a 20 sesiones al lado del sesgo del dólar y del EUR/USD, sin sustituirlo; USD/JPY, bonos y oro sin sesgo propio; parte3.md (sección 10) y final.md copian la dirección del motor. No cambia ninguna probabilidad (dos semanas reales repetidas: idénticas salvo el campo nuevo)."
+      "cambio": "correcciones de la revisión por apartados (sí del usuario: «sí, corrígelas»; claude/revision-apartados-2026-12-23 en el proyecto), ninguna cambia probabilidades: (1) ciclo_fed comparaba el 2 años con 50 sesiones atrás y el IORB con 50 días naturales atrás, porque la serie del IORB del paquete trae sábados y domingos; ahora las dos se miran en las sesiones del 2 años, como en el estudio (con los paquetes del 13 y del 20-nov pasa de «no aprieta» a «aprieta»; desde el 27-nov no cambia). (2) P-078: cuando la capa Cash/settlements sale MIXTA porque en REV no hubo flujos grandes ni subidas, el motor lo dice (sin_muestra, motivo, ultimo_dia); la señal sigue siendo MIXTA para no tocar la confianza. (3) Recompras anunciadas: `motor.py neto` añade, al lado, el neto del día si la recompra de gestión de caja en estado tentativo se ejecuta por su máximo, y avisa si cambia la lectura del umbral de 20 bn; el neto que puntúa sigue restando solo lo ejecutado. (4) Escenarios por dato: la Parte 3 de la semana siguiente apunta el dato publicado y el escenario (evaluacion_rev.datos_publicados) y `evaluar` lo cruza con la regla, la probabilidad del escenario y el resultado del día (escenarios_rev en el historial). (5) Trading bias y avisos de «qué cambiaría la tesis»: el informe final los deja en sesgos.json y `evaluar` los cuenta la semana siguiente (sesgos_rev en el historial)."
+    },
+    {
+      "fecha": "2026-12-23",
+      "cambio": "trading bias fijo del domingo v1 en prueba (sí del usuario en la tarjeta; él: «falla más que una escopeta de feria»; consejo 50; pruebas 219-226 preregistradas, 259 semanas de 2022-26): motor.py añade resultado.trading_bias y trading_bias_emitido en el historial; para Nasdaq, Russell, AUD/JPY y NZD/JPY el sesgo sale del lado de la lectura del domingo («viento a favor» / «sin viento», nunca bajista: las capas de estrés no anticipan bolsa floja, +0,02 % t 0,0); pista del 2 años a 20 sesiones al lado del sesgo del dólar y del EUR/USD, sin sustituirlo; USD/JPY, bonos y oro sin sesgo propio; parte3.md (sección 10) y final.md copian la dirección del motor. No cambia ninguna probabilidad (dos semanas reales repetidas: idénticas salvo el campo nuevo). En sesgos.json, «viento a favor» se apunta como alcista y «sin viento» como neutral."
     }
   ]
 }

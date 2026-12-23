@@ -216,6 +216,7 @@ Devuelve cuatro cosas:
   - CONFIRMA ESTRÉS: los días de absorción neta reaccionaron con la regla de (c);
   - CONTRADICE ESTRÉS: hubo flujo neto grande (absorción o inyección ≥ 20 bn) sin subidas ≥ 2 pb;
   - MIXTA: hubo subidas sin absorción neta grande ese día;
+  - MIXTA con "sin_muestra": true (P-078, 23-dic-2026): en REV no hubo flujo neto ≥ 20 bn ni subidas. La señal se copia igual (MIXTA, dato actual: no cambia la confianza ni el régimen), pero la frase de cierre de la capa debe decir "sin muestra esta semana: no dice nada sobre el próximo settlement grande" y la fecha de la capa es capa_cash.ultimo_dia;
   - NO CONFIRMADA: sin ledger de REV o sin tipos.
 Muestra (a) entera. De (b), muestra los rasgos con muestra suficiente y di cuáles aún tienen muestra pequeña. Muestra (c) con su evidencia.
 Copia sin cambios en datos3.json:
@@ -385,6 +386,11 @@ Motor 7 EN SOMBRA (decisión del usuario del 19-dic-2026): las probabilidades pu
 - causa (P-025, interna): para cada día que el motor clasifique on/off, evaluacion_rev.dias[].causa ∈ liquidez / sector / politico_macro / desconocida, con causa_motivo en una línea. Decide con la amplitud (¿cae solo un sector o un canal?) y con el funding de ese día (¿apretó o se relajó?). No se escribe en el informe final ni en la web.
 
 **Rezagados.** Si la evaluación de la semana anterior (en {HISTORIAL}, semanas[-1].pistas_rev) dejó días "nc" por retraso, búscalos ahora y escríbelos en evaluacion_rev.rezagados = [{fecha, rut_pct|ndx_pct|audjpy_pct}]. Si la clasificación principal dejó un día "nc" por falta de crédito (semanas[-1].nc_pendientes; suele ser el viernes, porque FRED publica HY y CCC un día después), escribe también {fecha, hy_pb, ccc_pb} con el cambio diario del HY y del CCC OAS de ese día (paquete: BAMLH0A0HYM2 y BAMLH0A3HYC). El orquestador los completa en el historial y el motor cierra ese día con su resultado definitivo.
+
+**Datos publicados, trading bias y avisos de tesis (23-dic-2026; solo registro, no cambia ninguna probabilidad).** Sirven para evaluar lo que el informe anterior escribió y nunca se comprobaba. Todo es opcional: lo que no encuentres va como null y no detiene nada.
+- Escenarios por dato: para cada regla macro de la semana anterior ({DATOS3_ANTERIOR} → reglas_actualizacion con tipo "macro"), escribe en evaluacion_rev.datos_publicados = [{dia, evento, publicado, escenario, fuente}]: "evento" copiado tal cual de la regla, "publicado" = el dato que salió (fuente oficial: BLS, BEA, Census, Fed; o el paquete), y "escenario" ∈ hawkish / dovish / en línea, aplicando los umbrales hawkish_si y dovish_si de la propia regla, sin reinterpretarlos. Si el dato no salió o no lo encuentras: publicado null y escenario null.
+- Trading bias: si junto a {DATOS3_ANTERIOR} hay un sesgos.json, añade a cada día de evaluacion_rev.dias, cuando tengas el cierre, los campos que la cesta no trae: eurusd_pct, nzdjpy_pct y oro_pct (cambio diario en %, cierre de Nueva York) y y2_pb e y10_pb (cambio diario en pb de la rentabilidad a 2 y a 10 años; paquete: DGS2 y DGS10). El que falte, null.
+- Avisos de tesis: para cada aviso de sesgos.json → avisos_tesis, escribe en evaluacion_rev.avisos_tesis = [{id, salto, fecha, nota}]: "salto" true si su umbral se cumplió en REV con los datos de datos1–3 (false si no; null si no se puede saber), "fecha" = el primer día en que se cumplió, y "nota" con la cifra. No juzgues si "acertó": el motor apunta qué hizo la cesta ese día y los dos siguientes.
 
 **Cálculo.** Ejecuta: python3 {MOTOR} evaluar {CARPETA}datos3.json {DATOS3_ANTERIOR} {HISTORIAL} (con el historial, el motor evalúa lo que se publicó de verdad, también si hubo ajuste del analista; v6.9.1)
 - Si no hay DATOS3_ANTERIOR pero sí PUENTE3_ANTERIOR, crea {CARPETA}datos3_anterior_min.json con resultado.dias = [{fecha, prob:{on,neu,off}}] y resultado.base, copiados de las líneas del puente, y úsalo.

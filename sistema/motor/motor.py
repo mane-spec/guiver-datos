@@ -571,7 +571,7 @@ def evaluar_pistas(d3, prev, base_prev):
                   "brier_base": media(b_b), "dias_puntuados": len(b_e), "dias": dias}
     return out
 
-def evaluar(d3, d3_prev, publicadas=None):
+def evaluar(d3, d3_prev, publicadas=None, sesgos_prev=None):
     """publicadas (v6.9.1): {fecha: {on, neu, off}} con lo que se publicó de verdad (historial.prob_emitidas). Si el analista
     ajustó a mano después del motor y datos3 quedó con lo del motor, manda lo publicado (caso del 10-dic-2026)."""
     prev = {d["fecha"]: d["prob"] for d in d3_prev.get("resultado", {}).get("dias", [])}
@@ -638,7 +638,8 @@ def evaluar(d3, d3_prev, publicadas=None):
             "intensidad": {k: media(v) for k, v in ints.items()} | {"dias": len(ints["emitido"]), "dias_motor7": len(ints["motor7"])},
             "lado": {k: (round(sum(v) / sum(pesos_lado[k]), 4) if v else None) for k, v in lad.items()} | {"dias": len(lad["emitido"]), "dias_motor7": len(lad["motor7"])},
             "pistas": evaluar_pistas(d3, prev, base_prev),
-            "direccion": evaluar_direccion(filas, prev_dias), "funding": evaluar_funding(d3, d3_prev, filas), "liquidez": evaluar_liquidez(d3, d3_prev), "riesgo": evaluar_riesgo(filas, d3_prev), "v610": evaluar_v610(filas, d3_prev)}
+            "direccion": evaluar_direccion(filas, prev_dias), "funding": evaluar_funding(d3, d3_prev, filas), "liquidez": evaluar_liquidez(d3, d3_prev), "riesgo": evaluar_riesgo(filas, d3_prev), "v610": evaluar_v610(filas, d3_prev),
+            "escenarios": evaluar_escenarios(d3, d3_prev, filas), "sesgos": evaluar_sesgos(sesgos_prev, d3, filas)}
 
 # ---------------------------------------------------------------- P-065: acierto de funding y transmisión (solo evaluación)
 # Aprobada por el usuario el 6-dic-2026; vivía solo en parches (registro/parches/P-065.patch del proyecto) y entra al repo en v6.9.1.
@@ -849,9 +850,15 @@ def ciclo_fed(ruta_series, corte):
     v = {"IORB": {}, "DGS2": {}}
     for x in csv.DictReader(open(ruta_series, encoding="utf-8")):
         if x["serie"] in v and x["valor"] not in ("", None) and x["fecha"] <= corte: v[x["serie"]][x["fecha"]] = float(x["valor"])
-    io, y2 = [v["IORB"][k] for k in sorted(v["IORB"])], [v["DGS2"][k] for k in sorted(v["DGS2"])]
+    # Corrección del 23-dic-2026: la serie del IORB del paquete trae sábados y domingos y la del 2 años no, así que «50 atrás» eran 50 días naturales
+    # para el tipo oficial y 50 sesiones para el bono. Ahora las dos se miran en las mismas sesiones (las fechas del 2 años), como en el estudio.
+    ses, fio = sorted(v["DGS2"]), sorted(v["IORB"])
+    def _iorb_en(f):
+        ant = [k for k in fio if k <= f]
+        return v["IORB"][ant[-1]] if ant else None
+    io, y2 = [_iorb_en(k) for k in ses], [v["DGS2"][k] for k in ses]
     n = LECTURA_CICLO_SESIONES
-    if len(io) <= n or len(y2) <= n: return None
+    if len(y2) <= n or io[-1] is None or io[-1 - n] is None: return None
     d2 = round((y2[-1] - y2[-1 - n]) * 100)
     return {"aprieta": io[-1] > io[-1 - n] and d2 >= LECTURA_CICLO_PB, "tipo_oficial": "sube" if io[-1] > io[-1 - n] else "baja" if io[-1] < io[-1 - n] else "igual",
             "dos_anios_pb": d2, "sesiones": n}
@@ -1714,6 +1721,11 @@ def selftest():
                 return ciclo_fed(os.path.join(t_, "series.csv"), "2026-12-31")
             assert [cic_(*v)["aprieta"] for v in ((3.65, 3.9, 4.0, 4.3), (3.65, 3.65, 4.0, 4.3), (3.65, 3.9, 4.0, 4.2), (3.9, 3.65, 4.0, 3.5))] == [True, False, False, False]
             assert cic_(3.9, 3.65, 4.0, 3.5) == {"aprieta": False, "tipo_oficial": "baja", "dos_anios_pb": -50, "sesiones": 50} and ciclo_fed(None, "x") is None
+            with open(os.path.join(t_, "series.csv"), "w", encoding="utf-8") as h_:      # el IORB con fines de semana y el 2 años sin ellos: mismas sesiones para los dos
+                from datetime import date as d_, timedelta as td_
+                f_ = [d_(2026, 9, 1) + td_(days=i) for i in range(75)]; s_ = [x for x in f_ if x.weekday() < 5]
+                h_.write("serie,fecha,valor\n" + "".join(f"IORB,{x},{3.65 if x < s_[-50] else 3.9}\n" for x in f_) + "".join(f"DGS2,{x},{4.0 if x < s_[-50] else 4.3}\n" for x in s_))
+            c_ = ciclo_fed(os.path.join(t_, "series.csv"), "2026-12-31"); assert c_["aprieta"] and c_["tipo_oficial"] == "sube", c_   # con días naturales salía «igual»
             assert l_["prob_lado"]["estado"] == LECTURA_PROB_LADO["algo a favor"] and l_["que_pares"] == LECTURA_QUE_PARES["algo a favor"] and l_["fija"]["semanas"] == 155 and "ON RRP" in l_["condicion"]   # v1.4
             assert set(LECTURA_PROB_LADO) - {"general"} == set(LECTURA_TABLA) == set(LECTURA_QUE_PARES)
             v_ = lec_(-1, os.path.join(t_, "no")); assert v_["lectura_domingo"]["prob_lado"]["estado"] is None and v_["lectura_domingo"]["que_pares"] is None
@@ -1775,6 +1787,27 @@ def selftest():
     eb = escenarios_borde({"sensibilidad_settlement": {"activa": True}, "dias": [{"fecha": "a", "direccion": [{"id": "settle_neto_absorcion20", "neto_bn": 22.998, "estado": "ESTIMATED"}]},
                                                                              {"fecha": "b", "direccion": [{"id": "settle_neto_absorcion20", "neto_bn": 33.0, "estado": "ESTIMATED"}]}]})
     assert list(eb) == ["a"] and eb["a"]["sin_factor"]["off"] < calcular({"sensibilidad_settlement": {"activa": True}, "dias": [{"fecha": "a", "direccion": [{"id": "settle_neto_absorcion20"}]}]})["dias"][0]["prob"]["off"]
+    # 23-dic-2026: recompras anunciadas al lado del neto (no lo cambian), capa cash sin muestra, escenarios por dato, trading bias y avisos de tesis
+    d2_ = {"obj": ["2026-12-21", "2026-12-25"], "ledger": [{"settlement": "2026-12-22", "semana": "OBJ", "familia": "Bills", "nnc_bn": -8.116}],
+           "buybacks": [{"settlement": "2026-12-22", "estado": "tentativo", "tipo": "cash management", "max_bn": 12.5, "aceptado_bn": None},
+                        {"settlement": "2026-12-23", "estado": "tentativo", "tipo": "liquidity", "maximo_bn": 4.0}, {"settlement": "2026-12-24", "estado": "tentativo", "tipo": "cash management", "maximo_bn": 12.5}]}
+    ra_ = recompras_anunciadas(d2_)
+    assert [x["neto_bn"] for x in neto_por_dia(d2_)] == [-8.116] and [(x["fecha"], x["neto_si_se_ejecuta_bn"], x["cambia_lectura"]) for x in ra_] == [("2026-12-22", -20.616, True), ("2026-12-24", -12.5, False)], ra_
+    cc_ = capa_cash([{"fecha": "2026-12-08", "ledger_ok": True, "d_pb": 0, "d_tgcr_pb": 0, "nnc_neto_bn": 3.0}])
+    assert cc_["senal"] == "MIXTA" and cc_["sin_muestra"] and cc_["dias"] == [] and cc_["ultimo_dia"] == "2026-12-08", cc_
+    assert "sin_muestra" not in capa_cash([{"fecha": "2026-12-08", "ledger_ok": True, "d_pb": 3, "d_tgcr_pb": 0, "nnc_neto_bn": 3.0}])
+    fi_ = [{"fecha": "2026-12-10", "resultado": "off", "cesta": {}, "prob_emitida": {"on": 35, "neu": 31, "off": 34}}, {"fecha": "2026-12-11", "resultado": "neu", "cesta": {"tramo": "lateral alcista"}}]
+    pv_ = {"dias": [{"fecha": "2026-12-10"}], "reglas_actualizacion": [{"tipo": "macro", "evento": "IPC", "dia": "2026-12-10", "hawkish_si": "≥ 0,3 %", "dovish_si": "≤ 0,1 %"}]}
+    es_ = evaluar_escenarios({"evaluacion_rev": {"datos_publicados": [{"dia": "2026-12-10", "evento": "IPC", "publicado": "0,4 %", "escenario": "hawkish"}]}}, pv_, fi_)
+    assert (es_["con_dato"], es_["coinciden"], es_["reglas"][0]["lado_escenario"], es_["reglas"][0]["prob_escenario"]["off"] > es_["reglas"][0]["prob_escenario"]["on"]) == (1, 1, "off", True), es_
+    assert evaluar_escenarios({}, pv_, fi_)["sin_dato"] == 1 and evaluar_sesgos(None, {}, fi_) is None
+    sg_ = evaluar_sesgos({"sesgos": [{"activo": "Nasdaq 100", "sesgo": "bajista", "dias": ["2026-12-10"]}, {"activo": "USD", "sesgo": "alcista", "dias": ["2026-12-11"]},
+                                    {"activo": "Bonos corto", "sesgo": "alcista"}, {"activo": "Gold", "sesgo": "alcista"}],
+                          "avisos_tesis": [{"id": "t1", "si": "SOFR ≥ IORB + 5 pb"}, {"id": "t2", "si": "MOVE > 110"}]},
+                         {"evaluacion_rev": {"dias": [{"fecha": "2026-12-10", "ndx_pct": -3.3, "dxy_pct": 0.2, "y2_pb": 4}, {"fecha": "2026-12-11", "ndx_pct": 1.0, "dxy_pct": -0.5, "y2_pb": 3}],
+                                             "avisos_tesis": [{"id": "t1", "salto": True, "fecha": "2026-12-10"}, {"id": "t2", "salto": False}]}}, fi_)
+    assert [(x["acierta_dias"], x["acierta_semana"]) for x in sg_["sesgos"]] == [(True, True), (False, False), (None, False), (None, None)], sg_["sesgos"]
+    assert sg_["semana"] == {"aciertos": 1, "total": 3} and sg_["avisos_saltaron"] == 1 and [x["resultado"] for x in sg_["avisos_tesis"][0]["despues"]] == ["off", "neu"] and sg_["avisos_tesis"][1]["despues"] == []
     # P-011: día con solo buyback en el neto
     n = neto_por_dia({"rev": ["2026-11-09", "2026-11-13"], "ledger": [{"settlement": "2026-11-10", "semana": "REV", "familia": "Bills", "nnc_bn": 30.0}],
                       "buybacks": [{"settlement": "2026-11-13", "estado": "ejecutado", "aceptado_bn": 0.556}]})
@@ -2078,7 +2111,11 @@ def capa_cash(semana):
     if grandes and not any(_sube(f, UMBRAL_SUBIDA_PB) for f in dias): return {"senal": "CONTRADICE ESTRÉS", "dias": grandes}
     if any(_sube(f, UMBRAL_SUBIDA_PB) for f in dias):
         return {"senal": "MIXTA", "dias": [f["fecha"] for f in dias if _sube(f, UMBRAL_SUBIDA_PB)]}
-    return {"senal": "CONTRADICE ESTRÉS" if grandes else "MIXTA", "dias": grandes}
+    if grandes: return {"senal": "CONTRADICE ESTRÉS", "dias": grandes}
+    # P-078 (23-dic-2026): sin flujo neto ≥ 20 bn y sin subidas no hay nada que leer. La señal sigue siendo «MIXTA» para no tocar el
+    # recuento de capas ni la confianza (no cambia ninguna probabilidad), pero se dice que es por falta de muestra y no por subidas.
+    return {"senal": "MIXTA", "dias": [], "sin_muestra": True, "ultimo_dia": max(f["fecha"] for f in dias),
+            "motivo": "sin muestra: en REV no hubo flujo neto ≥ 20 bn ni subidas ≥ 2 pb; no dice nada sobre cómo reaccionará el próximo settlement grande"}
 
 # ---------------------------------------------------------------- resumen de datos1 para el prompt de la Parte 2
 def resumen1(d1):
@@ -2306,6 +2343,101 @@ def validar_final(carpeta, marc):
     return {"ok": not err, "errores": err, "avisos": [], "palabras": len(t.split())}
 
 # ---------------------------------------------------------------- historial semanal
+# ---------------------------------------------------------------- recompras anunciadas (23-dic-2026, sí del usuario)
+# Revisión por apartados: las tres recompras que iban como «tentativa, no resta» (3-dic 6 bn de apoyo a la liquidez; 4-dic y 17-dic 12,5 bn de gestión de caja)
+# se ejecutaron las tres, y el neto real quedó 6–12,5 bn por debajo del previsto. El neto que puntúa NO cambia (sigue restando solo lo ejecutado):
+# esto da, al lado, el neto del día si la recompra anunciada se ejecuta por su máximo, y avisa cuando cambiaría la lectura del umbral de 20 bn.
+RECOMPRA_ANUNCIADA_TIPOS = ("cash management",)      # las de apoyo a la liquidez aceptan a menudo mucho menos que el máximo (0,25 de 4; 0,9 de 6)
+
+def recompras_anunciadas(d2, semana=None):
+    """[{fecha, semana, neto_bn, anunciado_bn, neto_si_se_ejecuta_bn, lectura, lectura_si_se_ejecuta, cambia_lectura}] para los días con
+    una recompra en estado tentativo de RECOMPRA_ANUNCIADA_TIPOS y con importe máximo. Solo informa: no entra en neto_por_dia."""
+    netos = {x["fecha"]: x for x in neto_por_dia(d2)}
+    lec = lambda n: "n/c" if n is None else "absorción neta" if n >= UMBRAL_NETO_BN else "inyección neta" if n <= -UMBRAL_NETO_BN else "neto pequeño"
+    def _sem(f):
+        for k, nombre in (("rev", "REV"), ("obj", "OBJ")):
+            r = (d2 or {}).get(k)
+            if r and r[0] <= f <= r[1]: return nombre
+        return None
+    dias = {}
+    for b in (d2 or {}).get("buybacks", []):
+        mx = b.get("maximo_bn") if b.get("maximo_bn") is not None else b.get("max_bn")
+        if b.get("estado") != "tentativo" or b.get("tipo") not in RECOMPRA_ANUNCIADA_TIPOS or not mx or not b.get("settlement"): continue
+        f = b["settlement"]; sem = (netos.get(f) or {}).get("semana") or _sem(f)
+        if sem is None or (semana and sem != semana): continue
+        dias.setdefault(f, {"fecha": f, "semana": sem, "anunciado_bn": 0.0})["anunciado_bn"] += mx
+    out = []
+    for f in sorted(dias):
+        x = dias[f]; n = netos[f]["neto_bn"] if f in netos else 0.0      # día sin emisión: el neto de partida es cero
+        x["anunciado_bn"] = round(x["anunciado_bn"], 3)
+        x["neto_bn"], x["neto_si_se_ejecuta_bn"] = n, (None if n is None else round(n - x["anunciado_bn"], 3))
+        x["lectura"], x["lectura_si_se_ejecuta"] = lec(n), lec(x["neto_si_se_ejecuta_bn"])
+        x["cambia_lectura"] = x["lectura"] != x["lectura_si_se_ejecuta"]
+        out.append(x)
+    return out
+
+# ---------------------------------------------------------------- escenarios por dato, trading bias y avisos de tesis (23-dic-2026, sí del usuario)
+# Revisión por apartados: el informe escribía la regla de cada dato («hawkish si…»), el trading bias y «qué cambiaría la tesis», y nunca apuntaba
+# qué pasó después. Esto solo GUARDA Y CUENTA; no cambia ninguna probabilidad. Todo es opcional: si faltan los datos, la pieza sale vacía.
+SESGO_CAMPOS = {   # activo del trading bias (en minúsculas) → (campo diario de evaluacion_rev.dias, signo: +1 si «alcista» = el campo sube)
+    "nasdaq 100": ("ndx_pct", 1), "russell 2000": ("rut_pct", 1), "s&p 500": ("spx_pct", 1), "aud/jpy": ("audjpy_pct", 1), "usd/jpy": ("usdjpy_pct", 1),
+    "usd": ("dxy_pct", 1), "nzd/jpy": ("nzdjpy_pct", 1), "eur/usd": ("eurusd_pct", 1), "gold": ("oro_pct", 1),
+    "bonos corto": ("y2_pb", -1), "bonos largo": ("y10_pb", -1)}       # bonos alcistas = baja la rentabilidad
+
+def evaluar_escenarios(d3, d3_prev, filas):
+    """Por cada regla macro de la semana anterior: el dato publicado y el escenario que tocó (evaluacion_rev.datos_publicados de esta semana),
+    la probabilidad emitida, la del escenario y qué hizo el día."""
+    pub = {(x.get("dia"), x.get("evento")): x for x in (d3.get("evaluacion_rev") or {}).get("datos_publicados", [])}
+    pub_dia = {}
+    for x in (d3.get("evaluacion_rev") or {}).get("datos_publicados", []): pub_dia.setdefault(x.get("dia"), []).append(x)
+    res = {f["fecha"]: f for f in filas}
+    try: reglas = [r for r in reglas_actualizacion(d3_prev) if r.get("tipo") == "macro"]
+    except Exception: reglas = [r for r in d3_prev.get("reglas_actualizacion", []) if r.get("tipo") == "macro"]
+    out = []
+    for r in reglas:
+        p = pub.get((r.get("dia"), r.get("evento"))) or (pub_dia.get(r.get("dia"))[0] if len(pub_dia.get(r.get("dia")) or []) == 1 else None) or {}
+        esc = p.get("escenario"); f = res.get(r.get("dia")) or {}
+        lado = lado_real(f.get("resultado"), f.get("cesta")) if f else None
+        fila = {"dia": r.get("dia"), "evento": r.get("evento"), "consenso": r.get("consenso"), "hawkish_si": r.get("hawkish_si"), "dovish_si": r.get("dovish_si"),
+                "publicado": p.get("publicado"), "escenario": esc, "fuente": p.get("fuente"), "prob_emitida": f.get("prob_emitida"),
+                "prob_escenario": r.get(esc) if esc in ("hawkish", "dovish") else None, "resultado": f.get("resultado"),
+                "tramo": (f.get("cesta") or {}).get("tramo"), "lado_real": lado[0] if lado else None}
+        # el escenario hawkish empuja a off y el dovish a on (dato_hawkish / dato_dovish del catálogo): ¿fue ese el lado del día?
+        fila["lado_escenario"] = {"hawkish": "off", "dovish": "on"}.get(esc)
+        fila["coincide"] = (fila["lado_escenario"] == fila["lado_real"]) if fila["lado_escenario"] and fila["lado_real"] else None
+        out.append(fila)
+    con = [x for x in out if x["escenario"]]
+    return {"reglas": out, "con_dato": len(con), "sin_dato": len(out) - len(con),
+            "con_lado": sum(x["coincide"] is not None for x in out), "coinciden": sum(bool(x["coincide"]) for x in out),
+            "nota": "Solo registro: el dato publicado lo apunta la Parte 3 de la semana siguiente. «coincide» = el lado al que empujaba el escenario fue el lado del día (laterales incluidos)."}
+
+def evaluar_sesgos(sesgos_prev, d3, filas):
+    """Trading bias y avisos de «qué cambiaría la tesis» de la semana anterior (sesgos.json del informe final) frente a lo que pasó en REV."""
+    if not sesgos_prev: return None
+    dias = {d["fecha"]: d for d in (d3.get("evaluacion_rev") or {}).get("dias", [])}
+    suma = lambda campo, fechas: (lambda v: round(sum(v), 3) if v else None)([dias[f][campo] for f in fechas if f in dias and dias[f].get(campo) is not None])
+    acierta = lambda mov, signo, sentido: None if not mov or sentido not in ("alcista", "bajista") else (mov * signo > 0) == (sentido == "alcista")
+    out = []
+    for s in sesgos_prev.get("sesgos", []):
+        campo, signo = SESGO_CAMPOS.get(str(s.get("activo", "")).strip().lower(), (None, 1))
+        sentido = str(s.get("sesgo", "")).strip().lower()
+        m_sem, m_dias = (suma(campo, sorted(dias)), suma(campo, s.get("dias") or [])) if campo else (None, None)
+        out.append({**{k: s.get(k) for k in ("activo", "sesgo", "firme", "conviccion", "capa", "dias")}, "campo": campo,
+                    "mov_semana": m_sem, "mov_dias": m_dias, "acierta_semana": acierta(m_sem, signo, sentido), "acierta_dias": acierta(m_dias, signo, sentido)})
+    cuenta = lambda k: {"aciertos": sum(x[k] is True for x in out), "total": sum(x[k] is not None for x in out)}
+    marc = {x.get("id"): x for x in (d3.get("evaluacion_rev") or {}).get("avisos_tesis", [])}
+    orden = sorted(f["fecha"] for f in filas); res = {f["fecha"]: f for f in filas}
+    avisos = []
+    for a in sesgos_prev.get("avisos_tesis", []):
+        m = marc.get(a.get("id")) or {}
+        sig = [f for f in orden if m.get("fecha") and f >= m["fecha"]][:3] if m.get("salto") else []
+        avisos.append({**{k: a.get(k) for k in ("id", "si", "entonces", "capa")}, "salto": m.get("salto"), "fecha": m.get("fecha"), "nota": m.get("nota"),
+                       "despues": [{"fecha": f, "resultado": res[f].get("resultado"), "tramo": (res[f].get("cesta") or {}).get("tramo")} for f in sig]})
+    return {"sesgos": out, "semana": cuenta("acierta_semana"), "dias_nombrados": cuenta("acierta_dias"), "sin_dato": sum(x["mov_semana"] is None for x in out),
+            "avisos_tesis": avisos, "avisos_saltaron": sum(bool(x["salto"]) for x in avisos), "avisos_sin_marcar": sum(x["salto"] is None for x in avisos),
+            "nota": "Solo registro. Movimiento = suma de los cambios diarios de REV (% o pb); un sesgo «neutral» o sin dato no cuenta. "
+                    "Si saltó o no cada aviso lo apunta la Parte 3 de la semana siguiente; «despues» es la cesta de ese día y los dos siguientes."}
+
 def registrar(hist, carpeta, evaluacion=None):
     c = carpeta if carpeta.endswith("/") else carpeta + "/"
     d3 = _load(c + "datos3.json")
@@ -2337,6 +2469,10 @@ def registrar(hist, carpeta, evaluacion=None):
             sem["v610_rev"] = evaluacion["v610"]
         if (evaluacion.get("riesgo") or {}).get("dias"):
             sem["riesgo_rev"] = evaluacion["riesgo"]
+        if (evaluacion.get("escenarios") or {}).get("reglas"):      # 23-dic-2026: dato publicado y escenario de cada regla macro
+            sem["escenarios_rev"] = evaluacion["escenarios"]
+        if evaluacion.get("sesgos"):                                # 23-dic-2026: trading bias y avisos de tesis de la semana anterior
+            sem["sesgos_rev"] = evaluacion["sesgos"]
     if res.get("liquidez"):
         sem["liquidez_emitida"] = [{"fecha": x["fecha"], **x["liquidez"]} for x in res["dias"] if x.get("liquidez")]
     if res.get("riesgo"):
@@ -2515,7 +2651,9 @@ if __name__ == "__main__":
         pub = None   # evaluar <datos3> <datos3_anterior> [historial.json]: manda lo publicado (historial.prob_emitidas)
         if len(sys.argv) > 4:
             pub = {p["fecha"]: p for s_ in _load(sys.argv[4]).get("semanas", []) for p in s_.get("prob_emitidas", [])}
-        print(json.dumps(evaluar(_load(sys.argv[2]), _load(sys.argv[3]), pub), ensure_ascii=False, indent=2))
+        import os   # 23-dic-2026: si junto al datos3 anterior está el sesgos.json del informe final, se evalúan el trading bias y los avisos de tesis
+        rs = sys.argv[5] if len(sys.argv) > 5 else os.path.join(os.path.dirname(os.path.abspath(sys.argv[3])), "sesgos.json")
+        print(json.dumps(evaluar(_load(sys.argv[2]), _load(sys.argv[3]), pub, _load(rs) if os.path.exists(rs) else None), ensure_ascii=False, indent=2))
     elif cmd == "aprender":   # aprender <historial.json> [salida.json]
         a = aprendizaje(_load(sys.argv[2]))
         if len(sys.argv) > 3: _save(sys.argv[3], a)
@@ -2529,6 +2667,10 @@ if __name__ == "__main__":
         for x in neto_por_dia(_load(sys.argv[2]), sys.argv[3] if len(sys.argv) > 3 else None):
             neto = "n/c (falta el NNC de alguna familia)" if x["neto_bn"] is None else f'{x["neto_bn"]:+.3f} bn'
             print(f'{x["fecha"]} {x["semana"]}: NNC {x["nnc_bn"]:+.3f} − buybacks {x["buyback_bn"]:.3f} = neto {neto} · {x["lectura"]} · {", ".join(map(str, x["familias"]))}')
+        for x in recompras_anunciadas(_load(sys.argv[2]), sys.argv[3] if len(sys.argv) > 3 else None):   # 23-dic-2026: al lado, no entra en el neto
+            print(f'{x["fecha"]} {x["semana"]}: recompra anunciada de {x["anunciado_bn"]:.3f} bn (gestión de caja, sin ejecutar) → si se ejecuta, neto '
+                  f'{"n/c" if x["neto_si_se_ejecuta_bn"] is None else format(x["neto_si_se_ejecuta_bn"], "+.3f") + " bn"} · {x["lectura_si_se_ejecuta"]}'
+                  + (" · CAMBIA la lectura del día" if x["cambia_lectura"] else ""))
     elif cmd == "episodios":  # episodios <carpeta> <historial.json> [salida.json]
         r = episodios(sys.argv[2], _load(sys.argv[3]))
         if len(sys.argv) > 4: _save(sys.argv[4], r)

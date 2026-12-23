@@ -44,6 +44,13 @@ jobs:
           python3 registro/nivel_diario.py
           python3 registro/saldo_semana.py
           python3 registro/lectura_semana.py --selftest && python3 registro/lectura_semana.py
+      - name: Revisión de contexto del domingo (avisa y pregunta; no cambia ninguna probabilidad ni el sesgo de la semana)
+        if: github.event.schedule == '13 7 * * 0'
+        continue-on-error: true
+        run: |
+          python3 registro/vigia_contexto.py --selftest
+          python3 registro/vigia_contexto.py --descargar registro/cache_contexto
+          python3 registro/vigia_contexto.py registro/cache_contexto
       - name: Cierre (martes y miércoles)
         if: github.event.schedule == '7 12 * * 2,3' || github.event.inputs.accion == 'cerrar'
         working-directory: registro
@@ -53,5 +60,6 @@ jobs:
           git config user.name "guiver-datos-bot"
           git config user.email "actions@users.noreply.github.com"
           git add registro/prevision registro/cierre.csv registro/evaluacion.json registro/sombra/*.csv 2>/dev/null || true
+          git add registro/sombra/aviso_contexto.md 2>/dev/null || true
           git commit -m "Registro en vivo: ${{ github.event.inputs.accion || github.event.schedule }}" || echo "sin cambios"
           git pull --rebase -q && git push

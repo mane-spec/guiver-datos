@@ -1,0 +1,182 @@
+Semanas 259 (2022-01-03/2022-01-09 a 2026-12-14/2026-12-20). Lectura: a favor 42, algo a favor 55, algo en contra 115, en contra 47; aprieta 63. Estrés 142.
+
+219 · AUD/JPY y NZD/JPY con la lectura del domingo
+  AUDJPY lado                            [pista]
+        2022-23: alc +0.57 (15/21) · baj +0.20 (48/83) · dif +0.38 (t +1.1) · con signo -0.04 · siempre largo +0.27
+        2024-26: alc +0.39 (49/76) · baj -0.02 (41/79) · dif +0.42 (t +1.7) · con signo +0.20 · siempre largo +0.18
+        todo: alc +0.43 (64/97) · baj +0.09 (89/162) · dif +0.34 (t +1.9) · con signo +0.11 · siempre largo +0.22
+  AUDJPY solo estados fuertes            [no vale]
+        2022-23: pocos casos (1/5)
+        2024-26: alc +0.37 (28/41) · baj +0.15 (23/42) · dif +0.22 (t +0.7) · con signo +0.11 · siempre largo +0.18
+        todo: alc +0.37 (29/42) · baj +0.09 (25/47) · dif +0.28 (t +1.0) · con signo +0.12 · siempre largo +0.22
+  NZDJPY lado                            [pista]
+        2022-23: alc +0.56 (12/21) · baj +0.22 (48/83) · dif +0.34 (t +0.9) · con signo -0.06 · siempre largo +0.29
+        2024-26: alc +0.36 (46/76) · baj -0.11 (44/79) · dif +0.47 (t +2.2) · con signo +0.23 · siempre largo +0.12
+        todo: alc +0.40 (58/97) · baj +0.06 (92/162) · dif +0.35 (t +1.9) · con signo +0.12 · siempre largo +0.19
+  NZDJPY solo estados fuertes            [no vale]
+        2022-23: pocos casos (1/5)
+        2024-26: alc +0.51 (28/41) · baj -0.06 (23/42) · dif +0.57 (t +2.0) · con signo +0.28 · siempre largo +0.12
+        todo: alc +0.49 (28/42) · baj -0.12 (24/47) · dif +0.61 (t +2.2) · con signo +0.29 · siempre largo +0.19
+
+220 · Bolsa con la lectura del domingo
+  NAS100 lado                            [pista]
+        2022-23: alc +0.27 (13/21) · baj -0.03 (43/83) · dif +0.31 (t +0.4) · con signo +0.08 · siempre largo +0.03
+        2024-26: alc +0.57 (44/76) · baj +0.09 (45/79) · dif +0.48 (t +1.0) · con signo +0.23 · siempre largo +0.32
+        todo: alc +0.50 (57/97) · baj +0.03 (88/162) · dif +0.48 (t +1.3) · con signo +0.17 · siempre largo +0.21
+  NAS100 solo estados fuertes            [no vale]
+        2022-23: pocos casos (1/5)
+        2024-26: alc +0.69 (22/41) · baj +0.48 (25/42) · dif +0.21 (t +0.3) · con signo +0.10 · siempre largo +0.32
+        todo: alc +0.61 (22/42) · baj +0.67 (29/47) · dif -0.06 (t -0.1) · con signo -0.07 · siempre largo +0.21
+  US2000 lado                            [pista]
+        2022-23: alc +0.26 (11/21) · baj -0.19 (37/83) · dif +0.45 (t +0.6) · con signo +0.20 · siempre largo -0.10
+        2024-26: alc +0.55 (43/76) · baj -0.08 (42/79) · dif +0.63 (t +1.4) · con signo +0.31 · siempre largo +0.23
+        todo: alc +0.49 (54/97) · baj -0.13 (79/162) · dif +0.62 (t +1.7) · con signo +0.27 · siempre largo +0.10
+  US2000 solo estados fuertes            [no vale]
+        2022-23: pocos casos (1/5)
+        2024-26: alc +0.56 (21/41) · baj +0.17 (25/42) · dif +0.39 (t +0.6) · con signo +0.19 · siempre largo +0.23
+        todo: alc +0.47 (21/42) · baj +0.22 (27/47) · dif +0.26 (t +0.4) · con signo +0.11 · siempre largo +0.10
+  SP500 lado                             [pista]
+        2022-23: alc +0.07 (11/21) · baj -0.02 (42/83) · dif +0.09 (t +0.2) · con signo +0.03 · siempre largo -0.00
+        2024-26: alc +0.56 (49/76) · baj +0.00 (41/79) · dif +0.56 (t +1.6) · con signo +0.28 · siempre largo +0.28
+        todo: alc +0.46 (60/97) · baj -0.01 (83/162) · dif +0.47 (t +1.6) · con signo +0.18 · siempre largo +0.16
+  SP500 solo estados fuertes             [no vale]
+        2022-23: pocos casos (1/5)
+        2024-26: alc +0.60 (24/41) · baj +0.21 (23/42) · dif +0.39 (t +0.7) · con signo +0.19 · siempre largo +0.28
+        todo: alc +0.52 (24/42) · baj +0.33 (28/47) · dif +0.19 (t +0.4) · con signo +0.07 · siempre largo +0.16
+
+221 · Bolsa con «capas en estrés» (lo que hace hoy el informe, en mecánico)
+  NAS100 estrés → bajista                [no vale]
+        2022-23: alc +0.01 (30/52) · baj +0.05 (26/52) · dif -0.04 (t -0.1) · con signo -0.02 · siempre largo +0.03
+        2024-26: alc +0.38 (35/65) · baj +0.28 (54/90) · dif +0.10 (t +0.2) · con signo -0.00 · siempre largo +0.32
+        todo: alc +0.22 (65/117) · baj +0.20 (80/142) · dif +0.02 (t +0.0) · con signo -0.01 · siempre largo +0.21
+  US2000 estrés → bajista                [no vale]
+        2022-23: alc +0.18 (27/52) · baj -0.38 (21/52) · dif +0.56 (t +0.9) · con signo +0.28 · siempre largo -0.10
+        2024-26: alc +0.17 (35/65) · baj +0.28 (50/90) · dif -0.11 (t -0.2) · con signo -0.09 · siempre largo +0.23
+        todo: alc +0.18 (62/117) · baj +0.04 (71/142) · dif +0.14 (t +0.4) · con signo +0.06 · siempre largo +0.10
+  SP500 estrés → bajista                 [pista]
+        2022-23: alc +0.12 (29/52) · baj -0.12 (24/52) · dif +0.24 (t +0.5) · con signo +0.12 · siempre largo -0.00
+        2024-26: alc +0.35 (37/65) · baj +0.22 (53/90) · dif +0.13 (t +0.4) · con signo +0.02 · siempre largo +0.28
+        todo: alc +0.25 (66/117) · baj +0.10 (77/142) · dif +0.15 (t +0.5) · con signo +0.06 · siempre largo +0.16
+  AUDJPY estrés → bajista                [pista]
+        2022-23: alc +0.31 (32/52) · baj +0.24 (31/52) · dif +0.07 (t +0.3) · con signo +0.04 · siempre largo +0.27
+        2024-26: alc +0.29 (38/65) · baj +0.10 (52/90) · dif +0.18 (t +0.7) · con signo +0.06 · siempre largo +0.18
+        todo: alc +0.30 (70/117) · baj +0.15 (83/142) · dif +0.15 (t +0.8) · con signo +0.05 · siempre largo +0.22
+  NZDJPY estrés → bajista                [pista]
+        2022-23: alc +0.47 (31/52) · baj +0.10 (29/52) · dif +0.37 (t +1.3) · con signo +0.18 · siempre largo +0.29
+        2024-26: alc +0.28 (39/65) · baj +0.00 (51/90) · dif +0.28 (t +1.2) · con signo +0.12 · siempre largo +0.12
+        todo: alc +0.37 (70/117) · baj +0.04 (80/142) · dif +0.33 (t +1.8) · con signo +0.14 · siempre largo +0.19
+     NAS100 solo 2 años +10 pb           [no vale]
+        2022-23: alc -0.01 (39/67) · baj +0.09 (17/37) · dif -0.10 (t -0.1) · con signo -0.04 · siempre largo +0.03
+        2024-26: alc +0.46 (76/126) · baj -0.26 (13/29) · dif +0.72 (t +1.1) · con signo +0.42 · siempre largo +0.32
+        todo: alc +0.30 (115/193) · baj -0.07 (30/66) · dif +0.36 (t +0.7) · con signo +0.24 · siempre largo +0.21
+     US2000 solo 2 años +10 pb           [pista]
+        2022-23: alc -0.08 (30/67) · baj -0.13 (18/37) · dif +0.04 (t +0.1) · con signo -0.01 · siempre largo -0.10
+        2024-26: alc +0.31 (72/126) · baj -0.10 (13/29) · dif +0.41 (t +0.8) · con signo +0.27 · siempre largo +0.23
+        todo: alc +0.17 (102/193) · baj -0.11 (31/66) · dif +0.29 (t +0.6) · con signo +0.16 · siempre largo +0.10
+     NAS100 solo HY +15 pb               [no vale]
+        2022-23: pocos casos (104/0)
+        2024-26: alc +0.13 (72/133) · baj +1.52 (17/22) · dif -1.39 (t -1.5) · con signo -0.11 · siempre largo +0.32
+        todo: alc +0.08 (128/237) · baj +1.52 (17/22) · dif -1.43 (t -1.6) · con signo -0.05 · siempre largo +0.21
+     US2000 solo HY +15 pb               [no vale]
+        2022-23: pocos casos (104/0)
+        2024-26: alc +0.15 (72/133) · baj +0.70 (13/22) · dif -0.55 (t -0.7) · con signo +0.03 · siempre largo +0.23
+        todo: alc +0.04 (120/237) · baj +0.70 (13/22) · dif -0.66 (t -0.9) · con signo -0.02 · siempre largo +0.10
+     NAS100 solo tensión prevista        [no vale]
+        2022-23: pocos casos (104/0)
+        2024-26: alc +0.46 (65/114) · baj -0.05 (24/41) · dif +0.50 (t +0.9) · con signo +0.35 · siempre largo +0.32
+        todo: alc +0.25 (121/218) · baj -0.05 (24/41) · dif +0.30 (t +0.6) · con signo +0.22 · siempre largo +0.21
+     US2000 solo tensión prevista        [no vale]
+        2022-23: pocos casos (104/0)
+        2024-26: alc +0.31 (63/114) · baj -0.00 (22/41) · dif +0.31 (t +0.6) · con signo +0.23 · siempre largo +0.23
+        todo: alc +0.12 (111/218) · baj -0.00 (22/41) · dif +0.12 (t +0.3) · con signo +0.10 · siempre largo +0.10
+     NAS100 solo MOVE +5 %               [no vale]
+        2022-23: alc -0.09 (37/73) · baj +0.30 (19/31) · dif -0.38 (t -0.6) · con signo -0.15 · siempre largo +0.03
+        2024-26: alc +0.30 (65/115) · baj +0.39 (24/40) · dif -0.08 (t -0.1) · con signo +0.12 · siempre largo +0.32
+        todo: alc +0.15 (102/188) · baj +0.35 (43/71) · dif -0.20 (t -0.5) · con signo +0.01 · siempre largo +0.21
+     US2000 solo MOVE +5 %               [no vale]
+        2022-23: alc -0.10 (34/73) · baj -0.10 (14/31) · dif +0.00 (t +0.0) · con signo -0.04 · siempre largo -0.10
+        2024-26: alc +0.17 (65/115) · baj +0.41 (20/40) · dif -0.24 (t -0.5) · con signo +0.02 · siempre largo +0.23
+        todo: alc +0.07 (99/188) · baj +0.19 (34/71) · dif -0.12 (t -0.3) · con signo -0.00 · siempre largo +0.10
+
+222-224 · Dólar, euro y yen
+  USDX 2 años 5 ses (±5 pb)              [no vale]
+        2022-23: alc +0.05 (31/53) · baj +0.07 (14/28) · dif -0.02 (t -0.1) · con signo +0.01 · siempre largo +0.05
+        2024-26: alc -0.02 (25/48) · baj -0.06 (24/44) · dif +0.05 (t +0.3) · con signo +0.02 · siempre largo +0.01
+        todo: alc +0.02 (56/101) · baj -0.01 (38/72) · dif +0.03 (t +0.2) · con signo +0.02 · siempre largo +0.03
+  USDX 2 años 20 ses (±10 pb)            [pista]
+        2022-23: alc +0.15 (37/59) · baj -0.12 (9/23) · dif +0.27 (t +1.3) · con signo +0.14 · siempre largo +0.05
+        2024-26: alc +0.14 (30/48) · baj -0.09 (26/50) · dif +0.23 (t +1.3) · con signo +0.11 · siempre largo +0.01
+        todo: alc +0.15 (67/107) · baj -0.10 (35/73) · dif +0.24 (t +1.7) · con signo +0.13 · siempre largo +0.03
+  USDX tendencia 13 sem                  [no vale]
+        2022-23: alc +0.13 (42/65) · baj -0.08 (16/39) · dif +0.21 (t +1.1) · con signo +0.11 · siempre largo +0.05
+        2024-26: alc -0.04 (46/86) · baj +0.07 (41/69) · dif -0.11 (t -0.8) · con signo -0.05 · siempre largo +0.01
+        todo: alc +0.03 (88/151) · baj +0.02 (57/108) · dif +0.02 (t +0.1) · con signo +0.01 · siempre largo +0.03
+  EURUSD 2 años 5 ses (±5 pb)            [pista]
+        2022-23: alc +0.01 (14/28) · baj -0.03 (23/53) · dif +0.04 (t +0.1) · con signo +0.02 · siempre largo +0.01
+        2024-26: alc +0.14 (21/44) · baj +0.06 (28/48) · dif +0.08 (t +0.4) · con signo +0.04 · siempre largo +0.03
+        todo: alc +0.09 (35/72) · baj +0.01 (51/101) · dif +0.08 (t +0.5) · con signo +0.03 · siempre largo +0.02
+  EURUSD 2 años 20 ses (±10 pb)          [pista]
+        2022-23: alc +0.23 (15/23) · baj -0.09 (24/59) · dif +0.32 (t +1.4) · con signo +0.13 · siempre largo +0.01
+        2024-26: alc +0.15 (25/50) · baj -0.13 (21/48) · dif +0.28 (t +1.4) · con signo +0.14 · siempre largo +0.03
+        todo: alc +0.18 (40/73) · baj -0.11 (45/107) · dif +0.29 (t +1.8) · con signo +0.14 · siempre largo +0.02
+  EURUSD tendencia 13 sem                [no vale]
+        2022-23: alc +0.10 (27/49) · baj -0.07 (20/55) · dif +0.16 (t +0.8) · con signo +0.08 · siempre largo +0.01
+        2024-26: alc -0.00 (31/74) · baj +0.05 (44/81) · dif -0.05 (t -0.4) · con signo -0.03 · siempre largo +0.03
+        todo: alc +0.04 (58/123) · baj +0.00 (64/136) · dif +0.03 (t +0.3) · con signo +0.02 · siempre largo +0.02
+  USDJPY 2 años 5 ses (±5 pb)            [no vale]
+        2022-23: alc +0.27 (31/53) · baj +0.19 (15/28) · dif +0.08 (t +0.2) · con signo +0.11 · siempre largo +0.24
+        2024-26: alc +0.10 (30/48) · baj +0.34 (31/44) · dif -0.25 (t -0.9) · con signo -0.11 · siempre largo +0.14
+        todo: alc +0.19 (61/101) · baj +0.28 (46/72) · dif -0.10 (t -0.4) · con signo -0.01 · siempre largo +0.18
+  USDJPY 2 años 20 ses (±10 pb)          [no vale]
+        2022-23: alc +0.39 (38/59) · baj +0.18 (12/23) · dif +0.21 (t +0.6) · con signo +0.23 · siempre largo +0.24
+        2024-26: alc +0.07 (31/48) · baj +0.22 (34/50) · dif -0.15 (t -0.6) · con signo -0.08 · siempre largo +0.14
+        todo: alc +0.25 (69/107) · baj +0.21 (46/73) · dif +0.04 (t +0.2) · con signo +0.06 · siempre largo +0.18
+  USDJPY tendencia 13 sem                [no vale]
+        2022-23: alc +0.33 (52/84) · baj -0.13 (10/20) · dif +0.45 (t +1.2) · con signo +0.29 · siempre largo +0.24
+        2024-26: alc +0.06 (58/97) · baj +0.26 (40/58) · dif -0.21 (t -0.9) · con signo -0.06 · siempre largo +0.14
+        todo: alc +0.18 (110/181) · baj +0.16 (50/78) · dif +0.02 (t +0.1) · con signo +0.08 · siempre largo +0.18
+
+225 · Bonos (cambio de rentabilidad la semana siguiente, pb; «alc» = se esperaba que la rentabilidad subiera)
+  Y2 2 años 5 ses                        [no vale]
+        2022-23: alc +3.96 (35/53) · baj +4.46 (18/28) · dif -0.50 (t -0.1) · con signo +1.05 · siempre largo +3.37
+        2024-26: alc -0.98 (24/48) · baj +2.93 (25/44) · dif -3.91 (t -1.6) · con signo -1.91 · siempre largo +0.37
+        todo: alc +1.61 (59/101) · baj +3.53 (43/72) · dif -1.91 (t -0.8) · con signo -0.53 · siempre largo +1.58
+  Y2 2 años 20 ses                       [no vale]
+        2022-23: alc +3.98 (40/59) · baj +5.35 (15/23) · dif -1.36 (t -0.3) · con signo +1.37 · siempre largo +3.37
+        2024-26: alc -0.75 (22/48) · baj +1.30 (28/50) · dif -2.05 (t -0.7) · con signo -1.03 · siempre largo +0.37
+        todo: alc +1.86 (62/107) · baj +2.58 (43/73) · dif -0.72 (t -0.3) · con signo +0.06 · siempre largo +1.58
+  Y10 2 años 5 ses                       [no vale]
+        2022-23: alc +1.91 (32/53) · baj +3.11 (17/28) · dif -1.20 (t -0.3) · con signo +0.17 · siempre largo +2.27
+        2024-26: alc +0.13 (23/48) · baj +2.86 (26/44) · dif -2.74 (t -1.2) · con signo -1.30 · siempre largo +0.71
+        todo: alc +1.06 (55/101) · baj +2.96 (43/72) · dif -1.90 (t -0.9) · con signo -0.61 · siempre largo +1.34
+  Y10 2 años 20 ses                      [no vale]
+        2022-23: alc +2.71 (38/59) · baj +3.83 (14/23) · dif -1.11 (t -0.3) · con signo +0.88 · siempre largo +2.27
+        2024-26: alc -0.94 (21/48) · baj +2.80 (29/50) · dif -3.74 (t -1.5) · con signo -1.89 · siempre largo +0.71
+        todo: alc +1.07 (59/107) · baj +3.12 (43/73) · dif -2.05 (t -1.0) · con signo -0.63 · siempre largo +1.34
+
+226 · Bolsa y pares con su tendencia de 13 semanas
+  NAS100 tendencia 13 sem                [no vale]
+        2022-23: alc +0.05 (31/52) · baj +0.01 (25/52) · dif +0.04 (t +0.1) · con signo +0.02 · siempre largo +0.03
+        2024-26: alc +0.13 (66/117) · baj +0.91 (23/38) · dif -0.78 (t -1.0) · con signo -0.12 · siempre largo +0.32
+        todo: alc +0.11 (97/169) · baj +0.39 (48/90) · dif -0.28 (t -0.6) · con signo -0.07 · siempre largo +0.21
+  US2000 tendencia 13 sem                [no vale]
+        2022-23: alc -0.42 (16/36) · baj +0.07 (32/68) · dif -0.49 (t -0.7) · con signo -0.19 · siempre largo -0.10
+        2024-26: alc +0.27 (62/112) · baj +0.13 (23/43) · dif +0.14 (t +0.2) · con signo +0.16 · siempre largo +0.23
+        todo: alc +0.10 (78/148) · baj +0.10 (55/111) · dif +0.01 (t +0.0) · con signo +0.02 · siempre largo +0.10
+  SP500 tendencia 13 sem                 [no vale]
+        2022-23: alc -0.18 (27/50) · baj +0.16 (26/54) · dif -0.34 (t -0.7) · con signo -0.17 · siempre largo -0.00
+        2024-26: alc +0.25 (77/129) · baj +0.42 (13/26) · dif -0.17 (t -0.2) · con signo +0.14 · siempre largo +0.28
+        todo: alc +0.13 (104/179) · baj +0.24 (39/80) · dif -0.12 (t -0.3) · con signo +0.01 · siempre largo +0.16
+  AUDJPY tendencia 13 sem                [pista]
+        2022-23: alc +0.29 (39/65) · baj +0.25 (24/39) · dif +0.04 (t +0.1) · con signo +0.09 · siempre largo +0.27
+        2024-26: alc +0.27 (60/92) · baj +0.04 (30/63) · dif +0.23 (t +0.9) · con signo +0.14 · siempre largo +0.18
+        todo: alc +0.28 (99/157) · baj +0.12 (54/102) · dif +0.16 (t +0.8) · con signo +0.12 · siempre largo +0.22
+  NZDJPY tendencia 13 sem                [no vale]
+        2022-23: alc +0.24 (36/68) · baj +0.38 (24/36) · dif -0.14 (t -0.5) · con signo +0.03 · siempre largo +0.29
+        2024-26: alc +0.15 (53/87) · baj +0.08 (37/68) · dif +0.07 (t +0.3) · con signo +0.05 · siempre largo +0.12
+        todo: alc +0.19 (89/155) · baj +0.18 (61/104) · dif +0.00 (t +0.0) · con signo +0.04 · siempre largo +0.19
+
+BASE: semanas al alza y media (%), por mitad
+   2022-23 {'NAS100': '56/104 +0.03', 'US2000': '48/104 -0.10', 'SP500': '53/104 -0.00', 'USDX': '58/104 +0.05', 'EURUSD': '47/104 +0.01', 'USDJPY': '62/104 +0.24', 'AUDJPY': '63/104 +0.27', 'NZDJPY': '60/104 +0.29'}
+   2024-26 {'NAS100': '89/155 +0.32', 'US2000': '85/155 +0.23', 'SP500': '90/155 +0.28', 'USDX': '87/155 +0.01', 'EURUSD': '75/155 +0.03', 'USDJPY': '98/155 +0.14', 'AUDJPY': '90/155 +0.18', 'NZDJPY': '90/155 +0.12'}
+   todo {'NAS100': '145/259 +0.21', 'US2000': '133/259 +0.10', 'SP500': '143/259 +0.16', 'USDX': '145/259 +0.03', 'EURUSD': '122/259 +0.02', 'USDJPY': '160/259 +0.18', 'AUDJPY': '153/259 +0.22', 'NZDJPY': '150/259 +0.19'}

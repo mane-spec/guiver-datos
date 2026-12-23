@@ -1,0 +1,57 @@
+
+Semana 11-16: lectura algo en contra (aprieta True, saldo -1.6); 2 años 20 ses +11 pb; 5 ses +42; HY 5 ses -19; tensión prevista 47%; estrés -1
+   SP500   informe: bajista                      OK    | regla: bajista   OK    | semana -8.51 %
+   NAS100  informe: bajista                      OK    | regla: bajista   OK    | semana -10.40 %
+   US2000  informe: bajista                      OK    | regla: bajista   OK    | semana -7.41 %
+   AUDJPY  informe: bajista                      OK    | regla: bajista   OK    | semana -2.99 %
+   NZDJPY  informe: bajista                      OK    | regla: bajista   OK    | semana -1.57 %
+   USDJPY  informe: alcista                      falla | regla: sin sesgo --    | semana -0.63 %
+   EURUSD  informe: bajista                      OK    | regla: bajista   OK    | semana -0.50 %
+   USDX    informe: alcista                      OK    | regla: alcista   OK    | semana +0.47 %
+
+Semana 11-23: lectura algo a favor (aprieta False, saldo -0.1); 2 años 20 ses -2 pb; 5 ses -25; HY 5 ses +53; tensión prevista 72%; estrés -1
+   NAS100  informe: bajista                      falla | regla: alcista   OK    | semana +4.50 %
+   US2000  informe: bajista                      falla | regla: alcista   OK    | semana +5.11 %
+   AUDJPY  informe: bajista                      falla | regla: alcista   OK    | semana +1.03 %
+   NZDJPY  informe: bajista                      falla | regla: alcista   OK    | semana +0.66 %
+   USDJPY  informe: bajista                      falla | regla: sin sesgo --    | semana +0.67 %
+   EURUSD  informe: neutral-alcista              falla | regla: sin sesgo --    | semana -0.28 %
+   USDX    informe: neutral                      --    | regla: sin sesgo --    | semana +0.23 %
+
+Semana 11-30: lectura en contra (aprieta False, saldo +2.3); 2 años 20 ses +2 pb; 5 ses -7; HY 5 ses -8; tensión prevista 100%; estrés -1
+   NAS100  informe: bajista                      falla | regla: bajista   falla | semana +0.28 %
+   US2000  informe: bajista FIRME (convicción al falla | regla: bajista   falla | semana +0.85 %
+   AUDJPY  informe: bajista                      OK    | regla: bajista   OK    | semana -0.34 %
+   NZDJPY  informe: bajista                      OK    | regla: bajista   OK    | semana -0.82 %
+   USDJPY  informe: alcista                      OK    | regla: sin sesgo --    | semana +0.79 %
+   EURUSD  informe: bajista suave                OK    | regla: sin sesgo --    | semana -1.06 %
+   USDX    informe: alcista                      OK    | regla: sin sesgo --    | semana +0.91 %
+
+Semana 12-07: lectura en contra (aprieta False, saldo +1.1); 2 años 20 ses +21 pb; 5 ses +10; HY 5 ses -13; tensión prevista 17%; estrés 1
+   NAS100  informe: neutral con sesgo alcista    falla | regla: bajista   OK    | semana -2.14 %
+   US2000  informe: neutral; bajista si el FOMC  --    | regla: bajista   OK    | semana -4.64 %
+   AUDJPY  informe: neutral, sensible al jueves  --    | regla: bajista   OK    | semana -0.51 %
+   NZDJPY  informe: neutral                      --    | regla: bajista   falla | semana +0.46 %
+   USDJPY  informe: alcista                      OK    | regla: sin sesgo --    | semana +0.49 %
+   EURUSD  informe: bajista                      OK    | regla: bajista   OK    | semana -0.34 %
+   USDX    informe: alcista si FOMC/CPI hawkish  OK    | regla: alcista   OK    | semana +0.22 %
+
+Semana 12-14: lectura algo a favor (aprieta False, saldo -0.1); 2 años 20 ses -12 pb; 5 ses -5; HY 5 ses +25; tensión prevista 96%; estrés -1
+   NAS100  informe: neutral con riesgo bajista   falla | regla: alcista   OK    | semana +5.12 %
+   US2000  informe: bajista                      falla | regla: alcista   OK    | semana +1.26 %
+   AUDJPY  informe: bajista                      OK    | regla: alcista   falla | semana -0.48 %
+   NZDJPY  informe: bajista                      OK    | regla: alcista   falla | semana -0.13 %
+   USDJPY  informe: alcista                      OK    | regla: sin sesgo --    | semana +0.35 %
+   EURUSD  informe: bajista                      OK    | regla: alcista   falla | semana -1.09 %
+   USDX    informe: alcista                      OK    | regla: bajista   falla | semana +0.93 %
+
+TOTAL informe [20, 32] | regla [20, 27]
+{'SP500': {'inf': [1, 1], 'nue': [1, 1]}, 'NAS100': {'inf': [1, 5], 'nue': [4, 5]}, 'US2000': {'inf': [1, 4], 'nue': [4, 5]}, 'AUDJPY': {'inf': [3, 4], 'nue': [4, 5]}, 'NZDJPY': {'inf': [3, 4], 'nue': [3, 5]}, 'USDJPY': {'inf': [3, 5], 'nue': [0, 0]}, 'EURUSD': {'inf': [4, 5], 'nue': [2, 3]}, 'USDX': {'inf': [4, 4], 'nue': [2, 3]}}
+riesgo (Nasdaq, Russell, AUD/JPY, NZD/JPY) con la lectura · 2022-23: alc +0.42 (10/21) baj +0.05 (45/83) dif +0.37 t +0.9
+riesgo (Nasdaq, Russell, AUD/JPY, NZD/JPY) con la lectura · 2024-26: alc +0.47 (50/76) baj -0.03 (45/79) dif +0.50 t +1.7
+riesgo (Nasdaq, Russell, AUD/JPY, NZD/JPY) con la lectura · todo: alc +0.46 (60/97) baj +0.01 (90/162) dif +0.45 t +2.0
+   por año, con signo: {2022: 0.0, 2023: 0.09, 2024: 0.39, 2025: -0.04, 2026: 0.4} | siempre largo: {2022: -0.12, 2023: 0.36, 2024: 0.19, 2025: 0.26, 2026: 0.2}
+dólar (índice y −EUR/USD) con el 2 años a 20 sesiones · 2022-23: alc +0.12 (37/59) baj -0.18 (9/23) dif +0.30 t +1.4
+dólar (índice y −EUR/USD) con el 2 años a 20 sesiones · 2024-26: alc +0.14 (27/48) baj -0.12 (24/50) dif +0.26 t +1.4
+dólar (índice y −EUR/USD) con el 2 años a 20 sesiones · todo: alc +0.13 (64/107) baj -0.14 (33/73) dif +0.27 t +1.8
+   por año, con signo: {2022: 0.25, 2023: -0.0, 2024: 0.16, 2025: 0.33, 2026: -0.12} | siempre largo: {2022: 0.08, 2023: -0.04, 2024: 0.12, 2025: -0.28, 2026: 0.14}

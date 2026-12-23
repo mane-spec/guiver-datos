@@ -531,11 +531,15 @@ Los pares FX solo se emiten si se cumplen las tres condiciones:
 
 Si falla alguna, el sesgo va en condicional y se escribe "Pares FX: no se emiten; falta [condición]".
 
-**Dirección de los activos de riesgo (trading bias fijo, v1 en prueba, 23-dic-2026).** Para Nasdaq 100, Russell 2000, AUD/JPY y NZD/JPY la dirección NO la pones tú: la pone el motor en `resultado.trading_bias` (campo `riesgo.estado`) a partir de la lectura del domingo, y es fija toda la semana.
-- «viento a favor» → sesgo alcista, con las cifras de `casos` (media de la semana, semanas al alza, peor momento típico).
-- «sin viento» → sin sesgo direccional. No escribas «bajista»: en 2022-26 esas semanas fueron planas, no bajistas.
-- Sin dato esa semana → «sin sesgo; falta la lectura del domingo».
-- Que una capa de estrés esté encendida (funding, cash/settlements, crédito, MOVE, FedWatch hawkish) no basta para escribir «bajista» en estos cuatro activos: medido en 259 semanas, no anticipa una bolsa floja. Esas capas van en la columna «Capa de la que depende» y en los días de OBJ como contexto del riesgo y del tamaño («riesgo de caída el día X si…»), no como dirección de la semana.
+**Viento de liquidez para los activos de riesgo (trading bias fijo, v2 en prueba, 23-dic-2026).** La liquidez es la fuerza del viento, no la dirección. Para AUD/JPY y NZD/JPY el sesgo NO lo pones tú: copia literal la frase del motor (`resultado.trading_bias.riesgo.estado`), que sale de la lectura del domingo y es fija toda la semana, y pon al lado el funding previsto (`riesgo.funding_previsto.texto`). Son cuatro frases:
+- «viento a favor de comprar riesgo»
+- «viento flojo a favor»
+- «viento flojo en contra: acompaña un poco a tus risk-off»
+- «viento en contra: acompaña a tus risk-off»
+- «En contra» es en contra de COMPRAR riesgo: va del lado de las operaciones risk-off del usuario. No escribas «alcista», «bajista», «neutral», «sin sesgo» ni «sin viento» en estas filas.
+- Nasdaq 100 y Russell 2000: «sin sesgo propio» (el viento se midió en pares de divisas, no en bolsa). Solo llevan sesgo si una capa con dato actual lo sostiene, y entonces va como condicional.
+- Sin dato esa semana → «falta la lectura del domingo».
+- Que una capa de estrés esté encendida (funding, cash/settlements, crédito, MOVE, FedWatch hawkish) no basta para escribir «bajista» en Nasdaq 100, Russell 2000, AUD/JPY ni NZD/JPY: medido en 259 semanas, no anticipa una bolsa floja. Esas capas van en la columna «Capa de la que depende» y en los días de OBJ como contexto del riesgo y del tamaño («riesgo de caída el día X si…»), no como dirección de la semana.
 - USD y EUR/USD: el sesgo lo sigues escribiendo tú desde FedWatch; añade al lado la pista del motor (`filas[].pista`, 2 años en 20 sesiones) y di si coincide o no.
 - USD/JPY, bonos y oro: solo sesgo si una capa con dato actual lo sostiene; si no, «sin sesgo propio».
 

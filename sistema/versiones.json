@@ -9,8 +9,8 @@
     "aprendizaje": "A1.1 (v6.9.1: sin excluir días por causa; factores del día)",
     "prompt_parte1": "P1 v2.1 (mínimo de SRF material: 5 bn)",
     "prompt_parte2": "P2 v5.1 (+ recompras anunciadas al lado del neto, 23-dic-2026)",
-    "prompt_parte3": "P3 v6.4 (motor 7 + rezagados de crédito; textos al día con la v6.10; + datos publicados, avisos de tesis y capa cash sin muestra, 23-dic-2026; trading bias de riesgo desde el motor)",
-    "prompt_final": "v1.7 (transmisión sin diferencia apreciable; contagio en sombra; + sesgos.json, 23-dic-2026; trading bias de riesgo desde el motor)",
+    "prompt_parte3": "P3 v6.4 (motor 7 + rezagados de crédito; textos al día con la v6.10; + datos publicados, avisos de tesis y capa cash sin muestra, 23-dic-2026; trading bias de riesgo desde el motor, en cuatro frases de viento)",
+    "prompt_final": "v1.7 (transmisión sin diferencia apreciable; contagio en sombra; + sesgos.json, 23-dic-2026; trading bias de riesgo desde el motor, en cuatro frases de viento)",
     "plantilla_web": "v6.10 (lectura del domingo fija toda la semana, con qué pares y probabilidad de lado)",
     "lote_correcciones": "P-046/P-047/P-048/P-031/P-049 (29-nov-2026)",
     "aprendizajes": "fase 7: catálogo aprendizajes/indice.json + precedentes.py (solo contexto)",
@@ -19,7 +19,7 @@
     "sesgo_semana": "v1 en prueba (22-dic-2026): tensión prevista ≥ 50 % y MOVE sobre 75,0; no cambia probabilidades",
     "lectura_domingo": "v1.4.1 en prueba (ciclo de la Fed en sesiones para las dos series) (ciclo de la Fed delante; la tensión prevista gradúa; fija toda la semana, con qué pares y probabilidad de lado) (23-dic-2026): semana de liquidez en cuatro estados (saldo de sorpresas), aviso de tensión por día y lado del motor; no cambia probabilidades",
     "evaluacion_apartados": "v1 (23-dic-2026): escenarios por dato, trading bias y avisos de tesis se guardan y se cuentan en la evaluación; no cambia probabilidades",
-    "trading_bias": "v1 en prueba (23-dic-2026): sesgo fijo del domingo; riesgo = lado de la lectura (viento a favor / sin viento, nunca bajista por capas de estrés); pista del 2 años a 20 sesiones para dólar y EUR/USD; no cambia probabilidades"
+    "trading_bias": "v2 en prueba (23-dic-2026): viento fijo del domingo en cuatro frases (a favor de comprar riesgo / flojo a favor / flojo en contra / en contra, estas dos acompañan a los risk-off), con el funding previsto al lado; sin «alcista», «neutral» ni «sin viento»; Nasdaq 100 y Russell 2000 sin sesgo propio; pista del 2 años a 20 sesiones para dólar y EUR/USD; no cambia probabilidades"
   },
   "copiar_a_T": {
     "sistema/manifiesto.json": "manifiesto.json",
@@ -150,6 +150,10 @@
     {
       "fecha": "2026-12-23",
       "cambio": "trading bias fijo del domingo v1 en prueba (sí del usuario en la tarjeta; él: «falla más que una escopeta de feria»; consejo 50; pruebas 219-226 preregistradas, 259 semanas de 2022-26): motor.py añade resultado.trading_bias y trading_bias_emitido en el historial; para Nasdaq, Russell, AUD/JPY y NZD/JPY el sesgo sale del lado de la lectura del domingo («viento a favor» / «sin viento», nunca bajista: las capas de estrés no anticipan bolsa floja, +0,02 % t 0,0); pista del 2 años a 20 sesiones al lado del sesgo del dólar y del EUR/USD, sin sustituirlo; USD/JPY, bonos y oro sin sesgo propio; parte3.md (sección 10) y final.md copian la dirección del motor. No cambia ninguna probabilidad (dos semanas reales repetidas: idénticas salvo el campo nuevo). En sesgos.json, «viento a favor» se apunta como alcista y «sin viento» como neutral."
+    },
+    {
+      "fecha": "2026-12-23",
+      "cambio": "trading bias v2 en prueba (el usuario rechazó «sin sesgo» y «alcista»: «mi motor predice bien el funding, y el funding también es importante»; dijo «bien, mucho mejor» a las cuatro frases; comparación con el motor anterior en claude/estudio-2026-12-23-nuevo-vs-anterior del proyecto): motor.py aplicar_trading_bias ya no mira solo el lado, sino el estado de la lectura, y da una de cuatro frases (viento a favor de comprar riesgo / flojo a favor / flojo en contra: acompaña un poco a tus risk-off / en contra: acompaña a tus risk-off) con la tensión de financiación prevista al lado (riesgo.funding_previsto); Nasdaq 100 y Russell 2000 pasan a «sin sesgo propio»; el registro sigue guardando los cuatro estados (riesgo.lectura, sombra/lectura.csv); parte3.md (sección 10) y final.md copian la frase literal. En sesgos.json, las dos frases «a favor» se apuntan como alcista y las dos «en contra» como bajista, solo para contar. No cambia ninguna probabilidad."
     }
   ]
 }

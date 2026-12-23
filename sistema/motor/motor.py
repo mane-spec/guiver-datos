@@ -959,6 +959,55 @@ def aplicar_lectura_domingo(d3, res, ruta_datos3=None, registro=None):
         res["avisos"].append(f"lectura del domingo no calculada: {e}")
     return res
 
+# TRADING BIAS FIJO DEL DOMINGO (v1 en prueba, 23-dic-2026; el usuario: «falla más que una escopeta de feria»; consejo 50; estudio
+# claude/estudio-2026-12-23-trading-bias, pruebas 219-226 preregistradas, 259 semanas de 2022-26, de la apertura del lunes al cierre del viernes).
+# Por qué fallaba (39 sesgos reales, 5 semanas): los sesgos de riesgo colgaban de capas que solo detectan estrés, así que 16 de 17 salieron
+# «bajista» y el Nasdaq y el Russell acertaron 2 de 9. Medido en mecánico, «capas en estrés» NO anticipa bolsa floja (Nasdaq +0,02 %, t 0,0;
+# Russell +0,14 %, t 0,4) y tras un HY +15 pb el Nasdaq subió 17 de 22 semanas. Lo que sí separa algo es el lado de la lectura del domingo:
+# los cuatro activos de riesgo juntos +0,45 % (t 2,0), positivo en 2022-23 y en 2024-26, pero NO aprueba por activo (t 1,3 a 1,9): es una pista.
+# El lado «off» de la lectura no es bajista, es plano (Nasdaq +0,03 %, AUD/JPY +0,09 %): por eso los estados son «viento a favor» y «sin viento»,
+# nunca «bajista». Los cuatro activos son casi una sola apuesta. Dólar y EUR/USD: el 2 años en 20 sesiones (±10 pb) separa +0,24 % y +0,29 %
+# (t 1,7 y 1,8, mismo signo en las dos mitades; la ventana de 5 sesiones no separa nada): va al lado del texto del informe, que acertó 8 de 9
+# en las 5 semanas, sin sustituirlo. USD/JPY, bonos y oro: ninguna regla vale (signo contrario en alguna mitad o sin medir): «sin sesgo propio».
+# Fijo toda la semana, como la lectura. Se revisa con ella (LECTURA_REVISION). No cambia ninguna probabilidad.
+TRADING_BIAS_RIESGO = {"Nasdaq 100": {"viento a favor": {"semanas": 97, "al_alza": 57, "media_pct": 0.5, "mov_tipico_pct": 1.51, "peor_momento_pct": -1.7, "caidas_fuertes": 17, "caida_fuerte_pct": 2}, "sin viento": {"semanas": 162, "al_alza": 88, "media_pct": 0.03, "mov_tipico_pct": 2.22, "peor_momento_pct": -1.91, "caidas_fuertes": 44, "caida_fuerte_pct": 2}}, "Russell 2000": {"viento a favor": {"semanas": 97, "al_alza": 54, "media_pct": 0.49, "mov_tipico_pct": 1.84, "peor_momento_pct": -1.43, "caidas_fuertes": 19, "caida_fuerte_pct": 2}, "sin viento": {"semanas": 162, "al_alza": 79, "media_pct": -0.13, "mov_tipico_pct": 1.78, "peor_momento_pct": -2.12, "caidas_fuertes": 38, "caida_fuerte_pct": 2}}, "AUD/JPY": {"viento a favor": {"semanas": 97, "al_alza": 64, "media_pct": 0.43, "mov_tipico_pct": 0.85, "peor_momento_pct": -0.49, "caidas_fuertes": 12, "caida_fuerte_pct": 1}, "sin viento": {"semanas": 162, "al_alza": 89, "media_pct": 0.09, "mov_tipico_pct": 0.99, "peor_momento_pct": -0.86, "caidas_fuertes": 33, "caida_fuerte_pct": 1}}, "NZD/JPY": {"viento a favor": {"semanas": 97, "al_alza": 58, "media_pct": 0.4, "mov_tipico_pct": 0.9, "peor_momento_pct": -0.45, "caidas_fuertes": 13, "caida_fuerte_pct": 1}, "sin viento": {"semanas": 162, "al_alza": 92, "media_pct": 0.06, "mov_tipico_pct": 0.82, "peor_momento_pct": -0.62, "caidas_fuertes": 33, "caida_fuerte_pct": 1}}}
+TRADING_BIAS_DOLAR = {"USD": {"2 años sube": {"semanas": 107, "al_alza": 67, "media_pct": 0.15, "mov_tipico_pct": 0.62}, "2 años baja": {"semanas": 73, "al_alza": 35, "media_pct": -0.1, "mov_tipico_pct": 0.46}, "entre medias": {"semanas": 79, "al_alza": 43, "media_pct": -0.02, "mov_tipico_pct": 0.57}}, "EUR/USD": {"2 años sube": {"semanas": 107, "al_alza": 45, "media_pct": -0.11, "mov_tipico_pct": 0.61}, "2 años baja": {"semanas": 73, "al_alza": 40, "media_pct": 0.18, "mov_tipico_pct": 0.5}, "entre medias": {"semanas": 79, "al_alza": 37, "media_pct": 0.05, "mov_tipico_pct": 0.49}}}
+TRADING_BIAS_SESIONES, TRADING_BIAS_PB = 20, 10
+TRADING_BIAS_SIN = ("USD/JPY", "Bonos (corto / largo)", "Gold")
+TRADING_BIAS_NOTA = ("En prueba. Activos de riesgo: el sesgo sale del lado de la lectura del domingo y es fijo toda la semana. «Viento a favor» = lado on; "
+    "«sin viento» = lado off, que en 2022-26 no fue bajista sino plano. Las capas de estrés (funding, crédito, MOVE, FedWatch) no dan por sí solas "
+    "un sesgo bajista: medido, no anticipan una bolsa floja. Es una pista (los cuatro juntos +0,45 % por semana, t 2,0; ninguno aprueba por separado) y "
+    "los cuatro son casi una sola apuesta. Dólar y EUR/USD: el 2 años en 20 sesiones va al lado del sesgo que escribe el informe, sin sustituirlo. "
+    "USD/JPY, bonos y oro: sin sesgo propio comprobado.")
+
+def aplicar_trading_bias(d3, res, ruta_datos3=None):
+    """Añade resultado.trading_bias = {riesgo, dolar, filas, nota}: sesgo fijo del domingo por activo. No toca probabilidades ni la lectura."""
+    import csv, os
+    try:
+        sesgo = (res.get("lectura_domingo") or {}).get("sesgo")
+        est = None if not sesgo else "viento a favor" if sesgo["lado"] == "on" else "sin viento"
+        filas = [{"activo": a, "sesgo": est or "sin dato esta semana", "origen": "lectura del domingo", "casos": t.get(est), "otro_estado": t.get({"viento a favor": "sin viento", "sin viento": "viento a favor"}.get(est))}
+                 for a, t in TRADING_BIAS_RIESGO.items()]
+        d2 = None; ruta = os.path.join(os.path.dirname(os.path.abspath(ruta_datos3)), "datos_api", "series.csv") if ruta_datos3 else None
+        if ruta and os.path.exists(ruta):
+            corte = str(d3.get("corte") or "9999"); v = {}
+            for x in csv.DictReader(open(ruta, encoding="utf-8")):
+                if x["serie"] == "DGS2" and x["valor"] not in ("", None) and x["fecha"] <= corte: v[x["fecha"]] = float(x["valor"])
+            y2 = [v[k] for k in sorted(v)]
+            if len(y2) > TRADING_BIAS_SESIONES: d2 = round((y2[-1] - y2[-1 - TRADING_BIAS_SESIONES]) * 100)
+        if d2 is None: res["avisos"].append("trading bias: pista del dólar no calculada (falta el 2 años del paquete)")
+        ed = None if d2 is None else "2 años sube" if d2 >= TRADING_BIAS_PB else "2 años baja" if d2 <= -TRADING_BIAS_PB else "entre medias"
+        pista = {"2 años sube": ("alcista", "bajista"), "2 años baja": ("bajista", "alcista"), "entre medias": ("sin sesgo", "sin sesgo")}.get(ed, (None, None))
+        for i, a in enumerate(("USD", "EUR/USD")):
+            filas.append({"activo": a, "sesgo": "lo escribe el informe (FedWatch)", "origen": "informe", "pista": pista[i], "pista_origen": f"2 años en {TRADING_BIAS_SESIONES} sesiones",
+                          "casos": TRADING_BIAS_DOLAR[a].get(ed)})
+        filas += [{"activo": a, "sesgo": "sin sesgo propio", "origen": "ninguna regla comprobada", "casos": None} for a in TRADING_BIAS_SIN]
+        res["trading_bias"] = {"version": "v1 en prueba", "fijo": True, "riesgo": {"estado": est, "lectura": sesgo and sesgo["estado"], "lado": sesgo and sesgo["lado"]},
+                               "dolar": {"dos_anios_pb": d2, "sesiones": TRADING_BIAS_SESIONES, "estado": ed}, "filas": filas, "nota": TRADING_BIAS_NOTA}
+    except Exception as e:
+        res["avisos"].append(f"trading bias no calculado: {e}")
+    return res
+
 # ---------------------------------------------------------------- risk on / risk off por día (22-dic-2026, petición del usuario)
 # Solo pone nombre al lado hacia el que ya se inclinan las probabilidades publicadas; NO las cambia. Un día nunca queda «neutral»:
 # si on = off manda el histórico (el 54 % de los días acaban on, 2006–26).
@@ -1648,6 +1697,9 @@ def selftest():
                                              {"fecha": "2027-01-05", "liquidez": {"nivel": {"p": 12}}, "riesgo": {"lado": "off", "estado": "risk off probable"}}]}
                 return aplicar_lectura_domingo({"corte": "2027-01-01", "series": {"sofr_iorb": [{"fecha": f"2026-12-{i:02d}", "pb": pb} for i in range(1, 25)]}}, r_, None, reg)
             l_ = lec_(-1)["lectura_domingo"]
+            tb_ = aplicar_trading_bias({"corte": "2027-01-01"}, lec_(-1))["trading_bias"]      # trading bias fijo (v1): on → viento a favor; nunca «bajista»
+            assert tb_["riesgo"]["estado"] == "viento a favor" and tb_["filas"][0]["casos"]["semanas"] == 97 and tb_["dolar"]["estado"] is None and len(tb_["filas"]) == 9
+            assert aplicar_trading_bias({}, {"avisos": [], "lectura_domingo": {"sesgo": {"lado": "off", "estado": "en contra"}}})["trading_bias"]["riesgo"]["estado"] == "sin viento" and not any("bajista" in str(f["sesgo"]) for f in tb_["filas"])
             assert l_["semana"]["estado"] == "a favor" and l_["semana"]["saldo"] == round(-3.5 / 2.1, 2) and l_["semana"]["mediana_pb"] == -1 and "valida" not in l_["semana"], l_
             assert [(x["tension"], x["acompana"]) for x in l_["dias"]] == [("tensión probable", True), ("normal", False)], l_
             assert lec_(-10)["lectura_domingo"]["revision"]["semanas_fuertes"] == 30 and l_["sesgo"]["manda"] == "financiación" and l_["ciclo"] is None
@@ -2294,6 +2346,9 @@ def registrar(hist, carpeta, evaluacion=None):
     if (res.get("lectura_domingo") or {}).get("sesgo"):
         sem["lectura_domingo_emitida"] = {"sesgo": res["lectura_domingo"]["sesgo"], "ciclo": res["lectura_domingo"]["ciclo"],
             "semana": res["lectura_domingo"]["semana"] and {k: res["lectura_domingo"]["semana"][k] for k in ("estado", "lado", "saldo", "sesiones", "mediana_pb")}}
+    if (res.get("trading_bias") or {}).get("riesgo", {}).get("estado") or (res.get("trading_bias") or {}).get("dolar", {}).get("estado"):
+        sem["trading_bias_emitido"] = {"riesgo": res["trading_bias"]["riesgo"], "dolar": res["trading_bias"]["dolar"],
+            "filas": [{k: f.get(k) for k in ("activo", "sesgo", "pista")} for f in res["trading_bias"]["filas"]]}
     sem["factores_dias"] = _registro_factores(d3, res)
     rez = completar_rezagados(hist, d3.get("evaluacion_rev", {}).get("rezagados", []))
     rez += cerrar_dias_sin_credito(hist, d3.get("evaluacion_rev", {}).get("rezagados", []), sigmas_de_series(d3.get("series")))
@@ -2434,6 +2489,7 @@ if __name__ == "__main__":
         res = aplicar_motor7(d3, res, sys.argv[2])
         res = aplicar_sesgo_semana(d3, aplicar_nivel(d3, aplicar_riesgo(res), sys.argv[2]))
         res = aplicar_lectura_domingo(d3, res, sys.argv[2])
+        res = aplicar_trading_bias(d3, res, sys.argv[2])
         d3["resultado"] = res
         _save(sys.argv[2], d3)
         for d in res["dias"]:
@@ -2443,6 +2499,8 @@ if __name__ == "__main__":
                   + (f'  → {d["riesgo"]["estado"]}' if d.get("riesgo") else ""))
         if (res.get("lectura_domingo") or {}).get("sesgo"):
             print(f'lectura del domingo (en prueba): liquidez {res["lectura_domingo"]["sesgo"]["estado"]} (manda {res["lectura_domingo"]["sesgo"]["manda"]})')
+        if (res.get("trading_bias") or {}).get("riesgo"):
+            print(f'trading bias fijo (en prueba): riesgo {res["trading_bias"]["riesgo"]["estado"]}; 2 años en 20 sesiones {res["trading_bias"]["dolar"]["dos_anios_pb"]} pb ({res["trading_bias"]["dolar"]["estado"]})')
         if res.get("sesgo_semana"):
             print(f'sesgo de la semana (en prueba): {res["sesgo_semana"]["estado"]} ({res["sesgo_semana"]["p_on"]} % on / {res["sesgo_semana"]["p_off"]} % off)')
         for a in res["avisos"]: print("AVISO:", a)

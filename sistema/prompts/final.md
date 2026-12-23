@@ -87,6 +87,7 @@ Tabla V resumida: Capa · Señal · Dato y fecha. Después, dos líneas: qué ca
 ## Trading bias
 Tabla: Activo · Sesgo · Firme / condicional · Convicción · Capa de la que depende · Días de OBJ.
 Filas: Nasdaq 100 · Russell 2000 · AUD/JPY · NZD/JPY · USD/JPY · EUR/USD · USD · Bonos (corto / largo) · Gold. Después, los pares FX si se emiten, o "no se emiten; falta __".
+Antes de la tabla, una línea con el sesgo fijo de la semana que da el motor (`resultado.trading_bias`): "Activos de riesgo: viento a favor / sin viento (lectura del domingo: __). Fijo toda la semana." Para Nasdaq 100, Russell 2000, AUD/JPY y NZD/JPY, la columna Sesgo copia ese estado: «alcista (viento a favor)» con la media y las semanas al alza de `casos`, o «sin sesgo (sin viento)». Nunca «bajista» en esos cuatro solo porque una capa de estrés esté encendida: esa capa va en su columna y en los días, como riesgo de caída condicional. En USD y EUR/USD, añade entre paréntesis la pista del 2 años en 20 sesiones (`filas[].pista`). Si `resultado.trading_bias` no existe, escribe la tabla como hasta ahora.
 
 ## Qué cambiaría la tesis
 Tres viñetas, cada una con un umbral concreto y la capa que vigila: "Si ___ (umbral), entonces ___".

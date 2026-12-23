@@ -32,10 +32,16 @@ jobs:
       - name: Saldo de sorpresas de la semana (en prueba, no publica)
         continue-on-error: true
         run: python3 registro/saldo_semana.py --selftest && python3 registro/saldo_semana.py
+      - name: Lectura del domingo, fija para la semana (en prueba, no publica; una fila por semana que no se reescribe)
+        continue-on-error: true
+        run: python3 registro/lectura_semana.py --selftest && python3 registro/lectura_semana.py
       - name: Cerrar los días con etiqueta de D+1 a D+3
         continue-on-error: true   # el forex H.10 llega con retraso; si falta, se cierra otro día
         working-directory: registro
         run: python3 sombra_diaria.py --cerrar
+      - name: Un Brier por capa, cada una contra su objetivo (en prueba, no publica)
+        continue-on-error: true
+        run: python3 registro/brier_capas.py --selftest && python3 registro/brier_capas.py
       - name: Guardar
         run: |
           git config user.name "guiver-datos-bot"

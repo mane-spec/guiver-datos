@@ -42,7 +42,7 @@ def saldo(lunes, filas):
             "tension_prevista_max": max(p) if p else ""}
 
 def correr(hoy=None):
-    hoy = hoy or date.today(); lunes = hoy - timedelta(days=hoy.weekday()); hechas = leer(SALIDA)
+    hoy = hoy or date.today(); lunes = hoy - timedelta(days=hoy.weekday()) + timedelta(days=7 if hoy.weekday() >= 5 else 0); hechas = leer(SALIDA)   # en sábado o domingo, la semana que empieza
     if any(r["semana"] == lunes.isoformat() for r in hechas): return
     f = saldo(lunes, leer(NIVEL))
     if not f: print("saldo: sin sorpresas conocidas para la semana del", lunes); return

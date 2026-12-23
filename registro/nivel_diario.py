@@ -3,7 +3,8 @@
 
 Tras sombra_diaria.py --registrar (14:10 de Madrid) prevé las sesiones que quedan de la semana con sistema/motor/nivel_funding.py:
   modo «mañana»: con el último SOFR publicado (el de la sesión anterior).
-  modo «domingo»: el lunes, con lo que se sabía el domingo (SOFR hasta el jueves).
+  modo «domingo»: con lo que se sabía el domingo (SOFR hasta el jueves). Se hace el lunes o, si se ejecuta en sábado o domingo, ya para la
+                  semana que empieza (23-dic-2026: el usuario elige pares el domingo). Hecha una vez, no se rehace.
 Lo guarda en sombra/nivel.csv antes de conocer el resultado y lo cierra cuando sale el SOFR. Una previsión hecha no se reescribe.
 Neto de cada día = importes anunciados − vencimientos en manos privadas (TreasuryDirect, campo privateHoldings) del paquete semanal."""
 import csv, glob, os, sys
@@ -53,9 +54,10 @@ def correr(hoy=None):
     hoy = hoy or date.today(); D = [r for r in leer(os.path.join(AQUI, "sombra", "diario.csv")) if r["sofr_iorb_pb"] != ""]
     obs = M._tension_observada([{"fecha": r["fecha"], "pb": float(r["sofr_iorb_pb"])} for r in D])
     PAQ = sorted(glob.glob(os.path.join(AQUI, "..", "paquete", "20*"))); N = netos(PAQ); filas = leer(SALIDA); hechas = {(r["fecha"], r["modo"]) for r in filas}
-    lunes = hoy - timedelta(days=hoy.weekday()); viernes = lunes + timedelta(days=4); ahora = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M")
+    lunes = hoy - timedelta(days=hoy.weekday()) + timedelta(days=7 if hoy.weekday() >= 5 else 0); viernes = lunes + timedelta(days=4); ahora = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M")
     for modo, tope in (("mañana", hoy.isoformat()), ("domingo", (lunes - timedelta(days=3)).isoformat())):
-        if modo == "domingo" and hoy.weekday() != 0: continue
+        if modo == "domingo" and 0 < hoy.weekday() < 5: continue
+        if modo == "mañana" and hoy.weekday() >= 5: continue
         s = dict(NF.serie_paquete(PAQ[-1] + "/series.csv", tope) if PAQ else []); s.update({r["fecha"]: float(r["sofr_iorb_pb"]) for r in D})
         s = sorted((f, v) for f, v in s.items() if f < tope)
         if not s: continue

@@ -1,5 +1,5 @@
 capa,objetivo,casos,brier,brier_referencia,mejora_pct
 financiación (previsión del domingo),día de tensión,0,,,
-financiación (aviso de la mañana),día de tensión,1,0.0016,0.0225,92.9
+financiación (aviso de la mañana),día de tensión,2,0.4058,0.3786,-7.2
 opciones (motor 7),día fuerte,0,,,
 lectura del domingo (Fed + saldo + tensión),lado del día,0,,,

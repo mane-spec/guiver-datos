@@ -1,7 +1,7 @@
 {
  "nota": "Fase 3 (1-dic-2026): ÚNICO sitio donde se anotan las versiones del sistema. Los archivos ya no llevan número en el nombre; los demás documentos remiten aquí. Al cambiar una pieza: sube su versión aquí, añade una línea a «historial» y actualiza la huella en manifiesto.json.",
  "vigente": {
-  "orquestador": "O7 (+ baja y sube sesgos.json, 23-dic-2026)",
+  "orquestador": "O7 (+ baja y sube sesgos.json, 23-dic-2026) (aviso final con el día de más tensión prevista, 25-dic-2026)",
   "arranque": "A2 (copia según copiar_a_T)",
   "metodo": "v6.10 publicado, sin contagio (sobre la v6.9.1, que queda como contraste); v6.10 con contagio y motor 7 v2.1+VIX9D en sombra; liquidez on/off y risk on/off por día",
   "contrato": "C5",
@@ -9,8 +9,8 @@
   "aprendizaje": "A1.1 (v6.9.1: sin excluir días por causa; factores del día)",
   "prompt_parte1": "P1 v2.1 (mínimo de SRF material: 5 bn)",
   "prompt_parte2": "P2 v5.1 (+ recompras anunciadas al lado del neto, 23-dic-2026)",
-  "prompt_parte3": "P3 v6.4 (motor 7 + rezagados de crédito; textos al día con la v6.10; + datos publicados, avisos de tesis y capa cash sin muestra, 23-dic-2026; trading bias de riesgo desde el motor, en cuatro frases de viento; guía de pares del motor)",
-  "prompt_final": "v1.7 (transmisión sin diferencia apreciable; contagio en sombra; + sesgos.json, 23-dic-2026; trading bias de riesgo desde el motor, en cuatro frases de viento; guía de pares del motor) (+ las dos lecturas de la semana juntas, 25-dic-2026) (+ tensión prevista delante, 25-dic-2026)",
+  "prompt_parte3": "P3 v6.4 (motor 7 + rezagados de crédito; textos al día con la v6.10; + datos publicados, avisos de tesis y capa cash sin muestra, 23-dic-2026; trading bias de riesgo desde el motor, en cuatro frases de viento; guía de pares del motor) (sin «día más risk-on / más risk-off», 25-dic-2026)",
+  "prompt_final": "v1.7 (transmisión sin diferencia apreciable; contagio en sombra; + sesgos.json, 23-dic-2026; trading bias de riesgo desde el motor, en cuatro frases de viento; guía de pares del motor) (+ las dos lecturas de la semana juntas, 25-dic-2026) (+ tensión prevista delante, 25-dic-2026) (sin «día más on / más off», 25-dic-2026)",
   "plantilla_web": "v6.10 (lectura del domingo fija toda la semana, con qué pares y probabilidad de lado; + guía de pares, 23-dic-2026) (+ las dos lecturas juntas, 25-dic-2026) (+ tensión prevista delante, 25-dic-2026)",
   "lote_correcciones": "P-046/P-047/P-048/P-031/P-049 (29-nov-2026)",
   "aprendizajes": "fase 7: catálogo aprendizajes/indice.json + precedentes.py (solo contexto)",
@@ -167,6 +167,10 @@
   {
    "fecha": "2026-12-25",
    "cambio": "la tensión prevista de cada día (nivel SOFR − IORB) va delante de la línea on/off (sí del usuario; hacia atrás falla menos: 0,109 frente a 0,149 de la frecuencia el último año): final.md la pone en las primeras columnas de la tabla, validar_final comprueba el orden y la web la enseña encima. La línea on/off sigue igual. No cambia ninguna probabilidad."
+  },
+  {
+   "fecha": "2026-12-25",
+   "cambio": "fuera «día más risk-on» y «día más risk-off» de la Parte 3, de la Conclusión y del aviso final (sí del usuario): en 7 semanas el día más off no fue off ninguna vez y el más on fue on 2 de 6. En su lugar, el día con más tensión de financiación prevista. Los campos dia_mas_on y dia_mas_off siguen en datos3 (los usan las repeticiones). No cambia ninguna probabilidad."
   }
  ]
 }

@@ -30,7 +30,7 @@ Cinco líneas como máximo:
 - régimen y confianza;
 - modo de probabilidades (normal o tensión); con el motor 7, di en su lugar el VIX del viernes y su percentil de 1 año (resultado.motor7.vix);
 - qué mueve la semana: funding, plumbing o expectativas de tipos;
-- con el motor 7: el día con más probabilidad de día fuerte (resultado.dia_mas_movimiento, con su p_fuerte) y la frase "El lado (on u off) no tiene señal demostrada desde el domingo: el reparto es el histórico"; con v6.9 o v6.10: el día más risk-off y el más risk-on, con su % (si es el mismo día, di que ese día puede moverse más, pero sin lado claro);
+- con el motor 7: el día con más probabilidad de día fuerte (resultado.dia_mas_movimiento, con su p_fuerte) y la frase "El lado (on u off) no tiene señal demostrada desde el domingo: el reparto es el histórico"; con v6.9 o v6.10: el día con más tensión de financiación prevista (el mayor dias[].liquidez.nivel.p), con su %. No nombres un "día más risk-on" ni un "día más risk-off": hacia atrás no acertaron; el lado de cada día está en su tabla;
 - la frase "No estamos en crisis de liquidez mientras ___, pero la tesis cambia si ___" de la Parte 3.
 
 ## Sesgo de la semana para tus pares

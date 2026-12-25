@@ -510,8 +510,6 @@ Reglas de actualización intrasemanal:
 - Usa resultado.reglas_actualizacion para cada subasta y cada dato de EE. UU.
 
 Después responde, con día y motivo en una línea:
-- día más risk-on;
-- día más risk-off;
 - día con más dispersión;
 - día más dependiente de auction outcome;
 - día más dependiente de FedWatch o de un dato frente a consenso;
@@ -630,7 +628,7 @@ Reglas de actualización intrasemanal:
 Modo tensión activado: lunes __ · martes __ · miércoles __ · jueves __ · viernes __ (risk-off)
 
 Mapa diario final:
-Más risk-on __ · Más risk-off __ · Más dispersión __ · Más sensible a auction __ · Más sensible a FedWatch/consenso __ · Más peligroso con modo tensión __ · Mayor absorción neta __ · Mayor inyección neta __
+Más dispersión __ · Más sensible a auction __ · Más sensible a FedWatch/consenso __ · Más peligroso con modo tensión __ · Mayor absorción neta __ · Mayor inyección neta __
 
 Evaluación de la semana anterior:
 Brier __ (base __: __ · 30/40/30: __) · resultados REV on/neu/off __/__/__ · días de deuda larga: __ off y __ on de __ · observación __

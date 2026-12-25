@@ -119,7 +119,7 @@ f) simulador: python3 T/build.py --historial T/historial.json --semana W --plant
 g) publicar (si existe T/simulador.html): herramienta Artifact. Si historial.artifact_simulador es null, publica nuevo (icon "chart") y guarda la URL en historial.json; si ya hay URL, léela primero (action read) y publica con esa url para mantener el enlace. Sube historial.json.
 
 h) aviso: PushNotification si está disponible, SendUserFile con W/informe_final.pdf (status proactive, display attach, caption "Informe final OBJ <lunes>–<viernes>") si existe, y SendUserMessage siempre, breve:
-   "Informe OBJ <lunes>–<viernes> listo<, entregado tarde si aplica>. Régimen: … (confianza …). Modo: normal/tensión. Día más risk-off: … (x %). Semana pasada: Brier … vs base … (Nasdaq …, Russell …, AUD/JPY …). Incidencias: … . Propuestas pendientes: n." + enlace al simulador (pestaña "Informe final"). Si es prueba, la primera línea dice "PRUEBA".
+   "Informe OBJ <lunes>–<viernes> listo<, entregado tarde si aplica>. Régimen: … (confianza …). Modo: normal/tensión. Día con más tensión prevista: … (x %). Semana pasada: Brier … vs base … (Nasdaq …, Russell …, AUD/JPY …). Incidencias: … . Propuestas pendientes: n." + enlace al simulador (pestaña "Informe final"). Si es prueba, la primera línea dice "PRUEBA".
 
 Después de CADA paso, sin excepción: `python3 T/motor.py estado latido W/estado.json` y subir W/estado.json a semanas/<OBJ>/estado.json.
 Al terminar el bucle: sube registro/semana_en_curso.json con estado "completo" (o el que tenga estado.json).

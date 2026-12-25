@@ -1006,6 +1006,8 @@ TRADING_BIAS_SIN = ("USD/JPY", "Bonos (corto / largo)", "Gold")
 TRADING_BIAS_FRASES = {"a favor": "viento a favor de comprar riesgo", "algo a favor": "viento flojo a favor",
                        "algo en contra": "viento flojo en contra: acompaña un poco a tus risk-off", "en contra": "viento en contra: acompaña a tus risk-off"}
 TRADING_BIAS_FUERA = ("Nasdaq 100", "Russell 2000")
+# 25-dic-2026 (sí del usuario): los activos sin regla comprobada (TRADING_BIAS_FUERA y TRADING_BIAS_SIN) ya no llevan fila «sin sesgo propio»; salen en
+# trading_bias.sin_fila. El informe solo les pone fila si una capa con dato actual sostiene un sesgo condicional.
 TRADING_BIAS_SENTIDO = {"a favor": "alcista", "algo a favor": "alcista", "algo en contra": "bajista", "en contra": "bajista"}   # solo para contar en sesgos.json; el informe no usa estas palabras
 
 def funding_previsto_semana(res):
@@ -1019,9 +1021,9 @@ def funding_previsto_semana(res):
 TRADING_BIAS_NOTA = ("En prueba. La liquidez es la fuerza del viento, no la dirección: la dirección la pone el contexto. Cuatro frases, una por estado de la "
     "lectura del domingo, fijas toda la semana: viento a favor de comprar riesgo, flojo a favor, flojo en contra y en contra. «En contra» es en contra "
     "de COMPRAR riesgo, así que acompaña a las operaciones risk-off. Al lado va la tensión de financiación prevista. Vale para los pares de riesgo "
-    "(AUD/JPY, NZD/JPY y parecidos); Nasdaq 100 y Russell 2000 no llevan sesgo propio. Es una pista, no una previsión: en 2024-26 las cuatro frases "
+    "(AUD/JPY, NZD/JPY y parecidos); Nasdaq 100 y Russell 2000 no llevan fila. Es una pista, no una previsión: en 2024-26 las cuatro frases "
     "ordenan el resultado de comprar riesgo, pero con poca diferencia. Dólar y EUR/USD: el 2 años en 20 sesiones va al lado del sesgo que escribe "
-    "el informe, sin sustituirlo. USD/JPY, bonos y oro: sin sesgo propio comprobado.")
+    "el informe, sin sustituirlo. USD/JPY, bonos y oro: sin regla comprobada, sin fila.")
 
 def aplicar_trading_bias(d3, res, ruta_datos3=None):
     """Añade resultado.trading_bias = {riesgo, dolar, filas, nota}: sesgo fijo del domingo por activo. No toca probabilidades ni la lectura."""
@@ -1034,7 +1036,6 @@ def aplicar_trading_bias(d3, res, ruta_datos3=None):
         filas = [{"activo": a, "sesgo": est or "sin dato esta semana", "origen": "lectura del domingo", "funding": fund["texto"], "casos": t.get(lado),
                   "otro_estado": t.get({"viento a favor": "sin viento", "sin viento": "viento a favor"}.get(lado))}
                  for a, t in TRADING_BIAS_RIESGO.items() if a not in TRADING_BIAS_FUERA]
-        filas += [{"activo": a, "sesgo": "sin sesgo propio", "origen": "retirado: el viento se midió en pares de divisas, no en bolsa", "casos": None} for a in TRADING_BIAS_FUERA]
         d2 = None; ruta = os.path.join(os.path.dirname(os.path.abspath(ruta_datos3)), "datos_api", "series.csv") if ruta_datos3 else None
         if ruta and os.path.exists(ruta):
             corte = str(d3.get("corte") or "9999"); v = {}
@@ -1048,11 +1049,10 @@ def aplicar_trading_bias(d3, res, ruta_datos3=None):
         for i, a in enumerate(("USD", "EUR/USD")):
             filas.append({"activo": a, "sesgo": "lo escribe el informe (FedWatch)", "origen": "informe", "pista": pista[i], "pista_origen": f"2 años en {TRADING_BIAS_SESIONES} sesiones",
                           "casos": TRADING_BIAS_DOLAR[a].get(ed)})
-        filas += [{"activo": a, "sesgo": "sin sesgo propio", "origen": "ninguna regla comprobada", "casos": None} for a in TRADING_BIAS_SIN]
         res["trading_bias"] = {"version": "v2 en prueba", "fijo": True, "riesgo": {"estado": est, "lectura": sesgo and sesgo["estado"], "lado": sesgo and sesgo["lado"],
                                                                                  "sentido_registro": sesgo and TRADING_BIAS_SENTIDO.get(sesgo.get("estado")), "funding_previsto": fund,
                                                                                  "que_pares": sesgo and LECTURA_QUE_PARES.get(sesgo.get("estado")), "guia_pares": GUIA_PARES},
-                               "dolar": {"dos_anios_pb": d2, "sesiones": TRADING_BIAS_SESIONES, "estado": ed}, "filas": filas, "nota": TRADING_BIAS_NOTA}
+                               "dolar": {"dos_anios_pb": d2, "sesiones": TRADING_BIAS_SESIONES, "estado": ed}, "filas": filas, "sin_fila": list(TRADING_BIAS_FUERA + TRADING_BIAS_SIN), "nota": TRADING_BIAS_NOTA}
     except Exception as e:
         res["avisos"].append(f"trading bias no calculado: {e}")
     return res
@@ -1780,9 +1780,9 @@ def selftest():
                 return aplicar_lectura_domingo({"corte": "2027-01-01", "series": {"sofr_iorb": [{"fecha": f"2026-12-{i:02d}", "pb": pb} for i in range(1, 25)]}}, r_, None, reg)
             l_ = lec_(-1)["lectura_domingo"]
             tb_ = aplicar_trading_bias({"corte": "2027-01-01"}, lec_(-1))["trading_bias"]      # trading bias fijo (v1): on → viento a favor; nunca «bajista»
-            assert tb_["riesgo"]["estado"] == "viento flojo a favor" and tb_["riesgo"]["lectura"] == "algo a favor" and tb_["filas"][0]["activo"] == "AUD/JPY" and tb_["filas"][0]["casos"]["semanas"] == 97 and tb_["dolar"]["estado"] is None and len(tb_["filas"]) == 9
+            assert tb_["riesgo"]["estado"] == "viento flojo a favor" and tb_["riesgo"]["lectura"] == "algo a favor" and tb_["filas"][0]["activo"] == "AUD/JPY" and tb_["filas"][0]["casos"]["semanas"] == 97 and tb_["dolar"]["estado"] is None and len(tb_["filas"]) == 4
             assert tb_["riesgo"]["funding_previsto"]["dias_probable"] == ["2027-01-04"] and tb_["riesgo"]["funding_previsto"]["texto"] == "funding previsto: tensión probable el 4 (máximo 62 %)" == tb_["filas"][0]["funding"]
-            assert [f["sesgo"] for f in tb_["filas"] if f["activo"] in TRADING_BIAS_FUERA] == ["sin sesgo propio"] * 2      # Nasdaq y Russell, fuera del sesgo de riesgo
+            assert [f["activo"] for f in tb_["filas"]] == ["AUD/JPY", "NZD/JPY", "USD", "EUR/USD"] and "Nasdaq 100" in tb_["sin_fila"] and "Gold" in tb_["sin_fila"]      # sin filas «sin sesgo propio»
             tb4_ = lambda e, l: aplicar_trading_bias({}, {"avisos": [], "lectura_domingo": {"sesgo": {"lado": l, "estado": e}}})["trading_bias"]["riesgo"]
             assert [tb4_(e, l)["estado"] for e, l in (("a favor", "on"), ("algo a favor", "on"), ("algo en contra", "off"), ("en contra", "off"))] == list(TRADING_BIAS_FRASES.values())   # v2: cuatro frases
             assert tb4_("algo a favor", "on")["lectura"] == "algo a favor" and tb4_("en contra", "off")["sentido_registro"] == "bajista" and tb4_("en contra", "off")["funding_previsto"]["max_p"] is None

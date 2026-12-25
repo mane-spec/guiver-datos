@@ -535,16 +535,16 @@ Si falla alguna, el sesgo va en condicional y se escribe "Pares FX: no se emiten
 - «viento flojo en contra: acompaña un poco a tus risk-off»
 - «viento en contra: acompaña a tus risk-off»
 - «En contra» es en contra de COMPRAR riesgo: va del lado de las operaciones risk-off del usuario. No escribas «alcista», «bajista», «neutral», «sin sesgo» ni «sin viento» en estas filas.
-- Nasdaq 100 y Russell 2000: «sin sesgo propio» (el viento se midió en pares de divisas, no en bolsa). Solo llevan sesgo si una capa con dato actual lo sostiene, y entonces va como condicional.
+- Nasdaq 100 y Russell 2000: sin fila en la tabla (el viento se midió en pares de divisas, no en bolsa). Solo llevan fila si una capa con dato actual sostiene un sesgo, y entonces va como condicional. No escribas filas «sin sesgo propio».
 - Sin dato esa semana → «falta la lectura del domingo».
 - Guía de pares: la única lista de pares es la del motor (`resultado.trading_bias.riesgo.guia_pares`: sirve / un_poco / no, con su nota de que está calculada hacia atrás). Cópiala tal cual junto al viento, con `riesgo.que_pares` (qué hacer esta semana). Con frase floja, el viento no ayuda en ningún par y manda el análisis del usuario. No escribas otra lista de pares sensibles ni «cruces flojos».
 - Que una capa de estrés esté encendida (funding, cash/settlements, crédito, MOVE, FedWatch hawkish) no basta para escribir «bajista» en Nasdaq 100, Russell 2000, AUD/JPY ni NZD/JPY: medido en 259 semanas, no anticipa una bolsa floja. Esas capas van en la columna «Capa de la que depende» y en los días de OBJ como contexto del riesgo y del tamaño («riesgo de caída el día X si…»), no como dirección de la semana.
 - USD y EUR/USD: el sesgo lo sigues escribiendo tú desde FedWatch; añade al lado la pista del motor (`filas[].pista`, 2 años en 20 sesiones) y di si coincide o no.
-- USD/JPY, bonos y oro: solo sesgo si una capa con dato actual lo sostiene; si no, «sin sesgo propio».
+- USD/JPY, bonos y oro: solo llevan fila si una capa con dato actual sostiene un sesgo; si no, no se escriben.
 
 Un sesgo solo es "firme" si algún día de OBJ tiene on u off ≥ 50 % y la capa de la que depende tiene dato actual. Si no, todos son condicionales con "convicción baja".
 
-Activos: Nasdaq 100 · Russell 2000 · USD · AUD/JPY · NZD/JPY · USD/JPY · EUR/USD · GBP · CHF · CAD · Bonos (corto / largo) · Gold · Pares FX (1, 2, 3). Cada sesgo indica de qué capa depende y en qué días de OBJ se concentra (por ejemplo: "Russell, sesgo bajista condicional el día de absorción neta si la sensibilidad sigue activa"). La última evaluación de las pistas (9.0) se cita para dar contexto, no para cambiar el sesgo.
+Activos con fila siempre: AUD/JPY · NZD/JPY · USD · EUR/USD. Con fila solo si tienen sesgo: Nasdaq 100 · Russell 2000 · USD/JPY · GBP · CHF · CAD · Bonos (corto / largo) · Gold · Pares FX (1, 2, 3). Cada sesgo indica de qué capa depende y en qué días de OBJ se concentra (por ejemplo: "Russell, sesgo bajista condicional el día de absorción neta si la sensibilidad sigue activa"). La última evaluación de las pistas (9.0) se cita para dar contexto, no para cambiar el sesgo.
 
 11. OUTPUT (español; las tablas mandan, la prosa mínima)
 Escribe el informe en {CARPETA}parte3.md.

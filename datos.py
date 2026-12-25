@@ -236,6 +236,68 @@ def f_fred(corte, desde, filas, man):
             man[serie] = {"ok": False, "parte": parte, "error": str(e), "url": url}
 
 
+TESORO_CURVA = ("https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/{a}/all"
+                "?type=daily_treasury_yield_curve&field_tdr_date_value={a}&page&_format=csv")
+
+
+def parse_curva_tesoro(texto, columna="2 Yr"):
+    """CSV anual de la curva diaria del Tesoro: Date (MM/DD/AAAA) y una columna por plazo. [(fecha ISO, valor)] en orden."""
+    lector = csv.DictReader(io.StringIO(texto.lstrip("\ufeff")))
+    if columna not in (lector.fieldnames or []):
+        raise RuntimeError(f"la curva del Tesoro no trae la columna «{columna}»")
+    out = []
+    for r in lector:
+        try:
+            m, d, a = r["Date"].strip().split("/")
+            out.append((f"{a}-{int(m):02d}-{int(d):02d}", a_num(r[columna])))
+        except (ValueError, AttributeError):
+            continue
+    return sorted(out)
+
+
+def completar_dgs2(filas, curva, corte, desde):
+    """Añade a DGS2 los días que FRED aún no tiene (el viernes: FRED lo publica el lunes) con la curva del Tesoro, que es el mismo dato.
+    Si en los días que tienen los dos difieren más de 2 pb, no añade nada y lo dice. Devuelve las fechas añadidas."""
+    fred = {f["fecha"]: a_num(f["valor"]) for f in filas if f["serie"] == "DGS2"}
+    con = {k: v for k, v in fred.items() if v is not None}
+    ultima = max(con, default="")
+    distintos = [k for k, v in curva if k in con and v is not None and abs(v - con[k]) > 0.0201]
+    if distintos:
+        raise RuntimeError(f"la curva del Tesoro no coincide con FRED en {', '.join(distintos[-3:])}; no se usa")
+    nuevas = [(k, v) for k, v in curva if v is not None and max(ultima, (desde - dt.timedelta(days=1)).isoformat()) < k <= corte.isoformat()]
+    fechas = {k for k, _ in nuevas}
+    filas[:] = [f for f in filas if not (f["serie"] == "DGS2" and f["fecha"] in fechas)]
+    for k, v in nuevas:
+        filas.append(fila("DGS2", k, v, "%", "Tesoro (curva diaria)", corte, "Treasury 2Y; FRED aún no lo tenía"))
+    return sorted(fechas)
+
+
+def f_dgs2_tesoro(corte, desde, filas, man):
+    """El 2 años del último día (25-dic-2026, sí del usuario): FRED publica el viernes el lunes y la lectura del domingo se quedaba en el jueves."""
+    ultima = max((f["fecha"] for f in filas if f["serie"] == "DGS2" and a_num(f["valor"]) is not None), default=None)
+    url = TESORO_CURVA.format(a=corte.year)
+    try:
+        curva, errores = [], []
+        for anio in range(dt.date.fromisoformat(ultima).year if ultima else desde.year, corte.year + 1):
+            try:
+                curva += parse_curva_tesoro(get(TESORO_CURVA.format(a=anio)))
+            except Exception as e:  # noqa: BLE001  (el año nuevo sale vacío hasta su primer día)
+                errores.append(f"{anio}: {e}")
+        if not curva:
+            raise RuntimeError(" | ".join(errores))
+        nuevas = completar_dgs2(filas, curva, corte, desde)
+        man["dgs2_tesoro"] = {"ok": True, "parte": "P3-B/P3-C", "filas": len(nuevas), "ultima": max((k for k, v in curva if v is not None and k <= corte.isoformat()), default=None),
+                              "dias_anadidos": nuevas, "url": url}
+        if nuevas and "DGS2" in man:
+            m = man["DGS2"]
+            if not m.get("ok"):
+                m["ok"], m["filas"] = True, 0
+                m["aviso"] = "FRED falló; serie entera de la curva del Tesoro. " + str(m.pop("error", ""))
+            m["filas"], m["ultima"] = sum(1 for f in filas if f["serie"] == "DGS2"), nuevas[-1]
+    except Exception as e:  # noqa: BLE001
+        man["dgs2_tesoro"] = {"ok": False, "parte": "P3-B/P3-C", "error": str(e), "url": url}
+
+
 def f_nyfed(corte, desde, filas, man, carpeta):
     url = f"{NYFED}/rates/all/search.json?startDate={desde}&endDate={corte}"
     try:
@@ -600,6 +662,7 @@ def construir(corte, base="paquete"):
     os.makedirs(carpeta, exist_ok=True)
     filas, man = [], {}
     f_fred(corte, desde, filas, man)
+    f_dgs2_tesoro(corte, desde, filas, man)
     f_nyfed(corte, desde, filas, man, carpeta)
     f_fiscal(corte, desde, filas, man, carpeta)
     f_treasurydirect(corte, man, carpeta)
@@ -696,6 +759,18 @@ def selftest():
     assert r[("BAMLH0A0HYM2", "2026-11-25")] == 1 and r[("SP500", "2026-11-25")] == 2
     # guarda: si el 2Y tiene dato en un día de la lista, ese día estuvo abierto
     assert dt.date(2026, 11, 26) not in calendario_bonos(fs + [fila("DGS2", "2026-11-26", 4.6, "%", "t", c)])
+    # 2 años del viernes con la curva del Tesoro (25-dic-2026)
+    cv = parse_curva_tesoro('Date,"1 Mo","2 Yr"\n12/18/2026,4.31,4.81\n12/17/2026,4.31,4.80\n12/21/2026,4.31,4.86\nmal,1,1\n')
+    assert cv == [("2026-12-17", 4.80), ("2026-12-18", 4.81), ("2026-12-21", 4.86)]
+    c18, d0 = dt.date(2026, 12, 18), dt.date(2026, 9, 25)
+    fs = [fila("DGS2", "2026-12-17", 4.81, "%", "FRED", c18), fila("DGS2", "2026-12-18", None, "%", "FRED", c18, estado="PENDING")]
+    assert completar_dgs2(fs, cv, c18, d0) == ["2026-12-18"] and [(f["fecha"], f["valor"]) for f in fs] == [("2026-12-17", 4.81), ("2026-12-18", 4.81)]
+    assert completar_dgs2(fs, cv, c18, d0) == []           # con el viernes ya puesto no añade nada, ni nada posterior al corte
+    try:
+        completar_dgs2([fila("DGS2", "2026-12-17", 4.60, "%", "FRED", c18)], cv, c18, d0)
+        raise SystemExit("debía rechazar una curva que no coincide con FRED")
+    except RuntimeError:
+        pass
     print("selftest OK")
 
 

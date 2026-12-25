@@ -20,7 +20,7 @@ Paquete de datos semanal para el diagnóstico de liquidez global (Guiver Researc
 | P2-C/D | Subastas de 18 meses (high yield, BTC, directs, indirects, dealers) | **TreasuryDirect** `subastas_td.csv` (principal, al día). La fecha de subasta es `competitiveAuctionCloseDate`; las reaperturas llevan plazos como "9-Year 8-Month". `subastas.csv` (fiscaldata) es secundaria: el 18-nov iba atrasada hasta el 22-oct |
 | P2-B/E | Subastas anunciadas (con importe) y próximas | TreasuryDirect `anunciadas_td.csv` y `proximas_td.csv`; fiscaldata `subastas_proximas.csv` como secundaria |
 | P2-A/B | Buybacks (incluye operaciones programadas) | fiscaldata `buybacks.csv` |
-| P3-B | OAS IG/HY/B/CCC y rentabilidades, DGS2 y DGS5 | FRED |
+| P3-B | OAS IG/HY/B/CCC y rentabilidades, DGS2 y DGS5 (el 2 años del viernes, de la curva diaria del Tesoro) | FRED, Tesoro |
 | P3-F | S&P 500 y Nasdaq 100 | FRED |
 | P3-F | AUD/JPY | Frankfurter (fixing del BCE, **no** el cierre de NY) |
 

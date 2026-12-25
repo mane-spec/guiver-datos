@@ -401,6 +401,12 @@ const sesgoSemana = s => !s ? "" : `<div class="liq"><h3>Tus pares esta semana (
     <p class="sub"><span class="lv ${s.p_on >= 60 ? "apoyo" : s.p_on <= 45 ? "vigilar" : "tranquilo"}" style="padding:2px 8px;border-radius:10px;font-weight:600">${esc(cap(s.estado))}</span> ${s.p_on} % on · ${s.p_off} % off</p>
     <p class="strip-note">Probabilidad de que los pares de riesgo (AUD, NZD, CAD y GBP contra yen; AUD y NZD contra dólar y franco) suban o bajen, en conjunto, de lunes a viernes. ${s.tension.si ? `Hay tensión de liquidez probable el ${s.tension.dias.map(d => esc(fc(d.fecha))).join(", ")}` : "No hay ningún día con tensión de liquidez probable"} y el MOVE está ${s.move.alto ? "por encima" : "en o por debajo"} de lo normal (${num(s.move.valor,1)} frente a ${num(s.move.normal,1)}). En ${s.casos.semanas} semanas parecidas subieron ${s.casos.sube}. No está demostrado y no cambia lo de abajo.</p></div>`;
 
+// Las dos lecturas de la semana, juntas: de dónde sale cada una y aviso si se contradicen (25-dic-2026). Solo muestra lo que calculó el motor
+const dosLecturas = d => !d || !(d.viento || d.sesgo) ? "" : `<div class="liq"><h3>Las dos lecturas de la semana</h3>
+    ${d.viento ? `<p class="strip-note"><b>${esc(cap(d.viento.estado))}.</b> Sale de ${esc(d.viento.origen)}.</p>` : ""}
+    ${d.sesgo ? `<p class="strip-note"><b>${esc(cap(d.sesgo.estado))}</b> (${d.sesgo.p_on} % on · ${d.sesgo.p_off} % off). Sale de ${esc(d.sesgo.origen)}.</p>` : ""}
+    <p class="${d.contradiccion ? "sub" : "strip-note"}">${d.contradiccion ? `<b>${esc(d.texto)}</b>` : esc(d.texto)}</p></div>`;
+
 // Lectura del domingo en tres pasos (en prueba): solo muestra lo que calculó el motor. Añadida al lado; no sustituye nada
 const LEC = {"a favor":"apoyo", "algo a favor":"apoyo", "algo en contra":"vigilar", "en contra":"riesgo"};
 const LTEN = {"tensión probable":["tensión","riesgo"], "vigilar":["vigilar","vigilar"], "normal":["normal","apoyo"]};
@@ -423,6 +429,7 @@ let H = `
   <div class="eyebrow">Previsión de liquidez · ${obj[0] ? `${esc(fc(obj[0]))} – ${esc(fc(obj[1]))}` : ""}</div>
   <h1>${esc(titular)}</h1>
   <p class="sub">${esc(resumen)}</p>
+  ${dosLecturas(res.dos_lecturas)}
   ${lecturaDomingo(res.lectura_domingo)}
   ${sesgoSemana(res.sesgo_semana)}
   <div class="strip" role="group" aria-label="Días de la semana">${dias.map(x => `

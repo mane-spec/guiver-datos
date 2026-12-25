@@ -1,164 +1,168 @@
 {
-  "nota": "Fase 3 (1-dic-2026): ÚNICO sitio donde se anotan las versiones del sistema. Los archivos ya no llevan número en el nombre; los demás documentos remiten aquí. Al cambiar una pieza: sube su versión aquí, añade una línea a «historial» y actualiza la huella en manifiesto.json.",
-  "vigente": {
-    "orquestador": "O7 (+ baja y sube sesgos.json, 23-dic-2026)",
-    "arranque": "A2 (copia según copiar_a_T)",
-    "metodo": "v6.10 publicado, sin contagio (sobre la v6.9.1, que queda como contraste); v6.10 con contagio y motor 7 v2.1+VIX9D en sombra; liquidez on/off y risk on/off por día",
-    "contrato": "C5",
-    "investigadores": "I3",
-    "aprendizaje": "A1.1 (v6.9.1: sin excluir días por causa; factores del día)",
-    "prompt_parte1": "P1 v2.1 (mínimo de SRF material: 5 bn)",
-    "prompt_parte2": "P2 v5.1 (+ recompras anunciadas al lado del neto, 23-dic-2026)",
-    "prompt_parte3": "P3 v6.4 (motor 7 + rezagados de crédito; textos al día con la v6.10; + datos publicados, avisos de tesis y capa cash sin muestra, 23-dic-2026; trading bias de riesgo desde el motor, en cuatro frases de viento; guía de pares del motor)",
-    "prompt_final": "v1.7 (transmisión sin diferencia apreciable; contagio en sombra; + sesgos.json, 23-dic-2026; trading bias de riesgo desde el motor, en cuatro frases de viento; guía de pares del motor)",
-    "plantilla_web": "v6.10 (lectura del domingo fija toda la semana, con qué pares y probabilidad de lado; + guía de pares, 23-dic-2026)",
-    "lote_correcciones": "P-046/P-047/P-048/P-031/P-049 (29-nov-2026)",
-    "aprendizajes": "fase 7: catálogo aprendizajes/indice.json + precedentes.py (solo contexto)",
-    "nivel_funding": "v1 en prueba (22-dic-2026): SOFR − IORB previsto por día, al lado de la línea on/off; no cambia probabilidades",
-    "motor7": "v1 (18-dic-2026): coeficientes en sistema/motor/motor7_coef.json; calendario en calendario_eventos.json",
-    "sesgo_semana": "v1 en prueba (22-dic-2026): tensión prevista ≥ 50 % y MOVE sobre 75,0; no cambia probabilidades",
-    "lectura_domingo": "v1.4.1 en prueba (ciclo de la Fed en sesiones para las dos series) (ciclo de la Fed delante; la tensión prevista gradúa; fija toda la semana, con qué pares y probabilidad de lado) (23-dic-2026): semana de liquidez en cuatro estados (saldo de sorpresas), aviso de tensión por día y lado del motor; no cambia probabilidades",
-    "evaluacion_apartados": "v1 (23-dic-2026): escenarios por dato, trading bias y avisos de tesis se guardan y se cuentan en la evaluación; no cambia probabilidades",
-    "trading_bias": "v2 en prueba (23-dic-2026): viento fijo del domingo en cuatro frases (a favor de comprar riesgo / flojo a favor / flojo en contra / en contra, estas dos acompañan a los risk-off), con el funding previsto al lado; sin «alcista», «neutral» ni «sin viento»; Nasdaq 100 y Russell 2000 sin sesgo propio; pista del 2 años a 20 sesiones para dólar y EUR/USD; no cambia probabilidades",
-    "guia_pares": "v1 (23-dic-2026): una sola guía de pares en motor.py (GUIA_PARES): donde el viento sirve, un poco y no; con frase floja manda el análisis del usuario; calculada hacia atrás (2021-26, TP y stop del 90 % del ATR diario); la usan el sesgo de la semana, la lectura, el trading bias, el registro y la web; no cambia probabilidades"
+ "nota": "Fase 3 (1-dic-2026): ÚNICO sitio donde se anotan las versiones del sistema. Los archivos ya no llevan número en el nombre; los demás documentos remiten aquí. Al cambiar una pieza: sube su versión aquí, añade una línea a «historial» y actualiza la huella en manifiesto.json.",
+ "vigente": {
+  "orquestador": "O7 (+ baja y sube sesgos.json, 23-dic-2026)",
+  "arranque": "A2 (copia según copiar_a_T)",
+  "metodo": "v6.10 publicado, sin contagio (sobre la v6.9.1, que queda como contraste); v6.10 con contagio y motor 7 v2.1+VIX9D en sombra; liquidez on/off y risk on/off por día",
+  "contrato": "C5",
+  "investigadores": "I3",
+  "aprendizaje": "A1.1 (v6.9.1: sin excluir días por causa; factores del día)",
+  "prompt_parte1": "P1 v2.1 (mínimo de SRF material: 5 bn)",
+  "prompt_parte2": "P2 v5.1 (+ recompras anunciadas al lado del neto, 23-dic-2026)",
+  "prompt_parte3": "P3 v6.4 (motor 7 + rezagados de crédito; textos al día con la v6.10; + datos publicados, avisos de tesis y capa cash sin muestra, 23-dic-2026; trading bias de riesgo desde el motor, en cuatro frases de viento; guía de pares del motor)",
+  "prompt_final": "v1.7 (transmisión sin diferencia apreciable; contagio en sombra; + sesgos.json, 23-dic-2026; trading bias de riesgo desde el motor, en cuatro frases de viento; guía de pares del motor) (+ las dos lecturas de la semana juntas, 25-dic-2026)",
+  "plantilla_web": "v6.10 (lectura del domingo fija toda la semana, con qué pares y probabilidad de lado; + guía de pares, 23-dic-2026) (+ las dos lecturas juntas, 25-dic-2026)",
+  "lote_correcciones": "P-046/P-047/P-048/P-031/P-049 (29-nov-2026)",
+  "aprendizajes": "fase 7: catálogo aprendizajes/indice.json + precedentes.py (solo contexto)",
+  "nivel_funding": "v1 en prueba (22-dic-2026): SOFR − IORB previsto por día, al lado de la línea on/off; no cambia probabilidades",
+  "motor7": "v1 (18-dic-2026): coeficientes en sistema/motor/motor7_coef.json; calendario en calendario_eventos.json",
+  "sesgo_semana": "v1 en prueba (22-dic-2026): tensión prevista ≥ 50 % y MOVE sobre 75,0; no cambia probabilidades; desde el 25-dic-2026, al lado de la frase de viento, con el origen de cada una y aviso si se contradicen (resultado.dos_lecturas)",
+  "lectura_domingo": "v1.4.1 en prueba (ciclo de la Fed en sesiones para las dos series) (ciclo de la Fed delante; la tensión prevista gradúa; fija toda la semana, con qué pares y probabilidad de lado) (23-dic-2026): semana de liquidez en cuatro estados (saldo de sorpresas), aviso de tensión por día y lado del motor; no cambia probabilidades",
+  "evaluacion_apartados": "v1 (23-dic-2026): escenarios por dato, trading bias y avisos de tesis se guardan y se cuentan en la evaluación; no cambia probabilidades",
+  "trading_bias": "v2 en prueba (23-dic-2026): viento fijo del domingo en cuatro frases (a favor de comprar riesgo / flojo a favor / flojo en contra / en contra, estas dos acompañan a los risk-off), con el funding previsto al lado; sin «alcista», «neutral» ni «sin viento»; Nasdaq 100 y Russell 2000 sin sesgo propio; pista del 2 años a 20 sesiones para dólar y EUR/USD; no cambia probabilidades",
+  "guia_pares": "v1 (23-dic-2026): una sola guía de pares en motor.py (GUIA_PARES): donde el viento sirve, un poco y no; con frase floja manda el análisis del usuario; calculada hacia atrás (2021-26, TP y stop del 90 % del ATR diario); la usan el sesgo de la semana, la lectura, el trading bias, el registro y la web; no cambia probabilidades"
+ },
+ "copiar_a_T": {
+  "sistema/manifiesto.json": "manifiesto.json",
+  "sistema/versiones.json": "versiones.json",
+  "sistema/contrato.md": "contrato.md",
+  "sistema/investigadores.md": "investigadores.md",
+  "sistema/motor/motor.py": "motor.py",
+  "sistema/prompts/parte1.md": "parte1.md",
+  "sistema/prompts/parte2.md": "parte2.md",
+  "sistema/prompts/parte3.md": "parte3.md",
+  "sistema/prompts/final.md": "final.md",
+  "sistema/simulador/plantilla.html": "plantilla.html",
+  "sistema/simulador/build.py": "build.py",
+  "sistema/precedentes.py": "precedentes.py",
+  "sistema/motor/nivel_funding.py": "nivel_funding.py",
+  "sistema/motor/nivel_funding_coef.json": "nivel_funding_coef.json",
+  "sistema/motor/motor7.py": "motor7.py",
+  "sistema/motor/motor7_coef.json": "motor7_coef.json",
+  "sistema/motor/calendario_eventos.json": "calendario_eventos.json"
+ },
+ "nombres_antiguos": {
+  "parte1.md": "parte1-v2.md",
+  "parte2.md": "parte2-v5.1.md",
+  "parte3.md": "parte3-v6.3.md",
+  "final.md": "final-v1.md"
+ },
+ "historial": [
+  {
+   "fecha": "2026-11-18",
+   "cambio": "O7 (P-039), contrato C5, investigadores I3; método v6.9 congelado"
   },
-  "copiar_a_T": {
-    "sistema/manifiesto.json": "manifiesto.json",
-    "sistema/versiones.json": "versiones.json",
-    "sistema/contrato.md": "contrato.md",
-    "sistema/investigadores.md": "investigadores.md",
-    "sistema/motor/motor.py": "motor.py",
-    "sistema/prompts/parte1.md": "parte1.md",
-    "sistema/prompts/parte2.md": "parte2.md",
-    "sistema/prompts/parte3.md": "parte3.md",
-    "sistema/prompts/final.md": "final.md",
-    "sistema/simulador/plantilla.html": "plantilla.html",
-    "sistema/simulador/build.py": "build.py",
-    "sistema/precedentes.py": "precedentes.py",
-    "sistema/motor/nivel_funding.py": "nivel_funding.py",
-    "sistema/motor/nivel_funding_coef.json": "nivel_funding_coef.json",
-    "sistema/motor/motor7.py": "motor7.py",
-    "sistema/motor/motor7_coef.json": "motor7_coef.json",
-    "sistema/motor/calendario_eventos.json": "calendario_eventos.json"
+  {
+   "fecha": "2026-11-24",
+   "cambio": "P-040: el proyecto arranca desde la marca «vigente» del repo"
   },
-  "nombres_antiguos": {
-    "parte1.md": "parte1-v2.md",
-    "parte2.md": "parte2-v5.1.md",
-    "parte3.md": "parte3-v6.3.md",
-    "final.md": "final-v1.md"
+  {
+   "fecha": "2026-11-29",
+   "cambio": "lote de correcciones P-046, P-047, P-048, P-031 y P-049 (no cambia probabilidades)"
   },
-  "historial": [
-    {
-      "fecha": "2026-11-18",
-      "cambio": "O7 (P-039), contrato C5, investigadores I3; método v6.9 congelado"
-    },
-    {
-      "fecha": "2026-11-24",
-      "cambio": "P-040: el proyecto arranca desde la marca «vigente» del repo"
-    },
-    {
-      "fecha": "2026-11-29",
-      "cambio": "lote de correcciones P-046, P-047, P-048, P-031 y P-049 (no cambia probabilidades)"
-    },
-    {
-      "fecha": "2026-12-01",
-      "cambio": "fase 3: versiones en este archivo; prompts sin número en el nombre (parte1.md, parte2.md, parte3.md, final.md)"
-    },
-    {
-      "fecha": "2026-12-01",
-      "cambio": "fase 4: un solo motor; fuera la réplica JS de plantilla.html (no se usaba: la web ya mostraba lo calculado por motor.py) y paridad.py"
-    },
-    {
-      "fecha": "2026-12-01",
-      "cambio": "fase 7: base de eventos especiales (aprendizajes/) y precedentes.py; el informe final añade la sección «Precedentes». No cambia probabilidades"
-    },
-    {
-      "fecha": "2026-12-18",
-      "cambio": "revisión del método (aprobada por el usuario): motor 7 v2.1+VIX9D EN SOMBRA desde el corte del 1-ene-2027, v6.9 sigue publicado (P(día fuerte) con VIX, VIX/VIX3M, VIX9D/VIX y calendario, calibrado con Platt, etiqueta v2.1; lado por climatología, sin señal demostrada); evaluar añade RPS y Brier con laterales; registrar guarda los días sin crédito y los cierra la semana siguiente con el HY/CCC publicado; paquete con VIXCLS, VXVCLS y VIX9D (Cboe). Estudio y validación en la rama estudio-base (aprendizajes/base/2026-12-18-base-historica/)."
-    },
-    {
-      "fecha": "2026-12-19",
-      "cambio": "criterio de la sombra (aprobado por el usuario tras el consejo 23): evaluar puntúa intensidad (Brier binario de P(on)+P(off)) y lado (Brier de on/(on+off) en todos los días clasificados, pesos fuerte 2 / lateral 1 / plano 0,5) frente a base, 30/40/30, 50/50 y 58/42; sustituye al RPS como regla de los 40 días. No cambia las probabilidades publicadas."
-    },
-    {
-      "fecha": "2026-12-20",
-      "cambio": "v6.9.1, correcciones aprobadas por el usuario sin cambiar probabilidades: (1) evaluar usa lo publicado (historial.prob_emitidas) si difiere de datos3 (caso 10-dic: publicado 33/41/26, evaluado 35/31/34); (2) P-065 (acierto de funding y transmisión) entra al repo desde los parches, con una sola definición de día tenso: SOFR − IORB ≥ +5 pb o sube ≥ +2 pb; (3) el aprendizaje ya no saca de la muestra los días fuertes sin causa «liquidez» (decía off 4,8 % cuando fue ~14 %) y anota la causa; (4) los factores de cada día son los efectivos tras P-021, no los de la semana; (5) validar acepta el ajuste manual con motivo; (6) prompts y contrato con la versión real."
-    },
-    {
-      "fecha": "2026-12-22",
-      "cambio": "liquidez on/off por día (aprobado por el usuario, «Sí, con todo»): motor.py añade resultado.dias[].liquidez y resultado.liquidez con una tabla congelada (día marcado × último SOFR conocido tenso; 11/22/47/47 %), la evalúa aparte (evaluacion.liquidez) y la guarda en el historial; sale en el informe final y en la web. Definición única de día tenso: SOFR ≥ IORB y además ≥ +5 pb o subida ≥ +2 pb (cambia P-065, que contaba subidas bajo el IORB). No cambia las probabilidades on/neutral/off."
-    },
-    {
-      "fecha": "2026-12-22",
-      "cambio": "web: cinco fallos vistos en el ensayo (mes de la reunión de la Fed tomado del dato, expectativas «sin confirmar» cuando falta la lectura, festivos con la bolsa cerrada, subasta que cuenta ese día, titular con riesgo de tensión). No cambia ninguna probabilidad."
-    },
-    {
-      "fecha": "2026-12-22",
-      "cambio": "SRF material = 5 bn o más aceptados en un día (antes «miles de millones», sin cifra, o uso repetido). Las 4 semanas del informe con datos1 se clasifican igual que se publicaron; en adelante puede cambiar probabilidades los días con SRF de 1 a 5 bn."
-    },
-    {
-      "fecha": "2026-12-22",
-      "cambio": "risk on / risk off por día: resultado.dias[].riesgo pone nombre al lado hacia el que se inclinan las probabilidades publicadas (claro desde 8 puntos), con el posible contagio de la liquidez; sale en el informe y en la web y se evalúa aparte. No cambia probabilidades."
-    },
-    {
-      "fecha": "2026-12-22",
-      "cambio": "v6.10 (probabilidades nuevas, cortes desde el 31-dic-2026): los puntos de liquidez dejan de empujar a off, el reparto on/off se encoge a la mitad hacia el histórico y la liquidez entra solo como contagio en las 3 sesiones siguientes. La v6.9.1 se sigue calculando (prob_v691) y se comparan cada semana. 2-nov a 11-dic: Brier de lado 0,273 → 0,244 (moneda 0,250); 3 clases 0,649 → 0,568."
-    },
-    {
-      "fecha": "2026-12-22",
-      "cambio": "la línea de liquidez on/off usa la señal de tensión del informe (P-065: catalizador de caja con puntos o ventana de presión confirmada) en vez de su marca propia, que contaba el primer día del mes y no las letras. Tabla congelada 11/24/57 %. 2-nov a 17-dic: Brier 0,167 → 0,146, avisos 7 de 11 → 8 de 12. No cambia on/neutral/off: el contagio de la v6.10 conserva su marca (dias[].liquidez.contagia)."
-    },
-    {
-      "fecha": "2026-12-22",
-      "cambio": "añadido en prueba nivel_funding.py: SOFR − IORB previsto por día y su probabilidad de tensión (dias[].liquidez.nivel), al lado de la línea on/off. No cambia p_off, estado, marcas ni on/neutral/off. Estudio 2026-12-22-sorpresas-funding."
-    },
-    {
-      "fecha": "2026-12-22",
-      "cambio": "añadido en prueba resultado.sesgo_semana (on / mixta / off para los pares de riesgo, de lunes a viernes), con su sección en el informe final y su línea arriba en la web. No cambia ninguna probabilidad por día. Sin demostrar: 53 semanas, p 0,10. Estudio 2026-12-22-transmision-domingo."
-    },
-    {
-      "fecha": "2026-12-22",
-      "cambio": "contagio de la liquidez EN SOMBRA (sí del usuario): la v6.10 se publica sin él y la versión con contagio va en dias[].prob_v610_contagio, evaluada al lado de la v6.10 y la v6.9.1. Fuera el 35 % frente al 18 % de transmisión: salía de la etiqueta de los estudios; con la cesta del informe es 33 % frente a 31 % (24 casos). Solo cambia cortes desde el 31-dic-2026. Repetición de 53 semanas: Brier de lado 0,254 sin contagio y 0,256 con él."
-    },
-    {
-      "fecha": "2026-12-22",
-      "cambio": "ensayo de la v6.10 con dos semanas reales movidas a enero: la web decía «método v6.9», la Parte 3 daba la v6.9.1 como publicada y los días sin factores decían «on = off» con 21/60/19. Además, la evaluación de funding (P-065) habría contado como sorpresa toda tensión bien prevista, porque la v6.10 quita esos factores de la traza: ahora van en dias[].catalizadores_caja. No cambia ninguna probabilidad."
-    },
-    {
-      "fecha": "2026-12-22",
-      "cambio": "añadida en prueba resultado.lectura_domingo (sí del usuario, con la condición de que no dé neutrales y de comprobarla hacia atrás): junta sin mezclar la semana de liquidez (saldo de sorpresas de funding, cuatro estados y ninguno neutral), el aviso de tensión por día y el lado del motor con la marca «acompaña / no acompaña». Arriba en la web; no cambia ninguna probabilidad ni etiqueta ni quita nada. Backtest 2024-2026 (155 semanas, pares de riesgo): a favor 34/51 (+0,28 %), algo a favor 16/30 (+0,07 %), algo en contra 12/21 (−0,10 %), en contra 26/53 (−0,11 %); 2025 sin diferencia; en 2022-2023, con el SOFR 10 pb bajo el IORB, al revés: por eso solo se da por válida con la mediana de SOFR − IORB en −5 pb o más. El lado del día no mejora (52 % si acompaña, 50 % si no). Estudio 2026-12-22-transmision-sorpresa, anexo 4."
-    },
-    {
-      "fecha": "2026-12-22",
-      "cambio": "lectura del domingo v1.1 (consejo 43, anexo 5 del estudio 2026-12-22-transmision-sorpresa): fuera la condición «solo vale con el SOFR cerca del IORB» (corte de −5 pb elegido mirando; 2024 funcionó con el SOFR 8 pb por debajo). No se encontró arreglo para 2022 (al revés también sin los pares del yen y sin inercia). La web dice por año lo que pasó y la regla de revisión con semanas nuevas (30 semanas en estado fuerte). El registro no deja que la desviación de la sorpresa baje de 2,1 pb (en 2022-23 era 0,9 pb y los estados fuertes pasan del 52 % al 16 % de las semanas). El lado del día no tiene arreglo: la web avisa de que «probable» se cumplió 76 de 151 días y enseña, si está, la probabilidad de día fuerte del motor 7. No cambia ninguna probabilidad."
-    },
-    {
-      "fecha": "2026-12-22",
-      "cambio": "lectura del domingo v1.2 (corrección del usuario: la política de tipos de la Fed es lo primero que manda en la liquidez; anexo 6 del estudio 2026-12-22-transmision-sorpresa): primera capa = ciclo de la Fed. «Aprieta» si el IORB y el 2 años (≥ 25 pb) han subido en 50 sesiones; entonces el saldo de sorpresas no se usa (ahí salió al revés: −0,38 %, 63 semanas de 2022, 2023 y 2026) y manda el ciclo, ligera inclinación a off. Sin apretar, el saldo separa +0,25 % (t 2,0; 196 semanas): 2023 +0,38, 2024 +0,48, 2025 +0,06, 2026 +0,38; quedan 17 semanas de principios de 2022 al revés. La combinación se eligió mirando: pista, no prueba. No cambia ninguna probabilidad."
-    },
-    {
-      "fecha": "2026-12-23",
-      "cambio": "lectura del domingo v1.3 (corrección del usuario: el interruptor «o ciclo o financiación» es reduccionista; consejo 45, estudio 2026-12-23-fed-y-liquidez, preregistrado): las dos capas van juntas. La dirección la sigue poniendo el ciclo de la Fed y, sin apretar, el saldo de sorpresas; la tensión de financiación prevista el domingo (algún día con p ≥ 50 %) gradúa un escalón: a favor → algo a favor (amortiguado); algo en contra o Fed apretando → en contra (reforzado). Sin la Fed apretando, con tensión prevista los pares dejaron −0,10 % (38 semanas) frente a +0,14 % (158); con la bolsa al alza suben menos (+0,18 frente a +0,37) y a la baja caen más (−0,48 frente a −0,20); réplica 2018-20 con AUD/JPY −0,27 % frente a +0,16 %. Sesgo de grado, no prueba (p 0,09 y 0,12; relajando en 2022-26 casi no se nota). «Fed aprieta + tensión» solo tiene 3 semanas de finales de 2026: marcada sin historia. No cambia ninguna probabilidad."
-    },
-    {
-      "fecha": "2026-12-23",
-      "cambio": "lectura del domingo v1.4 (sí del usuario; hace swing dentro de la semana y pide que el sesgo salga el domingo y no cambie a mitad): la lectura lleva además qué pares (pruebas 210-211: a favor − en contra positivo en los 11 pares en 2024-26; con «en contra», menos tamaño o AUDNZD y EURGBP; los cruces con franco no son flojos), la probabilidad de lado por estado (prueba 213: días en lado on 64 / 61 / 52 / 51 % y semanas al alza 72 / 56 / 50 / 51 %, frente a 57 % en general; como Brier no mejora a la frecuencia, es sesgo y no previsión), que es fija toda la semana (recalculada cada mañana habría cambiado de lado en 57 de 155 semanas) y la condición de uso del saldo (ON RRP por debajo de 500.000 M; pruebas 202-205). En el registro: registro/lectura_semana.py apunta la lectura una vez por semana en sombra/lectura.csv y no la reescribe; registro/brier_capas.py lleva un Brier por capa contra su objetivo (tensión, día fuerte, lado); nivel_diario.py y saldo_semana.py aceptan ejecutarse en sábado o domingo para la semana que empieza. No cambia ninguna probabilidad."
-    },
-    {
-      "fecha": "2026-12-23",
-      "cambio": "correcciones de la revisión por apartados (sí del usuario: «sí, corrígelas»; claude/revision-apartados-2026-12-23 en el proyecto), ninguna cambia probabilidades: (1) ciclo_fed comparaba el 2 años con 50 sesiones atrás y el IORB con 50 días naturales atrás, porque la serie del IORB del paquete trae sábados y domingos; ahora las dos se miran en las sesiones del 2 años, como en el estudio (con los paquetes del 13 y del 20-nov pasa de «no aprieta» a «aprieta»; desde el 27-nov no cambia). (2) P-078: cuando la capa Cash/settlements sale MIXTA porque en REV no hubo flujos grandes ni subidas, el motor lo dice (sin_muestra, motivo, ultimo_dia); la señal sigue siendo MIXTA para no tocar la confianza. (3) Recompras anunciadas: `motor.py neto` añade, al lado, el neto del día si la recompra de gestión de caja en estado tentativo se ejecuta por su máximo, y avisa si cambia la lectura del umbral de 20 bn; el neto que puntúa sigue restando solo lo ejecutado. (4) Escenarios por dato: la Parte 3 de la semana siguiente apunta el dato publicado y el escenario (evaluacion_rev.datos_publicados) y `evaluar` lo cruza con la regla, la probabilidad del escenario y el resultado del día (escenarios_rev en el historial). (5) Trading bias y avisos de «qué cambiaría la tesis»: el informe final los deja en sesgos.json y `evaluar` los cuenta la semana siguiente (sesgos_rev en el historial)."
-    },
-    {
-      "fecha": "2026-12-23",
-      "cambio": "trading bias fijo del domingo v1 en prueba (sí del usuario en la tarjeta; él: «falla más que una escopeta de feria»; consejo 50; pruebas 219-226 preregistradas, 259 semanas de 2022-26): motor.py añade resultado.trading_bias y trading_bias_emitido en el historial; para Nasdaq, Russell, AUD/JPY y NZD/JPY el sesgo sale del lado de la lectura del domingo («viento a favor» / «sin viento», nunca bajista: las capas de estrés no anticipan bolsa floja, +0,02 % t 0,0); pista del 2 años a 20 sesiones al lado del sesgo del dólar y del EUR/USD, sin sustituirlo; USD/JPY, bonos y oro sin sesgo propio; parte3.md (sección 10) y final.md copian la dirección del motor. No cambia ninguna probabilidad (dos semanas reales repetidas: idénticas salvo el campo nuevo). En sesgos.json, «viento a favor» se apunta como alcista y «sin viento» como neutral."
-    },
-    {
-      "fecha": "2026-12-23",
-      "cambio": "trading bias v2 en prueba (el usuario rechazó «sin sesgo» y «alcista»: «mi motor predice bien el funding, y el funding también es importante»; dijo «bien, mucho mejor» a las cuatro frases; comparación con el motor anterior en claude/estudio-2026-12-23-nuevo-vs-anterior del proyecto): motor.py aplicar_trading_bias ya no mira solo el lado, sino el estado de la lectura, y da una de cuatro frases (viento a favor de comprar riesgo / flojo a favor / flojo en contra: acompaña un poco a tus risk-off / en contra: acompaña a tus risk-off) con la tensión de financiación prevista al lado (riesgo.funding_previsto); Nasdaq 100 y Russell 2000 pasan a «sin sesgo propio»; el registro sigue guardando los cuatro estados (riesgo.lectura, sombra/lectura.csv); parte3.md (sección 10) y final.md copian la frase literal. En sesgos.json, las dos frases «a favor» se apuntan como alcista y las dos «en contra» como bajista, solo para contar. No cambia ninguna probabilidad."
-    },
-    {
-      "fecha": "2026-12-23",
-      "cambio": "guía única de pares v1 (sí del usuario: «vamos a ponerlo entonces en el sistema de aquí y en GitHub»; estudio claude/estudio-2026-12-23-nuevo-vs-anterior del proyecto, par a par 2021-26 con TP y stop del 90 % del ATR diario): motor.py GUIA_PARES (sirve: NZDJPY, AUDJPY, CADJPY, GBPJPY, EURJPY, NZDUSD, AUDUSD, NZDCHF, AUDCHF, GBPCHF; un poco: GBPUSD, USDCAD, GBPCAD, GBPAUD, EURNZD; no: EURGBP, EURCAD, GBPNZD, USDCHF, NZDCAD, EURAUD, AUDNZD). LECTURA_QUE_PARES, los textos de LECTURA_TABLA y del ciclo, SESGO_PARES_RIESGO y SESGO_PARES_FLOJOS salen de ella: con frase fuerte, elegir entre los pares donde sirve si el análisis va en esa dirección; con frase floja, manda el análisis; se retiran «cruces flojos» y «poco tamaño». lectura_domingo.guia_pares y trading_bias.riesgo.guia_pares / que_pares; parte3.md, final.md y la web copian la guía con la nota de que está calculada hacia atrás. No cambia ninguna probabilidad ni los estados guardados."
-    }
-  ]
+  {
+   "fecha": "2026-12-01",
+   "cambio": "fase 3: versiones en este archivo; prompts sin número en el nombre (parte1.md, parte2.md, parte3.md, final.md)"
+  },
+  {
+   "fecha": "2026-12-01",
+   "cambio": "fase 4: un solo motor; fuera la réplica JS de plantilla.html (no se usaba: la web ya mostraba lo calculado por motor.py) y paridad.py"
+  },
+  {
+   "fecha": "2026-12-01",
+   "cambio": "fase 7: base de eventos especiales (aprendizajes/) y precedentes.py; el informe final añade la sección «Precedentes». No cambia probabilidades"
+  },
+  {
+   "fecha": "2026-12-18",
+   "cambio": "revisión del método (aprobada por el usuario): motor 7 v2.1+VIX9D EN SOMBRA desde el corte del 1-ene-2027, v6.9 sigue publicado (P(día fuerte) con VIX, VIX/VIX3M, VIX9D/VIX y calendario, calibrado con Platt, etiqueta v2.1; lado por climatología, sin señal demostrada); evaluar añade RPS y Brier con laterales; registrar guarda los días sin crédito y los cierra la semana siguiente con el HY/CCC publicado; paquete con VIXCLS, VXVCLS y VIX9D (Cboe). Estudio y validación en la rama estudio-base (aprendizajes/base/2026-12-18-base-historica/)."
+  },
+  {
+   "fecha": "2026-12-19",
+   "cambio": "criterio de la sombra (aprobado por el usuario tras el consejo 23): evaluar puntúa intensidad (Brier binario de P(on)+P(off)) y lado (Brier de on/(on+off) en todos los días clasificados, pesos fuerte 2 / lateral 1 / plano 0,5) frente a base, 30/40/30, 50/50 y 58/42; sustituye al RPS como regla de los 40 días. No cambia las probabilidades publicadas."
+  },
+  {
+   "fecha": "2026-12-20",
+   "cambio": "v6.9.1, correcciones aprobadas por el usuario sin cambiar probabilidades: (1) evaluar usa lo publicado (historial.prob_emitidas) si difiere de datos3 (caso 10-dic: publicado 33/41/26, evaluado 35/31/34); (2) P-065 (acierto de funding y transmisión) entra al repo desde los parches, con una sola definición de día tenso: SOFR − IORB ≥ +5 pb o sube ≥ +2 pb; (3) el aprendizaje ya no saca de la muestra los días fuertes sin causa «liquidez» (decía off 4,8 % cuando fue ~14 %) y anota la causa; (4) los factores de cada día son los efectivos tras P-021, no los de la semana; (5) validar acepta el ajuste manual con motivo; (6) prompts y contrato con la versión real."
+  },
+  {
+   "fecha": "2026-12-22",
+   "cambio": "liquidez on/off por día (aprobado por el usuario, «Sí, con todo»): motor.py añade resultado.dias[].liquidez y resultado.liquidez con una tabla congelada (día marcado × último SOFR conocido tenso; 11/22/47/47 %), la evalúa aparte (evaluacion.liquidez) y la guarda en el historial; sale en el informe final y en la web. Definición única de día tenso: SOFR ≥ IORB y además ≥ +5 pb o subida ≥ +2 pb (cambia P-065, que contaba subidas bajo el IORB). No cambia las probabilidades on/neutral/off."
+  },
+  {
+   "fecha": "2026-12-22",
+   "cambio": "web: cinco fallos vistos en el ensayo (mes de la reunión de la Fed tomado del dato, expectativas «sin confirmar» cuando falta la lectura, festivos con la bolsa cerrada, subasta que cuenta ese día, titular con riesgo de tensión). No cambia ninguna probabilidad."
+  },
+  {
+   "fecha": "2026-12-22",
+   "cambio": "SRF material = 5 bn o más aceptados en un día (antes «miles de millones», sin cifra, o uso repetido). Las 4 semanas del informe con datos1 se clasifican igual que se publicaron; en adelante puede cambiar probabilidades los días con SRF de 1 a 5 bn."
+  },
+  {
+   "fecha": "2026-12-22",
+   "cambio": "risk on / risk off por día: resultado.dias[].riesgo pone nombre al lado hacia el que se inclinan las probabilidades publicadas (claro desde 8 puntos), con el posible contagio de la liquidez; sale en el informe y en la web y se evalúa aparte. No cambia probabilidades."
+  },
+  {
+   "fecha": "2026-12-22",
+   "cambio": "v6.10 (probabilidades nuevas, cortes desde el 31-dic-2026): los puntos de liquidez dejan de empujar a off, el reparto on/off se encoge a la mitad hacia el histórico y la liquidez entra solo como contagio en las 3 sesiones siguientes. La v6.9.1 se sigue calculando (prob_v691) y se comparan cada semana. 2-nov a 11-dic: Brier de lado 0,273 → 0,244 (moneda 0,250); 3 clases 0,649 → 0,568."
+  },
+  {
+   "fecha": "2026-12-22",
+   "cambio": "la línea de liquidez on/off usa la señal de tensión del informe (P-065: catalizador de caja con puntos o ventana de presión confirmada) en vez de su marca propia, que contaba el primer día del mes y no las letras. Tabla congelada 11/24/57 %. 2-nov a 17-dic: Brier 0,167 → 0,146, avisos 7 de 11 → 8 de 12. No cambia on/neutral/off: el contagio de la v6.10 conserva su marca (dias[].liquidez.contagia)."
+  },
+  {
+   "fecha": "2026-12-22",
+   "cambio": "añadido en prueba nivel_funding.py: SOFR − IORB previsto por día y su probabilidad de tensión (dias[].liquidez.nivel), al lado de la línea on/off. No cambia p_off, estado, marcas ni on/neutral/off. Estudio 2026-12-22-sorpresas-funding."
+  },
+  {
+   "fecha": "2026-12-22",
+   "cambio": "añadido en prueba resultado.sesgo_semana (on / mixta / off para los pares de riesgo, de lunes a viernes), con su sección en el informe final y su línea arriba en la web. No cambia ninguna probabilidad por día. Sin demostrar: 53 semanas, p 0,10. Estudio 2026-12-22-transmision-domingo."
+  },
+  {
+   "fecha": "2026-12-22",
+   "cambio": "contagio de la liquidez EN SOMBRA (sí del usuario): la v6.10 se publica sin él y la versión con contagio va en dias[].prob_v610_contagio, evaluada al lado de la v6.10 y la v6.9.1. Fuera el 35 % frente al 18 % de transmisión: salía de la etiqueta de los estudios; con la cesta del informe es 33 % frente a 31 % (24 casos). Solo cambia cortes desde el 31-dic-2026. Repetición de 53 semanas: Brier de lado 0,254 sin contagio y 0,256 con él."
+  },
+  {
+   "fecha": "2026-12-22",
+   "cambio": "ensayo de la v6.10 con dos semanas reales movidas a enero: la web decía «método v6.9», la Parte 3 daba la v6.9.1 como publicada y los días sin factores decían «on = off» con 21/60/19. Además, la evaluación de funding (P-065) habría contado como sorpresa toda tensión bien prevista, porque la v6.10 quita esos factores de la traza: ahora van en dias[].catalizadores_caja. No cambia ninguna probabilidad."
+  },
+  {
+   "fecha": "2026-12-22",
+   "cambio": "añadida en prueba resultado.lectura_domingo (sí del usuario, con la condición de que no dé neutrales y de comprobarla hacia atrás): junta sin mezclar la semana de liquidez (saldo de sorpresas de funding, cuatro estados y ninguno neutral), el aviso de tensión por día y el lado del motor con la marca «acompaña / no acompaña». Arriba en la web; no cambia ninguna probabilidad ni etiqueta ni quita nada. Backtest 2024-2026 (155 semanas, pares de riesgo): a favor 34/51 (+0,28 %), algo a favor 16/30 (+0,07 %), algo en contra 12/21 (−0,10 %), en contra 26/53 (−0,11 %); 2025 sin diferencia; en 2022-2023, con el SOFR 10 pb bajo el IORB, al revés: por eso solo se da por válida con la mediana de SOFR − IORB en −5 pb o más. El lado del día no mejora (52 % si acompaña, 50 % si no). Estudio 2026-12-22-transmision-sorpresa, anexo 4."
+  },
+  {
+   "fecha": "2026-12-22",
+   "cambio": "lectura del domingo v1.1 (consejo 43, anexo 5 del estudio 2026-12-22-transmision-sorpresa): fuera la condición «solo vale con el SOFR cerca del IORB» (corte de −5 pb elegido mirando; 2024 funcionó con el SOFR 8 pb por debajo). No se encontró arreglo para 2022 (al revés también sin los pares del yen y sin inercia). La web dice por año lo que pasó y la regla de revisión con semanas nuevas (30 semanas en estado fuerte). El registro no deja que la desviación de la sorpresa baje de 2,1 pb (en 2022-23 era 0,9 pb y los estados fuertes pasan del 52 % al 16 % de las semanas). El lado del día no tiene arreglo: la web avisa de que «probable» se cumplió 76 de 151 días y enseña, si está, la probabilidad de día fuerte del motor 7. No cambia ninguna probabilidad."
+  },
+  {
+   "fecha": "2026-12-22",
+   "cambio": "lectura del domingo v1.2 (corrección del usuario: la política de tipos de la Fed es lo primero que manda en la liquidez; anexo 6 del estudio 2026-12-22-transmision-sorpresa): primera capa = ciclo de la Fed. «Aprieta» si el IORB y el 2 años (≥ 25 pb) han subido en 50 sesiones; entonces el saldo de sorpresas no se usa (ahí salió al revés: −0,38 %, 63 semanas de 2022, 2023 y 2026) y manda el ciclo, ligera inclinación a off. Sin apretar, el saldo separa +0,25 % (t 2,0; 196 semanas): 2023 +0,38, 2024 +0,48, 2025 +0,06, 2026 +0,38; quedan 17 semanas de principios de 2022 al revés. La combinación se eligió mirando: pista, no prueba. No cambia ninguna probabilidad."
+  },
+  {
+   "fecha": "2026-12-23",
+   "cambio": "lectura del domingo v1.3 (corrección del usuario: el interruptor «o ciclo o financiación» es reduccionista; consejo 45, estudio 2026-12-23-fed-y-liquidez, preregistrado): las dos capas van juntas. La dirección la sigue poniendo el ciclo de la Fed y, sin apretar, el saldo de sorpresas; la tensión de financiación prevista el domingo (algún día con p ≥ 50 %) gradúa un escalón: a favor → algo a favor (amortiguado); algo en contra o Fed apretando → en contra (reforzado). Sin la Fed apretando, con tensión prevista los pares dejaron −0,10 % (38 semanas) frente a +0,14 % (158); con la bolsa al alza suben menos (+0,18 frente a +0,37) y a la baja caen más (−0,48 frente a −0,20); réplica 2018-20 con AUD/JPY −0,27 % frente a +0,16 %. Sesgo de grado, no prueba (p 0,09 y 0,12; relajando en 2022-26 casi no se nota). «Fed aprieta + tensión» solo tiene 3 semanas de finales de 2026: marcada sin historia. No cambia ninguna probabilidad."
+  },
+  {
+   "fecha": "2026-12-23",
+   "cambio": "lectura del domingo v1.4 (sí del usuario; hace swing dentro de la semana y pide que el sesgo salga el domingo y no cambie a mitad): la lectura lleva además qué pares (pruebas 210-211: a favor − en contra positivo en los 11 pares en 2024-26; con «en contra», menos tamaño o AUDNZD y EURGBP; los cruces con franco no son flojos), la probabilidad de lado por estado (prueba 213: días en lado on 64 / 61 / 52 / 51 % y semanas al alza 72 / 56 / 50 / 51 %, frente a 57 % en general; como Brier no mejora a la frecuencia, es sesgo y no previsión), que es fija toda la semana (recalculada cada mañana habría cambiado de lado en 57 de 155 semanas) y la condición de uso del saldo (ON RRP por debajo de 500.000 M; pruebas 202-205). En el registro: registro/lectura_semana.py apunta la lectura una vez por semana en sombra/lectura.csv y no la reescribe; registro/brier_capas.py lleva un Brier por capa contra su objetivo (tensión, día fuerte, lado); nivel_diario.py y saldo_semana.py aceptan ejecutarse en sábado o domingo para la semana que empieza. No cambia ninguna probabilidad."
+  },
+  {
+   "fecha": "2026-12-23",
+   "cambio": "correcciones de la revisión por apartados (sí del usuario: «sí, corrígelas»; claude/revision-apartados-2026-12-23 en el proyecto), ninguna cambia probabilidades: (1) ciclo_fed comparaba el 2 años con 50 sesiones atrás y el IORB con 50 días naturales atrás, porque la serie del IORB del paquete trae sábados y domingos; ahora las dos se miran en las sesiones del 2 años, como en el estudio (con los paquetes del 13 y del 20-nov pasa de «no aprieta» a «aprieta»; desde el 27-nov no cambia). (2) P-078: cuando la capa Cash/settlements sale MIXTA porque en REV no hubo flujos grandes ni subidas, el motor lo dice (sin_muestra, motivo, ultimo_dia); la señal sigue siendo MIXTA para no tocar la confianza. (3) Recompras anunciadas: `motor.py neto` añade, al lado, el neto del día si la recompra de gestión de caja en estado tentativo se ejecuta por su máximo, y avisa si cambia la lectura del umbral de 20 bn; el neto que puntúa sigue restando solo lo ejecutado. (4) Escenarios por dato: la Parte 3 de la semana siguiente apunta el dato publicado y el escenario (evaluacion_rev.datos_publicados) y `evaluar` lo cruza con la regla, la probabilidad del escenario y el resultado del día (escenarios_rev en el historial). (5) Trading bias y avisos de «qué cambiaría la tesis»: el informe final los deja en sesgos.json y `evaluar` los cuenta la semana siguiente (sesgos_rev en el historial)."
+  },
+  {
+   "fecha": "2026-12-23",
+   "cambio": "trading bias fijo del domingo v1 en prueba (sí del usuario en la tarjeta; él: «falla más que una escopeta de feria»; consejo 50; pruebas 219-226 preregistradas, 259 semanas de 2022-26): motor.py añade resultado.trading_bias y trading_bias_emitido en el historial; para Nasdaq, Russell, AUD/JPY y NZD/JPY el sesgo sale del lado de la lectura del domingo («viento a favor» / «sin viento», nunca bajista: las capas de estrés no anticipan bolsa floja, +0,02 % t 0,0); pista del 2 años a 20 sesiones al lado del sesgo del dólar y del EUR/USD, sin sustituirlo; USD/JPY, bonos y oro sin sesgo propio; parte3.md (sección 10) y final.md copian la dirección del motor. No cambia ninguna probabilidad (dos semanas reales repetidas: idénticas salvo el campo nuevo). En sesgos.json, «viento a favor» se apunta como alcista y «sin viento» como neutral."
+  },
+  {
+   "fecha": "2026-12-23",
+   "cambio": "trading bias v2 en prueba (el usuario rechazó «sin sesgo» y «alcista»: «mi motor predice bien el funding, y el funding también es importante»; dijo «bien, mucho mejor» a las cuatro frases; comparación con el motor anterior en claude/estudio-2026-12-23-nuevo-vs-anterior del proyecto): motor.py aplicar_trading_bias ya no mira solo el lado, sino el estado de la lectura, y da una de cuatro frases (viento a favor de comprar riesgo / flojo a favor / flojo en contra: acompaña un poco a tus risk-off / en contra: acompaña a tus risk-off) con la tensión de financiación prevista al lado (riesgo.funding_previsto); Nasdaq 100 y Russell 2000 pasan a «sin sesgo propio»; el registro sigue guardando los cuatro estados (riesgo.lectura, sombra/lectura.csv); parte3.md (sección 10) y final.md copian la frase literal. En sesgos.json, las dos frases «a favor» se apuntan como alcista y las dos «en contra» como bajista, solo para contar. No cambia ninguna probabilidad."
+  },
+  {
+   "fecha": "2026-12-23",
+   "cambio": "guía única de pares v1 (sí del usuario: «vamos a ponerlo entonces en el sistema de aquí y en GitHub»; estudio claude/estudio-2026-12-23-nuevo-vs-anterior del proyecto, par a par 2021-26 con TP y stop del 90 % del ATR diario): motor.py GUIA_PARES (sirve: NZDJPY, AUDJPY, CADJPY, GBPJPY, EURJPY, NZDUSD, AUDUSD, NZDCHF, AUDCHF, GBPCHF; un poco: GBPUSD, USDCAD, GBPCAD, GBPAUD, EURNZD; no: EURGBP, EURCAD, GBPNZD, USDCHF, NZDCAD, EURAUD, AUDNZD). LECTURA_QUE_PARES, los textos de LECTURA_TABLA y del ciclo, SESGO_PARES_RIESGO y SESGO_PARES_FLOJOS salen de ella: con frase fuerte, elegir entre los pares donde sirve si el análisis va en esa dirección; con frase floja, manda el análisis; se retiran «cruces flojos» y «poco tamaño». lectura_domingo.guia_pares y trading_bias.riesgo.guia_pares / que_pares; parte3.md, final.md y la web copian la guía con la nota de que está calculada hacia atrás. No cambia ninguna probabilidad ni los estados guardados."
+  },
+  {
+   "fecha": "2026-12-25",
+   "cambio": "las dos lecturas de la semana, juntas (sí del usuario: «todo lo demás dale»; antes: «¿y mi reporte por partes?»): motor.py aplicar_dos_lecturas añade resultado.dos_lecturas (frase de viento y sesgo de la semana, de dónde sale cada una y aviso si van a lados contrarios); final.md las pone en una tabla, validar_final exige el aviso literal cuando chocan y la web lo enseña. No quita ninguna de las dos ni cambia ninguna cifra."
+  }
+ ]
 }

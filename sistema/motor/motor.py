@@ -1057,6 +1057,33 @@ def aplicar_trading_bias(d3, res, ruta_datos3=None):
         res["avisos"].append(f"trading bias no calculado: {e}")
     return res
 
+# ---------------------------------------------------------------- las dos lecturas de la semana, juntas (25-dic-2026, sí del usuario)
+# El informe da dos lecturas semanales para los pares de riesgo: la frase de viento y el sesgo de la semana. El usuario quiere conservar las dos
+# («pero y por qué solo en base al viento, ¿y mi reporte por partes?»): van juntas, cada una con su origen, y si van a lados contrarios se avisa.
+# Solo compara lo ya calculado. No cambia ninguna cifra ni elige ganadora: no está medido cuál acierta más cuando chocan.
+def aplicar_dos_lecturas(res):
+    """Añade resultado.dos_lecturas = {viento, sesgo, contradiccion, texto}."""
+    try:
+        v, s = (res.get("trading_bias") or {}).get("riesgo") or {}, res.get("sesgo_semana") or {}
+        ses = (res.get("lectura_domingo") or {}).get("sesgo") or {}
+        viento = None if not v.get("estado") else {"estado": v["estado"], "lado": v.get("lado"), "flojo": str(v.get("lectura")).startswith("algo"),
+            "origen": ("el ciclo de la Fed (sube el tipo oficial y sube el 2 años)" if ses.get("manda") == "ciclo" else "si la semana anterior financiarse costó más o menos de lo previsto")
+                      + (", y la tensión prevista de esta semana" if ses.get("tension_prevista") else "")}
+        lado = {"semana inclinada a on": "on", "semana inclinada a off": "off"}.get(s.get("estado"))
+        sesgo = None if not s.get("estado") else {"estado": s["estado"], "lado": lado, "p_on": s["p_on"], "p_off": s["p_off"], "origen": "la tensión de financiación prevista y el nivel del MOVE"}
+        choca = bool(viento and lado and viento["lado"] and viento["lado"] != lado)
+        if not viento and not sesgo: texto = "Esta semana no se ha podido calcular ninguna de las dos lecturas."
+        elif not viento or not sesgo: texto = f"Esta semana solo hay una lectura: falta {'la frase de viento' if not viento else 'el sesgo de la semana'}."
+        elif choca:
+            texto = (f"AVISO: las dos lecturas se contradicen. La frase de viento dice «{viento['estado']}» y el sesgo dice «{s['estado']}» ({s['p_on']} % on / {s['p_off']} % off). "
+                     + ("El viento es flojo, así que tampoco ayuda por sí solo. " if viento["flojo"] else "") + "No está medido cuál acierta más cuando chocan: esta semana manda tu análisis.")
+        elif lado is None: texto = "Las dos lecturas no se contradicen: el sesgo de la semana es mixto y no se inclina a ningún lado."
+        else: texto = f"Las dos lecturas van al mismo lado (risk-{lado})" + (", aunque el viento es flojo." if viento["flojo"] else ".")
+        res["dos_lecturas"] = {"viento": viento, "sesgo": sesgo, "contradiccion": choca, "texto": texto}
+    except Exception as e:
+        res["avisos"].append(f"dos lecturas de la semana no comparadas: {e}")
+    return res
+
 # ---------------------------------------------------------------- risk on / risk off por día (22-dic-2026, petición del usuario)
 # Solo pone nombre al lado hacia el que ya se inclinan las probabilidades publicadas; NO las cambia. Un día nunca queda «neutral»:
 # si on = off manda el histórico (el 54 % de los días acaban on, 2006–26).
@@ -1732,6 +1759,12 @@ def selftest():
         r_ = {"avisos": [], "dias": [{"fecha": "2027-01-04", "liquidez": {"nivel": {"p": p}}}, {"fecha": "2027-01-05", "liquidez": {}}]}
         return aplicar_sesgo_semana({"corte": "2027-01-01", "series": {"move": [{"fecha": f, "valor": move}, {"fecha": "2027-01-04", "valor": 999}]}}, r_)
     assert [ses_(*v)["sesgo_semana"]["p_on"] for v in ((50, 80), (50, 75), (49, 80), (10, 60))] == [41, 55, 55, 73]
+    # las dos lecturas de la semana juntas: aviso solo si van a lados contrarios; con una sola o con semana mixta, no
+    dos_ = lambda lec, lado, est: aplicar_dos_lecturas({"avisos": [], "trading_bias": {"riesgo": {"estado": TRADING_BIAS_FRASES[lec], "lectura": lec, "lado": lado}} if lec else {},
+                                                        "sesgo_semana": {"estado": est, "p_on": 41, "p_off": 59} if est else None})["dos_lecturas"]
+    assert [dos_(*v)["contradiccion"] for v in (("a favor", "on", "semana inclinada a off"), ("algo en contra", "off", "semana inclinada a on"), ("a favor", "on", "semana inclinada a on"),
+            ("a favor", "on", "semana mixta"), (None, None, "semana inclinada a off"), ("a favor", "on", None))] == [True, True, False, False, False, False]
+    assert dos_("a favor", "on", "semana inclinada a off")["texto"].startswith("AVISO") and "mismo lado (risk-on)" in dos_("a favor", "on", "semana inclinada a on")["texto"]
     # lectura del domingo: cuatro estados sin neutral, régimen, y sin registro no hay semana pero sí días
     import tempfile as _tf, os
     with _tf.TemporaryDirectory() as t_:
@@ -2390,6 +2423,8 @@ def validar_final(carpeta, marc):
         if rg and not re.search(rf'{x["fecha"]}[^\n]*?{rg}', t): err.append(f'risk on/off: falta la fila de {x["fecha"]} con «{rg}»')
     if res.get("riesgo") and "## Risk on / risk off" not in t: err.append("falta la sección '## Risk on / risk off por día'")
     if res.get("liquidez") and "## Liquidez on/off" not in t: err.append("falta la sección '## Liquidez on/off'")
+    dl = res.get("dos_lecturas") or {}
+    if dl.get("contradiccion") and dl["texto"] not in t.replace("**", ""): err.append("sesgo de la semana: falta, literal, el aviso de que las dos lecturas se contradicen (resultado.dos_lecturas.texto)")
     if marc["OBJ_LUNES"] not in t: err.append("el título no lleva el lunes de OBJ")
     return {"ok": not err, "errores": err, "avisos": [], "palabras": len(t.split())}
 
@@ -2676,7 +2711,7 @@ if __name__ == "__main__":
         res = aplicar_motor7(d3, res, sys.argv[2])
         res = aplicar_sesgo_semana(d3, aplicar_nivel(d3, aplicar_riesgo(res), sys.argv[2]))
         res = aplicar_lectura_domingo(d3, res, sys.argv[2])
-        res = aplicar_trading_bias(d3, res, sys.argv[2])
+        res = aplicar_dos_lecturas(aplicar_trading_bias(d3, res, sys.argv[2]))
         d3["resultado"] = res
         _save(sys.argv[2], d3)
         for d in res["dias"]:

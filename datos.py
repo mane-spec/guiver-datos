@@ -376,6 +376,22 @@ def guardar_csv(ruta, filas):
         w.writerows(filas)
 
 
+def subasta_atrasada(clave, ultima, corte):
+    """fiscaldata congeló en oct-2026 las APIs antiguas de subastas (siguen respondiendo, sin datos nuevos).
+    Devuelve el texto del error si la copia está atrasada; None si está al día o no aplica."""
+    limite = {"subastas": 21, "subastas_proximas": 0}.get(clave)
+    if limite is None:
+        return None
+    try:
+        u = dt.date.fromisoformat((ultima or "")[:10])
+    except ValueError:
+        return "sin fecha de subasta: API antigua de fiscaldata sin datos; usar subastas_td / proximas_td"
+    if (corte - u).days > limite:
+        return (f"atrasada: última subasta {u} (CORTE {corte}). fiscaldata congeló esta API en oct-2026; "
+                "usar subastas_td / anunciadas_td / proximas_td (TreasuryDirect)")
+    return None
+
+
 def f_fiscal(corte, desde, filas, man, carpeta):
     # TGA diario (DTS)
     try:
@@ -414,6 +430,9 @@ def f_fiscal(corte, desde, filas, man, carpeta):
             ultima = max((d.get(campo) or "" for d in datos), default=None)
             man[clave] = {"ok": True, "parte": parte, "filas": len(datos), "ultima": ultima, "url": url,
                           "fuente": "fiscaldata (secundaria para subastas: puede ir semanas atrasada)"}
+            viejo = subasta_atrasada(clave, ultima, corte)
+            if viejo:
+                man[clave].update({"ok": False, "error": viejo})
         except Exception as e:  # noqa: BLE001
             man[clave] = {"ok": False, "parte": parte, "error": str(e)}
 
@@ -719,6 +738,13 @@ def selftest():
     assert ultimo_viernes(dt.date(2026, 11, 13)) == dt.date(2026, 11, 13)
     assert dias_habiles(dt.date(2026, 11, 12), dt.date(2026, 11, 13)) == 1
     assert dias_habiles(dt.date(2026, 11, 6), dt.date(2026, 11, 13)) == 5
+    c = dt.date(2026, 12, 18)
+    assert "atrasada" in subasta_atrasada("subastas", "2026-10-22", c)
+    assert subasta_atrasada("subastas", "2026-12-17", c) is None
+    assert "atrasada" in subasta_atrasada("subastas_proximas", "2026-10-29", c)
+    assert subasta_atrasada("subastas_proximas", "2026-12-29", c) is None
+    assert subasta_atrasada("buybacks", "2026-01-01", c) is None
+    assert "sin fecha" in subasta_atrasada("subastas", None, c)
     assert parse_cboe("DATE,OPEN,HIGH,LOW,CLOSE\n12/17/2026,15.1,16.2,14.9,15.8\nmal,1,1,1,1\n") == [("2026-12-17", 15.8)]
     assert parse_fred("observation_date,DGS2\n2026-11-12,3.51\n2026-11-13,.\n", "DGS2") == \
         [("2026-11-12", 3.51), ("2026-11-13", None)]

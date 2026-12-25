@@ -2419,6 +2419,9 @@ def validar_final(carpeta, marc):
         lq = x.get("liquidez") or {}
         if lq.get("p_off") is not None and not re.search(rf'{x["fecha"]}[^\n]*?{lq["estado"]}[^\n]*?{lq["p_off"]}\s*%', t):
             err.append(f'liquidez on/off: falta la fila de {x["fecha"]} con «{lq["estado"]}» y {lq["p_off"]} %')
+        nv = (lq.get("nivel") or {}).get("p")      # 25-dic-2026: la tensión prevista va delante de la línea on/off
+        if nv is not None and lq.get("p_off") is not None and not re.search(rf'{x["fecha"]}[^\n]*?{nv}\s*%[^\n]*?{lq["estado"]}[^\n]*?{lq["p_off"]}\s*%', t):
+            err.append(f'liquidez on/off: en la fila de {x["fecha"]}, la tensión prevista ({nv} %) va delante de «{lq["estado"]}» y {lq["p_off"]} %')
         rg = (x.get("riesgo") or {}).get("estado")
         if rg and not re.search(rf'{x["fecha"]}[^\n]*?{rg}', t): err.append(f'risk on/off: falta la fila de {x["fecha"]} con «{rg}»')
     if res.get("riesgo") and "## Risk on / risk off" not in t: err.append("falta la sección '## Risk on / risk off por día'")

@@ -50,11 +50,12 @@ Con "cerrado", pon "—" en las demás columnas. No añadas ni cambies etiquetas
 
 ## Liquidez on/off por día
 Obligatoria si existe datos3.resultado.liquidez. Es la financiación, no los activos: dilo en una frase al empezar.
-Tabla: Día (AAAA-MM-DD) · Liquidez (dias[].liquidez.estado, literal: on / vigilar / riesgo de off / festivo) · Probabilidad de off (p_off con el signo %) · Por qué (motivo). Con festivo, la probabilidad es "—".
+Primero, la tensión prevista de cada día (dias[].liquidez.nivel): es la que mejor ha previsto la tensión hacia atrás. Una línea encima de la tabla: los días en "probable" y los días en "vigilar", cada uno con su p en %; si no hay ninguno, "Ningún día con tensión prevista (máximo X %)".
+Tabla: Día (AAAA-MM-DD) · Tensión prevista (nivel.p con el signo %) · SOFR − IORB previsto (nivel.pb, en pb) · Liquidez on/off (dias[].liquidez.estado, literal: on / vigilar / riesgo de off / festivo) · Probabilidad de off (p_off con el signo %) · Por qué (motivo). Con festivo, las cifras son "—". Si un día no trae nivel, pon "—" en sus dos columnas. No cambies el orden de las columnas.
 Debajo, estas líneas:
 - Lo normal: un día cualquiera se tensa el resultado.liquidez.frecuencia_normal % de las veces. Último SOFR conocido, con su fecha y si fue tenso.
 - Si la tensión llega, ¿pasa al mercado?: "de momento no se ve diferencia: tras un día tenso el mercado se inclina a off en los 3 días siguientes el {transmision.tras_tension} % de las veces ({transmision.casos} casos), y sin tensión el {transmision.normal} %", con las cifras de resultado.liquidez.transmision. No escribas que una tensión hace más probable el risk-off.
-- Si los días traen liquidez.nivel (añadido en prueba, al lado de la tabla y sin cambiarla): una línea con los días en aviso "probable" y en "vigilar", cada uno con su p en % y el SOFR − IORB previsto (pb). Si contradice a la tabla, dilo.
+- Si un día la tensión prevista y la línea on/off dicen cosas distintas (una avisa, "probable" o "riesgo de off", y la otra no), dilo con el día y las dos cifras: la primera mira lo cerca que está el SOFR del IORB y lo que se liquida; la segunda, solo si el día lleva marca.
 - Qué la cancela: SRF, SOFR y ON RRP; di si están absorbiendo la presión.
 No mezcles esta probabilidad con la de risk-off del Mapa: un día puede tener riesgo de off en liquidez y no en los activos.
 

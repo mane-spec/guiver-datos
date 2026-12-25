@@ -10,11 +10,11 @@
   "prompt_parte1": "P1 v2.1 (mínimo de SRF material: 5 bn)",
   "prompt_parte2": "P2 v5.1 (+ recompras anunciadas al lado del neto, 23-dic-2026)",
   "prompt_parte3": "P3 v6.4 (motor 7 + rezagados de crédito; textos al día con la v6.10; + datos publicados, avisos de tesis y capa cash sin muestra, 23-dic-2026; trading bias de riesgo desde el motor, en cuatro frases de viento; guía de pares del motor)",
-  "prompt_final": "v1.7 (transmisión sin diferencia apreciable; contagio en sombra; + sesgos.json, 23-dic-2026; trading bias de riesgo desde el motor, en cuatro frases de viento; guía de pares del motor) (+ las dos lecturas de la semana juntas, 25-dic-2026)",
-  "plantilla_web": "v6.10 (lectura del domingo fija toda la semana, con qué pares y probabilidad de lado; + guía de pares, 23-dic-2026) (+ las dos lecturas juntas, 25-dic-2026)",
+  "prompt_final": "v1.7 (transmisión sin diferencia apreciable; contagio en sombra; + sesgos.json, 23-dic-2026; trading bias de riesgo desde el motor, en cuatro frases de viento; guía de pares del motor) (+ las dos lecturas de la semana juntas, 25-dic-2026) (+ tensión prevista delante, 25-dic-2026)",
+  "plantilla_web": "v6.10 (lectura del domingo fija toda la semana, con qué pares y probabilidad de lado; + guía de pares, 23-dic-2026) (+ las dos lecturas juntas, 25-dic-2026) (+ tensión prevista delante, 25-dic-2026)",
   "lote_correcciones": "P-046/P-047/P-048/P-031/P-049 (29-nov-2026)",
   "aprendizajes": "fase 7: catálogo aprendizajes/indice.json + precedentes.py (solo contexto)",
-  "nivel_funding": "v1 en prueba (22-dic-2026): SOFR − IORB previsto por día, al lado de la línea on/off; no cambia probabilidades",
+  "nivel_funding": "v1 en prueba (22-dic-2026): SOFR − IORB previsto por día, al lado de la línea on/off; no cambia probabilidades; desde el 25-dic-2026 va delante de la línea on/off en el informe y en la web",
   "motor7": "v1 (18-dic-2026): coeficientes en sistema/motor/motor7_coef.json; calendario en calendario_eventos.json",
   "sesgo_semana": "v1 en prueba (22-dic-2026): tensión prevista ≥ 50 % y MOVE sobre 75,0; no cambia probabilidades; desde el 25-dic-2026, al lado de la frase de viento, con el origen de cada una y aviso si se contradicen (resultado.dos_lecturas)",
   "lectura_domingo": "v1.4.1 en prueba (ciclo de la Fed en sesiones para las dos series) (ciclo de la Fed delante; la tensión prevista gradúa; fija toda la semana, con qué pares y probabilidad de lado) (23-dic-2026): semana de liquidez en cuatro estados (saldo de sorpresas), aviso de tensión por día y lado del motor; no cambia probabilidades",
@@ -163,6 +163,10 @@
   {
    "fecha": "2026-12-25",
    "cambio": "las dos lecturas de la semana, juntas (sí del usuario: «todo lo demás dale»; antes: «¿y mi reporte por partes?»): motor.py aplicar_dos_lecturas añade resultado.dos_lecturas (frase de viento y sesgo de la semana, de dónde sale cada una y aviso si van a lados contrarios); final.md las pone en una tabla, validar_final exige el aviso literal cuando chocan y la web lo enseña. No quita ninguna de las dos ni cambia ninguna cifra."
+  },
+  {
+   "fecha": "2026-12-25",
+   "cambio": "la tensión prevista de cada día (nivel SOFR − IORB) va delante de la línea on/off (sí del usuario; hacia atrás falla menos: 0,109 frente a 0,149 de la frecuencia el último año): final.md la pone en las primeras columnas de la tabla, validar_final comprueba el orden y la web la enseña encima. La línea on/off sigue igual. No cambia ninguna probabilidad."
   }
  ]
 }

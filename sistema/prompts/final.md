@@ -36,7 +36,7 @@ Cinco líneas como máximo:
 ## Sesgo de la semana para tus pares
 Obligatoria si existe datos3.resultado.sesgo_semana o la frase de viento (resultado.trading_bias.riesgo.estado). Aquí van juntas las dos lecturas de la semana, y cada una dice de dónde sale (resultado.dos_lecturas). Están en prueba y sin demostrar: dilo en una frase. Resumen la semana para los pares de riesgo; no sustituyen a las Partes 1 a 3 ni a los días. Empieza por esto:
 - Tabla: Lectura · Qué dice · De dónde sale. Fila «Viento»: dos_lecturas.viento.estado, literal, y su origen. Fila «Sesgo de la semana»: dos_lecturas.sesgo.estado con p_on y p_off, y su origen. Si falta una, escribe "sin dato esta semana" en su fila.
-- Debajo, dos_lecturas.texto, copiado literal (en negrita si dos_lecturas.contradiccion es true). No elijas tú cuál vale.
+- Debajo, dos_lecturas.texto, copiado literal (en negrita si dos_lecturas.contradiccion es true). Si dos_lecturas.caso es "viento casi cero", el texto ya dice que no cuenta como choque: no escribas tú que se contradicen. No elijas tú cuál vale.
 Después, si existe sesgo_semana, tres líneas sobre él:
 - El estado en negrita, literal (semana inclinada a on / semana mixta / semana inclinada a off), con p_on y p_off en %: es la probabilidad de que los pares de riesgo, en conjunto, suban o bajen de lunes a viernes. Con "semana mixta", añade que no hay inclinación útil.
 - Por qué: si algún día llega al umbral de tensión prevista (tension.dias con su p; si no hay ninguno, tension.p_max) y si el MOVE (move.valor, move.fecha) está por encima de lo normal (move.normal). Casos: casos.sube de casos.semanas semanas parecidas acabaron con los pares de riesgo al alza.

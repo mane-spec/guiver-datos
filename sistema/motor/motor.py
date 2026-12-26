@@ -1061,25 +1061,43 @@ def aplicar_trading_bias(d3, res, ruta_datos3=None):
 # El informe da dos lecturas semanales para los pares de riesgo: la frase de viento y el sesgo de la semana. El usuario quiere conservar las dos
 # («pero y por qué solo en base al viento, ¿y mi reporte por partes?»): van juntas, cada una con su origen, y si van a lados contrarios se avisa.
 # Solo compara lo ya calculado. No cambia ninguna cifra ni elige ganadora: en 39 choques desde 2021 acertó el sesgo 21 y el viento 18 (medido el 25-dic-2026, cifras fijas).
+# 26-dic-2026 (petición del usuario; estudio claude/estudio-2026-12-26-choques-mecanismo): no todos los choques son iguales. En 32 de los 39 el viento era casi
+# cero (saldo de menos de 0,5 en valor absoluto, 1 pb o poco más en toda la semana) y ahí no separa (+0,12 % a favor, +0,06 % en contra; 100 semanas): no se
+# avisa como contradicción. Quedan 7 (sesgo 4, viento 3). De ellas, 4 son «viento a favor, sesgo off» (13-oct y 24-nov-2025, 16 y 23-mar-2026): alivio y luego tensión.
+DOS_LECTURAS_CASI_CERO = 0.5
 def aplicar_dos_lecturas(res):
-    """Añade resultado.dos_lecturas = {viento, sesgo, contradiccion, texto}."""
+    """Añade resultado.dos_lecturas = {viento, sesgo, contradiccion, caso, texto, ojo}. caso: None, «viento casi cero», «alivio y tensión» u «otro choque»."""
     try:
         v, s = (res.get("trading_bias") or {}).get("riesgo") or {}, res.get("sesgo_semana") or {}
-        ses = (res.get("lectura_domingo") or {}).get("sesgo") or {}
+        ld = res.get("lectura_domingo") or {}; ses = ld.get("sesgo") or {}
+        sem = (ld.get("semana") or {}) if ses.get("manda") == "financiación" else {}          # si manda el ciclo de la Fed, el saldo no cuenta
         viento = None if not v.get("estado") else {"estado": v["estado"], "lado": v.get("lado"), "flojo": str(v.get("lectura")).startswith("algo"),
             "origen": ("el ciclo de la Fed (sube el tipo oficial y sube el 2 años)" if ses.get("manda") == "ciclo" else "si la semana anterior financiarse costó más o menos de lo previsto")
                       + (", y la tensión prevista de esta semana" if ses.get("tension_prevista") else "")}
         lado = {"semana inclinada a on": "on", "semana inclinada a off": "off"}.get(s.get("estado"))
         sesgo = None if not s.get("estado") else {"estado": s["estado"], "lado": lado, "p_on": s["p_on"], "p_off": s["p_off"], "origen": "la tensión de financiación prevista y el nivel del MOVE"}
-        choca = bool(viento and lado and viento["lado"] and viento["lado"] != lado)
+        choca = bool(viento and lado and viento["lado"] and viento["lado"] != lado); caso = ojo = None
+        if choca:
+            caso = ("viento casi cero" if sem.get("saldo") is not None and abs(sem["saldo"]) < DOS_LECTURAS_CASI_CERO
+                    else "alivio y tensión" if sem and viento["lado"] == "on" else "otro choque")
+            choca = caso != "viento casi cero"
         if not viento and not sesgo: texto = "Esta semana no se ha podido calcular ninguna de las dos lecturas."
         elif not viento or not sesgo: texto = f"Esta semana solo hay una lectura: falta {'la frase de viento' if not viento else 'el sesgo de la semana'}."
+        elif caso == "viento casi cero":
+            pb = sem.get("saldo_pb"); dif = "lo previsto" if not pb else f"solo {abs(pb):.1f}".replace(".", ",") + f" pb {'más' if pb > 0 else 'menos'} de lo previsto"
+            ojo = ["El viento casi no sopla.", f"Va al lado contrario que el sesgo, pero la semana pasada financiarse costó {dif}. No cuenta como choque. Manda tu análisis."]
+            texto = (f"El viento casi no sopla: sumando toda la semana pasada, financiarse costó {dif}. Aunque el sesgo dice «{s['estado']}» ({s['p_on']} % on / {s['p_off']} % off), "
+                     "no cuenta como choque: con un viento así, los pares han hecho casi lo mismo a favor que en contra. Manda tu análisis.")
         elif choca:
+            cuenta = "Desde 2021 han chocado 39 semanas, medido hacia atrás (sesgo 21, viento 18), pero con el viento soplando de verdad solo 7 (sesgo 4, viento 3): ninguna gana. "
+            alivio = ("La semana pasada financiarse costó menos de lo previsto, pero en esta se prevé tensión y los bonos están nerviosos. Ha pasado 4 veces desde 2021: la tensión llegó en 3, "
+                      "los pares subieron en 2 y la bolsa se movió entre un 1,7 % y un 3,6 %. Son pocas: puede ser una semana movida, pero no dicen el lado. ") if caso == "alivio y tensión" else ""
+            ojo = ["Las dos lecturas se contradicen.", (alivio or cuenta) + "Manda tu análisis."]
             texto = (f"AVISO: las dos lecturas se contradicen. La frase de viento dice «{viento['estado']}» y el sesgo dice «{s['estado']}» ({s['p_on']} % on / {s['p_off']} % off). "
-                     + ("El viento es flojo, así que tampoco ayuda por sí solo. " if viento["flojo"] else "") + "Desde 2021 han chocado 39 semanas (29 de ellas en 2021), medido hacia atrás: el sesgo acertó 21 y el viento 18, así que ninguna gana. Esta semana manda tu análisis.")
+                     + ("El viento es flojo, así que tampoco ayuda por sí solo. " if viento["flojo"] else "") + alivio + cuenta + "Esta semana manda tu análisis.")
         elif lado is None: texto = "Las dos lecturas no se contradicen: el sesgo de la semana es mixto y no se inclina a ningún lado."
         else: texto = f"Las dos lecturas van al mismo lado (risk-{lado})" + (", aunque el viento es flojo." if viento["flojo"] else ".")
-        res["dos_lecturas"] = {"viento": viento, "sesgo": sesgo, "contradiccion": choca, "texto": texto}
+        res["dos_lecturas"] = {"viento": viento, "sesgo": sesgo, "contradiccion": choca, "caso": caso, "texto": texto, "ojo": ojo}
     except Exception as e:
         res["avisos"].append(f"dos lecturas de la semana no comparadas: {e}")
     return res
@@ -1765,6 +1783,13 @@ def selftest():
     assert [dos_(*v)["contradiccion"] for v in (("a favor", "on", "semana inclinada a off"), ("algo en contra", "off", "semana inclinada a on"), ("a favor", "on", "semana inclinada a on"),
             ("a favor", "on", "semana mixta"), (None, None, "semana inclinada a off"), ("a favor", "on", None))] == [True, True, False, False, False, False]
     assert dos_("a favor", "on", "semana inclinada a off")["texto"].startswith("AVISO") and "mismo lado (risk-on)" in dos_("a favor", "on", "semana inclinada a on")["texto"]
+    def caso_(lec, lado, est, saldo, manda="financiación"):
+        return aplicar_dos_lecturas({"avisos": [], "trading_bias": {"riesgo": {"estado": TRADING_BIAS_FRASES[lec], "lectura": lec, "lado": lado}}, "sesgo_semana": {"estado": est, "p_on": 41, "p_off": 59},
+                                     "lectura_domingo": {"sesgo": {"manda": manda}, "semana": {"saldo": saldo, "saldo_pb": round(saldo * 2.1, 1)}}})["dos_lecturas"]
+    on_, off_ = "semana inclinada a on", "semana inclinada a off"
+    assert [(c["contradiccion"], c["caso"]) for c in (caso_("algo en contra", "off", on_, .29), caso_("algo a favor", "on", off_, -.49), caso_("algo a favor", "on", off_, -2.0), caso_("en contra", "off", on_, 5.1),
+            caso_("algo en contra", "off", on_, .29, "ciclo"), caso_("algo a favor", "on", on_, -.2))] == [(False, "viento casi cero")] * 2 + [(True, "alivio y tensión"), (True, "otro choque"), (True, "otro choque"), (False, None)]
+    assert "solo 0,6 pb más de lo previsto" in caso_("algo en contra", "off", on_, .29)["texto"] and "costó lo previsto" in caso_("algo en contra", "off", on_, 0.0)["texto"]
     # lectura del domingo: cuatro estados sin neutral, régimen, y sin registro no hay semana pero sí días
     import tempfile as _tf, os
     with _tf.TemporaryDirectory() as t_:
@@ -2427,7 +2452,7 @@ def validar_final(carpeta, marc):
     if res.get("riesgo") and "## Risk on / risk off" not in t: err.append("falta la sección '## Risk on / risk off por día'")
     if res.get("liquidez") and "## Liquidez on/off" not in t: err.append("falta la sección '## Liquidez on/off'")
     dl = res.get("dos_lecturas") or {}
-    if dl.get("contradiccion") and dl["texto"] not in t.replace("**", ""): err.append("sesgo de la semana: falta, literal, el aviso de que las dos lecturas se contradicen (resultado.dos_lecturas.texto)")
+    if (dl.get("contradiccion") or dl.get("caso")) and dl["texto"] not in t.replace("**", ""): err.append("sesgo de la semana: falta, literal, el aviso de las dos lecturas (resultado.dos_lecturas.texto)")
     if marc["OBJ_LUNES"] not in t: err.append("el título no lleva el lunes de OBJ")
     return {"ok": not err, "errores": err, "avisos": [], "palabras": len(t.split())}
 
